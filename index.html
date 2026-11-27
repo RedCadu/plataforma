@@ -193,12 +193,12 @@ $('lgForm').onsubmit=async e=>{e.preventDefault();const em=$('lgEmail').value.tr
  if(pw.length<8){m.className='msg err';m.textContent='A senha precisa ter pelo menos 8 caracteres.';return}
  if(modo==='criar'){const {error}=await sb.auth.signUp({email:em,password:pw,options:{data:{nome:$('lgNome').value.trim()},emailRedirectTo:location.origin+location.pathname}});
   if(error){m.className='msg err';m.textContent=traduz(error.message);return}
-  m.className='msg ok';m.textContent='Pronto! Abra o e-mail que enviamos e toque no link de confirmação. Depois é só entrar.';return}
+  m.className='msg ok';m.textContent='Conta criada! Agora abra o seu e-mail (veja também o spam), toque no link de confirmação e depois volte aqui para entrar.';$('lgBtn').disabled=true;setTimeout(()=>$('lgBtn').disabled=false,60000);return}
  const {error}=await sb.auth.signInWithPassword({email:em,password:pw});
  if(error){m.className='msg err';m.textContent=traduz(error.message)}};
 $('lgEsqueci').onclick=async()=>{const em=$('lgEmail').value.trim(),m=$('lgMsg');if(!em){m.className='msg err';m.textContent='Digite o seu e-mail acima e toque de novo em "Esqueci a senha".';return}
  const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});m.className='msg '+(error?'err':'ok');m.textContent=error?traduz(error.message):'Enviamos um link para '+em+'. Abra e crie a nova senha.'};
-function traduz(t){if(/Invalid login/i.test(t))return 'E-mail ou senha incorretos.';if(/not confirmed/i.test(t))return 'Confirme o e-mail antes de entrar (veja a sua caixa de entrada).';if(/already registered/i.test(t))return 'Este e-mail já tem conta. Use "Entrar" ou "Esqueci a senha".';if(/rate limit/i.test(t))return 'Muitas tentativas. Espere alguns minutos.';return t}
+function traduz(t){if(/Invalid login/i.test(t))return 'E-mail ou senha incorretos. Se acabou de criar a conta, confirme primeiro pelo link do e-mail (veja o spam).';if(/not confirmed/i.test(t))return 'Confirme o e-mail antes de entrar (veja a sua caixa de entrada).';if(/already registered/i.test(t))return 'Este e-mail já tem conta. Use "Entrar" ou "Esqueci a senha".';if(/rate limit/i.test(t))return 'Muitas tentativas. Espere alguns minutos.';return t}
 $('nsForm').onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.updateUser({password:$('nsSenha').value});$('nsMsg').className='msg '+(error?'err':'ok');$('nsMsg').textContent=error?traduz(error.message):'Senha salva!';if(!error)setTimeout(iniciar,900)};
 $('sair').onclick=async()=>{await sb.auth.signOut();me=null;telaLogin()};
 
