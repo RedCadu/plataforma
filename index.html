@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plataforma RedCadu</title>
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1A1A1A;--mute:#666;--line:#e4e4e7;--or:#FF4103;--bg:#f4f4f5}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Poppins,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:var(--ink)}
+h1,h2,h3{font-family:Anton,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(28px,4vw,40px)}h2{font-size:24px;margin-bottom:10px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(3vw,14px)}
+header{background:#1A1A1A;color:#fff;position:sticky;top:0;z-index:20}
+header .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
+header img{height:42px}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav button{background:none;border:0;color:#cfcfcf;padding:8px 12px;border-radius:99px;font-weight:600;font-size:14px;white-space:nowrap;min-height:40px;cursor:pointer}
+nav button.on{background:#fff;color:#1A1A1A}
+.sair{background:none;border:1px solid #555;color:#ddd;border-radius:99px;padding:6px 12px;font-size:13px;cursor:pointer}
+main{padding:22px 0 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.grid{display:grid;gap:14px}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:860px){.g3,.g2{grid-template-columns:1fr}}
+.kpi b{display:block;font:40px/1 Anton,sans-serif}.kpi span{color:var(--mute);font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 18px;border-radius:99px;border:0;background:var(--or);color:#fff;font-weight:600;cursor:pointer}
+.btn.dark{background:#1A1A1A}.btn.ghost{background:#fff;border:1.5px solid #1A1A1A;color:#1A1A1A}.btn.sm{min-height:36px;padding:4px 14px;font-size:13px}
+.btn:disabled{opacity:.5}
+input,select,textarea{width:100%;border:1.5px solid #d4d4d8;border-radius:12px;padding:10px 12px;background:#fff}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12px;color:var(--mute);font-weight:600}
+tr.row{cursor:pointer}tr.row:hover{background:#fafafa}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:#ececec;color:#444}
+.pill.or{background:var(--or);color:#fff}.pill.dk{background:#1A1A1A;color:#fff}
+.hint{font-size:13px;color:var(--mute)}
+.row2{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.msg{margin:10px 0 0;font-size:14px}.msg.err{color:#c01818}.msg.ok{color:#137a2e}
+#login{min-height:100vh;display:grid;place-items:center;padding:20px;background:#1A1A1A}
+#login .card{width:min(420px,100%)}
+#login img{height:64px;display:block;margin:0 auto 10px;filter:invert(1)}
+.tabs{display:flex;gap:6px;margin:6px 0 4px}.tabs button{flex:1;border:1.5px solid #1A1A1A;background:#fff;border-radius:99px;min-height:40px;font-weight:600;cursor:pointer}.tabs button.on{background:#1A1A1A;color:#fff}
+.drawer{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;display:flex;justify-content:flex-end}
+.drawer[hidden]{display:none}
+.drawer>div{width:min(520px,100%);background:#fff;height:100%;overflow:auto;padding:22px}
+.lock{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);gap:10px}
+.tg{width:48px;height:28px;border-radius:99px;border:0;background:#d4d4d8;position:relative;cursor:pointer;flex:none}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.15s}
+.tg.on{background:var(--or)}.tg.on::after{left:23px}
+.view[hidden]{display:none}
+.vid{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.les{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 6px;border-bottom:1px solid var(--line);cursor:pointer;font-size:14px}
+.les.on{background:#f1f1f1;box-shadow:inset 3px 0 0 #1A1A1A}
+.mod{font-size:12px;font-weight:700;color:var(--mute);margin:12px 0 4px;text-transform:uppercase}
+.empty{border:1.5px dashed #c8c8c8;border-radius:14px;padding:20px;text-align:center;color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<section id="login" hidden>
+<div class="card">
+<img src="logo.png" alt="Professor Cadu">
+<h1 style="text-align:center;font-size:30px">Plataforma RedCadu</h1>
+<div class="tabs" id="lgTabs"><button class="on" data-m="entrar" type="button">Entrar</button><button data-m="criar" type="button">Criar senha</button></div>
+<form id="lgForm">
+<div id="fNome" hidden><label for="lgNome">Nome completo</label><input id="lgNome" autocomplete="name"></div>
+<label for="lgEmail">E-mail</label><input id="lgEmail" type="email" autocomplete="email" required>
+<div id="fSenha"><label for="lgSenha">Senha</label><input id="lgSenha" type="password" autocomplete="current-password" minlength="8"></div>
+<button class="btn" style="width:100%;margin-top:16px" id="lgBtn">Entrar</button>
+</form>
+<button type="button" id="lgEsqueci" style="border:0;background:none;color:var(--mute);margin-top:10px;cursor:pointer;font-size:13px;text-decoration:underline">Esqueci a senha</button>
+<p class="msg" id="lgMsg"></p>
+</div>
+</section>
+
+<!-- NOVA SENHA -->
+<section id="nova" hidden style="min-height:100vh;display:grid;place-items:center;padding:20px;background:#1A1A1A">
+<div class="card" style="width:min(420px,100%)"><h2>Crie a sua nova senha</h2>
+<form id="nsForm"><label for="nsSenha">Nova senha (mínimo 8 caracteres)</label><input id="nsSenha" type="password" minlength="8" required autocomplete="new-password"><button class="btn" style="width:100%;margin-top:16px">Salvar senha</button></form>
+<p class="msg" id="nsMsg"></p></div>
+</section>
+
+<!-- APP -->
+<div id="app" hidden>
+<header><div class="wrap"><img src="logo.png" alt="Professor Cadu"><nav id="nav"></nav><button class="sair" id="sair" type="button">Sair</button></div></header>
+<main class="wrap">
+
+<section class="view" id="v-painel">
+<h1 id="ola" style="margin-bottom:16px">Olá</h1>
+<div class="grid g3" id="kpis"></div>
+<div class="card" style="margin-top:14px"><h2>Próximos passos para ligar tudo</h2><div id="passos" class="hint"></div></div>
+</section>
+
+<section class="view" id="v-alunos" hidden>
+<div class="row2" style="margin-bottom:12px"><h1>Alunos</h1><span class="hint" id="alCount"></span></div>
+<p class="hint" style="margin-top:0">Quem cria a senha na plataforma aparece aqui. Toque no aluno para liberar cursos, marcar bolsista e definir a turma.</p>
+<div class="card" style="padding:6px 12px"><table><thead><tr><th>Aluno</th><th>Tipo</th><th>Turma</th><th>Cursos</th></tr></thead><tbody id="alT"></tbody></table></div>
+</section>
+
+<section class="view" id="v-temas" hidden>
+<h1 style="margin-bottom:6px">Temas</h1>
+<p class="hint" style="margin-top:0">Cadastre na ordem da apostila. Ficam ocultos até você tocar em Liberar.</p>
+<div class="grid g2">
+<form class="card" id="tmForm"><h2>Novo tema</h2>
+<label for="tmTit">Título do tema</label><input id="tmTit" required>
+<label for="tmCurso">Curso</label><select id="tmCurso"></select>
+<label for="tmEtq">Bancas (separe por vírgula)</label><input id="tmEtq" placeholder="ENEM, UFMS">
+<label for="tmOrd">Posição na apostila</label><input id="tmOrd" type="number" min="1">
+<button class="btn" style="margin-top:14px">Cadastrar</button><p class="msg" id="tmMsg"></p></form>
+<div class="card" style="padding:6px 12px"><table><thead><tr><th>#</th><th>Tema</th><th>Situação</th><th></th></tr></thead><tbody id="tmT"></tbody></table></div>
+</div>
+</section>
+
+<section class="view" id="v-presets" hidden>
+<div class="row2" style="margin-bottom:12px"><h1>Presets</h1><span class="hint" id="prCount"></span></div>
+<p class="hint" style="margin-top:0">Toque para editar o texto. Ao salvar, o preset fica marcado como revisado.</p>
+<div class="card" style="padding:6px 12px"><table><thead><tr><th>Preset</th><th>Categoria</th><th>Competências</th><th></th></tr></thead><tbody id="prT"></tbody></table></div>
+</section>
+
+<section class="view" id="v-cursos" hidden>
+<h1 style="margin-bottom:12px">Cursos</h1>
+<div class="grid g2"><div class="card" style="padding:6px 12px" id="cuL"></div>
+<div class="card"><div id="cuVid"></div><div id="cuAulas" style="max-height:520px;overflow:auto;margin-top:10px"></div></div></div>
+</section>
+
+</main>
+</div>
+
+<div class="drawer" id="drawer" hidden><div id="drB"></div></div>
+
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+const sb = createClient('https://bdccqqxdxtnlisranqpn.supabase.co','sb_publishable_b2xnEQAgIxQCyKGUThmE_w_EYLo8jpV');
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let me=null,view='painel',CURSOS=[],modo='entrar';
+
+/* ---------- login ---------- */
+function telaLogin(){$('login').hidden=false;$('app').hidden=true;$('nova').hidden=true}
+$('lgTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;modo=b.dataset.m;[...$('lgTabs').children].forEach(x=>x.classList.toggle('on',x===b));$('fNome').hidden=modo!=='criar';$('lgBtn').textContent=modo==='criar'?'Criar minha senha':'Entrar';$('lgSenha').autocomplete=modo==='criar'?'new-password':'current-password';$('lgMsg').textContent=''};
+$('lgForm').onsubmit=async e=>{e.preventDefault();const em=$('lgEmail').value.trim(),pw=$('lgSenha').value;const m=$('lgMsg');m.className='msg';m.textContent='Aguarde…';
+ if(pw.length<8){m.className='msg err';m.textContent='A senha precisa ter pelo menos 8 caracteres.';return}
+ if(modo==='criar'){const {error}=await sb.auth.signUp({email:em,password:pw,options:{data:{nome:$('lgNome').value.trim()},emailRedirectTo:location.origin+location.pathname}});
+  if(error){m.className='msg err';m.textContent=traduz(error.message);return}
+  m.className='msg ok';m.textContent='Pronto! Abra o e-mail que enviamos e toque no link de confirmação. Depois é só entrar.';return}
+ const {error}=await sb.auth.signInWithPassword({email:em,password:pw});
+ if(error){m.className='msg err';m.textContent=traduz(error.message)}};
+$('lgEsqueci').onclick=async()=>{const em=$('lgEmail').value.trim(),m=$('lgMsg');if(!em){m.className='msg err';m.textContent='Digite o seu e-mail acima e toque de novo em "Esqueci a senha".';return}
+ const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});m.className='msg '+(error?'err':'ok');m.textContent=error?traduz(error.message):'Enviamos um link para '+em+'. Abra e crie a nova senha.'};
+function traduz(t){if(/Invalid login/i.test(t))return 'E-mail ou senha incorretos.';if(/not confirmed/i.test(t))return 'Confirme o e-mail antes de entrar (veja a sua caixa de entrada).';if(/already registered/i.test(t))return 'Este e-mail já tem conta. Use "Entrar" ou "Esqueci a senha".';if(/rate limit/i.test(t))return 'Muitas tentativas. Espere alguns minutos.';return t}
+$('nsForm').onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.updateUser({password:$('nsSenha').value});$('nsMsg').className='msg '+(error?'err':'ok');$('nsMsg').textContent=error?traduz(error.message):'Senha salva!';if(!error)setTimeout(iniciar,900)};
+$('sair').onclick=async()=>{await sb.auth.signOut();me=null;telaLogin()};
+
+sb.auth.onAuthStateChange((ev)=>{if(ev==='PASSWORD_RECOVERY'){$('login').hidden=true;$('app').hidden=true;$('nova').hidden=false}else if(ev==='SIGNED_IN'&&!me)iniciar();});
+
+async function iniciar(){
+ const {data:{user}}=await sb.auth.getUser();if(!user){telaLogin();return}
+ const {data:p,error}=await sb.from('perfis').select('*').eq('id',user.id).single();
+ if(error||!p){telaLogin();$('lgMsg').className='msg err';$('lgMsg').textContent='Não encontrei o seu cadastro. Fale com o professor.';return}
+ me=p;$('login').hidden=true;$('nova').hidden=true;$('app').hidden=false;
+ try{await sb.from('acessos').insert({aluno_id:me.id})}catch(_){}
+ const {data:c}=await sb.from('cursos').select('*').order('grupo').order('ordem');CURSOS=c||[];
+ view=me.papel==='aluno'?'cursos':'painel';nav();
+}
+
+/* ---------- navegação ---------- */
+function nav(){
+ const prof=me.papel==='professor';
+ const it=me.papel==='aluno'?[['cursos','Meus cursos']]:prof?[['painel','Painel'],['alunos','Alunos'],['temas','Temas'],['presets','Presets'],['cursos','Cursos']]:[['painel','Painel'],['cursos','Cursos']];
+ $('nav').innerHTML=it.map(i=>'<button type="button" data-go="'+i[0]+'" class="'+(i[0]===view?'on':'')+'">'+i[1]+'</button>').join('');
+ document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+view);
+ ({painel,alunos,temas,presets,cursos})[view]();
+}
+$('nav').onclick=e=>{const b=e.target.closest('[data-go]');if(b){view=b.dataset.go;nav()}};
+
+/* ---------- painel ---------- */
+async function painel(){
+ $('ola').textContent='Olá, '+(me.nome||'Cadu').split(' ')[0];
+ const cnt=async(t,f)=>{let q=sb.from(t).select('*',{count:'exact',head:true});if(f)q=f(q);const {count}=await q;return count??0};
+ const [al,fila,mat,pr]=await Promise.all([cnt('perfis',q=>q.eq('papel','aluno')),cnt('redacoes',q=>q.eq('status','fila')),cnt('matriculas',q=>q.eq('status','pendente')),cnt('presets')]);
+ $('kpis').innerHTML='<div class="card kpi" style="border:2px solid var(--or)"><b>'+fila+'</b><span>redações na fila</span></div><div class="card kpi"><b>'+al+'</b><span>alunos cadastrados</span></div><div class="card kpi"><b>'+mat+'</b><span>matrículas para aprovar</span></div>';
+ $('passos').innerHTML='<ol style="margin:0;padding-left:18px"><li>✓ Banco de dados, cursos, aulas e '+pr+' presets</li><li>✓ Sua conta de professor</li><li>Tela de correção ligada ao banco (próxima etapa)</li><li>Envio de redação pelo aluno, com PDF no Drive</li><li>WhatsApp oficial (falta o chip)</li></ol>';
+}
+
+/* ---------- alunos ---------- */
+async function alunos(){
+ const {data:A}=await sb.from('perfis').select('*').eq('papel','aluno').order('nome');
+ const {data:L}=await sb.from('liberacoes').select('aluno_id,curso_id');
+ const n=id=>(L||[]).filter(l=>l.aluno_id===id).length;
+ $('alCount').textContent=(A||[]).length+' alunos';
+ $('alT').innerHTML=(A||[]).length?(A||[]).map(a=>'<tr class="row" data-id="'+a.id+'"><td><b>'+esc(a.nome||a.email)+'</b>'+(a.bolsista?' <span class="pill or">bolsista</span>':'')+'<br><span class="hint">'+esc(a.email)+'</span></td><td>'+esc(a.tipo||'—')+'</td><td>'+esc(a.turma_id||'—')+'</td><td>'+n(a.id)+'</td></tr>').join(''):'<tr><td colspan="4"><div class="empty">Nenhum aluno ainda. Quando um aluno criar a senha na plataforma, ele aparece aqui.</div></td></tr>';
+ $('alT').onclick=e=>{const r=e.target.closest('[data-id]');if(r)ficha((A||[]).find(a=>a.id===r.dataset.id))};
+}
+async function ficha(a){
+ const {data:L}=await sb.from('liberacoes').select('curso_id').eq('aluno_id',a.id);const lib=new Set((L||[]).map(l=>l.curso_id));
+ $('drB').innerHTML='<div class="row2"><h2 style="margin:0">'+esc(a.nome||a.email)+'</h2><button class="btn ghost sm" type="button" data-x="1">Fechar</button></div><p class="hint">'+esc(a.email)+'</p>'+
+ '<label for="fTipo">Tipo</label><select id="fTipo"><option value="">—</option><option value="presencial"'+(a.tipo==='presencial'?' selected':'')+'>Presencial</option><option value="online"'+(a.tipo==='online'?' selected':'')+'>Online</option></select>'+
+ '<label for="fTurma">Turma</label><select id="fTurma"><option value="">—</option><option value="campo-grande"'+(a.turma_id==='campo-grande'?' selected':'')+'>Campo Grande (quintas)</option><option value="dourados"'+(a.turma_id==='dourados'?' selected':'')+'>Dourados (quartas)</option></select>'+
+ '<div class="lock" style="margin-top:10px"><span><b>Bolsista / com desconto</b></span><button type="button" class="tg '+(a.bolsista?'on':'')+'" id="fBol" aria-label="Bolsista"></button></div>'+
+ '<button class="btn dark sm" type="button" id="fSalvar" style="margin-top:10px">Salvar dados</button> <button class="btn ghost sm" type="button" id="fPacote">Liberar pacote do presencial</button><p class="msg" id="fMsg"></p>'+
+ '<h3 style="margin:18px 0 6px;font-size:19px">Cursos</h3>'+CURSOS.map(c=>'<div class="lock"><span>'+esc(c.nome)+' <span class="hint">· '+c.grupo+'</span></span><button type="button" class="tg '+(lib.has(c.id)?'on':'')+'" data-c="'+c.id+'" aria-label="'+esc(c.nome)+'"></button></div>').join('');
+ $('drawer').hidden=false;
+ $('fBol').onclick=e=>e.currentTarget.classList.toggle('on');
+ $('fSalvar').onclick=async()=>{const {error}=await sb.from('perfis').update({tipo:$('fTipo').value||null,turma_id:$('fTurma').value||null,bolsista:$('fBol').classList.contains('on')}).eq('id',a.id);$('fMsg').className='msg '+(error?'err':'ok');$('fMsg').textContent=error?error.message:'Salvo.'};
+ $('fPacote').onclick=async()=>{const pac=['p-enem','p-ufms','p-uems','p-ufgd','enem','analise-enem','ufgd','fapec'];const {error}=await sb.from('liberacoes').upsert(pac.map(c=>({aluno_id:a.id,curso_id:c,origem:'matricula'})));$('fMsg').className='msg '+(error?'err':'ok');$('fMsg').textContent=error?error.message:'Pacote do presencial liberado.';if(!error)ficha(a)};
+ $('drB').onclick=async e=>{if(e.target.dataset.x){$('drawer').hidden=true;alunos();return}const t=e.target.closest('[data-c]');if(!t)return;const on=!t.classList.contains('on');t.disabled=true;
+  const r=on?await sb.from('liberacoes').insert({aluno_id:a.id,curso_id:t.dataset.c,origem:'professor'}):await sb.from('liberacoes').delete().eq('aluno_id',a.id).eq('curso_id',t.dataset.c);t.disabled=false;if(!r.error)t.classList.toggle('on',on)};
+}
+$('drawer').onclick=e=>{if(e.target.id==='drawer'){$('drawer').hidden=true;alunos()}};
+
+/* ---------- temas ---------- */
+async function temas(){
+ $('tmCurso').innerHTML=CURSOS.map(c=>'<option value="'+c.id+'">'+esc(c.nome)+'</option>').join('');
+ const {data:T}=await sb.from('temas').select('*').order('ordem',{nullsFirst:false});
+ const prox=(T||[]).find(t=>!t.publicado);
+ $('tmT').innerHTML=(T||[]).length?(T||[]).map(t=>'<tr><td>'+(t.ordem??'')+'</td><td><b>'+esc(t.titulo)+'</b><br><span class="hint">'+esc((t.etiquetas||[]).join(' · '))+'</span></td><td>'+(t.publicado?'<span class="pill dk">Liberado</span><br><span class="hint">'+new Date(t.liberado_em).toLocaleDateString('pt-BR')+'</span>':t===prox?'<span class="pill or">Próximo</span>':'<span class="pill">Aguardando</span>')+'</td><td>'+(t.publicado?'':'<button class="btn sm" type="button" data-lib="'+t.id+'">Liberar</button>')+'</td></tr>').join(''):'<tr><td colspan="4"><div class="empty">Nenhum tema cadastrado ainda.</div></td></tr>';
+ $('tmT').onclick=async e=>{const b=e.target.closest('[data-lib]');if(!b)return;b.disabled=true;await sb.from('temas').update({publicado:true,liberado_em:new Date().toISOString()}).eq('id',b.dataset.lib);temas()};
+}
+$('tmForm').onsubmit=async e=>{e.preventDefault();const et=$('tmEtq').value.split(',').map(s=>s.trim()).filter(Boolean);
+ const {error}=await sb.from('temas').insert({titulo:$('tmTit').value.trim(),curso_id:$('tmCurso').value,etiquetas:et.length?et:null,ordem:+$('tmOrd').value||null});
+ $('tmMsg').className='msg '+(error?'err':'ok');$('tmMsg').textContent=error?error.message:'Tema cadastrado (oculto até liberar).';if(!error){e.target.reset();temas()}};
+
+/* ---------- presets ---------- */
+async function presets(){
+ const {data:P}=await sb.from('presets').select('*').order('categoria').order('titulo');
+ $('prCount').textContent=(P||[]).filter(p=>p.revisado).length+' de '+(P||[]).length+' revisados';
+ $('prT').innerHTML=(P||[]).map(p=>'<tr class="row" data-id="'+p.id+'"><td><b>'+esc(p.titulo)+'</b><br><span class="hint">'+esc(p.texto).slice(0,110)+'</span></td><td>'+esc(p.categoria)+'</td><td>'+esc((p.competencias||[]).join(' '))+'</td><td>'+(p.revisado?'<span class="pill dk">revisado</span>':'<span class="pill">a revisar</span>')+'</td></tr>').join('');
+ $('prT').onclick=e=>{const r=e.target.closest('[data-id]');if(!r)return;const p=P.find(x=>x.id==r.dataset.id);
+  $('drB').innerHTML='<div class="row2"><h2 style="margin:0">'+esc(p.titulo)+'</h2><button class="btn ghost sm" type="button" id="pX">Fechar</button></div><p class="hint">'+esc(p.categoria)+' · '+esc((p.competencias||[]).join(' '))+'</p><label for="pTit">Título</label><input id="pTit" value="'+esc(p.titulo)+'"><label for="pTx">Texto para o aluno</label><textarea id="pTx" rows="7">'+esc(p.texto)+'</textarea><button class="btn" type="button" id="pOk" style="margin-top:12px">Salvar e marcar revisado</button><p class="msg" id="pMsg"></p>';
+  $('drawer').hidden=false;$('pX').onclick=()=>{$('drawer').hidden=true};
+  $('pOk').onclick=async()=>{const {error}=await sb.from('presets').update({titulo:$('pTit').value.trim(),texto:$('pTx').value.trim(),revisado:true}).eq('id',p.id);$('pMsg').className='msg '+(error?'err':'ok');$('pMsg').textContent=error?error.message:'Salvo.';if(!error){$('drawer').hidden=true;presets()}}};
+}
+
+/* ---------- cursos / aulas ---------- */
+async function cursos(){
+ let lista=CURSOS;
+ if(me.papel==='aluno'){const {data:L}=await sb.from('liberacoes').select('curso_id').eq('aluno_id',me.id);const s=new Set((L||[]).map(l=>l.curso_id));lista=CURSOS.filter(c=>s.has(c.id))}
+ $('cuL').innerHTML=lista.length?lista.map(c=>'<button type="button" class="les" data-c="'+c.id+'"><b>'+esc(c.nome)+'</b> <span class="hint">· '+c.grupo+'</span></button>').join(''):'<div class="empty" style="margin:10px 0">Nenhum curso liberado ainda. Fale com o professor.</div>';
+ $('cuL').onclick=e=>{const b=e.target.closest('[data-c]');if(b){[...$('cuL').children].forEach(x=>x.classList.toggle('on',x===b));abrirCurso(b.dataset.c)}};
+ $('cuVid').innerHTML='<div class="empty">Escolha um curso ao lado.</div>';$('cuAulas').innerHTML='';
+}
+async function abrirCurso(id){
+ const {data:A}=await sb.from('aulas').select('*').eq('curso_id',id).order('ordem');
+ if(!A||!A.length){$('cuVid').innerHTML='<div class="empty">Este curso usa os temas da apostila (sem aulas gravadas).</div>';$('cuAulas').innerHTML='';return}
+ const tocar=a=>{$('cuVid').innerHTML='<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/'+a.youtube_id+'?rel=0" title="'+esc(a.titulo)+'" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><h2 style="margin:10px 0 0;font-size:20px">'+esc(a.titulo)+'</h2><span class="hint">'+esc(a.bloco)+' · '+esc(a.duracao)+'</span>'};
+ let bl='';$('cuAulas').innerHTML=A.map((a,i)=>{const h=a.bloco!==bl?'<div class="mod">'+esc(bl=a.bloco)+'</div>':'';return h+'<button type="button" class="les" data-i="'+i+'">'+esc(a.titulo)+' <span class="hint">· '+esc(a.duracao)+'</span></button>'}).join('');
+ $('cuAulas').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;[...$('cuAulas').querySelectorAll('.les')].forEach(x=>x.classList.toggle('on',x===b));tocar(A[+b.dataset.i])};
+ tocar(A[0]);$('cuAulas').querySelector('.les').classList.add('on');
+}
+
+iniciar();
+</script>
+</body>
+</html>
