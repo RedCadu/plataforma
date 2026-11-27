@@ -42,7 +42,7 @@ tr.row{cursor:pointer}tr.row:hover{background:#fafafa}
 .msg{margin:10px 0 0;font-size:14px}.msg.err{color:#c01818}.msg.ok{color:#137a2e}
 #login{min-height:100vh;display:grid;place-items:center;padding:20px;background:#1A1A1A}
 #login .card{width:min(420px,100%)}
-#login img{height:64px;display:block;margin:0 auto 10px;filter:invert(1)}
+#login{grid-template-rows:auto auto;align-content:center;gap:18px}#login>img{height:72px;display:block;margin:0 auto}
 .tabs{display:flex;gap:6px;margin:6px 0 4px}.tabs button{flex:1;border:1.5px solid #1A1A1A;background:#fff;border-radius:99px;min-height:40px;font-weight:600;cursor:pointer}.tabs button.on{background:#1A1A1A;color:#fff}
 .drawer{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;display:flex;justify-content:flex-end}
 .drawer[hidden]{display:none}
@@ -64,8 +64,8 @@ tr.row{cursor:pointer}tr.row:hover{background:#fafafa}
 
 <!-- LOGIN -->
 <section id="login" hidden>
-<div class="card">
 <img src="logo.png" alt="Professor Cadu">
+<div class="card">
 <h1 style="text-align:center;font-size:30px">Plataforma RedCadu</h1>
 <div class="tabs" id="lgTabs"><button class="on" data-m="entrar" type="button">Entrar</button><button data-m="criar" type="button">Criar senha</button></div>
 <form id="lgForm">
