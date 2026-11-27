@@ -7,6 +7,7 @@
 <link rel="icon" href="logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+[hidden]{display:none!important}
 :root{color-scheme:light;--ink:#1A1A1A;--mute:#666;--line:#e4e4e7;--or:#FF4103;--bg:#f4f4f5}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Poppins,system-ui,sans-serif}
@@ -157,11 +158,11 @@ function traduz(t){if(/Invalid login/i.test(t))return 'E-mail ou senha incorreto
 $('nsForm').onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.updateUser({password:$('nsSenha').value});$('nsMsg').className='msg '+(error?'err':'ok');$('nsMsg').textContent=error?traduz(error.message):'Senha salva!';if(!error)setTimeout(iniciar,900)};
 $('sair').onclick=async()=>{await sb.auth.signOut();me=null;telaLogin()};
 
-sb.auth.onAuthStateChange((ev)=>{if(ev==='PASSWORD_RECOVERY'){$('login').hidden=true;$('app').hidden=true;$('nova').hidden=false}else if(ev==='SIGNED_IN'&&!me)setTimeout(iniciar,0);});
+sb.auth.onAuthStateChange((ev)=>{if(ev==='PASSWORD_RECOVERY'){$('login').hidden=true;$('app').hidden=true;$('nova').hidden=false}else if(ev==='SIGNED_IN')setTimeout(iniciar,0);});
 
 let iniciando=false;
 async function iniciar(){
- if(iniciando||me)return;iniciando=true;try{await iniciar2()}finally{iniciando=false}}
+ if(iniciando||me){if(me){$('login').hidden=true;$('app').hidden=false}return}iniciando=true;try{await iniciar2()}finally{iniciando=false}}
 async function iniciar2(){
  const {data:{session}}=await sb.auth.getSession();const user=session&&session.user;if(!user){telaLogin();return}
  const {data:p,error}=await sb.from('perfis').select('*').eq('id',user.id).single();
