@@ -157,10 +157,13 @@ function traduz(t){if(/Invalid login/i.test(t))return 'E-mail ou senha incorreto
 $('nsForm').onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.updateUser({password:$('nsSenha').value});$('nsMsg').className='msg '+(error?'err':'ok');$('nsMsg').textContent=error?traduz(error.message):'Senha salva!';if(!error)setTimeout(iniciar,900)};
 $('sair').onclick=async()=>{await sb.auth.signOut();me=null;telaLogin()};
 
-sb.auth.onAuthStateChange((ev)=>{if(ev==='PASSWORD_RECOVERY'){$('login').hidden=true;$('app').hidden=true;$('nova').hidden=false}else if(ev==='SIGNED_IN'&&!me)iniciar();});
+sb.auth.onAuthStateChange((ev)=>{if(ev==='PASSWORD_RECOVERY'){$('login').hidden=true;$('app').hidden=true;$('nova').hidden=false}else if(ev==='SIGNED_IN'&&!me)setTimeout(iniciar,0);});
 
+let iniciando=false;
 async function iniciar(){
- const {data:{user}}=await sb.auth.getUser();if(!user){telaLogin();return}
+ if(iniciando||me)return;iniciando=true;try{await iniciar2()}finally{iniciando=false}}
+async function iniciar2(){
+ const {data:{session}}=await sb.auth.getSession();const user=session&&session.user;if(!user){telaLogin();return}
  const {data:p,error}=await sb.from('perfis').select('*').eq('id',user.id).single();
  if(error||!p){telaLogin();$('lgMsg').className='msg err';$('lgMsg').textContent='Não encontrei o seu cadastro. Fale com o professor.';return}
  me=p;$('login').hidden=true;$('nova').hidden=true;$('app').hidden=false;
