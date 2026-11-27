@@ -185,7 +185,7 @@ $('nav').onclick=e=>{const b=e.target.closest('[data-go]');if(b){view=b.dataset.
 
 /* ---------- painel ---------- */
 async function painel(){
- $('ola').textContent='Olá, '+(me.nome||'Cadu').split(' ')[0];
+ $('ola').textContent='Olá, '+(me.papel==='professor'?'Cadu':(me.nome||'').split(' ')[0]);
  const cnt=async(t,f)=>{let q=sb.from(t).select('*',{count:'exact',head:true});if(f)q=f(q);const {count}=await q;return count??0};
  const [al,fila,mat,pr]=await Promise.all([cnt('perfis',q=>q.eq('papel','aluno')),cnt('redacoes',q=>q.eq('status','fila')),cnt('matriculas',q=>q.eq('status','pendente')),cnt('presets')]);
  $('kpis').innerHTML='<div class="card kpi" style="border:2px solid var(--or)"><b>'+fila+'</b><span>redações na fila</span></div><div class="card kpi"><b>'+al+'</b><span>alunos cadastrados</span></div><div class="card kpi"><b>'+mat+'</b><span>matrículas para aprovar</span></div>';
