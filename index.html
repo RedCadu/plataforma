@@ -132,7 +132,7 @@ tr.row{cursor:pointer}tr.row:hover{background:#fafafa}
 <label for="tmTit">Título do tema</label><input id="tmTit" required>
 <label for="tmCurso">Curso</label><select id="tmCurso"></select>
 <label for="tmEtq">Bancas (separe por vírgula)</label><input id="tmEtq" placeholder="ENEM, UFMS">
-<label for="tmOrd">Posição na apostila</label><input id="tmOrd" type="number" min="1">
+<label for="tmOrd">Posição na apostila</label><input id="tmOrd" type="number" min="1"><label for="tmProp">Proposta (PDF ou foto)</label><input id="tmProp" type="file" accept="application/pdf,image/*">
 <button class="btn" style="margin-top:14px">Cadastrar</button><p class="msg" id="tmMsg"></p></form>
 <div class="card" style="padding:6px 12px"><table><thead><tr><th>#</th><th>Tema</th><th>Situação</th><th></th></tr></thead><tbody id="tmT"></tbody></table></div>
 </div>
@@ -154,6 +154,12 @@ tr.row{cursor:pointer}tr.row:hover{background:#fafafa}
 <div class="row2" style="margin-bottom:12px"><h1>Correções</h1><span class="hint" id="fiCount"></span></div>
 <div class="tabs" id="fiTabs" style="max-width:420px"><button class="on" data-f="abertas" type="button">Para corrigir</button><button data-f="corrigida" type="button">Corrigidas</button></div>
 <div class="card" style="padding:6px 12px;margin-top:10px"><table><thead><tr><th>Aluno</th><th>Tema</th><th>Enviada</th><th>Situação</th></tr></thead><tbody id="fiT"></tbody></table></div>
+</section>
+
+<section class="view" id="v-ltemas" hidden>
+<h1 style="margin-bottom:6px">Temas de redação</h1>
+<p class="hint" style="margin-top:0">Abra a proposta, escreva na folha e envie a foto.</p>
+<div id="ltL"></div>
 </section>
 
 <section class="view" id="v-enviar" hidden>
@@ -223,10 +229,10 @@ async function iniciar2(){
 /* ---------- navegação ---------- */
 function nav(){
  const prof=me.papel==='professor';
- const it=me.papel==='aluno'?[['cursos','Cursos'],['enviar','Enviar'],['minhas','Redações']]:prof?[['painel','Painel'],['fila','Correções'],['alunos','Alunos'],['temas','Temas'],['presets','Presets'],['cursos','Cursos']]:[['painel','Painel'],['fila','Correções'],['cursos','Cursos']];
+ const it=me.papel==='aluno'?[['cursos','Cursos'],['ltemas','Temas'],['enviar','Enviar'],['minhas','Redações']]:prof?[['painel','Painel'],['fila','Correções'],['alunos','Alunos'],['temas','Temas'],['presets','Presets'],['cursos','Cursos']]:[['painel','Painel'],['fila','Correções'],['cursos','Cursos']];
  $('nav').innerHTML=it.map(i=>'<button type="button" data-go="'+i[0]+'" class="'+(i[0]===view?'on':'')+'">'+i[1]+'</button>').join('');
  document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+view);
- ({painel,alunos,temas,presets,cursos,fila,enviar,minhas})[view]();
+ ({painel,alunos,temas,presets,cursos,fila,enviar,minhas,ltemas})[view]();
 }
 $('nav').onclick=e=>{const b=e.target.closest('[data-go]');if(b){view=b.dataset.go;nav()}};
 $('kpis').onclick=e=>{const b=e.target.closest('[data-go]');if(b){view=b.dataset.go;nav()}};
@@ -271,11 +277,13 @@ async function temas(){
  $('tmCurso').innerHTML=CURSOS.map(c=>'<option value="'+c.id+'">'+esc(c.nome)+'</option>').join('');
  const {data:T}=await sb.from('temas').select('*').order('ordem',{nullsFirst:false});
  const prox=(T||[]).find(t=>!t.publicado);
- $('tmT').innerHTML=(T||[]).length?(T||[]).map(t=>'<tr><td>'+(t.ordem??'')+'</td><td><b>'+esc(t.titulo)+'</b><br><span class="hint">'+esc((t.etiquetas||[]).join(' · '))+'</span></td><td>'+(t.publicado?'<span class="pill dk">Liberado</span><br><span class="hint">'+new Date(t.liberado_em).toLocaleDateString('pt-BR')+'</span>':t===prox?'<span class="pill or">Próximo</span>':'<span class="pill">Aguardando</span>')+'</td><td>'+(t.publicado?'':'<button class="btn sm" type="button" data-lib="'+t.id+'">Liberar</button>')+'</td></tr>').join(''):'<tr><td colspan="4"><div class="empty">Nenhum tema cadastrado ainda.</div></td></tr>';
+ $('tmT').innerHTML=(T||[]).length?(T||[]).map(t=>'<tr><td>'+(t.ordem??'')+'</td><td><b>'+esc(t.titulo)+'</b><br><span class="hint">'+esc(((CURSOS.find(c=>c.id===t.curso_id)||{}).nome||'')+' · '+(t.proposta_path?'com proposta':'sem proposta'))+'</span></td><td>'+(t.publicado?'<span class="pill dk">Liberado</span><br><span class="hint">'+new Date(t.liberado_em).toLocaleDateString('pt-BR')+'</span>':t===prox?'<span class="pill or">Próximo</span>':'<span class="pill">Aguardando</span>')+'</td><td>'+(t.publicado?'':'<button class="btn sm" type="button" data-lib="'+t.id+'">Liberar</button>')+'</td></tr>').join(''):'<tr><td colspan="4"><div class="empty">Nenhum tema cadastrado ainda.</div></td></tr>';
  $('tmT').onclick=async e=>{const b=e.target.closest('[data-lib]');if(!b)return;b.disabled=true;await sb.from('temas').update({publicado:true,liberado_em:new Date().toISOString()}).eq('id',b.dataset.lib);temas()};
 }
 $('tmForm').onsubmit=async e=>{e.preventDefault();const et=$('tmEtq').value.split(',').map(s=>s.trim()).filter(Boolean);
- const {error}=await sb.from('temas').insert({titulo:$('tmTit').value.trim(),curso_id:$('tmCurso').value,etiquetas:et.length?et:null,ordem:+$('tmOrd').value||null});
+ $('tmMsg').className='msg';$('tmMsg').textContent='Salvando…';let proposta_path=null;const f=$('tmProp').files[0];
+ if(f){const ext=(f.name.split('.').pop()||'pdf').toLowerCase();proposta_path=$('tmCurso').value+'/'+Date.now()+'.'+ext;const up=await sb.storage.from('propostas').upload(proposta_path,f,{contentType:f.type});if(up.error){$('tmMsg').className='msg err';$('tmMsg').textContent=up.error.message;return}}
+ const {error}=await sb.from('temas').insert({titulo:$('tmTit').value.trim(),curso_id:$('tmCurso').value,etiquetas:et.length?et:null,ordem:+$('tmOrd').value||null,proposta_path});
  $('tmMsg').className='msg '+(error?'err':'ok');$('tmMsg').textContent=error?error.message:'Tema cadastrado (oculto até liberar).';if(!error){e.target.reset();temas()}};
 
 /* ---------- presets ---------- */
@@ -316,6 +324,23 @@ const fotoUrl=async p=>{const {data}=await sb.storage.from('redacoes').createSig
 function marcasHtml(M){return M.map((m,i)=>'<div class="mk" style="left:'+m.x*100+'%;top:'+m.y*100+'%;width:'+m.w*100+'%;height:'+m.h*100+'%;border-color:'+cor(m.competencia)+';background:'+cor(m.competencia)+'1f"><i style="background:'+cor(m.competencia)+'">'+(i+1)+'</i></div>').join('')}
 function fechaCorr(){$('corr').hidden=true;$('corr').innerHTML='';document.body.style.overflow=''}
 
+/* ---------- aluno: temas ---------- */
+let TEMA_ESCOLHIDO=null;
+async function ltemas(){
+ const [{data:L},{data:T},{data:R}]=await Promise.all([sb.from('liberacoes').select('curso_id').eq('aluno_id',me.id),sb.from('temas').select('*').eq('publicado',true).order('ordem',{nullsFirst:false}),sb.from('redacoes').select('tema_id,status').eq('aluno_id',me.id)]);
+ const lib=new Set((L||[]).map(l=>l.curso_id));const st={};(R||[]).forEach(r=>{if(r.tema_id&&st[r.tema_id]!=='corrigida')st[r.tema_id]=r.status});
+ const lista=(T||[]).filter(t=>lib.has(t.curso_id));
+ if(!lista.length){$('ltL').innerHTML='<div class="empty">'+(lib.size?'Nenhum tema liberado ainda. Assim que o professor liberar, ele aparece aqui.':'Você ainda não tem curso liberado. Use o código da turma na aba Cursos.')+'</div>';return}
+ const grupos={};lista.forEach(t=>(grupos[t.curso_id]=grupos[t.curso_id]||[]).push(t));
+ $('ltL').innerHTML=Object.keys(grupos).map(cid=>'<h2 style="margin:18px 0 8px;font-size:20px">'+esc((CURSOS.find(c=>c.id===cid)||{}).nome||cid)+'</h2><div class="grid g2">'+grupos[cid].map(t=>{
+  const prazo=t.liberado_em&&t.prazo_dias?new Date(new Date(t.liberado_em).getTime()+t.prazo_dias*864e5):null;const s=st[t.id];
+  return '<div class="card"><div class="row2"><b style="font-size:16px">'+esc(t.titulo)+'</b>'+(s?SIT[s]:'<span class="pill">Pendente</span>')+'</div>'+(prazo?'<p class="hint" style="margin:6px 0 0">Entregar até '+prazo.toLocaleDateString('pt-BR')+'</p>':'')+
+  '<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">'+(t.proposta_path?'<button class="btn ghost sm" type="button" data-prop="'+esc(t.proposta_path)+'">Ver proposta</button>':'')+(s?'':'<button class="btn sm" type="button" data-env="'+t.id+'" data-c="'+t.curso_id+'">Enviar redação</button>')+'</div></div>'}).join('')+'</div>').join('');
+ $('ltL').onclick=async e=>{const p=e.target.closest('[data-prop]');if(p){const w=window.open('','_blank');const u=await fotoUrlB('propostas',p.dataset.prop);if(w)w.location=u;else location.href=u;return}
+  const b=e.target.closest('[data-env]');if(b){TEMA_ESCOLHIDO={curso:b.dataset.c,tema:b.dataset.env};view='enviar';nav()}};
+}
+const fotoUrlB=async(b,p)=>{const {data}=await sb.storage.from(b).createSignedUrl(p,3600);return data&&data.signedUrl};
+
 /* ---------- aluno: enviar ---------- */
 let TEMAS_AL=[];
 async function enviar(){
@@ -324,7 +349,8 @@ async function enviar(){
  const {data:T}=await sb.from('temas').select('id,titulo,curso_id,ordem').eq('publicado',true).order('ordem',{nullsFirst:false});TEMAS_AL=T||[];
  $('evCurso').innerHTML=lista.length?lista.map(c=>'<option value="'+c.id+'">'+esc(c.nome)+'</option>').join(''):'<option value="">Nenhum curso liberado</option>';
  const fillT=()=>{const t=TEMAS_AL.filter(x=>x.curso_id===$('evCurso').value);$('evTema').innerHTML=t.map(x=>'<option value="'+x.id+'">'+esc(x.titulo)+'</option>').join('')+'<option value="">Tema livre / outro</option>'};
- $('evCurso').onchange=fillT;fillT();$('evMsg').textContent='';
+ if(TEMA_ESCOLHIDO&&lista.some(c=>c.id===TEMA_ESCOLHIDO.curso))$('evCurso').value=TEMA_ESCOLHIDO.curso;
+ $('evCurso').onchange=fillT;fillT();if(TEMA_ESCOLHIDO){$('evTema').value=TEMA_ESCOLHIDO.tema;TEMA_ESCOLHIDO=null}$('evMsg').textContent='';
 }
 async function comprimir(f){
  const img=await new Promise((ok,er)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=er;i.src=URL.createObjectURL(f)});
