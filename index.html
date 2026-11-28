@@ -80,13 +80,15 @@ tr.row{cursor:pointer}tr.row:hover{background:#fafafa}
 .prev{max-width:100%;max-height:340px;border-radius:10px;margin-top:10px;display:block}
 @media (max-width:860px){#corr .body{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,46vh)}#corr .lado{border-left:0;border-top:1px solid var(--line)}}
 
-.ban{position:relative;background:#1A1A1A;color:#fff;border-radius:16px;padding:20px 22px 30px;max-width:620px;margin-bottom:12px;min-height:128px;overflow:hidden}
+.ban{position:relative;background:#1A1A1A;transition:background .4s;color:#fff;border-radius:16px;padding:20px 22px 30px;max-width:620px;margin-bottom:12px;min-height:128px;overflow:hidden}
 .ban .sl{display:none}.ban .sl.on{display:block;animation:bin .5s}
 @keyframes bin{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
 .ban .rot{display:inline-block;background:#FF4103;color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;text-transform:uppercase;letter-spacing:.04em}
 .ban h3{font-family:Anton,sans-serif;font-weight:400;font-size:26px;margin:8px 0 4px;line-height:1.1}
 .ban p{margin:0;color:#cfcfcf;font-size:14px}.ban a{color:#FF4103;font-weight:700;font-size:14px;display:inline-block;margin-top:8px}
 .ban .dots{position:absolute;left:22px;bottom:12px;display:flex;gap:6px}.ban .dots button{width:8px;height:8px;border-radius:50%;border:0;background:#555;padding:0;cursor:pointer}.ban .dots button.on{background:#FF4103;width:20px;border-radius:99px}
+.ban.c1{background:#FF4103}.ban.c1 .rot{background:#1A1A1A}.ban.c1 p{color:#fff}.ban.c1 a{color:#fff}.ban.c1 .dots button{background:rgba(255,255,255,.45)}.ban.c1 .dots button.on{background:#fff}
+.ban.c2{background:#5E5E5E}.ban.c2 p{color:#eee}.ban.c2 .dots button{background:rgba(255,255,255,.4)}.ban.c2 .dots button.on{background:#FF4103}
 </style>
 </head>
 <body>
@@ -352,8 +354,8 @@ async function banners(){
  const L=(B||[]).filter(b=>(!b.inicio||b.inicio<=hoje)&&(!b.valido_ate||b.valido_ate>=hoje)&&(!b.turma_id||b.turma_id===me.turma_id));
  clearInterval(banTimer);if(!L.length){$('ban').hidden=true;return}
  $('ban').innerHTML=L.map((b,i)=>'<div class="sl'+(i?'':' on')+'">'+(b.rotulo?'<span class="rot">'+esc(b.rotulo)+'</span>':'')+'<h3>'+esc(b.titulo||'')+'</h3>'+(b.texto?'<p>'+esc(b.texto)+'</p>':'')+(b.link?'<a href="'+esc(b.link)+'" target="_blank" rel="noopener">Saiba mais →</a>':'')+'</div>').join('')+(L.length>1?'<div class="dots">'+L.map((_,i)=>'<button type="button" aria-label="Banner '+(i+1)+'" data-b="'+i+'"'+(i?'':' class="on"')+'></button>').join('')+'</div>':'');
- $('ban').hidden=false;let k=0;
- const ir=n=>{k=(n+L.length)%L.length;$('ban').querySelectorAll('.sl').forEach((e,i)=>e.classList.toggle('on',i===k));$('ban').querySelectorAll('.dots button').forEach((e,i)=>e.classList.toggle('on',i===k))};
+ $('ban').hidden=false;let k=0;$('ban').classList.remove('c1','c2');
+ const ir=n=>{k=(n+L.length)%L.length;$('ban').classList.remove('c0','c1','c2');$('ban').classList.add('c'+(k%3));$('ban').querySelectorAll('.sl').forEach((e,i)=>e.classList.toggle('on',i===k));$('ban').querySelectorAll('.dots button').forEach((e,i)=>e.classList.toggle('on',i===k))};
  $('ban').onclick=e=>{const d=e.target.closest('[data-b]');if(d){ir(+d.dataset.b);clearInterval(banTimer);banTimer=setInterval(()=>ir(k+1),6000)}};
  if(L.length>1)banTimer=setInterval(()=>ir(k+1),6000);
 }
