@@ -18,6 +18,8 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
 html{scroll-padding-top:76px;scroll-behavior:smooth}
 a{color:inherit}
+.hb{display:grid;grid-template-columns:1fr auto;align-items:end;gap:clamp(12px,3vw,32px)}.hb>img.bn{height:clamp(130px,20vw,250px);width:auto;display:block;margin-bottom:-6px}
+.cta2{position:relative;overflow:hidden}.cta2 .fl{position:absolute;bottom:0;height:92%;max-height:380px;width:auto;pointer-events:none}.cta2 .fl.l{left:max(2vw,8px)}.cta2 .fl.r{right:max(2vw,8px)}@media(max-width:980px){.cta2 .fl{display:none}}
 .wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
 .band{padding:clamp(48px,7vw,96px) 0}
 .dark{background:#1A1A1A;color:#fff}
@@ -207,8 +209,8 @@ footer p{margin:3px 0}
 
 <!-- CURSOS -->
 <section class="band dark" id="cursos" style="padding-top:clamp(28px,4vw,48px)"><div class="wrap">
-<h2>Escolha o seu curso</h2>
-<p class="lead mute" style="margin-top:0">Toque no curso para ver valores e fazer a matrícula.</p>
+<div class="hb"><div><h2>Escolha o seu curso</h2>
+<p class="lead mute" style="margin-top:0">Toque no curso para ver valores e fazer a matrícula.</p></div><img class="bn" src="b/bracos.webp" alt="" loading="lazy"></div>
 <div class="row-wrap"><div class="row" id="row">
 <a class="poster first" href="#" data-sec="presencial"><span class="tag">Matrícula aberta</span><div class="art"><img src="presencial.jpg" alt=""></div><small>Curso</small><b>PRESENCIAL</b><span>Campo Grande e Dourados · 2027</span></a>
 <a class="poster" href="#" data-sec="enem"><div class="art"><img src="enem.jpg" alt=""></div><small>Curso online</small><b>ENEM</b><span>Redação do ENEM</span></a>
@@ -223,9 +225,9 @@ footer p{margin:3px 0}
 
 <!-- RESULTADOS -->
 <section class="band soft" id="resultados"><div class="wrap">
-<span class="kick">Resultados</span>
+<div class="hb"><div><span class="kick">Resultados</span>
 <h2>Meus alunos no topo da lista</h2>
-<p class="lead mute">Mais de 300 alunos acima de 900 na redação do ENEM 2024.</p>
+<p class="lead mute">Mais de 300 alunos acima de 900 na redação do ENEM 2024.</p></div><img class="bn" src="b/joinha.webp" alt="" loading="lazy"></div>
 <div class="podio">
 <div><b>1º</b><span>Medicina · UFMS</span><small>João Pedro</small></div>
 <div><b>1º</b><span>Direito · UFMS</span><small>João Vitor</small></div>
@@ -254,8 +256,8 @@ footer p{margin:3px 0}
 <!-- CORREÇÃO -->
 <section class="band soft" id="correcao"><div class="wrap corg">
 <div>
-<span class="kick">Correção</span>
-<h2>Sua correção volta detalhada</h2>
+<div class="hb"><div><span class="kick">Correção</span>
+<h2>Sua correção volta detalhada</h2></div><img class="bn" src="b/caderno.webp" alt="" loading="lazy" style="height:clamp(120px,14vw,190px)"></div>
 <p class="lead mute">Cada marcação mostra em qual competência você perdeu ponto. Você entende o erro sem precisar ler um parágrafo de explicação.</p>
 <div class="chips2">
 <span><i style="background:#e0443e"></i>Norma culta</span>
@@ -292,7 +294,7 @@ footer p{margin:3px 0}
 
 <!-- DÚVIDAS -->
 <section class="band" id="instagram"><div class="wrap">
-<h2>No Instagram</h2><p class="lead" style="margin-top:0">Dicas de redação, análises de tema e bastidores das aulas. Siga <b>@professorcadu</b>.</p>
+<div class="hb"><div><h2>No Instagram</h2><p class="lead" style="margin-top:0">Dicas de redação, análises de tema e bastidores das aulas. Siga <b>@professorcadu</b>.</p></div><img class="bn" src="b/celular.webp" alt="" loading="lazy"></div>
 <div class="igg"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DgOm0TDoEY_/" data-instgrm-version="14" style="margin:0;width:100%;min-width:0;max-width:540px;background:#fff;border:0;border-radius:14px"><a href="https://www.instagram.com/p/DgOm0TDoEY_/" target="_blank" rel="noopener">Ver no Instagram</a></blockquote><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgOIbmgBTBY/" data-instgrm-version="14" style="margin:0;width:100%;min-width:0;max-width:540px;background:#fff;border:0;border-radius:14px"><a href="https://www.instagram.com/reel/DgOIbmgBTBY/" target="_blank" rel="noopener">Ver no Instagram</a></blockquote><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DgNfjg7m7G7/" data-instgrm-version="14" style="margin:0;width:100%;min-width:0;max-width:540px;background:#fff;border:0;border-radius:14px"><a href="https://www.instagram.com/p/DgNfjg7m7G7/" target="_blank" rel="noopener">Ver no Instagram</a></blockquote></div>
 <div class="btns" style="justify-content:center;margin-top:22px"><a class="btn" href="https://www.instagram.com/professorcadu/" target="_blank" rel="noopener">Seguir @professorcadu</a></div>
 </div></section>
@@ -310,7 +312,7 @@ footer p{margin:3px 0}
 </div>
 </div></section>
 
-<section class="band dark"><div class="wrap" style="text-align:center">
+<section class="band dark cta2"><img class="fl l" src="b/agenda.webp" alt="" loading="lazy"><img class="fl r" src="b/aponta.webp" alt="" loading="lazy"><div class="wrap" style="text-align:center;position:relative">
 <h2>Venha buscar a sua aprovação</h2>
 <p class="lead mute" style="margin:0 auto">Ficou com alguma dúvida? Fale direto comigo.</p>
 <div class="btns" style="justify-content:center"><a class="btn" href="https://wa.me/5567999043284" target="_blank" rel="noopener">Falar com o Professor Cadu</a><a class="btn ghost" href="#cursos">Ver cursos</a><a class="btn ghost" href="https://www.instagram.com/professorcadu/" target="_blank" rel="noopener">Siga no Instagram</a></div>
