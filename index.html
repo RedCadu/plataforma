@@ -89,6 +89,7 @@ tr.row{cursor:pointer}tr.row:hover{background:#fafafa}
 .ban .dots{position:absolute;left:22px;bottom:12px;display:flex;gap:6px}.ban .dots button{width:8px;height:8px;border-radius:50%;border:0;background:#555;padding:0;cursor:pointer}.ban .dots button.on{background:#FF4103;width:20px;border-radius:99px}
 .ban.c1{background:#FF4103}.ban.c1 .rot{background:#1A1A1A}.ban.c1 p{color:#fff}.ban.c1 a{color:#fff}.ban.c1 .dots button{background:rgba(255,255,255,.45)}.ban.c1 .dots button.on{background:#fff}
 .ban.c2{background:#5E5E5E}.ban.c2 p{color:#eee}.ban.c2 .dots button{background:rgba(255,255,255,.4)}.ban.c2 .dots button.on{background:#FF4103}
+.nw{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -163,7 +164,7 @@ tr.row{cursor:pointer}tr.row:hover{background:#fafafa}
 <section class="view" id="v-fila" hidden>
 <div class="row2" style="margin-bottom:12px"><h1>Correções</h1><span class="hint" id="fiCount"></span></div>
 <div class="tabs" id="fiTabs" style="max-width:420px"><button class="on" data-f="abertas" type="button">Para corrigir</button><button data-f="corrigida" type="button">Corrigidas</button></div>
-<div class="card" style="padding:6px 12px;margin-top:10px"><table><thead><tr><th>Aluno</th><th>Tema</th><th>Enviada</th><th>Situação</th></tr></thead><tbody id="fiT"></tbody></table></div>
+<div class="card" style="padding:6px 12px;margin-top:10px"><table><thead><tr><th>Aluno</th><th>Turma</th><th>Tema</th><th>Enviada</th><th>Situação</th><th>Nota</th></tr></thead><tbody id="fiT"></tbody></table></div>
 </section>
 
 <section class="view" id="v-ltemas" hidden>
@@ -442,12 +443,12 @@ async function verCorrecao(r,titulo){
 let filtroFila='abertas';
 $('fiTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;filtroFila=b.dataset.f;[...$('fiTabs').children].forEach(x=>x.classList.toggle('on',x===b));fila()};
 async function fila(){
- let q=sb.from('redacoes').select('*,aluno:perfis!redacoes_aluno_id_fkey(nome,email),tema:temas(titulo),correcao:correcoes(nota_total)').order('enviada_em',{ascending:filtroFila!=='corrigida'});
+ let q=sb.from('redacoes').select('*,aluno:perfis!redacoes_aluno_id_fkey(nome,email,tipo,turma_id),tema:temas(titulo),correcao:correcoes(nota_total)').order('enviada_em',{ascending:filtroFila!=='corrigida'});
  q=filtroFila==='corrigida'?q.eq('status','corrigida').limit(100):q.neq('status','corrigida');
  const {data:R,error}=await q;
  const nome=r=>r.tema?r.tema.titulo:(r.curso_id==='p-ufms'?'UFMS':r.curso_id==='fapec'?'FAPEC':r.curso_id==='unioeste'?'Unioeste':((CURSOS.find(c=>c.id===r.curso_id)||{}).nome||'Tema livre'))+(r.genero?' · '+r.genero:'');
  $('fiCount').textContent=(R||[]).length+(filtroFila==='corrigida'?' corrigidas':' para corrigir');
- $('fiT').innerHTML=error?'<tr><td colspan="4" class="msg err">'+esc(error.message)+'</td></tr>':(R||[]).length?(R||[]).map(r=>'<tr class="row" data-id="'+r.id+'"><td><b>'+esc(r.aluno?.nome||r.aluno?.email||'')+'</b></td><td>'+esc(nome(r))+'<br><span class="hint">'+esc((CURSOS.find(c=>c.id===r.curso_id)||{}).nome||'')+'</span></td><td>'+dt(r.enviada_em)+'</td><td>'+(SIT[r.status]||'')+(r.status==='corrigida'?(()=>{const c=Array.isArray(r.correcao)?r.correcao[0]:r.correcao;return c&&c.nota_total!=null?'<br><b style="font-size:18px">Nota '+c.nota_total+'</b>':''})():r.pre_status==='pronta'?'<br><span class="hint">pré-correção pronta</span>':r.pre_status==='rodando'?'<br><span class="hint">Claude analisando…</span>':'')+'</td></tr>').join(''):'<tr><td colspan="4"><div class="empty">'+(filtroFila==='corrigida'?'Nenhuma redação corrigida ainda.':'Nenhuma redação esperando correção.')+'</div></td></tr>';
+ $('fiT').innerHTML=error?'<tr><td colspan="6" class="msg err">'+esc(error.message)+'</td></tr>':(R||[]).length?(R||[]).map(r=>{const c=Array.isArray(r.correcao)?r.correcao[0]:r.correcao;const tu=r.aluno?.tipo==='presencial'?'Presencial'+(r.aluno.turma_id?' · '+r.aluno.turma_id.replace(/(^|-)(\w)/g,(m,a,b)=>(a?' ':'')+b.toUpperCase()):''):'Online';return '<tr class="row" data-id="'+r.id+'"><td><b>'+esc(r.aluno?.nome||r.aluno?.email||'')+'</b></td><td class="nw">'+esc(tu)+'</td><td>'+esc(nome(r))+'</td><td class="nw">'+dt(r.enviada_em)+'</td><td class="nw">'+(SIT[r.status]||'')+(r.status!=='corrigida'&&r.pre_status==='pronta'?' <span class="hint">pré pronta</span>':r.status!=='corrigida'&&r.pre_status==='rodando'?' <span class="hint">Claude lendo…</span>':'')+'</td><td class="nw"><b>'+(r.status==='corrigida'&&c&&c.nota_total!=null?c.nota_total:'—')+'</b></td></tr>'}).join(''):'<tr><td colspan="6"><div class="empty">'+(filtroFila==='corrigida'?'Nenhuma redação corrigida ainda.':'Nenhuma redação esperando correção.')+'</div></td></tr>';
  $('fiT').onclick=e=>{const t=e.target.closest('[data-id]');if(!t)return;const r=R.find(x=>x.id==t.dataset.id);corrigir(r,nome(r))};
  autoPre(R);
 }
