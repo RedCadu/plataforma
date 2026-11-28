@@ -465,6 +465,13 @@ $('ficha').addEventListener('submit',e=>{
  texto='*FICHA DE MATRÍCULA – '+(plano?plano.c.title.toUpperCase()+'*\nPlano: '+plano.p.n+' ('+plano.p.p+')':'PRESENCIAL 2027*')+'\n'+fields.map(([l,id])=>{let v=id==='a_nasc'?nasc:d(id);return v?l+': '+v:''}).filter(Boolean).join('\n')+(plano?($('a_prova').value.trim()?'\nProva: '+$('a_prova').value.trim():''):'\nProvas: '+pv.join(', '))+(ex.length?'\nTambém quer: '+ex.join(', '):'')+($('a_outras').value.trim()?'\nOutras provas: '+$('a_outras').value.trim():'')+'\n\nCiente: '+(plano?'garantia de 7 dias; acesso liberado após o pagamento.':'curso anual, valor e forma de pagamento confirmados no contrato (não é mensalidade), cobranças pelo Asaas, desconto só no boleto em dia.')+'\nLGPD: autorizado.\nUso de imagem: '+($('c5').checked?'autorizado':'não autorizado')+'\nTrechos sem nome nas aulas: '+($('c6').checked?'autorizado':'não autorizado')+'\nRelatório mensal ao responsável: '+($('c7').checked?'sim':'não');
  $('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(texto);
  const lk=plano?(CHECKOUT[plano.k]||{})[plano.p.n]:'';$('pag').hidden=!lk;if(lk)$('pag').href=lk;
+ try{const v=id=>{const el=$(id);return el&&el.offsetParent!==null?el.value.trim():''};
+  const dados={tipo:plano?'online':'presencial',curso:plano?plano.k:'presencial',curso_nome:plano?plano.c.title:'Presencial 2027',plano:plano?plano.p.n:null,preco:plano?plano.p.p:null,
+   nome:v('a_nome'),email:v('a_email'),whatsapp:v('a_whats'),instagram:v('a_insta'),nascimento:$('a_nasc').value,escola:v('a_escola'),turma:v('a_turma'),tipo_matricula:v('a_tipo'),prova:plano?v('a_prova'):null,
+   responsavel:v('r_nome'),cpf:v('r_cpf'),telefone_responsavel:v('r_tel'),email_responsavel:v('r_email'),pagamento:v('r_forma'),vezes:v('r_vezes'),vencimento:v('r_venc'),desconto:v('r_desc')||'Não',
+   imagem:$('c5').checked,trechos:$('c6').checked,relatorio:$('c7').checked};
+  fetch('https://bdccqqxdxtnlisranqpn.supabase.co/rest/v1/rpc/matricula_enviar',{method:'POST',headers:{'Content-Type':'application/json',apikey:'sb_publishable_b2xnEQAgIxQCyKGUThmE_w_EYLo8jpV'},body:JSON.stringify({p_dados:dados,p_provas:plano?[]:pv,p_extras:plano?[]:ex})}).catch(()=>{});
+ }catch(_){}
  location.hash='enviada';
 });
 $('copy').addEventListener('click',async()=>{
