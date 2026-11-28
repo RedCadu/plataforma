@@ -549,15 +549,21 @@ async function corrigir(r,titulo){
    const {error}=await sb.storage.from('audios').upload(p,b,{contentType:mt});if(error){alert('Não consegui salvar o áudio: '+error.message);pAudR();return}
    const {data}=await sb.storage.from('audios').createSignedUrl(p,3600);mAud={p,u:data&&data.signedUrl};pAudR()};
   mRec.start(1000);pAudR()};
+ const ditar=(bt,tx,ao)=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Este navegador não faz ditado. Use o Chrome ou o Safari.');return}
+  if(dit){dit.stop();return}const base=tx.value?tx.value.replace(/\s*$/,' '):'';let fin='';dit=new SR();dit.lang='pt-BR';dit.continuous=true;dit.interimResults=true;
+  dit.onresult=e=>{let tmp='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=t;else tmp+=t}tx.value=base+fin+tmp};
+  dit.onend=()=>{dit=null;if(bt.isConnected){bt.textContent='🗣 Ditar';bt.classList.remove('on')}};dit.onerror=ev=>{if(ev.error==='not-allowed')alert('Libere o microfone no navegador para ditar.')};
+  dit.start();bt.textContent='■ Parar ditado';if(ao)ao()};
  const painelVer=async m=>{const apr=M.filter(x=>x.status!=='sugerida');const n=apr.indexOf(m)+1;
   document.querySelectorAll('#mks .mk').forEach(d=>d.style.outline=d.dataset.mi==m.id?'3px solid #FF4103':'');
   $('lado').innerHTML='<button class="btn ghost sm" type="button" id="vVolta">← Voltar à correção</button><div class="card" style="padding:14px;margin-top:12px;border:2px solid '+cor(m.competencia)+'"><div style="display:flex;gap:8px;align-items:center"><span class="n" style="background:'+cor(m.competencia)+';color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-weight:700">'+n+'</span><b style="color:'+cor(m.competencia)+'">'+esc(m.competencia||'')+'</b> <span class="hint">'+esc((COMP.find(c=>c[0]===m.competencia)||[])[1]||'')+'</span></div>'+
    '<textarea id="vTx" rows="5" style="margin-top:10px">'+esc(m.comentario||'')+'</textarea><div id="vAud"></div>'+
-   '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn sm" type="button" id="vSalva">Salvar texto</button><button class="btn ghost sm" type="button" id="vDel">Apagar marcação</button></div><p class="msg" id="vMsg"></p></div>';
+   '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn ghost sm" type="button" id="vDit">🗣 Ditar</button><button class="btn sm" type="button" id="vSalva">Salvar texto</button><button class="btn ghost sm" type="button" id="vDel">Apagar marcação</button></div><p class="msg" id="vMsg"></p></div>';
   if(m.audio_path){const {data}=await sb.storage.from('audios').createSignedUrl(m.audio_path,3600);if(data&&$('vAud'))$('vAud').innerHTML='<div class="hint" style="margin-top:8px">Áudio desta marcação</div><audio controls src="'+data.signedUrl+'" style="width:100%"></audio>'}
   const volta=()=>{document.querySelectorAll('#mks .mk').forEach(d=>d.style.outline='');painelLista()};
-  $('vVolta').onclick=volta;
-  $('vSalva').onclick=async()=>{const tx=$('vTx').value.trim();const {error}=await sb.from('marcacoes').update({comentario:tx}).eq('id',m.id);if(error){$('vMsg').className='msg err';$('vMsg').textContent=error.message;return}m.comentario=tx;$('vMsg').className='msg ok';$('vMsg').textContent='Salvo.'};
+  $('vVolta').onclick=()=>{if(dit)dit.stop();volta()};
+  $('vDit').onclick=()=>ditar($('vDit'),$('vTx'));
+  $('vSalva').onclick=async()=>{if(dit)dit.stop();const tx=$('vTx').value.trim();const {error}=await sb.from('marcacoes').update({comentario:tx}).eq('id',m.id);if(error){$('vMsg').className='msg err';$('vMsg').textContent=error.message;return}m.comentario=tx;$('vMsg').className='msg ok';$('vMsg').textContent='Salvo.'};
   $('vDel').onclick=async()=>{if(!confirm('Apagar esta marcação?'))return;const {error}=await sb.from('marcacoes').delete().eq('id',m.id);if(error){$('vMsg').className='msg err';$('vMsg').textContent=error.message;return}if(m.audio_path&&!m.audio_path.startsWith('presets/')&&!M.some(x=>x!==m&&x.audio_path===m.audio_path))sb.storage.from('audios').remove([m.audio_path]);M=M.filter(x=>x!==m);desenha();volta()}};
  const painelMarca=()=>{
   const lista=()=>{const q=($('pBusca')?.value||'').toLowerCase();return PRESETS.filter(p=>(!q||(p.titulo+' '+p.texto).toLowerCase().includes(q))&&(q||UNI||!(p.competencias||[]).length||(p.competencias||[]).includes(comp))).slice(0,40)};
@@ -570,15 +576,11 @@ async function corrigir(r,titulo){
   lp();desenha();qtd();pAudR();
   if(sugAtual&&!$('pTx').value){$('pTx').value=(sugAtual.comentario||'').replace(/\s*\(linhas? [\d, e]+\)\s*$/,'').replace(/^([^:]{2,40}):\s*\1:\s*/i,'$1: ')}
   if(sugAtual&&sugAtual.tracado&&sugAtual.tracado.tipo&&!presetSel){const nz=t=>(t||'').normalize('NFD').replace(/[\u0300-\u036f!?.]/g,'').toLowerCase().trim();const tp=nz(sugAtual.tracado.tipo);const pr=PRESETS.find(p=>nz(p.titulo)===tp)||PRESETS.find(p=>nz(p.titulo).includes(tp)||tp.includes(nz(p.titulo)));if(pr){presetSel=pr.id;$('pTx').value=pr.texto;lp()}}
-  if(sugAtual){const esc2=[$('pComp'),$('pPreBt'),$('pDit'),$('pVirPre'),$('pPreNome'),$('pTx'),...document.querySelectorAll('#lado label,#lado h3 + p.hint')];esc2.forEach(e=>e&&(e.style.display='none'));
-   const bt=document.createElement('button');bt.type='button';bt.className='btn ghost sm';bt.textContent='Editar comentário';bt.style.marginTop='8px';bt.onclick=()=>{esc2.forEach(e=>e&&(e.style.display=''));bt.remove()};$('pOk').parentNode.before(bt)}
+  let esc2v=[];if(sugAtual){const esc2=esc2v=[$('pComp'),$('pPreBt'),$('pVirPre'),$('pPreNome'),$('pTx'),...document.querySelectorAll('#lado label,#lado h3 + p.hint')];esc2.forEach(e=>e&&(e.style.display='none'));
+   const bt=document.createElement('button');bt.type='button';bt.className='btn ghost sm';bt.textContent='Editar comentário';bt.id='pEdit';bt.style.marginTop='8px';bt.onclick=()=>{esc2.forEach(e=>e&&(e.style.display=''));bt.remove()};$('pOk').parentNode.before(bt)}
   $('pComp').onclick=e=>{const b=e.target.closest('[data-c]');if(b){comp=b.dataset.c;painelMarca2()}};
   $('pBusca').oninput=lp;
-  $('pDit').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Este navegador não faz ditado. Use o Chrome ou o Safari.');return}
-   if(dit){dit.stop();return}const tx=$('pTx');const base=tx.value?tx.value.replace(/\s*$/,' '):'';let fin='';dit=new SR();dit.lang='pt-BR';dit.continuous=true;dit.interimResults=true;
-   dit.onresult=e=>{let tmp='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=t;else tmp+=t}tx.value=base+fin+tmp};
-   dit.onend=()=>{dit=null;const b=$('pDit');if(b){b.textContent='🗣 Ditar';b.classList.remove('on')}};dit.onerror=ev=>{if(ev.error==='not-allowed')alert('Libere o microfone no navegador para ditar.')};
-   dit.start();$('pDit').textContent='■ Parar ditado';presetSel=null;$('pPreNome').textContent=''};
+  $('pDit').onclick=()=>{if(sugAtual){esc2v.forEach(e=>e&&(e.style.display=''));const eb=$('pEdit');if(eb)eb.remove()}ditar($('pDit'),$('pTx'),()=>{presetSel=null;$('pPreNome').textContent=''})};
   $('pVirPre').onclick=async()=>{const tx=$('pTx').value.trim();if(!tx&&!mAud){$('pMsg').className='msg err';$('pMsg').textContent='Escreva, dite ou grave um áudio primeiro.';return}
    const ti=prompt('Nome do novo preset'+(mAud?' (o áudio vai junto)':'')+':');if(!ti)return;const cn=(COMP.find(c=>c[0]===comp)||[])[1]||'Geral';
    let ap=null;if(mAud){if(mAud.preset)ap=mAud.p;else{ap='presets/'+Date.now()+'.'+(mAud.p.split('.').pop());const {error:ce}=await sb.storage.from('audios').copy(mAud.p,ap);if(ce){$('pMsg').className='msg err';$('pMsg').textContent='Não consegui guardar o áudio no preset: '+ce.message;return}}}
