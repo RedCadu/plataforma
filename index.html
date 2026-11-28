@@ -341,8 +341,10 @@ async function abrirCurso(id){
 const COMP_ENEM=[['C1','Norma culta','#E0201B'],['C2','Tema e repertório','#E8B100'],['C3','Organização','#7B3FD1'],['C4','Coesão','#7A0F2A'],['C5','Proposta de intervenção','#4FB3F0']];
 const COMP_UNI=[['NC','Norma culta','#E0201B'],['CC','Coerência e coesão','#7A0F2A'],['AG','Adequação ao gênero','#7B3FD1'],['AT','Adequação temática','#E8B100'],['CO','Conteúdo','#4FB3F0']];
 let COMP=COMP_ENEM,VALS=[0,40,80,120,160,200],MULT=1,MAXN=1000,UNI=false;
-function setGrade(r){UNI=r&&(r.criterio==='unioeste'||r.curso_id==='unioeste');COMP=UNI?COMP_UNI:COMP_ENEM;VALS=UNI?[0,2,4,6,8,10,12,14,16,18,20]:[0,40,80,120,160,200];MULT=UNI?9:1;MAXN=UNI?900:1000}
-const cor=c=>([...COMP_ENEM,...COMP_UNI].find(x=>x[0]===c)||[0,0,'#1A1A1A'])[2];
+const COMP_FAP=[['T1','Tópico 1','#E0201B'],['T2','Tópico 2','#E8B100'],['T3','Tópico 3','#7B3FD1'],['T4','Tópico 4','#7A0F2A'],['T5','Tópico 5','#4FB3F0']];
+function setGrade(r){UNI=!!r&&(r.criterio==='unioeste'||r.curso_id==='unioeste');const FAP=!!r&&!UNI&&(['fapec','ufms'].includes(r.criterio)||['fapec','p-ufms'].includes(r.curso_id));
+ COMP=UNI?COMP_UNI:FAP?COMP_FAP:COMP_ENEM;VALS=UNI?[0,2,4,6,8,10,12,14,16,18,20]:FAP?[0,50,100,150,200]:[0,40,80,120,160,200];MULT=UNI?9:1;MAXN=UNI?900:1000}
+const cor=c=>([...COMP_ENEM,...COMP_UNI,...COMP_FAP].find(x=>x[0]===c)||[0,0,'#1A1A1A'])[2];
 const dt=d=>d?new Date(d).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}):'—';
 const SIT={fila:'<span class="pill or">Na fila</span>',corrigindo:'<span class="pill">Corrigindo</span>',corrigida:'<span class="pill dk">Corrigida</span>'};
 const fotoUrl=async p=>{const {data}=await sb.storage.from('redacoes').createSignedUrl(p,3600);return data&&data.signedUrl};
@@ -499,7 +501,7 @@ async function corrigir(r,titulo){
   lp();desenha();
   $('pComp').onclick=e=>{const b=e.target.closest('[data-c]');if(b){comp=b.dataset.c;painelMarca2()}};
   $('pBusca').oninput=lp;
-  $('pLista').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=PRESETS.find(x=>x.id==b.dataset.p);presetSel=p.id;$('pTx').value=p.texto;const c=UNI?null:(p.competencias||[]).find(x=>/^C[1-5]$/.test(x));if(c&&c!==comp&&!(p.competencias||[]).includes(comp)){comp=c;desenha();$('pComp').innerHTML=COMP.map(c=>'<button type="button" data-c="'+c[0]+'" style="border-color:'+c[2]+';'+(c[0]===comp?'background:'+c[2]+';color:#fff':'color:'+c[2])+'">'+c[0]+'</button>').join('')}lp()};
+  $('pLista').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=PRESETS.find(x=>x.id==b.dataset.p);presetSel=p.id;$('pTx').value=p.texto;const c=UNI?null:(p.competencias||[]).find(x=>COMP.some(k=>k[0]===x));if(c&&c!==comp&&!(p.competencias||[]).includes(comp)){comp=c;desenha();$('pComp').innerHTML=COMP.map(c=>'<button type="button" data-c="'+c[0]+'" style="border-color:'+c[2]+';'+(c[0]===comp?'background:'+c[2]+';color:#fff':'color:'+c[2])+'">'+c[0]+'</button>').join('')}lp()};
   $('pNo').onclick=()=>{novo=null;desenha();painelLista()};
   $('pOk').onclick=async()=>{const tx=$('pTx').value.trim();if(!tx){$('pMsg').className='msg err';$('pMsg').textContent='Escolha um preset ou escreva o comentário.';return}
    $('pOk').disabled=true;const {data,error}=await sb.from('marcacoes').insert({redacao_id:r.id,autor_id:me.id,origem:'manual',status:'aprovada',tipo:'trecho',preset_id:presetSel,competencia:comp,comentario:tx,pagina:1,x:novo.x,y:novo.y,w:novo.w,h:novo.h,ordem:M.length+1}).select().single();
