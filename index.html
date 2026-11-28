@@ -598,11 +598,11 @@ async function corrigir(r,titulo){
  async function enviarCorrecao(){const msg=$('cMsg');
   if(COMP.some(c=>notas[c[0]]===null)){msg.className='msg err';msg.textContent=UNI?'Dê a nota dos cinco critérios.':'Dê a nota das cinco competências.';return}
   $('cEnv').disabled=true;msg.className='msg';msg.textContent='Enviando…';
-  const AP=M.filter(m=>m.status!=='sugerida');for(let i=0;i<AP.length;i++){if(AP[i].ordem!==i+1){await sb.from('marcacoes').update({ordem:i+1}).eq('id',AP[i].id)}}
-  const c=await sb.from('correcoes').upsert({redacao_id:r.id,notas,nota_total:tot(),comentario:$('cCom').value.trim()||null,corrigida_em:new Date().toISOString(),corretor_id:me.id});
+  const AP=M.filter(m=>m.status!=='sugerida');const ords=AP.map((m,i)=>m.ordem!==i+1?sb.from('marcacoes').update({ordem:i+1}).eq('id',m.id):null).filter(Boolean);
+  const [c]=await Promise.all([sb.from('correcoes').upsert({redacao_id:r.id,notas,nota_total:tot(),comentario:$('cCom').value.trim()||null,corrigida_em:new Date().toISOString(),corretor_id:me.id}),...ords]);
   const u=c.error?c:await sb.from('redacoes').update({status:'corrigida'}).eq('id',r.id);
   if(u.error){$('cEnv').disabled=false;msg.className='msg err';msg.textContent=u.error.message;return}
-  r.status='corrigida';msg.className='msg ok';msg.textContent='Correção enviada ao aluno.';setTimeout(()=>{fechaCorr();fila()},900)}
+  r.status='corrigida';msg.className='msg ok';msg.textContent='✅ Correção salva e enviada ao aluno.';$('cEnv').textContent='✅ Enviada';setTimeout(()=>{fechaCorr();fila()},1800)}
  M.sort((a,b)=>a.y-b.y||a.x-b.x);desenha();painelLista();
 }
 
