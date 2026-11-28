@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informações – Professor Cadu</title>
+<link rel="artifact-thumbnail" href="thumb.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: secretaria calma e clara, para pais e alunos; nada de venda.
+   IDEA: a pasta da secretaria — uma ficha com abas, cada aba um assunto.
+   PICTURE: a grade de ícones dos cursos é a primeira coisa; depois, a ficha.
+   COLOUR and TYPE: marca RedCadu — branco, preto #1A1A1A, laranja #FF4103, cinza; Anton nos títulos, Poppins no texto.
+   LAYOUT: uma coluna calma, abas com ícones fixas no topo, tudo legível no celular. */
+:root{color-scheme:light;--bg:light-dark(#fff,#121212);--ink:light-dark(#1A1A1A,#f3f3f3);--soft:light-dark(#f3f3f3,#1d1d1d);--line:light-dark(#e2e2e2,#2e2e2e);--mute:light-dark(#5f5f5f,#a9a9a9);--or:#FF4103;--card:light-dark(#fff,#181818)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header{background:#1A1A1A;color:#fff;padding:18px 0}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px}.home{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:44px;padding:8px 16px;border-radius:99px;background:#FF4103;color:#fff;font-weight:600;font-size:15px;text-decoration:none}.home svg{width:20px;height:20px}.home.hide{visibility:hidden}@media(max-width:420px){.sec small{display:none}.logo{height:62px}}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo{height:76px;width:auto;flex:none}.sec{border-left:1px solid #444;padding-left:14px}.flogo{height:58px;width:auto;margin-bottom:8px}
+.brand b{font:22px/1 Anton,sans-serif;letter-spacing:.02em;display:block}
+.brand small{display:block;font-size:13px;opacity:.8}
+.hero{padding:26px 0 8px}
+h1,h2{font-family:Anton,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0 0 10px}
+h1{font-size:clamp(32px,7vw,48px)}
+h2{font-size:clamp(26px,5vw,34px);margin-top:6px}
+h3{font-size:18px;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 18px;max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding-bottom:28px}
+.tile{display:flex;flex-direction:column;gap:10px;padding:16px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);text-decoration:none;min-height:150px;transition:border-color .2s,transform .2s}
+.tile:hover,.tile:focus-visible{border-color:var(--or);transform:translateY(-2px);outline:none}
+.tile svg{width:40px;height:40px}
+.tile b{font-size:16px;line-height:1.25}
+.tile span{font-size:13px;color:var(--mute)}
+.tile.main{background:#1A1A1A;color:#fff;border-color:#1A1A1A;grid-column:1/-1;flex-direction:row;align-items:center;min-height:0}
+.tile.main span{color:#cfcfcf}.tile.main .tag{color:#fff}
+.tile.main svg{width:60px;height:60px;flex:none}.tile.main{padding:22px;gap:16px;min-height:130px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--or);color:#fff;width:max-content}
+.view{display:none;padding:18px 0 48px}.view.on{display:block}
+.back{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;text-decoration:none;padding:10px 0;min-height:44px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin-bottom:14px}
+.tabs a{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:600;text-decoration:none;padding:8px 12px;border-radius:12px;min-width:76px}
+.tabs a:hover{background:var(--soft)}
+.tabs svg{width:24px;height:24px}
+section.blk{padding:18px 0;border-bottom:1px solid var(--line);scroll-margin-top:90px}
+section.blk:last-child{border:0}
+.price{font:clamp(40px,9vw,56px)/1 Anton,sans-serif;margin:6px 0}
+.box{background:var(--soft);border-radius:14px;padding:14px 16px;margin:12px 0}
+.box.or{border-left:5px solid var(--or)}
+ul.ok{list-style:none;padding:0;margin:8px 0}
+ul.ok li{padding:5px 0 5px 28px;position:relative}
+ul.ok li::before{content:"";position:absolute;left:4px;top:12px;width:12px;height:7px;border-left:2.5px solid var(--or);border-bottom:2.5px solid var(--or);transform:rotate(-45deg)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n{text-align:right;white-space:nowrap}
+.nw{white-space:nowrap}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
+.plan{border:1.5px solid var(--line);border-radius:16px;padding:16px;background:var(--card)}
+.plan.hi{border-color:var(--or)}
+.plan .price{font-size:38px}
+.plan small{color:var(--mute);display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 22px;border-radius:99px;background:#1A1A1A;color:#fff;font:600 16px Poppins,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.or{background:var(--or)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+
+
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+form fieldset{border:0;padding:0;margin:0 0 22px}
+legend{font:24px/1.1 Anton,sans-serif;margin-bottom:10px}
+label.f{display:block;margin:12px 0 4px;font-weight:600;font-size:15px}
+input[type=text],input[type=email],input[type=tel],input[type=date],select{width:100%;font:16px Poppins,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:48px}
+input:focus,select:focus,.btn:focus-visible,.tile:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--or)}
+.req{color:var(--or)}
+.err{color:#c4161c;font-weight:600;font-size:14px;min-height:20px;margin-top:8px}
+.hint{font-size:13px;color:var(--mute);margin-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:600px){.two{grid-template-columns:1fr}.tabs a{min-width:68px;padding:8px}}
+.leg{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}.leg li{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px;color:var(--mute);background:var(--soft);border-radius:12px;padding:10px 14px}.leg b{color:var(--ink)}.leg i{width:12px;height:12px;border-radius:50%;flex:none}
+.paper{background:#fff;padding:10px;border-radius:6px;box-shadow:0 20px 40px -22px rgba(0,0,0,.45);margin:12px 0}.paper img{display:block;width:100%;height:auto}
+.done{text-align:center;padding:24px 0}
+.done svg{width:86px;height:86px}
+.done .box{text-align:left}
+footer{background:#1A1A1A;color:#fff;padding:22px 0;font-size:14px}
+footer p{margin:2px 0}
+.test{font-size:12px;color:var(--mute);text-align:center;padding:8px 0}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-sala" viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 38h20M24 31v7" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M13 17h14M13 23h9" stroke="#FF4103" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="i-enem" viewBox="0 0 48 48"><path d="M10 6h20l8 8v28H10z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M16 22h16M16 28h16M16 34h10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="36" cy="36" r="7" fill="#FF4103"/></symbol>
+<symbol id="i-uni" viewBox="0 0 48 48"><path d="M4 18 24 8l20 10-20 10z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M12 22v10c0 3 6 6 12 6s12-3 12-6V22" fill="none" stroke="currentColor" stroke-width="3"/><path d="M44 18v12" stroke="#FF4103" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="i-gen" viewBox="0 0 48 48"><rect x="7" y="10" width="26" height="30" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><rect x="15" y="6" width="26" height="30" rx="3" fill="var(--card)" stroke="currentColor" stroke-width="3"/><path d="M21 15h14M21 21h14M21 27h8" stroke="#FF4103" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="i-info" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 22v11" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><circle cx="24" cy="15" r="2.5" fill="#FF4103"/></symbol>
+<symbol id="i-gift" viewBox="0 0 48 48"><rect x="8" y="18" width="32" height="22" rx="2" fill="none" stroke="currentColor" stroke-width="3"/><path d="M6 12h36v6H6zM24 12v28" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 12c-4-7-12-6-10-1 1 2 6 1 10 1 4 0 9 1 10-1 2-5-6-6-10 1" fill="none" stroke="#FF4103" stroke-width="3"/></symbol>
+<symbol id="i-money" viewBox="0 0 48 48"><rect x="5" y="12" width="38" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="24" r="6" fill="none" stroke="#FF4103" stroke-width="3"/><path d="M11 18v12M37 18v12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="i-pct" viewBox="0 0 48 48"><path d="M36 12 12 36" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><circle cx="15" cy="15" r="5" fill="none" stroke="#FF4103" stroke-width="3"/><circle cx="33" cy="33" r="5" fill="none" stroke="#FF4103" stroke-width="3"/></symbol>
+<symbol id="i-doc" viewBox="0 0 48 48"><path d="M12 6h18l8 8v28H12z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="m18 28 5 5 9-10" fill="none" stroke="#FF4103" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-pen" viewBox="0 0 48 48"><path d="M10 38l4-12L32 8l8 8-18 18z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M8 42h32" stroke="#FF4103" stroke-width="3.5" stroke-linecap="round"/></symbol>
+<symbol id="i-user" viewBox="0 0 48 48"><circle cx="24" cy="16" r="8" fill="none" stroke="currentColor" stroke-width="3"/><path d="M9 41c1-9 7-13 15-13s14 4 15 13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="37" cy="12" r="4" fill="#FF4103"/></symbol>
+<symbol id="i-ok" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#FF4103"/><path d="m15 25 6 6 12-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs>
+</svg>
+
+<header><div class="wrap hd">
+<a class="brand" href="#inicio" aria-label="Professor Cadu, início"><img src="logo.png" alt="professor CADU" class="logo"><span class="sec"><b>Secretaria</b><small>Informações e matrícula 2027</small></span></a>
+<a class="home" id="home" href="#inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M6 9.5V20h12V9.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Início</a>
+</div></header>
+
+<main class="wrap">
+
+<!-- INÍCIO -->
+<div class="view" id="v-inicio">
+<div class="hero">
+<h1>Como posso ajudar?</h1>
+<p class="lead">Informações, valores e matrícula 2027. Toque no curso que você quer conhecer.</p>
+</div>
+<nav class="grid" aria-label="Cursos">
+<a class="tile main" href="#presencial"><svg aria-hidden="true"><use href="#i-sala"/></svg><div><span class="tag">Matrícula aberta</span><br><b style="font-size:22px;display:inline-block;margin:6px 0 2px">Curso Presencial 2027</b><br><span>Campo Grande e Dourados · curso anual completo</span></div></a>
+<a class="tile" href="#enem"><svg aria-hidden="true"><use href="#i-enem"/></svg><b>ENEM Online</b><span>Redação do ENEM</span></a>
+<a class="tile" href="#ufgd"><svg aria-hidden="true"><use href="#i-uni"/></svg><b>Online UFGD</b><span>Banca UFGD/VUNESP</span></a>
+<a class="tile" href="#fapec"><svg aria-hidden="true"><use href="#i-uni"/></svg><b>Online FAPEC</b><span>UFMS e UEMS</span></a>
+<a class="tile" href="#unirv"><svg aria-hidden="true"><use href="#i-uni"/></svg><b>Online Uni-RV</b><span>Vestibular Uni-RV</span></a>
+<a class="tile" href="#generos"><svg aria-hidden="true"><use href="#i-gen"/></svg><b>Gêneros Textuais</b><span>8 gêneros</span></a>
+<a class="tile" href="#correcoes"><svg aria-hidden="true"><use href="#i-pen"/></svg><b>Pacotes de correção</b><span>Avulsa ou 15 correções</span></a>
+<a class="tile" href="#mentoria"><svg aria-hidden="true"><use href="#i-user"/></svg><b>Mentoria individual</b><span>Atendimento individualizado · online</span></a>
+</nav>
+</div>
+
+<!-- PRESENCIAL -->
+<div class="view" id="v-presencial">
+<a class="back" href="#inicio">← Todos os cursos</a>
+<h1>Curso Presencial 2027</h1>
+<nav class="tabs" aria-label="Assuntos do presencial">
+<a href="#p-curso" data-go="p-curso"><svg aria-hidden="true"><use href="#i-info"/></svg>O curso</a>
+<a href="#p-bonus" data-go="p-bonus"><svg aria-hidden="true"><use href="#i-gift"/></svg>Bônus</a>
+<a href="#p-fin" data-go="p-fin"><svg aria-hidden="true"><use href="#i-money"/></svg>Financeiro</a>
+<a href="#p-desc" data-go="p-desc"><svg aria-hidden="true"><use href="#i-pct"/></svg>Descontos</a>
+<a href="#p-regras" data-go="p-regras"><svg aria-hidden="true"><use href="#i-doc"/></svg>Regras</a>
+<a href="#matricula"><svg aria-hidden="true"><use href="#i-pen"/></svg>Matrícula</a>
+</nav>
+
+<section class="blk" id="p-curso">
+<h2>O curso</h2>
+<p>Curso anual de redação para ENEM, vestibulares e seriados, com todos os serviços incluídos.</p>
+<table class="stack">
+<thead><tr><th>Turma</th><th>Dia e horário</th><th>Aula zero</th><th>Início</th></tr></thead>
+<tbody>
+<tr><td>Dourados</td><td>Quartas · <span class="nw">18h às 20h30</span></td><td class="nw">10/02/2027</td><td class="nw">17/02/2027</td></tr>
+<tr><td>Campo Grande</td><td>Quintas · <span class="nw">18h às 20h30</span></td><td class="nw">11/02/2027</td><td class="nw">18/02/2027</td></tr>
+</tbody></table>
+<p class="hint">Os locais das aulas são os mesmos de 2026.</p>
+<h3 style="margin-top:14px">O que está incluído</h3>
+<div class="plans" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
+<div class="plan"><div class="price" style="font-size:40px">2h30</div><small>de aula presencial por semana</small></div>
+<div class="plan hi"><div class="price" style="font-size:40px">140</div><small>correções de redação</small></div>
+</div>
+<ul class="ok">
+<li>Acesso ilimitado à plataforma de correção</li>
+<li>Mentorias individuais</li>
+<li>Material didático e uniforme do curso</li>
+</ul>
+</section>
+
+<section class="blk" id="p-bonus">
+<h2>Bônus: plataforma online</h2>
+<p>Quem faz o presencial ganha acesso à <b>Área de Membros online</b>, com os cursos gravados do Professor Cadu, para estudar em casa.</p>
+<div class="box">A plataforma online tem um endereço próprio, separado da área do aluno do presencial. O acesso é liberado depois da confirmação da matrícula.</div>
+</section>
+
+<section class="blk" id="p-fin">
+<h2>Financeiro</h2>
+<p style="margin:0">Valor do curso anual completo</p>
+<div class="price">R$ 3.600</div>
+<div class="box or"><b>Não é mensalidade.</b> R$ 3.600 é o valor do curso inteiro. Você só escolhe como prefere pagar esse valor.</div>
+<h3 style="margin-top:16px">Formas de pagamento</h3>
+<ul class="ok">
+<li><b>À vista:</b> R$ 3.600.</li>
+<li><b>Boleto:</b> dividido em até 12 vezes, conforme o mês da matrícula. O pagamento termina sempre em novembro de 2027.</li>
+<li><b>Cartão de crédito:</b> em até 12 vezes, pelo valor integral.</li>
+</ul>
+<h3 style="margin-top:12px">Boleto: em quantas vezes posso dividir?</h3>
+<table>
+<thead><tr><th>Matrícula feita até</th><th>Divide em até</th><th style="text-align:right">Valor de cada vez</th></tr></thead>
+<tbody>
+<tr><td>Dezembro de 2026</td><td>12 vezes</td><td class="n">R$ 300,00</td></tr>
+<tr><td>Janeiro de 2027</td><td>11 vezes</td><td class="n">R$ 327,27</td></tr>
+<tr><td>Fevereiro de 2027</td><td>10 vezes</td><td class="n">R$ 360,00</td></tr>
+<tr><td>Março de 2027</td><td>9 vezes</td><td class="n">R$ 400,00</td></tr>
+<tr><td>Abril de 2027</td><td>8 vezes</td><td class="n">R$ 450,00</td></tr>
+</tbody></table>
+<p class="hint">Valores sem desconto. O último boleto vence sempre em novembro de 2027.</p>
+<h3 style="margin-top:16px">Como funcionam os boletos</h3>
+<p>Os boletos são emitidos pelo sistema <b>Asaas</b>.</p>
+<ul class="ok">
+<li>Cerca de <b>5 dias antes</b> de cada vencimento, o boleto e o link de pagamento chegam por e-mail e WhatsApp.</li>
+<li>No dia do vencimento, chega um lembrete.</li>
+<li>Se o boleto não for pago em dia, o próprio sistema envia avisos de cobrança automaticamente.</li>
+<li>Boleto pago com atraso tem <b>multa de 2%</b> e <b>juros de 1% ao mês</b>, e perde o desconto daquele boleto.</li>
+</ul>
+</section>
+
+<section class="blk" id="p-desc">
+<h2>Descontos</h2>
+<p>Os descontos valem <b>só no boleto</b> e são aplicados <b>em cada boleto pago até o vencimento</b>.</p>
+<table class="stack">
+<thead><tr><th>Situação</th><th>Desconto</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td>Rematrícula até 31/12/2026</td><td class="nw"><b>15%</b></td><td>Sobre o valor de 2026 (R$ 3.500). Pagando em dia, o curso sai por R$ 2.975.</td></tr>
+<tr><td>Rematrícula até a aula 1</td><td class="nw"><b>10%</b></td><td>Sobre o valor de 2026 (R$ 3.500). Pagando em dia, o curso sai por R$ 3.150.</td></tr>
+<tr><td>Aluno de escola pública</td><td class="nw"><b>15%</b></td><td>Pagando em dia, o curso sai por R$ 3.060.</td></tr>
+<tr><td>Filho de professor parceiro</td><td class="nw"><b>10%</b></td><td>Pagando em dia, o curso sai por R$ 3.240.</td></tr>
+</tbody></table>
+<div class="box">
+<b>Importante:</b> os descontos <b>não se somam</b>. Vale sempre o maior, com limite de 15%. Não há desconto no cartão de crédito.
+</div>
+</section>
+
+<section class="blk" id="p-regras">
+<h2>Regras e contrato</h2>
+<ul class="ok">
+<li>A matrícula só é confirmada depois que o professor confere a ficha.</li>
+<li>Depois da confirmação, você recebe o contrato do curso.</li>
+<li>Matrícula feita pela internet tem <b>7 dias</b> para desistência, conforme o Código de Defesa do Consumidor.</li>
+<li>Os dados da ficha são usados apenas para a matrícula, as cobranças e o acesso à plataforma (veja o texto da LGPD na ficha).</li>
+</ul>
+<div class="cta"><a class="btn or" href="#matricula">Quero me matricular</a></div>
+</section>
+</div>
+
+<!-- ONLINE (preenchido por script) -->
+<div class="view" id="v-online">
+<a class="back" href="#inicio">← Todos os cursos</a>
+<div id="online-body"></div>
+</div>
+
+<!-- MATRÍCULA -->
+<div class="view" id="v-matricula">
+<a class="back" href="#presencial">← Voltar ao curso presencial</a>
+<h1>Ficha de matrícula</h1>
+<p class="lead">Curso Presencial 2027. Campos com <span class="req">*</span> são obrigatórios.</p>
+<form id="ficha" novalidate>
+<fieldset>
+<legend>Aluno</legend>
+<label class="f" for="a_nome">Nome completo <span class="req">*</span></label><input type="text" id="a_nome" required autocomplete="name">
+<div class="two">
+<div><label class="f" for="a_email">E-mail <span class="req">*</span></label><input type="email" id="a_email" required></div>
+<div><label class="f" for="a_whats">WhatsApp <span class="req">*</span></label><input type="tel" id="a_whats" required placeholder="(67) 9 0000-0000"></div>
+<div><label class="f" for="a_insta">Instagram</label><input type="text" id="a_insta" placeholder="@"></div>
+<div><label class="f" for="a_nasc">Data de nascimento <span class="req">*</span></label><input type="date" id="a_nasc" required></div>
+</div>
+<label class="f" for="a_escola">Escola e série em 2027 <span class="req">*</span></label><input type="text" id="a_escola" required placeholder="Ex.: Colégio X, 3ª série">
+<div class="two">
+<div><label class="f" for="a_turma">Turma <span class="req">*</span></label><select id="a_turma" required><option value="">Escolha</option><option>Campo Grande (quintas)</option><option>Dourados (quartas)</option></select></div>
+<div><label class="f" for="a_tipo">Tipo de matrícula <span class="req">*</span></label><select id="a_tipo" required><option value="">Escolha</option><option>Nova matrícula</option><option>Rematrícula (já fui aluno em 2026)</option></select></div>
+</div>
+<p class="f" style="margin-top:14px;font-weight:600">Quais provas você vai fazer? <span class="req">*</span></p>
+<div id="provas" class="provas">
+<label class="chk"><input type="checkbox" value="ENEM"><span>ENEM</span></label>
+<label class="chk"><input type="checkbox" value="UFMS (PASSE ou vestibular)"><span>UFMS (PASSE ou vestibular)</span></label>
+<label class="chk"><input type="checkbox" value="UEMS"><span>UEMS</span></label>
+<label class="chk"><input type="checkbox" value="UFGD"><span>UFGD</span></label>
+</div>
+<p class="f" style="margin-top:14px;font-weight:600">Outras provas e materiais (opcional)</p>
+<p style="margin:0 0 6px;font-size:14px;color:#666">ENEM, Análise de textos ENEM, UFGD e FAPEC já vêm com o presencial. Marque o que mais você quer estudar:</p>
+<div id="extras" class="provas">
+<label class="chk"><input type="checkbox" value="ENEM Linguagens"><span>ENEM Linguagens</span></label>
+<label class="chk"><input type="checkbox" value="Uni-RV"><span>Uni-RV</span></label>
+<label class="chk"><input type="checkbox" value="Análise de textos Vestibular"><span>Análise de textos Vestibular</span></label>
+<label class="chk"><input type="checkbox" value="Carta (UEM)"><span>Carta (UEM)</span></label>
+<label class="chk"><input type="checkbox" value="Carta aberta"><span>Carta aberta</span></label>
+<label class="chk"><input type="checkbox" value="Artigo de opinião"><span>Artigo de opinião</span></label>
+<label class="chk"><input type="checkbox" value="Narração"><span>Narração</span></label>
+<label class="chk"><input type="checkbox" value="Comentário crítico"><span>Comentário crítico</span></label>
+<label class="chk"><input type="checkbox" value="Resposta argumentativa"><span>Resposta argumentativa</span></label>
+</div>
+<label class="f" for="a_outras">Outra prova que não está na lista</label><input type="text" id="a_outras" placeholder="Ex.: UEM, Unioeste">
+</fieldset>
+
+<fieldset>
+<legend>Responsável financeiro</legend>
+<label class="f" for="r_nome">Nome completo <span class="req">*</span></label><input type="text" id="r_nome" required>
+<div class="two">
+<div><label class="f" for="r_cpf">CPF <span class="req">*</span></label><input type="text" id="r_cpf" required inputmode="numeric" placeholder="000.000.000-00"></div>
+<div><label class="f" for="r_tel">Telefone <span class="req">*</span></label><input type="tel" id="r_tel" required placeholder="(67) 9 0000-0000"></div>
+</div>
+<label class="f" for="r_email">E-mail <span class="req">*</span></label><input type="email" id="r_email" required>
+<p class="hint">É para este e-mail que o Asaas envia os boletos.</p>
+<div class="two">
+<div><label class="f" for="r_forma">Forma de pagamento <span class="req">*</span></label><select id="r_forma" required><option value="">Escolha</option><option>Boleto</option><option>Cartão de crédito</option><option>À vista</option></select></div>
+<div id="w_vezes"><label class="f" for="r_vezes">Dividir em <span class="req">*</span></label><select id="r_vezes"></select></div>
+<div id="w_venc"><label class="f" for="r_venc">Melhor dia de vencimento <span class="req">*</span></label><select id="r_venc"><option value="">Escolha</option><option>Dia 5</option><option>Dia 10</option><option>Dia 15</option><option>Dia 20</option></select></div>
+<div id="w_desc"><label class="f" for="r_desc">Tenho direito a desconto</label><select id="r_desc"><option>Não</option><option>Escola pública (15%)</option><option>Filho de professor parceiro (10%)</option></select></div>
+</div>
+<p class="hint" id="h_vezes"></p>
+</fieldset>
+
+<fieldset>
+<legend>Ciente e de acordo</legend>
+<label class="chk"><input type="checkbox" id="c1" required><span>Estou ciente de que o curso é <b>anual</b>, de que o <b>valor e a forma de pagamento</b> são os combinados nesta ficha e confirmados no contrato, e de que dividir o pagamento <b>não é mensalidade</b>. <span class="req">*</span></span></label>
+<label class="chk"><input type="checkbox" id="c2" required><span>Estou ciente de que os boletos são enviados pelo <b>Asaas</b>, e de que, se não forem pagos em dia, o sistema envia cobranças automáticas, com multa de 2% e juros de 1% ao mês. <span class="req">*</span></span></label>
+<label class="chk"><input type="checkbox" id="c3" required><span>Estou ciente de que o desconto vale só para o boleto pago até o vencimento e não vale no cartão de crédito. <span class="req">*</span></span></label>
+<div class="box" style="margin-top:16px">
+<h3>Como usamos seus dados (LGPD)</h3>
+<p style="margin:0 0 6px">Os dados desta ficha são usados <b>somente</b> para:</p>
+<ul class="ok" style="margin:0">
+<li>fazer a matrícula e manter o contato sobre o curso;</li>
+<li>gerar os boletos e as cobranças pelo Asaas;</li>
+<li>liberar o acesso à plataforma online.</li>
+</ul>
+<p style="margin:8px 0 0">Eles <b>não são vendidos nem passados</b> para ninguém além desses serviços. Ficam guardados durante o curso e pelo tempo exigido por lei, por motivos fiscais. Você pode, a qualquer momento, pedir para ver, corrigir ou apagar seus dados, pelo WhatsApp <span class="nw">(67) 9 9904-3284</span>.</p>
+</div>
+<label class="chk"><input type="checkbox" id="c4" required><span><b>Autorizo</b> o uso dos dados do aluno e do responsável para essas finalidades. <span class="req">*</span></span></label>
+<label class="chk"><input type="checkbox" id="c6"><span>Autorizo que <b>trechos curtos das minhas redações, sem nome</b>, sejam usados como exemplo nas aulas (sempre mostrados em outra turma). <i>(opcional)</i></span></label>
+<label class="chk"><input type="checkbox" id="c7"><span>O responsável quer receber por e-mail o <b>relatório mensal</b> do aluno (redações entregues e evolução da nota). <i>(opcional)</i></span></label>
+<label class="chk"><input type="checkbox" id="c5"><span>Autorizo o uso do <b>nome, da imagem e dos resultados</b> do aluno na divulgação do curso (Instagram, site e materiais). <i>(opcional)</i></span></label>
+<p class="hint">Se o aluno for menor de idade, quem marca estas opções é o responsável.</p>
+</fieldset>
+<div class="err" id="err" role="alert"></div>
+<button class="btn or" type="submit" style="width:100%">Finalizar matrícula</button>
+</form>
+</div>
+
+<!-- CONCLUÍDO -->
+<div class="view" id="v-enviada">
+<div class="done">
+<svg aria-hidden="true"><use href="#i-ok"/></svg>
+<h1 style="margin-top:12px">Falta só um passo</h1>
+<p class="lead" style="margin:0 auto 14px">Sua ficha está preenchida, mas a matrícula <b>ainda não está confirmada</b>.</p>
+<div class="box or"><b>Para finalizar,</b> envie a sua ficha para o Professor Cadu pelo WhatsApp. Ele confere os dados e confirma a sua matrícula.</div>
+<div class="cta" style="justify-content:center">
+<a class="btn or" id="wa" href="#" target="_blank" rel="noopener">Enviar ficha pelo WhatsApp</a>
+<button class="btn ghost" id="copy" type="button">Copiar ficha</button>
+</div>
+<p class="hint" id="copied"></p>
+<p>WhatsApp do professor: <b class="nw">(67) 9 9904-3284</b></p>
+</div>
+</div>
+
+</main>
+<footer><div class="wrap">
+<img src="logo.png" alt="professor CADU" class="flogo">
+<p><b>Professor Cadu</b> · Especialista em redação</p>
+<p>WhatsApp <span class="nw">(67) 9 9904-3284</span> · @professorcadu · www.professorcadu.com.br</p>
+</div></footer>
+
+<script>
+{
+const SITE='https://www.professorcadu.com.br';
+const WA='5567999043284';
+const vest=(nome,aulas,corr,extra)=>({
+ title:'Online '+nome, sub:'Acesso até a prova · Garantia de 7 dias',
+ plans:[
+  {n:'Essencial',p:'R$ 497',pay:'Até 3x sem juros',items:['Aulas de teoria: '+aulas,'3 correções de redação']},
+  {n:'Premium',p:'R$ 997',pay:'Pix R$ 897 · até 5x sem juros',hi:1,items:['Aulas de teoria','12 correções com feedback','10 redações comentadas','Grupo no WhatsApp']},
+  {n:'Master',p:'R$ 1.497',pay:'Pix R$ 1.347 · até 6x sem juros',items:['Tudo do Premium','Correções: '+corr].concat(extra)}
+ ]});
+const ON={
+ enem:{title:'ENEM Online',sub:'Acesso até o ENEM · Garantia de 7 dias',plans:[
+  {n:'Essencial',p:'R$ 497',pay:'Pix, boleto ou cartão · até 3x sem juros',items:['57 aulas gravadas','Teoria da dissertação argumentativa','3 correções de redação','Suporte por e-mail']},
+  {n:'Premium',p:'R$ 997',pay:'Pix R$ 897 · até 5x sem juros',hi:1,items:['Tudo do Essencial','20 aulas de análise de texto','12 correções de redação','Grupo exclusivo no WhatsApp']},
+  {n:'Master',p:'R$ 1.750',pay:'Pix R$ 1.575 · até 6x sem juros',items:['Tudo do Premium','Aulas semanais gravadas','Simulados mensais com correção','Banco de temas inéditos','Correções semanais']}]},
+ ufgd:vest('UFGD','24 aulas','30 temas',['Correção em áudio do Cadu','3 simulados com correção','Aula de Véspera 2027']),
+ fapec:vest('FAPEC','59 aulas','extras',['Banco completo de redações comentadas','3 simulados com correção','Aula de Véspera 2027']),
+ unirv:vest('Uni-RV','12 aulas','30 temas',['Correção em áudio do Cadu','3 simulados com correção']),
+ correcoes:{title:'Pacotes de correção',sub:'Correção humana, por competência',plans:[
+  {n:'Correção avulsa',p:'R$ 50',pay:'1 redação',items:['Correção por competência, com marcações','Feedback do professor']},
+  {n:'Pacote 15 correções',p:'R$ 300',pay:'Sai a R$ 20 por redação',hi:1,items:['15 redações corrigidas por competência','Marcações e feedback do professor']}]},
+ mentoria:{title:'Mentoria individual',sub:'Atendimento individual com o Professor Cadu, feito para a sua prova.',mentor:1},
+ generos:{title:'Gêneros Textuais',sub:'Acesso até a prova · Garantia de 7 dias',
+  list:['Carta Aberta','Carta de Solicitação','Artigo de Opinião','Narração','Comentário de Rede Social','Resposta Argumentativa','Resposta Interpretativa','Comentário Interpretativo-Crítico'],
+  plans:[
+  {n:'Por gênero',p:'R$ 397',pay:'Pix R$ 357 · até 3x sem juros',items:['Aulas completas do gênero','Mapa mental em PDF','5 temas + 5 correções','Modelos comentados']},
+  {n:'Master: todos',p:'R$ 2.000',pay:'Até 5x sem juros',hi:1,items:['Os 8 gêneros','Aula de Véspera de cada prova']}]}
+};
+function renderOnline(k){
+ const c=ON[k];
+ let h='<h1>'+c.title+'</h1><p class="lead">'+c.sub+'</p>';
+ if(c.mentor){h+='<div class="plans"><div class="plan hi"><h3>Pacote de 3 horas</h3><div class="price">R$ 497</div><small>3 horas de atendimento individual, online</small><ul class="ok"><li>Diagnóstico inicial a partir de uma redação sua</li><li>Plano de escrita por competência, feito para a sua prova</li><li>Correções de redação feitas dentro das 3 horas</li><li>Horas divididas em encontros, como você preferir</li></ul></div><div class="plan"><h3>Para quem é</h3><ul class="ok"><li>Vestibulares específicos (UFMS, UEMS, UFGD, UEM e outros)</li><li>ENEM e exames seriados</li><li>Concursos públicos</li></ul></div></div><div class="box or">Todos os encontros são online. Datas e horários são combinados direto com o professor.</div><div class="cta"><a class="btn or" href="https://wa.me/'+WA+'?text='+encodeURIComponent('Olá, professor! Quero contratar a mentoria individual de 3 horas.')+'" target="_blank" rel="noopener">Contratar pelo WhatsApp</a></div>';document.getElementById('online-body').innerHTML=h;return}
+ if(c.list)h+='<div class="box"><b>Gêneros disponíveis:</b> '+c.list.join(' · ')+'</div>';
+ h+='<div class="plans">'+c.plans.map(p=>'<div class="plan'+(p.hi?' hi':'')+'">'+(p.hi?'<span class="tag">Mais escolhido</span>':'')+'<h3 style="margin-top:6px">'+p.n+'</h3><div class="price">'+p.p+'</div><small>'+p.pay+'</small><ul class="ok">'+p.items.map(i=>'<li>'+i+'</li>').join('')+'</ul></div>').join('')+'</div>';
+ if(k==='correcoes')h+='<h3 style="margin-top:18px">Cada cor é uma competência</h3><p class="hint" style="margin-top:0">A redação volta com marcações coloridas, e você vê onde perdeu ponto.</p><div class="paper"><img src="redacao.jpg" alt="Exemplo de redação corrigida com marcações coloridas"></div><ul class="leg"><li><i style="background:#e0443e"></i><b>Norma culta</b> gramática, ortografia e pontuação</li><li><i style="background:#3fb4a2"></i><b>Coerência e coesão</b> ligação entre frases e parágrafos</li><li><i style="background:#9b5de5"></i><b>Repertório</b> referências e argumentos</li><li><i style="background:#e3b23c"></i><b>Tema</b> se o texto responde ao que foi pedido</li><li><i style="background:#3b82f6"></i><b>Gênero textual</b> a estrutura que a prova exige</li></ul>';
+ h+=(k==='correcoes'?'<div class="box or">Os pacotes de correção são comprados direto no site.</div>':'<div class="box or">Os cursos online são comprados direto no site, com acesso imediato à plataforma.</div>')+'<div class="cta"><a class="btn or" href="'+SITE+'" target="_blank" rel="noopener">Comprar no site</a><a class="btn ghost" href="https://wa.me/'+WA+'" target="_blank" rel="noopener">Tirar dúvida no WhatsApp</a></div>';
+ document.getElementById('online-body').innerHTML=h;
+}
+
+/* vezes no boleto conforme o mês de hoje: termina em nov/2027 */
+const now=new Date();
+let maxBoleto=(2027-now.getFullYear())*12+(10-now.getMonth())+1;
+if(now.getFullYear()<2027&&now.getMonth()>=10)maxBoleto=12;
+maxBoleto=Math.max(1,Math.min(12,maxBoleto));
+const $=id=>document.getElementById(id);
+function fillVezes(){
+ const f=$('r_forma').value, sel=$('r_vezes');
+ const max=f==='Cartão de crédito'?12:maxBoleto;
+ const av=f==='À vista';
+ $('w_vezes').style.display=av||!f?'none':'';
+ $('w_venc').style.display=f==='Boleto'?'':'none';
+ $('w_desc').style.display=f==='Boleto'?'':'none';
+ sel.innerHTML='<option value="">Escolha</option>'+Array.from({length:max},(_,i)=>i+1).map(n=>'<option>'+(n===1?'1 vez':n+' vezes')+'</option>').join('');
+ $('h_vezes').textContent=f==='Boleto'?'Matrícula feita agora: dá para dividir em até '+maxBoleto+' vezes no boleto, terminando em novembro de 2027.':f==='Cartão de crédito'?'No cartão: até 12 vezes, pelo valor integral, sem desconto.':'';
+}
+$('r_forma').addEventListener('change',fillVezes);fillVezes();
+
+const fields=[['Aluno','a_nome'],['E-mail do aluno','a_email'],['WhatsApp do aluno','a_whats'],['Instagram','a_insta'],['Nascimento','a_nasc'],['Escola e série 2027','a_escola'],['Turma','a_turma'],['Tipo','a_tipo'],['Responsável financeiro','r_nome'],['CPF','r_cpf'],['Telefone','r_tel'],['E-mail do responsável','r_email'],['Pagamento','r_forma'],['Dividir em','r_vezes'],['Vencimento','r_venc'],['Desconto','r_desc']];
+let texto='';
+$('ficha').addEventListener('submit',e=>{
+ e.preventDefault();
+ const f=$('r_forma').value;
+ $('r_vezes').required=f&&f!=='À vista';
+ $('r_venc').required=f==='Boleto';
+ let bad=null;
+ for(const el of e.target.querySelectorAll('[required]')){
+  if(el.offsetParent===null)continue;
+  const ok=el.type==='checkbox'?el.checked:el.value.trim()!==''&&(el.type!=='email'||/.+@.+\..+/.test(el.value));
+  el.style.borderColor=ok?'':'#c4161c';
+  if(!ok&&!bad)bad=el;
+ }
+ const pv=[...document.querySelectorAll('#provas input:checked')].map(x=>x.value);
+ const ex=[...document.querySelectorAll('#extras input:checked')].map(x=>x.value);
+ if(!bad&&!pv.length){$('err').textContent='Marque pelo menos uma prova que você vai fazer.';$('provas').scrollIntoView({block:'center'});return}
+ if(bad){$('err').textContent='Falta preencher ou marcar um campo obrigatório.';bad.focus();return}
+ $('err').textContent='';
+ const d=(id,v)=>{const el=$(id);return el.offsetParent===null?'':el.value.trim()};
+ const nasc=$('a_nasc').value?$('a_nasc').value.split('-').reverse().join('/'):'';
+ texto='*FICHA DE MATRÍCULA – PRESENCIAL 2027*\n'+fields.map(([l,id])=>{let v=id==='a_nasc'?nasc:d(id);return v?l+': '+v:''}).filter(Boolean).join('\n')+'\nProvas: '+pv.join(', ')+(ex.length?'\nTambém quer: '+ex.join(', '):'')+($('a_outras').value.trim()?'\nOutras provas: '+$('a_outras').value.trim():'')+'\n\nCiente: curso anual, valor e forma de pagamento confirmados no contrato (não é mensalidade), cobranças pelo Asaas, desconto só no boleto em dia.\nLGPD: autorizado.\nUso de imagem: '+($('c5').checked?'autorizado':'não autorizado')+'\nTrechos sem nome nas aulas: '+($('c6').checked?'autorizado':'não autorizado')+'\nRelatório mensal ao responsável: '+($('c7').checked?'sim':'não');
+ $('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(texto);
+ location.hash='enviada';
+});
+$('copy').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(texto);$('copied').textContent='Ficha copiada. Cole no WhatsApp do professor.'}
+ catch(_){$('copied').textContent='Não foi possível copiar aqui. Use o botão do WhatsApp.'}
+});
+
+/* navegação */
+const sub=['p-curso','p-bonus','p-fin','p-desc','p-regras'];
+function route(){
+ let h=(location.hash||'#inicio').slice(1);
+ let view=h, scrollTo=null;
+ if(sub.includes(h)){view='presencial';scrollTo=h}
+ if(ON[h]){view='online';renderOnline(h)}
+ if(h==='enviada'&&!texto)view='matricula';
+ if(!document.getElementById('v-'+view))view='inicio';
+ $('home').classList.toggle('hide',view==='inicio');
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+view));
+ if(scrollTo)requestAnimationFrame(()=>$(scrollTo).scrollIntoView({behavior:'smooth'}));
+ else window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
