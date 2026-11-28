@@ -163,11 +163,13 @@ tr.row{cursor:pointer}tr.row:hover{background:#fafafa}
 </section>
 
 <section class="view" id="v-enviar" hidden>
-<h1 style="margin-bottom:6px">Enviar redação</h1>
+<h1 style="margin-bottom:6px">Envie seu texto</h1>
 <p class="hint" style="margin-top:0">Escreva na folha, tire uma foto bem de cima, com boa luz e a folha inteira aparecendo.</p>
+<div id="evTesteAviso" class="card" style="max-width:620px;margin-bottom:12px;border:2px solid var(--or)" hidden><b>Período de testes</b><br><span>O Professor Cadu agradece: você está fazendo parte do período de aperfeiçoamento da nossa plataforma.</span><br><span class="hint">Escolha a prova, envie a foto do seu texto e receba o feedback aqui.</span></div>
 <form class="card" id="evForm" style="max-width:620px">
-<label for="evCurso">Curso</label><select id="evCurso" required></select>
-<label for="evTema">Tema</label><select id="evTema"></select>
+<div id="evTeste" hidden><span style="font-weight:600">Qual texto você vai enviar?</span><div class="cb" id="evProva"><button type="button" data-v="fapec|">Texto FAPEC</button><button type="button" data-v="p-ufms|Vestibular">Texto UFMS · Vestibular</button><button type="button" data-v="p-ufms|Exame seriado">Texto UFMS · Exame seriado</button></div></div>
+<div id="evNormal"><label for="evCurso">Curso</label><select id="evCurso"></select>
+<label for="evTema">Tema</label><select id="evTema"></select></div>
 <label for="evFoto">Foto da redação</label><input id="evFoto" type="file" accept="image/*" required>
 <img id="evPrev" class="prev" alt="" hidden>
 <button class="btn" id="evBtn" style="margin-top:14px;width:100%">Enviar para correção</button><p class="msg" id="evMsg"></p></form>
@@ -223,13 +225,13 @@ async function iniciar2(){
  try{await sb.from('acessos').insert({aluno_id:me.id})}catch(_){}
  if(me.papel==='aluno'&&user.user_metadata&&user.user_metadata.codigo){const {count}=await sb.from('liberacoes').select('*',{count:'exact',head:true}).eq('aluno_id',me.id);if(!count){try{await sb.rpc('usar_codigo',{p_codigo:user.user_metadata.codigo})}catch(_){}}}
  const {data:c}=await sb.from('cursos').select('*').order('grupo').order('ordem');CURSOS=c||[];
- view=me.papel==='aluno'?'cursos':'painel';nav();
+ view=me.papel==='aluno'?(TESTE?'enviar':'cursos'):'painel';nav();
 }
 
 /* ---------- navegação ---------- */
 function nav(){
  const prof=me.papel==='professor';
- const it=me.papel==='aluno'?[['cursos','Cursos'],['ltemas','Temas'],['enviar','Enviar'],['minhas','Redações']]:prof?[['painel','Painel'],['fila','Correções'],['alunos','Alunos'],['temas','Temas'],['presets','Presets'],['cursos','Cursos']]:[['painel','Painel'],['fila','Correções'],['cursos','Cursos']];
+ const it=me.papel==='aluno'?(TESTE?[['enviar','Enviar texto'],['minhas','Minhas redações']]:[['cursos','Cursos'],['ltemas','Temas'],['enviar','Enviar'],['minhas','Redações']]):prof?[['painel','Painel'],['fila','Correções'],['alunos','Alunos'],['temas','Temas'],['presets','Presets'],['cursos','Cursos']]:[['painel','Painel'],['fila','Correções'],['cursos','Cursos']];
  $('nav').innerHTML=it.map(i=>'<button type="button" data-go="'+i[0]+'" class="'+(i[0]===view?'on':'')+'">'+i[1]+'</button>').join('');
  document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+view);
  ({painel,alunos,temas,presets,cursos,fila,enviar,minhas,ltemas})[view]();
@@ -342,8 +344,11 @@ async function ltemas(){
 const fotoUrlB=async(b,p)=>{const {data}=await sb.storage.from(b).createSignedUrl(p,3600);return data&&data.signedUrl};
 
 /* ---------- aluno: enviar ---------- */
+const TESTE=true;let PROVA=null;
 let TEMAS_AL=[];
 async function enviar(){
+ $('evTesteAviso').hidden=!TESTE;$('evTeste').hidden=!TESTE;$('evNormal').hidden=TESTE;$('evMsg').textContent='';
+ if(TESTE){PROVA=null;[...$('evProva').children].forEach(b=>{b.style.cssText='border-color:#1A1A1A;color:#1A1A1A'});return}
  const {data:L}=await sb.from('liberacoes').select('curso_id').eq('aluno_id',me.id);const s=new Set((L||[]).map(l=>l.curso_id));
  const lista=CURSOS.filter(c=>s.has(c.id));
  const {data:T}=await sb.from('temas').select('id,titulo,curso_id,ordem').eq('publicado',true).order('ordem',{nullsFirst:false});TEMAS_AL=T||[];
@@ -357,23 +362,25 @@ async function comprimir(f){
  const k=Math.min(1,1800/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);
  c.getContext('2d').drawImage(img,0,0,c.width,c.height);return await new Promise(ok=>c.toBlob(ok,'image/jpeg',.74));
 }
+$('evProva').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;PROVA=b.dataset.v;[...$('evProva').children].forEach(x=>{const on=x===b;x.style.cssText=on?'border-color:#FF4103;background:#FF4103;color:#fff':'border-color:#1A1A1A;color:#1A1A1A'})};
 $('evFoto').onchange=e=>{const f=e.target.files[0];if(f){$('evPrev').src=URL.createObjectURL(f);$('evPrev').hidden=false}};
-$('evForm').onsubmit=async e=>{e.preventDefault();const m=$('evMsg'),b=$('evBtn');const f=$('evFoto').files[0];const cid=$('evCurso').value;
+$('evForm').onsubmit=async e=>{e.preventDefault();const m=$('evMsg'),b=$('evBtn');const f=$('evFoto').files[0];let cid=$('evCurso').value,gen=null;
+ if(TESTE){if(!PROVA){m.className='msg err';m.textContent='Escolha a prova: FAPEC, UFMS Vestibular ou UFMS Exame seriado.';return}[cid,gen]=PROVA.split('|');gen=gen||null}
  if(!cid){m.className='msg err';m.textContent='Você ainda não tem curso liberado. Fale com o professor.';return}
  if(!f){m.className='msg err';m.textContent='Escolha a foto da redação.';return}
  b.disabled=true;m.className='msg';m.textContent='Enviando…';
  try{const blob=await comprimir(f);const path=me.id+'/'+Date.now()+'.jpg';
   const up=await sb.storage.from('redacoes').upload(path,blob,{contentType:'image/jpeg'});if(up.error)throw up.error;
   const c=CURSOS.find(x=>x.id===cid);
-  const {error}=await sb.from('redacoes').insert({aluno_id:me.id,curso_id:cid,tema_id:+$('evTema').value||null,criterio:c&&c.criterio||null,foto_path:path,status:'fila'});if(error)throw error;
-  m.className='msg ok';m.textContent='Redação enviada! Você acompanha em "Minhas redações".';e.target.reset();$('evPrev').hidden=true;enviar();
+  const {error}=await sb.from('redacoes').insert({aluno_id:me.id,curso_id:cid,tema_id:TESTE?null:(+$('evTema').value||null),genero:gen,criterio:c&&c.criterio||null,foto_path:path,status:'fila'});if(error)throw error;
+  m.className='msg ok';m.textContent='Redação enviada! Você acompanha em "Minhas redações".';e.target.reset();$('evPrev').hidden=true;const ok=m.textContent;await enviar();m.className='msg ok';m.textContent=ok;
  }catch(err){m.className='msg err';m.textContent='Não deu certo: '+(err.message||err)}
  b.disabled=false};
 
 /* ---------- aluno: minhas ---------- */
 async function minhas(){
  const {data:R}=await sb.from('redacoes').select('*,tema:temas(titulo),correcao:correcoes(nota_total)').eq('aluno_id',me.id).order('enviada_em',{ascending:false});
- const nome=r=>r.tema?r.tema.titulo:((CURSOS.find(c=>c.id===r.curso_id)||{}).nome||'Tema livre');
+ const nome=r=>r.tema?r.tema.titulo:(r.curso_id==='p-ufms'?'UFMS':r.curso_id==='fapec'?'FAPEC':((CURSOS.find(c=>c.id===r.curso_id)||{}).nome||'Tema livre'))+(r.genero?' · '+r.genero:'');
  $('miT').innerHTML=(R||[]).length?(R||[]).map(r=>'<tr class="row" data-id="'+r.id+'"><td><b>'+esc(nome(r))+'</b></td><td>'+dt(r.enviada_em)+'</td><td>'+(SIT[r.status]||'')+'</td><td>'+(r.status==='corrigida'&&r.correcao?'<b>'+(Array.isArray(r.correcao)?r.correcao[0]?.nota_total:r.correcao.nota_total)+'</b>':'—')+'</td></tr>').join(''):'<tr><td colspan="4"><div class="empty">Você ainda não enviou redação.</div></td></tr>';
  $('miT').onclick=e=>{const t=e.target.closest('[data-id]');if(!t)return;const r=R.find(x=>x.id==t.dataset.id);if(r.status==='corrigida')verCorrecao(r,nome(r));};
 }
@@ -394,7 +401,7 @@ async function fila(){
  let q=sb.from('redacoes').select('*,aluno:perfis!redacoes_aluno_id_fkey(nome,email),tema:temas(titulo)').order('enviada_em',{ascending:filtroFila!=='corrigida'});
  q=filtroFila==='corrigida'?q.eq('status','corrigida').limit(100):q.neq('status','corrigida');
  const {data:R,error}=await q;
- const nome=r=>r.tema?r.tema.titulo:((CURSOS.find(c=>c.id===r.curso_id)||{}).nome||'Tema livre');
+ const nome=r=>r.tema?r.tema.titulo:(r.curso_id==='p-ufms'?'UFMS':r.curso_id==='fapec'?'FAPEC':((CURSOS.find(c=>c.id===r.curso_id)||{}).nome||'Tema livre'))+(r.genero?' · '+r.genero:'');
  $('fiCount').textContent=(R||[]).length+(filtroFila==='corrigida'?' corrigidas':' para corrigir');
  $('fiT').innerHTML=error?'<tr><td colspan="4" class="msg err">'+esc(error.message)+'</td></tr>':(R||[]).length?(R||[]).map(r=>'<tr class="row" data-id="'+r.id+'"><td><b>'+esc(r.aluno?.nome||r.aluno?.email||'')+'</b></td><td>'+esc(nome(r))+'<br><span class="hint">'+esc((CURSOS.find(c=>c.id===r.curso_id)||{}).nome||'')+'</span></td><td>'+dt(r.enviada_em)+'</td><td>'+(SIT[r.status]||'')+'</td></tr>').join(''):'<tr><td colspan="4"><div class="empty">'+(filtroFila==='corrigida'?'Nenhuma redação corrigida ainda.':'Nenhuma redação esperando correção.')+'</div></td></tr>';
  $('fiT').onclick=e=>{const t=e.target.closest('[data-id]');if(!t)return;const r=R.find(x=>x.id==t.dataset.id);corrigir(r,nome(r))};
