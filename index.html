@@ -356,8 +356,8 @@ async function banners(){
  $('ban').innerHTML=L.map((b,i)=>'<div class="sl'+(i?'':' on')+'">'+(b.rotulo?'<span class="rot">'+esc(b.rotulo)+'</span>':'')+'<h3>'+esc(b.titulo||'')+'</h3>'+(b.texto?'<p>'+esc(b.texto)+'</p>':'')+(b.link?'<a href="'+esc(b.link)+'" target="_blank" rel="noopener">Saiba mais →</a>':'')+'</div>').join('')+(L.length>1?'<div class="dots">'+L.map((_,i)=>'<button type="button" aria-label="Banner '+(i+1)+'" data-b="'+i+'"'+(i?'':' class="on"')+'></button>').join('')+'</div>':'');
  $('ban').hidden=false;let k=0;$('ban').classList.remove('c1','c2');
  const ir=n=>{k=(n+L.length)%L.length;$('ban').classList.remove('c0','c1','c2');$('ban').classList.add('c'+(k%3));$('ban').querySelectorAll('.sl').forEach((e,i)=>e.classList.toggle('on',i===k));$('ban').querySelectorAll('.dots button').forEach((e,i)=>e.classList.toggle('on',i===k))};
- $('ban').onclick=e=>{const d=e.target.closest('[data-b]');if(d){ir(+d.dataset.b);clearInterval(banTimer);banTimer=setInterval(()=>ir(k+1),6000)}};
- if(L.length>1)banTimer=setInterval(()=>ir(k+1),6000);
+ $('ban').onclick=e=>{const d=e.target.closest('[data-b]');if(d){ir(+d.dataset.b);clearInterval(banTimer);banTimer=setInterval(()=>ir(k+1),3500)}};
+ if(L.length>1)banTimer=setInterval(()=>ir(k+1),3500);
 }
 
 /* ---------- aluno: temas ---------- */
