@@ -346,7 +346,7 @@ const cor=c=>([...COMP_ENEM,...COMP_UNI].find(x=>x[0]===c)||[0,0,'#1A1A1A'])[2];
 const dt=d=>d?new Date(d).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}):'—';
 const SIT={fila:'<span class="pill or">Na fila</span>',corrigindo:'<span class="pill">Corrigindo</span>',corrigida:'<span class="pill dk">Corrigida</span>'};
 const fotoUrl=async p=>{const {data}=await sb.storage.from('redacoes').createSignedUrl(p,3600);return data&&data.signedUrl};
-function marcasHtml(M){return M.map((m,i)=>'<div class="mk" style="left:'+m.x*100+'%;top:'+m.y*100+'%;width:'+m.w*100+'%;height:'+m.h*100+'%;border-color:'+cor(m.competencia)+';background:'+cor(m.competencia)+'1f"><i style="background:'+cor(m.competencia)+'">'+(i+1)+'</i></div>').join('')}
+function marcasHtml(M){return M.map((m,i)=>'<div class="mk'+(m.status==='sugerida'?' novo':'')+'" style="left:'+m.x*100+'%;top:'+m.y*100+'%;width:'+m.w*100+'%;height:'+m.h*100+'%;border-color:'+cor(m.competencia)+';background:'+cor(m.competencia)+'1f"><i style="background:'+cor(m.competencia)+'">'+(i+1)+'</i></div>').join('')}
 function fechaCorr(){$('corr').hidden=true;$('corr').innerHTML='';document.body.style.overflow=''}
 
 /* ---------- banners ---------- */
@@ -453,7 +453,7 @@ async function corrigir(r,titulo){
  if(!PRESETS){const {data}=await sb.from('presets').select('*').eq('positivo',false).order('categoria').order('titulo');PRESETS=data||[]}
  if(r.status==='fila'){const {error}=await sb.from('redacoes').update({status:'corrigindo',corretor_id:me.id}).eq('id',r.id);if(!error){r.status='corrigindo';r.corretor_id=me.id}}
  const [url,{data:M0},{data:C0}]=await Promise.all([fotoUrl(r.foto_path),sb.from('marcacoes').select('*').eq('redacao_id',r.id).neq('status','descartada').order('ordem'),sb.from('correcoes').select('*').eq('redacao_id',r.id).maybeSingle()]);
- let M=M0||[],novo=null,comp=COMP[0][0],presetSel=null;const notas=Object.assign(Object.fromEntries(COMP.map(c=>[c[0],null])),(C0&&C0.notas)||{});
+ let M=M0||[],novo=null,comp=COMP[0][0],presetSel=null;const PRE=r.pre_correcao||null;const notas=Object.assign(Object.fromEntries(COMP.map(c=>[c[0],null])),(!C0&&PRE&&PRE.notas)?Object.fromEntries(Object.entries(PRE.notas).filter(([k])=>COMP.some(c=>c[0]===k))):{},(C0&&C0.notas)||{});
  $('corr').innerHTML='<div class="top"><button class="sair" type="button" id="cX">← Fila</button><div><b>'+esc(r.aluno?.nome||'')+'</b><br><span class="hint">'+esc(titulo)+' · '+dt(r.enviada_em)+'</span></div></div><div class="body"><div class="folha"><div class="pg" id="pg"><img src="'+url+'" alt="Redação" id="pgImg"><div id="mks"></div></div></div><div class="lado" id="lado"></div></div>';
  $('corr').hidden=false;document.body.style.overflow='hidden';
  $('cX').onclick=()=>{fechaCorr();fila()};
@@ -464,12 +464,27 @@ async function corrigir(r,titulo){
  pg.onpointermove=e=>{if(!ini)return;const p=pos(e);novo={x:Math.min(ini.x,p.x),y:Math.min(ini.y,p.y),w:Math.abs(p.x-ini.x),h:Math.abs(p.y-ini.y)};desenha()};
  pg.onpointerup=()=>{if(!ini)return;ini=null;if(novo.w<.012||novo.h<.006){novo=null;desenha();return}presetSel=null;painelMarca()};
  const painelLista=()=>{
-  $('lado').innerHTML='<p class="hint" style="margin-top:0">Arraste sobre o trecho da redação para marcar.</p><h3 style="margin:0 0 4px;font-size:17px">Marcações ('+M.length+')</h3>'+
-  (M.map((m,i)=>'<div class="ml"><span class="n" style="background:'+cor(m.competencia)+'">'+(i+1)+'</span><div><b>'+esc(m.competencia||'')+'</b> '+esc(m.comentario||'')+'</div><button class="x" type="button" data-del="'+m.id+'" aria-label="Apagar marcação">×</button></div>').join('')||'<p class="hint">Nenhuma ainda.</p>')+
-  '<h3 style="margin:18px 0 6px;font-size:17px">Notas</h3><div class="notas">'+COMP.map(c=>{const k=M.filter(m=>m.competencia===c[0]).length;return '<span style="color:'+c[2]+';font-weight:700">'+c[0]+'</span><select data-n="'+c[0]+'" aria-label="Nota '+c[0]+'"><option value="">'+esc(c[1])+(k?' · '+k+' marc.':'')+'</option>'+VALS.map(v=>'<option'+(notas[c[0]]===v?' selected':'')+'>'+v+'</option>').join('')+'</select>'}).join('')+'</div>'+
+  const sug=M.filter(m=>m.status==='sugerida'),apr=M.filter(m=>m.status!=='sugerida');const num=m=>M.indexOf(m)+1;
+  const item=(m,acoes)=>'<div class="ml" data-mid="'+m.id+'"><span class="n" style="background:'+cor(m.competencia)+'">'+num(m)+'</span><div style="flex:1"><b>'+esc(m.competencia||'')+'</b> <span class="tx">'+esc(m.comentario||'')+'</span>'+(acoes?'<div style="display:flex;gap:6px;margin-top:6px"><button class="btn sm" type="button" data-ok="'+m.id+'">Aprovar</button><button class="btn ghost sm" type="button" data-ed="'+m.id+'">Editar</button><button class="btn ghost sm" type="button" data-no="'+m.id+'">Descartar</button></div>':'')+'</div>'+(acoes?'':'<button class="x" type="button" data-del="'+m.id+'" aria-label="Apagar marcação">×</button>')+'</div>';
+  const preBox=r.pre_status==='rodando'?'<div class="card" style="padding:12px;margin-bottom:12px">O Claude está analisando a redação… (até 1 minuto)</div>':
+   (PRE?'<div class="card" style="padding:12px;margin-bottom:12px;border:2px solid var(--or)"><b>Pré-correção do Claude</b><p style="margin:6px 0 0;font-size:13px">'+esc(PRE.resumo||'')+'</p>'+(PRE.roteiro_audio?'<details style="margin-top:8px;font-size:13px"><summary style="cursor:pointer;font-weight:600">Roteiro do áudio</summary><p style="white-space:pre-wrap;margin:6px 0 0">'+esc(PRE.roteiro_audio)+'</p></details>':'')+'<button class="btn ghost sm" type="button" id="cPre" style="margin-top:8px">Refazer pré-correção</button></div>':
+   '<button class="btn" type="button" id="cPre" style="width:100%;margin-bottom:12px">Pré-correção do Claude</button>');
+  $('lado').innerHTML=preBox+(sug.length?'<div class="row2"><h3 style="margin:0 0 4px;font-size:17px">Sugestões do Claude ('+sug.length+')</h3><button class="btn sm" type="button" id="cOkAll">Aprovar todas</button></div>'+sug.map(m=>item(m,true)).join(''):'')+
+  '<p class="hint" style="margin:14px 0 0">Arraste sobre o trecho da redação para marcar.</p><h3 style="margin:0 0 4px;font-size:17px">Marcações aprovadas ('+apr.length+')</h3>'+
+  (apr.map(m=>item(m,false)).join('')||'<p class="hint">Nenhuma ainda.</p>')+
+  '<h3 style="margin:18px 0 6px;font-size:17px">Notas'+(PRE&&!C0?' <span class="hint" style="font-size:12px;font-weight:400">sugeridas pelo Claude, confira</span>':'')+'</h3><div class="notas">'+COMP.map(c=>{const k=apr.filter(m=>m.competencia===c[0]).length;return '<span style="color:'+c[2]+';font-weight:700">'+c[0]+'</span><select data-n="'+c[0]+'" aria-label="Nota '+c[0]+'"><option value="">'+esc(c[1])+(k?' · '+k+' marc.':'')+'</option>'+VALS.map(v=>'<option'+(notas[c[0]]===v?' selected':'')+'>'+v+'</option>').join('')+'</select>'}).join('')+'</div>'+
   '<p style="margin:10px 0 0">Total: <b id="tot">'+tot()+'</b> <span class="hint">de '+MAXN+(UNI?' (soma × 9)':'')+'</span></p><label for="cCom">Comentário geral (opcional)</label><textarea id="cCom" rows="4">'+esc(C0&&C0.comentario||'')+'</textarea>'+
   '<button class="btn" type="button" id="cEnv" style="width:100%;margin-top:12px">'+(r.status==='corrigida'?'Salvar alterações':'Enviar correção ao aluno')+'</button><p class="msg" id="cMsg"></p>';
-  $('lado').onclick=async e=>{const d=e.target.closest('[data-del]');if(!d)return;d.disabled=true;const {error}=await sb.from('marcacoes').delete().eq('id',d.dataset.del);if(!error){M=M.filter(m=>m.id!=d.dataset.del);desenha();painelLista()}};
+  const setSt=async(id,st)=>{const {error}=await sb.from('marcacoes').update({status:st,autor_id:me.id}).eq('id',id);if(!error){if(st==='descartada')M=M.filter(m=>m.id!=id);else M.find(m=>m.id==id).status=st}};
+  $('lado').onclick=async e=>{const t=e.target;
+   if(t.id==='cPre'){t.disabled=true;r.pre_status='rodando';painelLista();const {data,error}=await sb.functions.invoke('pre-correcao',{body:{redacao_id:r.id}});
+    if(error||data&&data.erro){let m=data&&data.erro;try{m=m||(await error.context.json()).erro}catch(_){};r.pre_status='erro';painelLista();$('cMsg').className='msg err';$('cMsg').textContent='Pré-correção falhou: '+(m||error.message);return}
+    const {data:R2}=await sb.from('redacoes').select('*,aluno:perfis!redacoes_aluno_id_fkey(nome,email),tema:temas(titulo)').eq('id',r.id).single();corrigir(R2||r,titulo);return}
+   if(t.id==='cOkAll'){t.disabled=true;await Promise.all(M.filter(m=>m.status==='sugerida').map(m=>setSt(m.id,'aprovada')));desenha();painelLista();return}
+   if(t.dataset.ok){await setSt(t.dataset.ok,'aprovada');desenha();painelLista();return}
+   if(t.dataset.no){await setSt(t.dataset.no,'descartada');desenha();painelLista();return}
+   if(t.dataset.ed){const box=t.closest('[data-mid]').querySelector('.tx');const m=M.find(x=>x.id==t.dataset.ed);box.outerHTML='<textarea class="tx" rows="3" style="width:100%">'+esc(m.comentario||'')+'</textarea>';t.textContent='Salvar e aprovar';t.dataset.ok='';t.removeAttribute('data-ed');t.onclick=async ev=>{ev.stopPropagation();const v=t.closest('[data-mid]').querySelector('textarea').value.trim();await sb.from('marcacoes').update({comentario:v,status:'aprovada',autor_id:me.id}).eq('id',m.id);m.comentario=v;m.status='aprovada';desenha();painelLista()};return}
+   const d=t.closest('[data-del]');if(!d)return;d.disabled=true;const {error}=await sb.from('marcacoes').delete().eq('id',d.dataset.del);if(!error){M=M.filter(m=>m.id!=d.dataset.del);desenha();painelLista()}};
   $('lado').onchange=e=>{const n=e.target.dataset.n;if(n){notas[n]=e.target.value===''?null:+e.target.value;$('tot').textContent=tot()}};
   $('cEnv').onclick=enviarCorrecao;
  };
@@ -495,7 +510,7 @@ async function corrigir(r,titulo){
  async function enviarCorrecao(){const msg=$('cMsg');
   if(COMP.some(c=>notas[c[0]]===null)){msg.className='msg err';msg.textContent=UNI?'Dê a nota dos cinco critérios.':'Dê a nota das cinco competências.';return}
   $('cEnv').disabled=true;msg.className='msg';msg.textContent='Enviando…';
-  for(let i=0;i<M.length;i++){if(M[i].ordem!==i+1){await sb.from('marcacoes').update({ordem:i+1}).eq('id',M[i].id)}}
+  const AP=M.filter(m=>m.status!=='sugerida');for(let i=0;i<AP.length;i++){if(AP[i].ordem!==i+1){await sb.from('marcacoes').update({ordem:i+1}).eq('id',AP[i].id)}}
   const c=await sb.from('correcoes').upsert({redacao_id:r.id,notas,nota_total:tot(),comentario:$('cCom').value.trim()||null,corrigida_em:new Date().toISOString(),corretor_id:me.id});
   const u=c.error?c:await sb.from('redacoes').update({status:'corrigida'}).eq('id',r.id);
   if(u.error){$('cEnv').disabled=false;msg.className='msg err';msg.textContent=u.error.message;return}
