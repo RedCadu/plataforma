@@ -90,6 +90,20 @@ tr.row{cursor:pointer}tr.row:hover{background:#fafafa}
 .ban.c1{background:#FF4103}.ban.c1 .rot{background:#1A1A1A}.ban.c1 p{color:#fff}.ban.c1 a{color:#fff}.ban.c1 .dots button{background:rgba(255,255,255,.45)}.ban.c1 .dots button.on{background:#fff}
 .ban.c2{background:#5E5E5E}.ban.c2 p{color:#eee}.ban.c2 .dots button{background:rgba(255,255,255,.4)}.ban.c2 .dots button.on{background:#FF4103}
 .nw{white-space:nowrap}
+.chead{display:grid;grid-template-columns:180px 1fr;gap:20px;align-items:center;background:#fff;border:1px solid #e4e4e7;border-radius:20px;padding:16px;margin:8px 0 16px}
+.cq{width:180px;height:180px;border-radius:14px;background:var(--or);color:#fff;display:flex;align-items:flex-end;padding:14px;font:400 28px/1 Anton,sans-serif}
+.chead small{font-weight:700;color:var(--or)}.chead h1{font-size:clamp(34px,5vw,54px)}
+@media(max-width:600px){.chead{grid-template-columns:96px 1fr}.cq{width:96px;height:96px;font-size:16px;padding:10px}}
+.cont{display:flex;align-items:center;gap:14px;background:#1A1A1A;color:#fff;border-radius:18px;padding:12px;margin:0 0 16px;cursor:pointer;border:0;width:100%;text-align:left;font:inherit}
+.cont img{width:112px;height:63px;object-fit:cover;border-radius:10px;flex:none;background:#333}.cont small{display:block;color:#ff8a5c;font-weight:700;font-size:12px}.cont b{font-size:17px}
+.cont .pl{margin-left:auto;width:48px;height:48px;border-radius:50%;background:var(--or);display:grid;place-items:center;flex:none;font-size:18px}
+.go2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}
+.tile{display:flex;flex-direction:column;gap:6px;background:#fff;border:2px solid #1A1A1A;border-radius:18px;padding:20px;min-height:130px;justify-content:flex-end;cursor:pointer;text-align:left;font:inherit;color:#1A1A1A}
+.tile b{font:400 clamp(24px,4vw,36px)/1 Anton,sans-serif}.tile span{font-size:14px;color:var(--mute)}.tile.or{border-color:var(--or)}
+.cstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 16px}@media(max-width:600px){.cstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cstats>div{background:#fff;border:1px solid #e4e4e7;border-radius:14px;padding:12px 14px}.cstats b{display:block;font:30px/1 Anton,sans-serif}.cstats span{font-size:13px;color:var(--mute)}
+.cgrid{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:start}@media(max-width:860px){.cgrid{grid-template-columns:1fr}}
+.les:has(.ok),#cuLista .les{display:flex;gap:8px;align-items:center}.les .ok{margin-left:auto;font-size:11px;font-weight:700;background:#1A1A1A;color:#fff;border-radius:99px;padding:2px 8px}
 @media(max-width:860px){#inTopo,#inGraf{grid-template-columns:1fr!important}}
 .count{border:2px solid var(--or)!important}.count .big{font:clamp(52px,9vw,76px)/1 Anton,sans-serif;color:var(--or)}.count .big small{font:500 18px Poppins,sans-serif;color:var(--mute)}
 .barra{height:12px;border-radius:99px;background:#f1f1f3;overflow:hidden;margin:16px 0 10px}.barra i{display:block;height:100%;background:var(--or);border-radius:99px}
@@ -198,9 +212,10 @@ nav button b.bdg{display:inline-grid;place-items:center;min-width:20px;height:20
 </section>
 
 <section class="view" id="v-cursos" hidden>
-<h1 style="margin-bottom:12px">Cursos</h1>
+<div id="cuAluno" hidden></div>
+<div id="cuProf"><h1 style="margin-bottom:12px">Cursos</h1>
 <div class="grid g2"><div class="card" style="padding:6px 12px" id="cuL"></div>
-<div class="card"><div id="cuVid"></div><div id="cuAulas" style="max-height:520px;overflow:auto;margin-top:10px"></div></div></div>
+<div class="card"><div id="cuVid"></div><div id="cuAulas" style="max-height:520px;overflow:auto;margin-top:10px"></div></div></div></div>
 </section>
 
 <section class="view" id="v-fila" hidden>
@@ -494,6 +509,8 @@ async function presets(){
 
 /* ---------- cursos / aulas ---------- */
 async function cursos(){
+ $('cuAluno').hidden=me.papel!=='aluno';$('cuProf').hidden=me.papel==='aluno';
+ if(me.papel==='aluno')return cursosAluno();
  let lista=CURSOS;
  if(me.papel==='aluno'){const {data:L}=await sb.from('liberacoes').select('curso_id').eq('aluno_id',me.id);const s=new Set((L||[]).map(l=>l.curso_id));lista=CURSOS.filter(c=>s.has(c.id))}
  $('cuL').innerHTML=lista.length?lista.map(c=>'<button type="button" class="les" data-c="'+c.id+'"><b>'+esc(c.nome)+'</b> <span class="hint">· '+c.grupo+'</span></button>').join(''):'<div class="empty" style="margin:10px 0"><b>Tem um código de turma?</b><br>Digite o código que o professor passou.<div style="display:flex;gap:8px;margin-top:10px"><input id="cuCod" placeholder="ex.: CG2027" autocapitalize="characters"><button class="btn sm" type="button" id="cuCodOk">Usar</button></div><p class="msg" id="cuCodMsg"></p></div>';
@@ -508,6 +525,48 @@ async function abrirCurso(id){
  let bl='';$('cuAulas').innerHTML=A.map((a,i)=>{const h=a.bloco!==bl?'<div class="mod">'+esc(bl=a.bloco)+'</div>':'';return h+'<button type="button" class="les" data-i="'+i+'">'+esc(a.titulo)+' <span class="hint">· '+esc(a.duracao)+'</span></button>'}).join('');
  $('cuAulas').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;[...$('cuAulas').querySelectorAll('.les')].forEach(x=>x.classList.toggle('on',x===b));tocar(A[+b.dataset.i])};
  tocar(A[0]);$('cuAulas').querySelector('.les').classList.add('on');
+}
+
+/* ---------- aluno: cursos (estante e página do curso) ---------- */
+let CUR_ABRIR=null;
+async function cursosAluno(){
+ const {data:L}=await sb.from('liberacoes').select('curso_id').eq('aluno_id',me.id);const lib=new Set((L||[]).map(l=>l.curso_id));
+ const card=c=>lib.has(c.id)?'<button type="button" class="q'+(c.grupo==='presencial'?' p':'')+'" data-cur="'+c.id+'"><small>'+(c.grupo==='presencial'?'Presencial':'Curso online')+'</small><div><b>'+esc(c.nome.replace('Presencial · ',''))+'</b><em>Entrar</em></div></button>':'<div class="q lk"><small>🔒 Bloqueado</small><div><b>'+esc(c.nome)+'</b></div><a class="ask" href="https://wa.me/5567999043284?text='+encodeURIComponent('Olá, professor! Quero liberar o curso '+c.nome+'.')+'" target="_blank" rel="noopener">Pedir ao professor</a></div>';
+ const P=CURSOS.filter(c=>c.grupo==='presencial'&&lib.has(c.id)),O=CURSOS.filter(c=>c.grupo==='online');
+ $('cuAluno').innerHTML='<h1 style="margin-bottom:12px">Meus cursos</h1>'+(P.length?'<h2 style="margin:10px 0 10px">Presencial</h2><div class="sq">'+P.map(card).join('')+'</div>':'')+'<h2 style="margin:24px 0 6px">Cursos online</h2><p class="hint" style="margin:0 0 12px">Os cursos com cadeado o professor libera na mentoria.</p><div class="sq">'+O.map(card).join('')+'</div>'+(lib.size?'':'<div class="empty" style="margin-top:14px"><b>Tem um código de turma?</b><div style="display:flex;gap:8px;margin-top:10px"><input id="cuCod" placeholder="ex.: CG2027" autocapitalize="characters"><button class="btn sm" type="button" id="cuCodOk">Usar</button></div><p class="msg" id="cuCodMsg"></p></div>');
+ $('cuAluno').onclick=e=>{const b=e.target.closest('[data-cur]');if(b)paginaCurso(b.dataset.cur)};
+ if(CUR_ABRIR){const x=CUR_ABRIR;CUR_ABRIR=null;return paginaCurso(x)}
+ if($('cuCodOk'))$('cuCodOk').onclick=async()=>{const m=$('cuCodMsg');const {error}=await sb.rpc('usar_codigo',{p_codigo:$('cuCod').value});if(error){m.className='msg err';m.textContent=error.message;return}const {data:p}=await sb.from('perfis').select('*').eq('id',me.id).single();if(p)me=p;cursos()};
+}
+async function paginaCurso(id,sub){
+ const c=CURSOS.find(x=>x.id===id)||{nome:id,grupo:'online'};scrollTo(0,0);
+ const [{data:A},{data:PG},{data:T},{data:R}]=await Promise.all([sb.from('aulas').select('*').eq('curso_id',id).order('ordem'),sb.from('progresso').select('aula_id').eq('aluno_id',me.id),sb.from('temas').select('*').eq('curso_id',id).eq('publicado',true).order('ordem',{nullsFirst:false}),sb.from('redacoes').select('id,tema_id,status,tema:temas(titulo),correcao:correcoes(nota_total)').eq('aluno_id',me.id).eq('curso_id',id).order('enviada_em')]);
+ const AU=A||[],vis=new Set((PG||[]).map(p=>p.aula_id)),feitas=AU.filter(a=>vis.has(a.id)).length,pc=AU.length?Math.round(feitas*100/AU.length):0;
+ const blocos=[...new Set(AU.map(a=>a.bloco))].length,prox=AU.find(a=>!vis.has(a.id))||AU[0];
+ const st={};(R||[]).forEach(r=>{if(r.tema_id)st[r.tema_id]=r.status});const pend=(T||[]).filter(t=>!st[t.id]).length;
+ const cor=r=>Array.isArray(r.correcao)?r.correcao[0]:r.correcao;const CR=(R||[]).filter(r=>r.status==='corrigida'&&cor(r)&&cor(r).nota_total!=null);
+ const media=CR.length?Math.round(CR.reduce((x,r)=>x+cor(r).nota_total,0)/CR.length):null;
+ const nm=c.nome.replace('Presencial · ','');
+ const topo='<a href="#" id="cuVolta" class="hint" style="display:inline-block;margin:4px 0 6px;font-weight:600;color:#1A1A1A;text-decoration:none">← Voltar para meus cursos</a><div class="chead"><div class="cq">'+esc(nm)+'</div><div><small>'+(c.grupo==='presencial'?'Presencial':'Curso online')+'</small><h1>'+esc(nm)+'</h1>'+(AU.length?'<div class="barra" style="max-width:420px;margin:10px 0 6px"><i style="width:'+pc+'%"></i></div><span class="hint">'+feitas+' de '+AU.length+' aulas concluídas</span>':'<span class="hint">Este curso usa os temas da apostila.</span>')+'</div></div>';
+ if(sub==='aulas'&&AU.length){
+  const lista=()=>{let bl='';return AU.map((a,i)=>{const h=a.bloco!==bl?'<div class="mod">'+esc(bl=a.bloco)+'</div>':'';return h+'<button type="button" class="les" data-i="'+i+'"><span>'+esc(a.titulo)+' <span class="hint">· '+esc(a.duracao||'')+'</span></span>'+(vis.has(a.id)?'<span class="ok">✓ assistida</span>':'')+'</button>'}).join('')};
+  $('cuAluno').innerHTML=topo+'<a href="#" id="cuHub" class="hint" style="display:inline-block;margin:0 0 10px;font-weight:600;color:#1A1A1A;text-decoration:none">← Voltar ao curso</a><div class="cgrid"><div><div class="card" style="padding:0;overflow:hidden"><div id="cuPlay"></div><div style="padding:14px 18px"><small class="hint" id="cuMod"></small><h2 id="cuTit" style="font-size:22px;margin:2px 0 0"></h2></div></div><div style="display:flex;gap:10px;margin:12px 0"><button class="btn dark" type="button" id="cuDone">✓ Marcar como assistida</button></div></div><div class="card" id="cuLista" style="padding:6px;max-height:640px;overflow:auto">'+lista()+'</div></div>';
+  let cur=AU.indexOf(prox);
+  const tocar=i=>{cur=i;const a=AU[i];$('cuPlay').innerHTML='<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/'+a.youtube_id+'?rel=0" title="'+esc(a.titulo)+'" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';$('cuMod').textContent=a.bloco||'';$('cuTit').textContent=a.titulo;$('cuDone').textContent=vis.has(a.id)?'✓ Assistida':'✓ Marcar como assistida';$('cuLista').querySelectorAll('.les').forEach((b,k)=>b.classList.toggle('on',k===i))};
+  $('cuLista').onclick=e=>{const b=e.target.closest('[data-i]');if(b)tocar(+b.dataset.i)};
+  $('cuDone').onclick=async()=>{const a=AU[cur];if(vis.has(a.id))return;const {error}=await sb.from('progresso').insert({aluno_id:me.id,aula_id:a.id});if(!error){vis.add(a.id);$('cuLista').innerHTML=lista();const nx=AU.findIndex(x=>!vis.has(x.id));tocar(nx>=0?nx:cur)}};
+  tocar(cur);
+ }else{
+  $('cuAluno').innerHTML=topo+'<div class="ban" id="cuBan" hidden></div>'+
+   (AU.length?'<button type="button" class="cont" id="cuCont"><img src="https://i.ytimg.com/vi/'+prox.youtube_id+'/mqdefault.jpg" alt=""><div><small>'+(feitas?'Continuar de onde parei':'Começar o curso')+'</small><b>'+esc(prox.titulo)+'</b></div><span class="pl" aria-hidden="true">▶</span></button>':'')+
+   '<div class="go2">'+(AU.length?'<button type="button" class="tile" id="cuTA"><span aria-hidden="true" style="font-size:24px">▶</span><b>Aulas</b><span>'+AU.length+' vídeos em '+blocos+' bloco'+(blocos>1?'s':'')+'</span></button>':'')+'<button type="button" class="tile or" data-go2="ltemas"><span aria-hidden="true" style="font-size:24px">✎</span><b>Temas de redação</b><span>'+((T||[]).length?pend+' tema'+(pend===1?'':'s')+' para fazer':'Temas em breve')+'</span></button></div>'+
+   '<h2 style="font-size:28px;margin:22px 0 10px">Meu desempenho em '+esc(nm)+'</h2><div class="cstats"><div><b>'+CR.length+'</b><span>redações corrigidas</span></div><div><b>'+pend+'</b><span>temas para fazer</span></div><div><b>'+(media??'–')+'</b><span>nota média</span></div><div><b>'+pc+'%</b><span>das aulas assistidas</span><div class="barra" style="margin:8px 0 0;height:8px"><i style="width:'+pc+'%"></i></div></div></div>'+
+   '<div class="card"><h2 style="font-size:22px">Minhas notas por tema</h2><p class="hint" style="margin-top:-6px">Nota de 0 a 1000</p>'+(CR.length?CR.map(r=>'<div class="cbar" style="grid-template-columns:minmax(120px,1fr) 2fr 48px"><span>'+esc(r.tema?r.tema.titulo:'Tema livre')+'</span><span class="t"><i style="width:'+cor(r).nota_total/10+'%;background:var(--or)"></i></span><b>'+cor(r).nota_total+'</b></div>').join(''):'<p class="hint">Suas notas aparecem aqui depois da primeira correção.</p>')+'</div>';
+  banners('cuBan');
+  if($('cuCont'))$('cuCont').onclick=()=>paginaCurso(id,'aulas');if($('cuTA'))$('cuTA').onclick=()=>paginaCurso(id,'aulas');
+ }
+ $('cuVolta').onclick=e=>{e.preventDefault();cursosAluno()};
+ if($('cuHub'))$('cuHub').onclick=e=>{e.preventDefault();paginaCurso(id)};
 }
 
 /* ---------- redações: comum ---------- */
@@ -584,12 +643,12 @@ let svg='';
  const temasP=(T||[]).filter(t=>lib.has(t.curso_id)&&(CURSOS.find(c=>c.id===t.curso_id)||{}).grupo==='presencial');
  const onl=CURSOS.filter(c=>c.grupo==='online');
  $('inCursos').innerHTML=(pres?'<h2 style="margin:26px 0 6px">Presencial</h2><p class="hint" style="margin:0 0 12px">Os temas da sua apostila. Novos temas entram ao longo do ano.</p><div class="sq">'+(temasP.length?temasP.map(t=>'<button type="button" class="q'+(st[t.id]?'':' p')+'" data-go2="ltemas"><small>Tema '+(t.ordem??'')+'</small><div><b>'+esc(t.titulo)+'</b><em>'+(st[t.id]==='corrigida'?'Corrigida':st[t.id]?'Enviada':'Pendente')+'</em></div></button>').join(''):'<div class="empty" style="grid-column:1/-1">Os temas aparecem aqui quando o professor liberar.</div>')+'</div>':'')+
-  '<h2 style="margin:26px 0 6px">Cursos online</h2><p class="hint" style="margin:0 0 12px">Os cursos com cadeado o professor libera na mentoria.</p><div class="sq">'+onl.map(c=>lib.has(c.id)?'<button type="button" class="q" data-go2="cursos"><small>Curso online</small><div><b>'+esc(c.nome)+'</b><em>Assistir aulas</em></div></button>':'<div class="q lk"><small>🔒 Bloqueado</small><div><b>'+esc(c.nome)+'</b></div><a class="ask" href="https://wa.me/5567999043284?text='+encodeURIComponent('Olá, professor! Quero liberar o curso '+c.nome+'.')+'" target="_blank" rel="noopener">Pedir ao professor</a></div>').join('')+'</div>';
+  '<h2 style="margin:26px 0 6px">Cursos online</h2><p class="hint" style="margin:0 0 12px">Os cursos com cadeado o professor libera na mentoria.</p><div class="sq">'+onl.map(c=>lib.has(c.id)?'<button type="button" class="q" data-abrecur="'+c.id+'"><small>Curso online</small><div><b>'+esc(c.nome)+'</b><em>Assistir aulas</em></div></button>':'<div class="q lk"><small>🔒 Bloqueado</small><div><b>'+esc(c.nome)+'</b></div><a class="ask" href="https://wa.me/5567999043284?text='+encodeURIComponent('Olá, professor! Quero liberar o curso '+c.nome+'.')+'" target="_blank" rel="noopener">Pedir ao professor</a></div>').join('')+'</div>';
  const H=[...RD].reverse().slice(0,8);
  $('inHist').innerHTML=H.length?H.map(r=>'<tr class="row" data-rid="'+r.id+'"><td><b>'+esc(r.tema?r.tema.titulo:(r.genero||'Tema livre'))+'</b><br><span class="hint">'+dt(r.enviada_em)+'</span></td><td>'+esc(banca(r))+'</td><td>'+(SIT[r.status]||'')+'</td><td style="text-align:right;font:20px Anton,sans-serif">'+(r.status==='corrigida'&&cor(r)?cor(r).nota_total:'—')+'</td></tr>').join(''):'<tr><td colspan="4"><div class="empty">Você ainda não enviou redação.</div></td></tr>';
  $('inHist').onclick=e=>{const t=e.target.closest('[data-rid]');if(!t)return;const r=RD.find(x=>x.id==t.dataset.rid);if(r&&r.status==='corrigida')verCorrecao(r,r.tema?r.tema.titulo:banca(r))};
 }
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go2]');if(g){view=g.dataset.go2;nav();scrollTo(0,0)}});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go2]');if(g){view=g.dataset.go2;nav();scrollTo(0,0);return}const c=e.target.closest('[data-abrecur]');if(c){CUR_ABRIR=c.dataset.abrecur;view='cursos';nav()}});
 
 /* ---------- aluno: temas ---------- */
 let TEMA_ESCOLHIDO=null;
