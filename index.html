@@ -90,7 +90,7 @@ tr.row{cursor:pointer}tr.row:hover{background:#fafafa}
 <h1 style="text-align:center;font-size:30px">Plataforma RedCadu</h1>
 <div class="tabs" id="lgTabs"><button class="on" data-m="entrar" type="button">Entrar</button><button data-m="criar" type="button">Criar senha</button></div>
 <form id="lgForm">
-<div id="fNome" hidden><label for="lgNome">Nome completo</label><input id="lgNome" autocomplete="name"></div>
+<div id="fNome" hidden><label for="lgNome">Nome completo</label><input id="lgNome" autocomplete="name"><label for="lgCod">Código da turma (se o professor passou)</label><input id="lgCod" placeholder="ex.: CG2027" autocapitalize="characters"></div>
 <label for="lgEmail">E-mail</label><input id="lgEmail" type="email" autocomplete="email" required>
 <div id="fSenha"><label for="lgSenha">Senha</label><input id="lgSenha" type="password" autocomplete="current-password" minlength="8"></div>
 <button class="btn" style="width:100%;margin-top:16px" id="lgBtn">Entrar</button>
@@ -191,7 +191,7 @@ function telaLogin(){$('login').hidden=false;$('app').hidden=true;$('nova').hidd
 $('lgTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;modo=b.dataset.m;[...$('lgTabs').children].forEach(x=>x.classList.toggle('on',x===b));$('fNome').hidden=modo!=='criar';$('lgBtn').textContent=modo==='criar'?'Criar minha senha':'Entrar';$('lgSenha').autocomplete=modo==='criar'?'new-password':'current-password';$('lgMsg').textContent=''};
 $('lgForm').onsubmit=async e=>{e.preventDefault();const em=$('lgEmail').value.trim(),pw=$('lgSenha').value;const m=$('lgMsg');m.className='msg';m.textContent='Aguarde…';
  if(pw.length<8){m.className='msg err';m.textContent='A senha precisa ter pelo menos 8 caracteres.';return}
- if(modo==='criar'){const {error}=await sb.auth.signUp({email:em,password:pw,options:{data:{nome:$('lgNome').value.trim()},emailRedirectTo:location.origin+location.pathname}});
+ if(modo==='criar'){const {error}=await sb.auth.signUp({email:em,password:pw,options:{data:{nome:$('lgNome').value.trim(),codigo:$('lgCod').value.trim().toUpperCase()||null},emailRedirectTo:location.origin+location.pathname}});
   if(error){m.className='msg err';m.textContent=traduz(error.message);return}
   m.className='msg ok';m.textContent='Conta criada! Agora abra o seu e-mail (veja também o spam), toque no link de confirmação e depois volte aqui para entrar.';$('lgBtn').disabled=true;setTimeout(()=>$('lgBtn').disabled=false,60000);return}
  const {error}=await sb.auth.signInWithPassword({email:em,password:pw});
@@ -215,6 +215,7 @@ async function iniciar2(){
  if(error||!p){telaLogin();$('lgMsg').className='msg err';$('lgMsg').textContent='Não encontrei o seu cadastro. Fale com o professor.';return}
  me=p;$('login').hidden=true;$('nova').hidden=true;$('app').hidden=false;
  try{await sb.from('acessos').insert({aluno_id:me.id})}catch(_){}
+ if(me.papel==='aluno'&&user.user_metadata&&user.user_metadata.codigo){const {count}=await sb.from('liberacoes').select('*',{count:'exact',head:true}).eq('aluno_id',me.id);if(!count){try{await sb.rpc('usar_codigo',{p_codigo:user.user_metadata.codigo})}catch(_){}}}
  const {data:c}=await sb.from('cursos').select('*').order('grupo').order('ordem');CURSOS=c||[];
  view=me.papel==='aluno'?'cursos':'painel';nav();
 }
@@ -292,9 +293,10 @@ async function presets(){
 async function cursos(){
  let lista=CURSOS;
  if(me.papel==='aluno'){const {data:L}=await sb.from('liberacoes').select('curso_id').eq('aluno_id',me.id);const s=new Set((L||[]).map(l=>l.curso_id));lista=CURSOS.filter(c=>s.has(c.id))}
- $('cuL').innerHTML=lista.length?lista.map(c=>'<button type="button" class="les" data-c="'+c.id+'"><b>'+esc(c.nome)+'</b> <span class="hint">· '+c.grupo+'</span></button>').join(''):'<div class="empty" style="margin:10px 0">Nenhum curso liberado ainda. Fale com o professor.</div>';
+ $('cuL').innerHTML=lista.length?lista.map(c=>'<button type="button" class="les" data-c="'+c.id+'"><b>'+esc(c.nome)+'</b> <span class="hint">· '+c.grupo+'</span></button>').join(''):'<div class="empty" style="margin:10px 0"><b>Tem um código de turma?</b><br>Digite o código que o professor passou.<div style="display:flex;gap:8px;margin-top:10px"><input id="cuCod" placeholder="ex.: CG2027" autocapitalize="characters"><button class="btn sm" type="button" id="cuCodOk">Usar</button></div><p class="msg" id="cuCodMsg"></p></div>';
  $('cuL').onclick=e=>{const b=e.target.closest('[data-c]');if(b){[...$('cuL').children].forEach(x=>x.classList.toggle('on',x===b));abrirCurso(b.dataset.c)}};
  $('cuVid').innerHTML='<div class="empty">Escolha um curso ao lado.</div>';$('cuAulas').innerHTML='';
+ if($('cuCodOk'))$('cuCodOk').onclick=async()=>{const m=$('cuCodMsg');const {error}=await sb.rpc('usar_codigo',{p_codigo:$('cuCod').value});if(error){m.className='msg err';m.textContent=error.message;return}const {data:p}=await sb.from('perfis').select('*').eq('id',me.id).single();if(p)me=p;cursos()};
 }
 async function abrirCurso(id){
  const {data:A}=await sb.from('aulas').select('*').eq('curso_id',id).order('ordem');
