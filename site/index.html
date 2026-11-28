@@ -330,7 +330,7 @@ footer p{margin:3px 0}
 {
 const SEC='../secretaria/';
 for(const a of document.querySelectorAll('[data-sec]')){
- a.href=SEC+'#'+a.dataset.sec;a.target='_blank';a.rel='noopener';
+ a.href=SEC+'#'+a.dataset.sec;
 }
 document.querySelector('.arr.next').addEventListener('click',()=>row.scrollBy({left:step(),behavior:'smooth'}));
 }

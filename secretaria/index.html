@@ -113,8 +113,8 @@ footer p{margin:2px 0}
 </svg>
 
 <header><div class="wrap hd">
-<a class="brand" href="#inicio" aria-label="Professor Cadu, início"><img src="logo.png" alt="professor CADU" class="logo"><span class="sec"><b>Secretaria</b><small>Informações e matrícula 2027</small></span></a>
-<a class="home" id="home" href="#inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M6 9.5V20h12V9.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Início</a>
+<a class="brand" href="/" aria-label="Professor Cadu, voltar ao site"><img src="logo.png" alt="professor CADU" class="logo"><span class="sec"><b>Secretaria</b><small>Informações e matrícula 2027</small></span></a>
+<a class="home" id="home" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M6 9.5V20h12V9.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Início</a>
 </div></header>
 
 <main class="wrap">
@@ -139,7 +139,7 @@ footer p{margin:2px 0}
 
 <!-- PRESENCIAL -->
 <div class="view" id="v-presencial">
-<a class="back" href="#inicio">← Todos os cursos</a>
+<a class="back" href="/#cursos">← Todos os cursos</a>
 <h1>Curso Presencial 2027</h1>
 <nav class="tabs" aria-label="Assuntos do presencial">
 <a href="#p-curso" data-go="p-curso"><svg aria-hidden="true"><use href="#i-info"/></svg>O curso</a>
@@ -240,7 +240,7 @@ footer p{margin:2px 0}
 
 <!-- ONLINE (preenchido por script) -->
 <div class="view" id="v-online">
-<a class="back" href="#inicio">← Todos os cursos</a>
+<a class="back" href="/#cursos">← Todos os cursos</a>
 <div id="online-body"></div>
 </div>
 
@@ -358,6 +358,16 @@ footer p{margin:2px 0}
 {
 const SITE='https://www.professorcadu.com.br';
 const WA='5567999043284';
+/* Links de pagamento do Asaas, por curso e plano. Enquanto um link estiver vazio, o botão abre o WhatsApp com o plano escolhido. */
+const CHECKOUT={
+ enem:{Essencial:'',Premium:'',Master:''},
+ ufgd:{Essencial:'',Premium:'',Master:''},
+ fapec:{Essencial:'',Premium:'',Master:''},
+ unirv:{Essencial:'',Premium:'',Master:''},
+ generos:{'Por gênero':'','Master: todos':''},
+ correcoes:{'Correção avulsa':'','Pacote 15 correções':''}
+};
+const compra=(k,c,p)=>{const u=(CHECKOUT[k]||{})[p.n];return u?{href:u,txt:'Matricular agora'}:{href:'https://wa.me/'+WA+'?text='+encodeURIComponent('Olá, professor! Quero me matricular no '+c.title+', plano '+p.n+' ('+p.p+').'),txt:'Quero este plano'}};
 const vest=(nome,aulas,corr,extra)=>({
  title:'Online '+nome, sub:'Acesso até a prova · Garantia de 7 dias',
  plans:[
@@ -388,9 +398,9 @@ function renderOnline(k){
  let h='<h1>'+c.title+'</h1><p class="lead">'+c.sub+'</p>';
  if(c.mentor){h+='<div class="plans"><div class="plan hi"><h3>Pacote de 3 horas</h3><div class="price">R$ 497</div><small>3 horas de atendimento individual, online</small><ul class="ok"><li>Diagnóstico inicial a partir de uma redação sua</li><li>Plano de escrita por competência, feito para a sua prova</li><li>Correções de redação feitas dentro das 3 horas</li><li>Horas divididas em encontros, como você preferir</li></ul></div><div class="plan"><h3>Para quem é</h3><ul class="ok"><li>Vestibulares específicos (UFMS, UEMS, UFGD, UEM e outros)</li><li>ENEM e exames seriados</li><li>Concursos públicos</li></ul></div></div><div class="box or">Todos os encontros são online. Datas e horários são combinados direto com o professor.</div><div class="cta"><a class="btn or" href="https://wa.me/'+WA+'?text='+encodeURIComponent('Olá, professor! Quero contratar a mentoria individual de 3 horas.')+'" target="_blank" rel="noopener">Contratar pelo WhatsApp</a></div>';document.getElementById('online-body').innerHTML=h;return}
  if(c.list)h+='<div class="box"><b>Gêneros disponíveis:</b> '+c.list.join(' · ')+'</div>';
- h+='<div class="plans">'+c.plans.map(p=>'<div class="plan'+(p.hi?' hi':'')+'">'+(p.hi?'<span class="tag">Mais escolhido</span>':'')+'<h3 style="margin-top:6px">'+p.n+'</h3><div class="price">'+p.p+'</div><small>'+p.pay+'</small><ul class="ok">'+p.items.map(i=>'<li>'+i+'</li>').join('')+'</ul></div>').join('')+'</div>';
+ h+='<div class="plans">'+c.plans.map(p=>'<div class="plan'+(p.hi?' hi':'')+'">'+(p.hi?'<span class="tag">Mais escolhido</span>':'')+'<h3 style="margin-top:6px">'+p.n+'</h3><div class="price">'+p.p+'</div><small>'+p.pay+'</small><ul class="ok">'+p.items.map(i=>'<li>'+i+'</li>').join('')+'</ul>'+(()=>{const b=compra(k,c,p);return '<a class="btn '+(p.hi?'or':'ghost')+'" style="width:100%;margin-top:12px;text-align:center" href="'+b.href+'" target="_blank" rel="noopener">'+b.txt+'</a>'})()+'</div>').join('')+'</div>';
  if(k==='correcoes')h+='<h3 style="margin-top:18px">Cada cor é uma competência</h3><p class="hint" style="margin-top:0">A redação volta com marcações coloridas, e você vê onde perdeu ponto.</p><div class="paper"><img src="redacao.jpg" alt="Exemplo de redação corrigida com marcações coloridas"></div><ul class="leg"><li><i style="background:#e0443e"></i><b>Norma culta</b> gramática, ortografia e pontuação</li><li><i style="background:#3fb4a2"></i><b>Coerência e coesão</b> ligação entre frases e parágrafos</li><li><i style="background:#9b5de5"></i><b>Repertório</b> referências e argumentos</li><li><i style="background:#e3b23c"></i><b>Tema</b> se o texto responde ao que foi pedido</li><li><i style="background:#3b82f6"></i><b>Gênero textual</b> a estrutura que a prova exige</li></ul>';
- h+=(k==='correcoes'?'<div class="box or">Os pacotes de correção são comprados direto no site.</div>':'<div class="box or">Os cursos online são comprados direto no site, com acesso imediato à plataforma.</div>')+'<div class="cta"><a class="btn or" href="'+SITE+'" target="_blank" rel="noopener">Comprar no site</a><a class="btn ghost" href="https://wa.me/'+WA+'" target="_blank" rel="noopener">Tirar dúvida no WhatsApp</a></div>';
+ h+='<div class="box or">'+(k==='correcoes'?'Escolha o pacote e pague direto, sem precisar falar comigo.':'Escolha o plano e faça a matrícula direto, com acesso à plataforma.')+'</div><div class="cta"><a class="btn ghost" href="https://wa.me/'+WA+'" target="_blank" rel="noopener">Tirar dúvida no WhatsApp</a></div>';
  document.getElementById('online-body').innerHTML=h;
 }
 
@@ -451,7 +461,6 @@ function route(){
  if(ON[h]){view='online';renderOnline(h)}
  if(h==='enviada'&&!texto)view='matricula';
  if(!document.getElementById('v-'+view))view='inicio';
- $('home').classList.toggle('hide',view==='inicio');
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+view));
  if(scrollTo)requestAnimationFrame(()=>$(scrollTo).scrollIntoView({behavior:'smooth'}));
  else window.scrollTo(0,0);
