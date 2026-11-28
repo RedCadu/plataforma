@@ -92,6 +92,7 @@ footer{background:#1A1A1A;color:#fff;padding:22px 0;font-size:14px}
 footer p{margin:2px 0}
 .test{font-size:12px;color:var(--mute);text-align:center;padding:8px 0}
 @media(prefers-reduced-motion:reduce){.tile{transition:none}}
+#ficha.online .pres,#ficha:not(.online) .onl{display:none}
 </style>
 </head>
 <body>
@@ -246,9 +247,10 @@ footer p{margin:2px 0}
 
 <!-- MATRÍCULA -->
 <div class="view" id="v-matricula">
-<a class="back" href="#presencial">← Voltar ao curso presencial</a>
+<a class="back" href="#presencial" id="mBack">← Voltar ao curso presencial</a>
 <h1>Ficha de matrícula</h1>
-<p class="lead">Curso Presencial 2027. Campos com <span class="req">*</span> são obrigatórios.</p>
+<div class="box or" id="mPlano" hidden></div>
+<p class="lead"><span id="mLead">Curso Presencial 2027.</span> Campos com <span class="req">*</span> são obrigatórios.</p>
 <form id="ficha" novalidate>
 <fieldset>
 <legend>Aluno</legend>
@@ -260,10 +262,11 @@ footer p{margin:2px 0}
 <div><label class="f" for="a_nasc">Data de nascimento <span class="req">*</span></label><input type="date" id="a_nasc" required></div>
 </div>
 <label class="f" for="a_escola">Escola e série em 2027 <span class="req">*</span></label><input type="text" id="a_escola" required placeholder="Ex.: Colégio X, 3ª série">
-<div class="two">
+<div class="two pres">
 <div><label class="f" for="a_turma">Turma <span class="req">*</span></label><select id="a_turma" required><option value="">Escolha</option><option>Campo Grande (quintas)</option><option>Dourados (quartas)</option></select></div>
 <div><label class="f" for="a_tipo">Tipo de matrícula <span class="req">*</span></label><select id="a_tipo" required><option value="">Escolha</option><option>Nova matrícula</option><option>Rematrícula (já fui aluno em 2026)</option></select></div>
 </div>
+<div class="pres">
 <p class="f" style="margin-top:14px;font-weight:600">Quais provas você vai fazer? <span class="req">*</span></p>
 <div id="provas" class="provas">
 <label class="chk"><input type="checkbox" value="ENEM"><span>ENEM</span></label>
@@ -285,6 +288,8 @@ footer p{margin:2px 0}
 <label class="chk"><input type="checkbox" value="Resposta argumentativa"><span>Resposta argumentativa</span></label>
 </div>
 <label class="f" for="a_outras">Outra prova que não está na lista</label><input type="text" id="a_outras" placeholder="Ex.: UEM, Unioeste">
+</div>
+<div class="onl"><label class="f" for="a_prova">Para qual prova você vai estudar?</label><input type="text" id="a_prova" placeholder="Ex.: ENEM 2027, UFMS"></div>
 </fieldset>
 
 <fieldset>
@@ -307,9 +312,10 @@ footer p{margin:2px 0}
 
 <fieldset>
 <legend>Ciente e de acordo</legend>
-<label class="chk"><input type="checkbox" id="c1" required><span>Estou ciente de que o curso é <b>anual</b>, de que o <b>valor e a forma de pagamento</b> são os combinados nesta ficha e confirmados no contrato, e de que dividir o pagamento <b>não é mensalidade</b>. <span class="req">*</span></span></label>
-<label class="chk"><input type="checkbox" id="c2" required><span>Estou ciente de que os boletos são enviados pelo <b>Asaas</b>, e de que, se não forem pagos em dia, o sistema envia cobranças automáticas, com multa de 2% e juros de 1% ao mês. <span class="req">*</span></span></label>
-<label class="chk"><input type="checkbox" id="c3" required><span>Estou ciente de que o desconto vale só para o boleto pago até o vencimento e não vale no cartão de crédito. <span class="req">*</span></span></label>
+<label class="chk pres"><input type="checkbox" id="c1" required><span>Estou ciente de que o curso é <b>anual</b>, de que o <b>valor e a forma de pagamento</b> são os combinados nesta ficha e confirmados no contrato, e de que dividir o pagamento <b>não é mensalidade</b>. <span class="req">*</span></span></label>
+<label class="chk pres"><input type="checkbox" id="c2" required><span>Estou ciente de que os boletos são enviados pelo <b>Asaas</b>, e de que, se não forem pagos em dia, o sistema envia cobranças automáticas, com multa de 2% e juros de 1% ao mês. <span class="req">*</span></span></label>
+<label class="chk pres"><input type="checkbox" id="c3" required><span>Estou ciente de que o desconto vale só para o boleto pago até o vencimento e não vale no cartão de crédito. <span class="req">*</span></span></label>
+<label class="chk onl"><input type="checkbox" id="c8" required><span>Estou ciente de que a compra tem <b>7 dias de garantia</b> para desistência, conforme o Código de Defesa do Consumidor, e de que o acesso é liberado depois da confirmação do pagamento. <span class="req">*</span></span></label>
 <div class="box" style="margin-top:16px">
 <h3>Como usamos seus dados (LGPD)</h3>
 <p style="margin:0 0 6px">Os dados desta ficha são usados <b>somente</b> para:</p>
@@ -339,6 +345,7 @@ footer p{margin:2px 0}
 <p class="lead" style="margin:0 auto 14px">Sua ficha está preenchida, mas a matrícula <b>ainda não está confirmada</b>.</p>
 <div class="box or"><b>Para finalizar,</b> envie a sua ficha para o Professor Cadu pelo WhatsApp. Ele confere os dados e confirma a sua matrícula.</div>
 <div class="cta" style="justify-content:center">
+<a class="btn or" id="pag" href="#" target="_blank" rel="noopener" hidden>Pagar agora</a>
 <a class="btn or" id="wa" href="#" target="_blank" rel="noopener">Enviar ficha pelo WhatsApp</a>
 <button class="btn ghost" id="copy" type="button">Copiar ficha</button>
 </div>
@@ -367,7 +374,7 @@ const CHECKOUT={
  generos:{'Por gênero':'','Master: todos':''},
  correcoes:{'Correção avulsa':'','Pacote 15 correções':''}
 };
-const compra=(k,c,p)=>{const u=(CHECKOUT[k]||{})[p.n];return u?{href:u,txt:'Matricular agora'}:{href:'https://wa.me/'+WA+'?text='+encodeURIComponent('Olá, professor! Quero me matricular no '+c.title+', plano '+p.n+' ('+p.p+').'),txt:'Quero este plano'}};
+const compra=(k,c,p,i)=>({href:'#m-'+k+'-'+i,txt:'Quero este plano'});
 const vest=(nome,aulas,corr,extra)=>({
  title:'Online '+nome, sub:'Acesso até a prova · Garantia de 7 dias',
  plans:[
@@ -398,7 +405,7 @@ function renderOnline(k){
  let h='<h1>'+c.title+'</h1><p class="lead">'+c.sub+'</p>';
  if(c.mentor){h+='<div class="plans"><div class="plan hi"><h3>Pacote de 3 horas</h3><div class="price">R$ 497</div><small>3 horas de atendimento individual, online</small><ul class="ok"><li>Diagnóstico inicial a partir de uma redação sua</li><li>Plano de escrita por competência, feito para a sua prova</li><li>Correções de redação feitas dentro das 3 horas</li><li>Horas divididas em encontros, como você preferir</li></ul></div><div class="plan"><h3>Para quem é</h3><ul class="ok"><li>Vestibulares específicos (UFMS, UEMS, UFGD, UEM e outros)</li><li>ENEM e exames seriados</li><li>Concursos públicos</li></ul></div></div><div class="box or">Todos os encontros são online. Datas e horários são combinados direto com o professor.</div><div class="cta"><a class="btn or" href="https://wa.me/'+WA+'?text='+encodeURIComponent('Olá, professor! Quero contratar a mentoria individual de 3 horas.')+'" target="_blank" rel="noopener">Contratar pelo WhatsApp</a></div>';document.getElementById('online-body').innerHTML=h;return}
  if(c.list)h+='<div class="box"><b>Gêneros disponíveis:</b> '+c.list.join(' · ')+'</div>';
- h+='<div class="plans">'+c.plans.map(p=>'<div class="plan'+(p.hi?' hi':'')+'">'+(p.hi?'<span class="tag">Mais escolhido</span>':'')+'<h3 style="margin-top:6px">'+p.n+'</h3><div class="price">'+p.p+'</div><small>'+p.pay+'</small><ul class="ok">'+p.items.map(i=>'<li>'+i+'</li>').join('')+'</ul>'+(()=>{const b=compra(k,c,p);return '<a class="btn '+(p.hi?'or':'ghost')+'" style="width:100%;margin-top:12px;text-align:center" href="'+b.href+'" target="_blank" rel="noopener">'+b.txt+'</a>'})()+'</div>').join('')+'</div>';
+ h+='<div class="plans">'+c.plans.map((p,i)=>'<div class="plan'+(p.hi?' hi':'')+'">'+(p.hi?'<span class="tag">Mais escolhido</span>':'')+'<h3 style="margin-top:6px">'+p.n+'</h3><div class="price">'+p.p+'</div><small>'+p.pay+'</small><ul class="ok">'+p.items.map(i=>'<li>'+i+'</li>').join('')+'</ul>'+(()=>{const b=compra(k,c,p,i);return '<a class="btn '+(p.hi?'or':'ghost')+'" style="width:100%;margin-top:12px;text-align:center" href="'+b.href+'">'+b.txt+'</a>'})()+'</div>').join('')+'</div>';
  if(k==='correcoes')h+='<h3 style="margin-top:18px">Cada cor é uma competência</h3><p class="hint" style="margin-top:0">A redação volta com marcações coloridas, e você vê onde perdeu ponto.</p><div class="paper"><img src="redacao.jpg" alt="Exemplo de redação corrigida com marcações coloridas"></div><ul class="leg"><li><i style="background:#e0443e"></i><b>Norma culta</b> gramática, ortografia e pontuação</li><li><i style="background:#3fb4a2"></i><b>Coerência e coesão</b> ligação entre frases e parágrafos</li><li><i style="background:#9b5de5"></i><b>Repertório</b> referências e argumentos</li><li><i style="background:#e3b23c"></i><b>Tema</b> se o texto responde ao que foi pedido</li><li><i style="background:#3b82f6"></i><b>Gênero textual</b> a estrutura que a prova exige</li></ul>';
  h+='<div class="box or">'+(k==='correcoes'?'Escolha o pacote e pague direto, sem precisar falar comigo.':'Escolha o plano e faça a matrícula direto, com acesso à plataforma.')+'</div><div class="cta"><a class="btn ghost" href="https://wa.me/'+WA+'" target="_blank" rel="noopener">Tirar dúvida no WhatsApp</a></div>';
  document.getElementById('online-body').innerHTML=h;
@@ -410,9 +417,12 @@ let maxBoleto=(2027-now.getFullYear())*12+(10-now.getMonth())+1;
 if(now.getFullYear()<2027&&now.getMonth()>=10)maxBoleto=12;
 maxBoleto=Math.max(1,Math.min(12,maxBoleto));
 const $=id=>document.getElementById(id);
+let plano=null;
 function fillVezes(){
  const f=$('r_forma').value, sel=$('r_vezes');
- const max=f==='Cartão de crédito'?12:maxBoleto;
+ const pm=plano?((plano.p.pay.match(/até (\d+)x/)||[])[1]|0)||1:12;
+ const max=plano?(f==='Cartão de crédito'?pm:1):f==='Cartão de crédito'?12:maxBoleto;
+ if(plano){$('w_venc').style.display='none';$('w_desc').style.display='none';$('w_vezes').style.display=f==='Cartão de crédito'&&pm>1?'':'none';sel.innerHTML='<option value="">Escolha</option>'+Array.from({length:max},(_,i)=>i+1).map(n=>'<option>'+(n===1?'1 vez':n+' vezes')+'</option>').join('');$('h_vezes').textContent=f==='Pix'&&/Pix/.test(plano.p.pay)?'No Pix: '+plano.p.pay.split('·')[0].trim()+'.':f==='Cartão de crédito'&&pm>1?'No cartão: até '+pm+'x sem juros.':'';return}
  const av=f==='À vista';
  $('w_vezes').style.display=av||!f?'none':'';
  $('w_venc').style.display=f==='Boleto'?'':'none';
@@ -420,7 +430,16 @@ function fillVezes(){
  sel.innerHTML='<option value="">Escolha</option>'+Array.from({length:max},(_,i)=>i+1).map(n=>'<option>'+(n===1?'1 vez':n+' vezes')+'</option>').join('');
  $('h_vezes').textContent=f==='Boleto'?'Matrícula feita agora: dá para dividir em até '+maxBoleto+' vezes no boleto, terminando em novembro de 2027.':f==='Cartão de crédito'?'No cartão: até 12 vezes, pelo valor integral, sem desconto.':'';
 }
-$('r_forma').addEventListener('change',fillVezes);fillVezes();
+$('r_forma').addEventListener('change',fillVezes);
+function modoFicha(pl){
+ plano=pl;const F=$('ficha');F.classList.toggle('online',!!pl);
+ $('r_forma').innerHTML='<option value="">Escolha</option>'+(pl?'<option>Pix</option><option>Cartão de crédito</option>':'<option>Boleto</option><option>Cartão de crédito</option><option>À vista</option>');
+ $('mPlano').hidden=!pl;
+ if(pl){$('mPlano').innerHTML='<b>'+pl.c.title+'</b> · plano <b>'+pl.p.n+'</b> · '+pl.p.p+'<br><small>'+pl.p.pay+'</small>';$('mLead').textContent='';$('mBack').href='#'+pl.k;$('mBack').textContent='← Voltar aos planos'}
+ else{$('mLead').textContent='Curso Presencial 2027.';$('mBack').href='#presencial';$('mBack').textContent='← Voltar ao curso presencial'}
+ fillVezes();
+}
+modoFicha(null);
 
 const fields=[['Aluno','a_nome'],['E-mail do aluno','a_email'],['WhatsApp do aluno','a_whats'],['Instagram','a_insta'],['Nascimento','a_nasc'],['Escola e série 2027','a_escola'],['Turma','a_turma'],['Tipo','a_tipo'],['Responsável financeiro','r_nome'],['CPF','r_cpf'],['Telefone','r_tel'],['E-mail do responsável','r_email'],['Pagamento','r_forma'],['Dividir em','r_vezes'],['Vencimento','r_venc'],['Desconto','r_desc']];
 let texto='';
@@ -438,13 +457,14 @@ $('ficha').addEventListener('submit',e=>{
  }
  const pv=[...document.querySelectorAll('#provas input:checked')].map(x=>x.value);
  const ex=[...document.querySelectorAll('#extras input:checked')].map(x=>x.value);
- if(!bad&&!pv.length){$('err').textContent='Marque pelo menos uma prova que você vai fazer.';$('provas').scrollIntoView({block:'center'});return}
+ if(!plano&&!bad&&!pv.length){$('err').textContent='Marque pelo menos uma prova que você vai fazer.';$('provas').scrollIntoView({block:'center'});return}
  if(bad){$('err').textContent='Falta preencher ou marcar um campo obrigatório.';bad.focus();return}
  $('err').textContent='';
  const d=(id,v)=>{const el=$(id);return el.offsetParent===null?'':el.value.trim()};
  const nasc=$('a_nasc').value?$('a_nasc').value.split('-').reverse().join('/'):'';
- texto='*FICHA DE MATRÍCULA – PRESENCIAL 2027*\n'+fields.map(([l,id])=>{let v=id==='a_nasc'?nasc:d(id);return v?l+': '+v:''}).filter(Boolean).join('\n')+'\nProvas: '+pv.join(', ')+(ex.length?'\nTambém quer: '+ex.join(', '):'')+($('a_outras').value.trim()?'\nOutras provas: '+$('a_outras').value.trim():'')+'\n\nCiente: curso anual, valor e forma de pagamento confirmados no contrato (não é mensalidade), cobranças pelo Asaas, desconto só no boleto em dia.\nLGPD: autorizado.\nUso de imagem: '+($('c5').checked?'autorizado':'não autorizado')+'\nTrechos sem nome nas aulas: '+($('c6').checked?'autorizado':'não autorizado')+'\nRelatório mensal ao responsável: '+($('c7').checked?'sim':'não');
+ texto='*FICHA DE MATRÍCULA – '+(plano?plano.c.title.toUpperCase()+'*\nPlano: '+plano.p.n+' ('+plano.p.p+')':'PRESENCIAL 2027*')+'\n'+fields.map(([l,id])=>{let v=id==='a_nasc'?nasc:d(id);return v?l+': '+v:''}).filter(Boolean).join('\n')+(plano?($('a_prova').value.trim()?'\nProva: '+$('a_prova').value.trim():''):'\nProvas: '+pv.join(', '))+(ex.length?'\nTambém quer: '+ex.join(', '):'')+($('a_outras').value.trim()?'\nOutras provas: '+$('a_outras').value.trim():'')+'\n\nCiente: '+(plano?'garantia de 7 dias; acesso liberado após o pagamento.':'curso anual, valor e forma de pagamento confirmados no contrato (não é mensalidade), cobranças pelo Asaas, desconto só no boleto em dia.')+'\nLGPD: autorizado.\nUso de imagem: '+($('c5').checked?'autorizado':'não autorizado')+'\nTrechos sem nome nas aulas: '+($('c6').checked?'autorizado':'não autorizado')+'\nRelatório mensal ao responsável: '+($('c7').checked?'sim':'não');
  $('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(texto);
+ const lk=plano?(CHECKOUT[plano.k]||{})[plano.p.n]:'';$('pag').hidden=!lk;if(lk)$('pag').href=lk;
  location.hash='enviada';
 });
 $('copy').addEventListener('click',async()=>{
@@ -459,6 +479,9 @@ function route(){
  let view=h, scrollTo=null;
  if(sub.includes(h)){view='presencial';scrollTo=h}
  if(ON[h]){view='online';renderOnline(h)}
+ const mm=h.match(/^m-(\w+)-(\d+)$/);
+ if(mm&&ON[mm[1]]&&ON[mm[1]].plans&&ON[mm[1]].plans[mm[2]]){view='matricula';if(!plano||plano.k!==mm[1]||plano.p!==ON[mm[1]].plans[mm[2]])modoFicha({k:mm[1],c:ON[mm[1]],p:ON[mm[1]].plans[mm[2]]})}
+ else if(h==='matricula'&&plano)modoFicha(null);
  if(h==='enviada'&&!texto)view='matricula';
  if(!document.getElementById('v-'+view))view='inicio';
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+view));
