@@ -500,7 +500,7 @@ async function corrigir(r,titulo){
   '<p style="margin:10px 0 0">Total: <b id="tot">'+tot()+'</b> <span class="hint">de '+MAXN+(UNI?' (soma × 9)':'')+'</span></p><label for="cCom">Comentário geral (opcional)</label><textarea id="cCom" rows="4">'+esc(comG)+'</textarea>'};
  const htmlAudio=()=>{const ro=PRE?(Array.isArray(PRE.roteiro_audio)?PRE.roteiro_audio:(PRE.roteiro_audio?[PRE.roteiro_audio]:[])):[];
   return '<button class="btn ghost sm" type="button" id="mVolta">← Voltar às marcações</button><h3 style="margin:12px 0 4px;font-size:19px">Finalização: áudios</h3>'+
-   (ro.length?'<div class="card" style="padding:12px;margin:8px 0"><b>Sugestões para o áudio</b><p class="hint" style="margin:2px 0 6px">Aceite o que vai falar; recuse o que não quer.</p>'+ro.map((t,k)=>'<div style="display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-top:1px solid #eee;'+(RO[k]==='no'?'opacity:.35':'')+'"><span style="flex:1;font-size:14px;'+(RO[k]==='ok'?'font-weight:600':'')+'">'+esc(t)+'</span><button type="button" class="btn sm" data-ro="'+k+'" data-v="ok" style="padding:4px 10px;'+(RO[k]==='ok'?'':'background:#fff;color:#1A1A1A;border:1px solid #ccc')+'">✓</button><button type="button" class="btn ghost sm" data-ro="'+k+'" data-v="no" style="padding:4px 10px">✕</button></div>').join('')+'</div>':'')+
+   (ro.length?(()=>{const pend=ro.map((t,k)=>k).filter(k=>!RO[k]);const k=pend[0];return '<div class="card" style="padding:12px;margin:8px 0;border:2px solid var(--or)"><b>Sugestões para o áudio</b>'+(k===undefined?'<p style="margin:6px 0 0;font-size:14px">✅ Todas as sugestões resolvidas. <button type="button" id="roRst" style="background:none;border:0;color:#888;text-decoration:underline;cursor:pointer;font-size:12px">ver de novo</button></p>':'<p class="hint" style="margin:2px 0 8px">'+(ro.length-pend.length+1)+' de '+ro.length+' · ✓ já falei · ✕ não vou falar</p><div style="display:flex;gap:8px;align-items:flex-start"><span style="flex:1;font-size:16px;font-weight:600">'+esc(ro[k])+'</span><button type="button" class="btn sm" data-ro="'+k+'" data-v="ok" style="padding:6px 12px">✓</button><button type="button" class="btn ghost sm" data-ro="'+k+'" data-v="no" style="padding:6px 12px">✕</button></div>')+'</div>'})():'')+
    ((PRE&&(PRE.alertas||[]).length)?'<details style="margin:6px 0;font-size:13px"><summary style="cursor:pointer;font-weight:600;color:var(--or)">Alertas da banca</summary><ul style="margin:4px 0 0;padding-left:18px">'+PRE.alertas.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul></details>':'')+
    audioBox()+blocoNotas()};
  const painelLista=()=>{
@@ -524,7 +524,8 @@ async function corrigir(r,titulo){
    if(t.id==='aParar'){if(rec)rec.stop();return}
    if(t.id==='mAudio'){modo='audio';painelLista();$('lado').scrollTop=0;return}
    if(t.id==='mVolta'){modo='marcar';painelLista();return}
-   if(t.dataset.ro!==undefined){const k=+t.dataset.ro;RO[k]=RO[k]===t.dataset.v?undefined:t.dataset.v;painelLista();return}
+   if(t.dataset.ro!==undefined){RO[+t.dataset.ro]=t.dataset.v;painelLista();return}
+   if(t.id==='roRst'){RO={};painelLista();return}
    if(t.dataset.adel!==undefined){const k=+t.dataset.adel;if(!confirm('Apagar o áudio '+(k+1)+'?'))return;const p=AUD[k];if(await gravaLista(AUD.filter((_,i)=>i!==k))){sb.storage.from('audios').remove([p]);painelLista();urlAud()}return}
    if(t.id==='cPre'){t.disabled=true;r.pre_status='rodando';painelLista();const {data,error}=await sb.functions.invoke('pre-correcao',{body:{redacao_id:r.id}});
     if(error||data&&data.erro){let m=data&&data.erro;try{m=m||(await error.context.json()).erro}catch(_){};r.pre_status='erro';r.pre_correcao={erro:m||error.message};painelLista();return}
