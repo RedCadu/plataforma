@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/", "has": [{ "type": "host", "value": "professorcadu.com.br" }], "destination": "/site/", "permanent": false },
+    { "source": "/", "has": [{ "type": "host", "value": "www.professorcadu.com.br" }], "destination": "/site/", "permanent": false }
+  ]
+}
