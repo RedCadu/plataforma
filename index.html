@@ -132,7 +132,8 @@ tr.row{cursor:pointer}tr.row:hover{background:#fafafa}
 <section class="view" id="v-alunos" hidden>
 <div class="row2" style="margin-bottom:12px"><h1>Alunos</h1><span class="hint" id="alCount"></span></div>
 <p class="hint" style="margin-top:0">Quem cria a senha na plataforma aparece aqui. Toque no aluno para liberar cursos, marcar bolsista e definir a turma.</p>
-<div class="card" style="padding:6px 12px"><table><thead><tr><th>Aluno</th><th>Tipo</th><th>Turma</th><th>Cursos</th></tr></thead><tbody id="alT"></tbody></table></div>
+<div id="alF" style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px"></div>
+<div class="card" style="padding:6px 12px"><table><thead><tr><th>Aluno</th><th>Tipo</th><th>Turma</th><th>Correções</th><th>Última redação</th></tr></thead><tbody id="alT"></tbody></table></div>
 </section>
 
 <section class="view" id="v-temas" hidden>
@@ -315,12 +316,19 @@ async function relatorios(){
 }
 
 /* ---------- alunos ---------- */
+let alFiltro='todos';
 async function alunos(){
- const {data:A}=await sb.from('perfis').select('*').eq('papel','aluno').order('nome');
- const {data:L}=await sb.from('liberacoes').select('aluno_id,curso_id');
- const n=id=>(L||[]).filter(l=>l.aluno_id===id).length;
- $('alCount').textContent=(A||[]).length+' alunos';
- $('alT').innerHTML=(A||[]).length?(A||[]).map(a=>'<tr class="row" data-id="'+a.id+'"><td><b>'+esc(a.nome||a.email)+'</b>'+(a.bolsista?' <span class="pill or">bolsista</span>':'')+'<br><span class="hint">'+esc(a.email)+'</span></td><td>'+esc(a.tipo||'—')+'</td><td>'+esc(a.turma_id||'—')+'</td><td>'+n(a.id)+'</td></tr>').join(''):'<tr><td colspan="4"><div class="empty">Nenhum aluno ainda. Quando um aluno criar a senha na plataforma, ele aparece aqui.</div></td></tr>';
+ const [{data:A},{data:RD}]=await Promise.all([sb.from('perfis').select('*').eq('papel','aluno').order('nome'),sb.from('redacoes').select('aluno_id,status,enviada_em')]);
+ const st={};for(const r of RD||[]){const o=st[r.aluno_id]=st[r.aluno_id]||{c:0,ult:null};if(r.status==='corrigida')o.c++;if(!o.ult||r.enviada_em>o.ult)o.ult=r.enviada_em}
+ const dias=d=>d?Math.floor((Date.now()-new Date(d))/864e5):null;
+ const ha=d=>{if(!d)return '—';const m=(Date.now()-new Date(d))/6e4;return m<60?'há '+Math.max(1,Math.round(m))+' min':m<1440?'há '+Math.round(m/60)+' hora'+(Math.round(m/60)>1?'s':''):'há '+Math.floor(m/1440)+' dia'+(Math.floor(m/1440)>1?'s':'')};
+ const TU={'campo-grande':'Campo Grande','dourados':'Dourados'};
+ const F=[['todos','Todos'],['parados','Sem enviar há 14+ dias'],['bolsa','Bolsistas e com desconto']];
+ $('alF').innerHTML=F.map(f=>'<button type="button" class="btn sm '+(f[0]===alFiltro?'dark':'ghost')+'" data-f="'+f[0]+'">'+f[1]+'</button>').join('');
+ $('alF').onclick=e=>{const b=e.target.closest('[data-f]');if(b){alFiltro=b.dataset.f;alunos()}};
+ const L=(A||[]).filter(a=>alFiltro==='bolsa'?a.bolsista:alFiltro==='parados'?(()=>{const d=dias((st[a.id]||{}).ult);return d===null||d>=14})():true);
+ $('alCount').textContent=L.length+' aluno'+(L.length===1?'':'s');
+ $('alT').innerHTML=L.length?L.map(a=>{const o=st[a.id]||{c:0,ult:null},d=dias(o.ult),pres=a.tipo==='presencial';return '<tr class="row" data-id="'+a.id+'"><td><b>'+esc(a.nome||a.email)+'</b>'+(a.bolsista?' <span class="pill or">Bolsista / desconto</span>':'')+'</td><td class="nw">'+(pres?'Presencial':a.tipo==='online'?'Online':'—')+'</td><td class="nw">'+(TU[a.turma_id]||'—')+'</td><td class="nw">'+o.c+(pres?' de 140':'')+'</td><td class="nw">'+(d!==null&&d>=14?'<span class="pill or">'+ha(o.ult)+'</span>':ha(o.ult))+'</td></tr>'}).join(''):'<tr><td colspan="5"><div class="empty">'+(alFiltro==='todos'?'Nenhum aluno ainda. Quando um aluno criar a senha na plataforma, ele aparece aqui.':'Nenhum aluno neste filtro.')+'</div></td></tr>';
  $('alT').onclick=e=>{const r=e.target.closest('[data-id]');if(r)ficha((A||[]).find(a=>a.id===r.dataset.id))};
 }
 async function ficha(a){
