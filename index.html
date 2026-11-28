@@ -514,6 +514,9 @@ async function corrigir(r,titulo){
   '<div style="display:flex;gap:8px;margin-top:10px"><button class="btn" type="button" id="pOk" style="flex:1">Salvar marcação</button><button class="btn ghost" type="button" id="pNo">Cancelar</button></div><p class="msg" id="pMsg"></p>';
   lp();desenha();qtd();
   if(sugAtual&&!$('pTx').value){$('pTx').value=(sugAtual.comentario||'').replace(/\s*\(linhas? [\d, e]+\)\s*$/,'').replace(/^([^:]{2,40}):\s*\1:\s*/i,'$1: ')}
+  if(sugAtual&&sugAtual.tracado&&sugAtual.tracado.tipo&&!presetSel){const nz=t=>(t||'').normalize('NFD').replace(/[\u0300-\u036f!?.]/g,'').toLowerCase().trim();const tp=nz(sugAtual.tracado.tipo);const pr=PRESETS.find(p=>nz(p.titulo)===tp)||PRESETS.find(p=>nz(p.titulo).includes(tp)||tp.includes(nz(p.titulo)));if(pr){presetSel=pr.id;$('pTx').value=pr.texto;lp()}}
+  if(sugAtual){const esc2=[$('pComp'),$('pBusca'),$('pLista'),$('pTx'),...document.querySelectorAll('#lado label,#lado h3 + p.hint')];esc2.forEach(e=>e&&(e.style.display='none'));
+   const bt=document.createElement('button');bt.type='button';bt.className='btn ghost sm';bt.textContent='Editar comentário';bt.style.marginTop='8px';bt.onclick=()=>{esc2.forEach(e=>e&&(e.style.display=''));bt.remove()};$('pOk').parentNode.before(bt)}
   $('pComp').onclick=e=>{const b=e.target.closest('[data-c]');if(b){comp=b.dataset.c;painelMarca2()}};
   $('pBusca').oninput=lp;
   $('pLista').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=PRESETS.find(x=>x.id==b.dataset.p);presetSel=p.id;$('pTx').value=p.texto;const c=UNI?null:(p.competencias||[]).find(x=>COMP.some(k=>k[0]===x));if(c&&c!==comp&&!(p.competencias||[]).includes(comp)){comp=c;desenha();$('pComp').innerHTML=COMP.map(c=>'<button type="button" data-c="'+c[0]+'" style="border-color:'+c[2]+';'+(c[0]===comp?'background:'+c[2]+';color:#fff':'color:'+c[2])+'">'+c[0]+'</button>').join('')}lp()};
