@@ -90,6 +90,10 @@ tr.row{cursor:pointer}tr.row:hover{background:#fafafa}
 .ban.c1{background:#FF4103}.ban.c1 .rot{background:#1A1A1A}.ban.c1 p{color:#fff}.ban.c1 a{color:#fff}.ban.c1 .dots button{background:rgba(255,255,255,.45)}.ban.c1 .dots button.on{background:#fff}
 .ban.c2{background:#5E5E5E}.ban.c2 p{color:#eee}.ban.c2 .dots button{background:rgba(255,255,255,.4)}.ban.c2 .dots button.on{background:#FF4103}
 .nw{white-space:nowrap}
+nav button b.bdg{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--or);color:#fff;font-size:11px;margin-left:5px}
+.list>div{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #eee}.list>div:last-child{border:0}
+.pill.ln{background:#fff;border:1px solid #c9c9c9}
+.chips button{border:1.5px solid #1A1A1A;background:#fff;border-radius:99px;padding:5px 12px;font-weight:600;font-size:13px;min-height:36px;cursor:pointer}.chips button.on{background:#1A1A1A;color:#fff}
 </style>
 </head>
 <body>
@@ -124,9 +128,22 @@ tr.row{cursor:pointer}tr.row:hover{background:#fafafa}
 <main class="wrap">
 
 <section class="view" id="v-painel">
-<h1 id="ola" style="margin-bottom:16px">Olá</h1>
+<div class="row2" style="margin-bottom:16px"><h1 id="ola">Olá</h1><button class="btn" data-go="fila" type="button">Abrir a fila</button></div>
 <div class="grid g3" id="kpis"></div>
-<div class="card" style="margin-top:14px"><h2>Próximos passos para ligar tudo</h2><div id="passos" class="hint"></div></div>
+<div class="grid g2" style="margin-top:14px" id="pnl2"></div>
+</section>
+
+<section class="view" id="v-mat" hidden>
+<h1 style="margin-bottom:6px">Matrículas</h1>
+<p class="hint" style="margin-top:0">As fichas da secretaria chegam aqui. Ao aprovar, o sistema libera os cursos das provas marcadas e você manda ao aluno o link para criar a senha.</p>
+<div class="grid g2" id="matL"></div>
+</section>
+
+<section class="view" id="v-equipe" hidden>
+<h1 style="margin-bottom:6px">Equipe e acerto</h1>
+<p class="hint" style="margin-top:0">A contagem vai desde o último acerto. Na hora de pagar, você digita o valor por correção e fecha; a contagem recomeça do zero.</p>
+<div class="grid g3" id="eqL"></div>
+<div class="card" style="margin-top:14px"><h2>Acertos anteriores</h2><div class="list" id="eqH"></div></div>
 </section>
 
 <section class="view" id="v-alunos" hidden>
@@ -137,17 +154,17 @@ tr.row{cursor:pointer}tr.row:hover{background:#fafafa}
 </section>
 
 <section class="view" id="v-temas" hidden>
-<h1 style="margin-bottom:6px">Temas</h1>
-<p class="hint" style="margin-top:0">Cadastre na ordem da apostila. Ficam ocultos até você tocar em Liberar.</p>
-<div class="grid g2">
-<form class="card" id="tmForm"><h2>Novo tema</h2>
+<h1 style="margin-bottom:6px">Temas da apostila</h1>
+<p class="hint" style="margin-top:0">Todos cadastrados, na ordem da apostila. Toque em <b>Liberar</b> no próximo da fila. Prazo de 1 semana pelo dia da aula: Dourados quarta→quarta, Campo Grande quinta→quinta. Aluno online: sem prazo.</p>
+<div class="card" style="padding:6px 12px"><table><thead><tr><th>#</th><th>Tema</th><th>Bancas</th><th>Situação</th><th></th></tr></thead><tbody id="tmT"></tbody></table></div>
+<details style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">+ Cadastrar tema</summary>
+<form class="card" id="tmForm" style="margin-top:10px;max-width:560px"><h2>Novo tema</h2>
 <label for="tmTit">Título do tema</label><input id="tmTit" required>
 <label for="tmCurso">Curso</label><select id="tmCurso"></select>
 <label for="tmEtq">Bancas (separe por vírgula)</label><input id="tmEtq" placeholder="ENEM, UFMS">
 <label for="tmOrd">Posição na apostila</label><input id="tmOrd" type="number" min="1"><label for="tmProp">Proposta (PDF ou foto)</label><input id="tmProp" type="file" accept="application/pdf,image/*">
 <button class="btn" style="margin-top:14px">Cadastrar</button><p class="msg" id="tmMsg"></p></form>
-<div class="card" style="padding:6px 12px"><table><thead><tr><th>#</th><th>Tema</th><th>Situação</th><th></th></tr></thead><tbody id="tmT"></tbody></table></div>
-</div>
+</details>
 </section>
 
 <section class="view" id="v-relatorios" hidden>
@@ -175,6 +192,7 @@ tr.row{cursor:pointer}tr.row:hover{background:#fafafa}
 
 <section class="view" id="v-fila" hidden>
 <div class="row2" style="margin-bottom:12px"><h1>Correções</h1><span class="hint" id="fiCount"></span></div>
+<div class="chips" id="fiQuem" style="display:flex;gap:6px;margin-bottom:10px"></div>
 <div class="tabs" id="fiTabs" style="max-width:420px"><button class="on" data-f="abertas" type="button">Para corrigir</button><button data-f="corrigida" type="button">Corrigidas</button></div>
 <div class="card" style="padding:6px 12px;margin-top:10px"><table><thead><tr><th>Aluno</th><th>Turma</th><th>Tema</th><th>Enviada</th><th>Situação</th><th>Nota</th></tr></thead><tbody id="fiT"></tbody></table></div>
 </section>
@@ -264,21 +282,85 @@ async function iniciar2(){
 /* ---------- navegação ---------- */
 function nav(){
  const prof=me.papel==='professor';
- const it=me.papel==='aluno'?(TESTE?[['enviar','Enviar texto'],['minhas','Minhas redações']]:[['cursos','Cursos'],['ltemas','Temas'],['enviar','Enviar'],['minhas','Redações']]):prof?[['painel','Painel'],['fila','Correções'],['alunos','Alunos'],['temas','Temas'],['relatorios','Relatórios'],['presets','Presets'],['cursos','Cursos']]:[['painel','Painel'],['fila','Correções'],['relatorios','Relatórios'],['cursos','Cursos']];
- $('nav').innerHTML=it.map(i=>'<button type="button" data-go="'+i[0]+'" class="'+(i[0]===view?'on':'')+'">'+i[1]+'</button>').join('');
+ const it=me.papel==='aluno'?(TESTE?[['enviar','Enviar texto'],['minhas','Minhas redações']]:[['cursos','Cursos'],['ltemas','Temas'],['enviar','Enviar'],['minhas','Redações']]):prof?[['painel','Painel'],['fila','Correções',BADGE.fila],['alunos','Alunos'],['mat','Matrículas',BADGE.mat],['temas','Temas'],['equipe','Equipe'],['relatorios','Relatórios'],['presets','Presets'],['cursos','Cursos']]:[['painel','Painel'],['fila','Minha fila',BADGE.fila],['cursos','Cursos']];
+ $('nav').innerHTML=it.map(i=>'<button type="button" data-go="'+i[0]+'" class="'+(i[0]===view?'on':'')+'">'+i[1]+(i[2]?'<b class="bdg">'+i[2]+'</b>':'')+'</button>').join('');
  document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+view);
- ({painel,alunos,temas,presets,cursos,fila,enviar,minhas,ltemas,relatorios})[view]();
+ ({painel,alunos,temas,presets,cursos,fila,enviar,minhas,ltemas,relatorios,mat,equipe})[view]();
+ if(me.papel!=='aluno')contaBadges();
 }
 $('nav').onclick=e=>{const b=e.target.closest('[data-go]');if(b){view=b.dataset.go;nav()}};
 $('kpis').onclick=e=>{const b=e.target.closest('[data-go]');if(b){view=b.dataset.go;nav()}};
 
 /* ---------- painel ---------- */
+let BADGE={};
+async function contaBadges(){
+ const prof=me.papel==='professor';
+ let q=sb.from('redacoes').select('id',{count:'exact',head:true}).eq('status','fila');if(!prof)q=q.neq('criterio','generos');
+ const [a,b]=await Promise.all([q,prof?sb.from('matriculas').select('id',{count:'exact',head:true}).eq('status','pendente'):Promise.resolve({count:0})]);
+ const n={fila:a.count||0,mat:b.count||0};
+ if(n.fila!==BADGE.fila||n.mat!==BADGE.mat){BADGE=n;const v=view;nav2()}
+}
+function nav2(){const prof=me.papel==='professor';document.querySelectorAll('#nav [data-go]').forEach(bt=>{const k=bt.dataset.go;const c=k==='fila'?BADGE.fila:k==='mat'&&prof?BADGE.mat:0;let b=bt.querySelector('b.bdg');if(c){if(!b){b=document.createElement('b');b.className='bdg';bt.appendChild(b)}b.textContent=c}else if(b)b.remove()})}
+const DIAS_ALUNO=r=>r?Math.floor((Date.now()-new Date(r))/864e5):null;
 async function painel(){
- $('ola').textContent='Olá, '+(me.papel==='professor'?'Cadu':(me.nome||'').split(' ')[0]);
- const cnt=async(t,f)=>{let q=sb.from(t).select('*',{count:'exact',head:true});if(f)q=f(q);const {count}=await q;return count??0};
- const [al,fila,mat,pr]=await Promise.all([cnt('perfis',q=>q.eq('papel','aluno')),cnt('redacoes',q=>q.neq('status','corrigida')),cnt('matriculas',q=>q.eq('status','pendente')),cnt('presets')]);
- $('kpis').innerHTML='<div class="card kpi" data-go="fila" style="border:2px solid var(--or);cursor:pointer"><b>'+fila+'</b><span>redações na fila</span></div><div class="card kpi"><b>'+al+'</b><span>alunos cadastrados</span></div><div class="card kpi"><b>'+mat+'</b><span>matrículas para aprovar</span></div>';
- $('passos').innerHTML='<ol style="margin:0;padding-left:18px"><li>✓ Banco de dados, cursos, aulas e '+pr+' presets</li><li>✓ Sua conta de professor</li><li>✓ Envio de redação pelo aluno e tela de correção</li><li>✓ Pré-correção do Claude, áudios e relatórios</li><li>Pagamentos pelo Asaas</li><li>WhatsApp oficial (falta o chip)</li></ol>';
+ const prof=me.papel==='professor',h=new Date().getHours();
+ $('ola').textContent=(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+', '+(prof?'Cadu':(me.nome||'').split(' ')[0]);
+ const semana=new Date(Date.now()-7*864e5).toISOString();
+ if(!prof){
+  const [{count:fl},{count:mi},{count:co}]=await Promise.all([sb.from('redacoes').select('id',{count:'exact',head:true}).eq('status','fila').neq('criterio','generos'),sb.from('correcoes').select('redacao_id',{count:'exact',head:true}).eq('corretor_id',me.id).is('acerto_id',null),sb.from('redacoes').select('id',{count:'exact',head:true}).eq('status','corrigindo').eq('corretor_id',me.id)]);
+  $('kpis').innerHTML='<div class="card kpi" data-go="fila" style="border:2px solid var(--or);cursor:pointer"><b>'+(fl||0)+'</b><span>redações na fila (sem gêneros)</span></div><div class="card kpi"><b>'+(mi||0)+'</b><span>suas correções desde o último acerto</span></div><div class="card kpi"><b>'+(co||0)+'</b><span>redação com você agora</span></div>';
+  $('pnl2').innerHTML='<div class="card"><h2>Como funciona</h2><p class="hint" style="margin:0">Você vê só a fila sem os gêneros textuais e as suas correções. Pegue uma redação, corrija e envie: ela vai direto para o aluno.</p></div>';return}
+ const [{data:FL},{count:mat},{count:sem},{data:AL},{data:RD},{data:EQ},{data:CO},{data:TM}]=await Promise.all([
+  sb.from('redacoes').select('id,criterio').eq('status','fila'),
+  sb.from('matriculas').select('id',{count:'exact',head:true}).eq('status','pendente'),
+  sb.from('correcoes').select('redacao_id',{count:'exact',head:true}).gte('corrigida_em',semana),
+  sb.from('perfis').select('id,nome,email,bolsista,tipo').eq('papel','aluno'),
+  sb.from('redacoes').select('aluno_id,enviada_em'),
+  sb.from('perfis').select('id,nome,email').eq('papel','corretor'),
+  sb.from('correcoes').select('corretor_id').is('acerto_id',null),
+  sb.from('temas').select('id,titulo,ordem,publicado').order('ordem',{nullsFirst:false})]);
+ const ult={};(RD||[]).forEach(r=>{if(!ult[r.aluno_id]||r.enviada_em>ult[r.aluno_id])ult[r.aluno_id]=r.enviada_em});
+ const gen=(FL||[]).filter(r=>r.criterio==='generos').length;
+ $('kpis').innerHTML='<div class="card kpi" data-go="fila" style="border:2px solid var(--or);cursor:pointer"><b>'+(FL||[]).length+'</b><span>na fila · '+gen+' de gêneros (só suas)</span></div><div class="card kpi" data-go="mat" style="cursor:pointer"><b>'+(mat||0)+'</b><span>matrículas para aprovar</span></div><div class="card kpi"><b>'+(sem||0)+'</b><span>correções nesta semana</span></div>';
+ const nm=a=>esc(a.nome||a.email||'');
+ const bol=(AL||[]).filter(a=>a.bolsista);
+ const sum=(AL||[]).filter(a=>a.tipo==='presencial').map(a=>({a,d:DIAS_ALUNO(ult[a.id])})).filter(x=>x.d===null||x.d>=14);
+ const prox=(TM||[]).find(t=>!t.publicado);
+ const cnt=id=>(CO||[]).filter(c=>c.corretor_id===id).length;
+ $('pnl2').innerHTML='<div class="card"><h2>Bolsistas e com desconto</h2><div class="list">'+(bol.length?bol.map(a=>{const d=DIAS_ALUNO(ult[a.id]);return '<div><span><b>'+nm(a)+'</b><br><span class="hint">'+(ult[a.id]?'última redação há '+d+' dia'+(d===1?'':'s'):'ainda não enviou')+'</span></span>'+(d===null||d>7?'<span class="pill or">atrasado</span>':'<span class="pill">em dia</span>')+'</div>'}).join(''):'<div><span class="hint">Nenhum aluno marcado como bolsista ou com desconto.</span></div>')+'</div></div>'+
+ '<div class="card"><h2>Acerto da equipe</h2><div class="list">'+((EQ||[]).length?(EQ||[]).map(q=>'<div><span>'+nm(q)+'</span><b>'+cnt(q.id)+' correções</b></div>').join(''):'<div><span class="hint">Ninguém na equipe ainda. Na ficha do aluno ou corretor, mude a função para "Corretor".</span></div>')+'</div><button class="btn ghost sm" data-go="equipe" type="button" style="margin-top:10px">Fazer acerto</button></div>'+
+ '<div class="card"><h2>PDF da aula</h2><div class="list"><div><span><b>Dourados</b> · aula de quarta</span><span class="pill ln">fica pronto na terça</span></div><div><span><b>Campo Grande</b> · aula de quinta</span><span class="pill ln">fica pronto na quarta</span></div></div><button class="btn ghost sm" data-go="relatorios" type="button" style="margin-top:10px">Ver relatório</button></div>'+
+ '<div class="card"><h2>Avisos</h2><div class="list">'+sum.slice(0,5).map(x=>'<div><span>'+nm(x.a)+(x.d===null?' ainda não enviou redação':' está há '+x.d+' dias sem enviar')+'</span><button class="btn sm ghost" type="button" data-go="alunos">Ver</button></div>').join('')+(prox?'<div><span>Tema '+(prox.ordem??'')+' é o próximo a liberar</span><button class="btn sm ghost" type="button" data-go="temas">Temas</button></div>':'<div><span>Nenhum tema cadastrado para liberar.</span><button class="btn sm ghost" type="button" data-go="temas">Temas</button></div>')+'</div></div>';
+}
+document.addEventListener('click',e=>{const g=e.target.closest('#v-painel [data-go]');if(g){view=g.dataset.go;nav();scrollTo(0,0)}});
+
+/* ---------- matrículas ---------- */
+async function mat(){
+ const {data:M,error}=await sb.from('matriculas').select('*').order('recebida_em',{ascending:false}).limit(60);
+ if(error){$('matL').innerHTML='<p class="msg err">'+esc(error.message)+'</p>';return}
+ $('matL').innerHTML=(M||[]).length?(M||[]).map(m=>{const d=m.dados||{};const pres=(d.tipo||'presencial')==='presencial';
+  return '<div class="card"><div class="row2"><h2 style="margin:0">'+esc(d.nome||'')+'</h2>'+(m.status==='pendente'?'<span class="pill or">aguardando</span>':'<span class="pill dk">aprovada</span>')+'</div>'+
+  '<p class="hint" style="margin:6px 0">'+esc(pres?[d.turma,d.tipo_matricula].filter(Boolean).join(' · '):[d.curso_nome,'plano '+(d.plano||''),d.preco].filter(Boolean).join(' · '))+' · '+esc(d.email||'')+'</p>'+
+  (pres&&(m.provas||[]).length?'<p style="margin:4px 0"><b>Provas:</b> '+esc(m.provas.join(', '))+'</p>':'')+((m.extras||[]).length?'<p style="margin:4px 0"><b>Também quer:</b> '+esc(m.extras.join(', '))+'</p>':'')+
+  '<p class="hint" style="margin:6px 0 12px">Pagamento: '+esc([d.pagamento,d.vezes].filter(Boolean).join(' · ')||'—')+(d.desconto&&d.desconto!=='Não'?' · desconto: '+esc(d.desconto):'')+'<br>Imagem: '+(d.imagem?'autoriza':'não')+' · Trechos sem nome: '+(d.trechos?'autoriza':'não')+' · Relatório ao responsável: '+(d.relatorio?'sim':'não')+'</p>'+
+  (m.status==='pendente'?'<button class="btn" type="button" data-ap="'+m.id+'">Aprovar e criar acesso</button>':'<p style="margin:0 0 8px;font-size:14px">✓ Aprovada. '+(m.aluno_id?'Cursos liberados na conta do aluno.':'Os cursos são liberados quando o aluno criar a senha com o e-mail '+esc(d.email||'')+'.')+'</p><a class="btn ghost sm" target="_blank" rel="noopener" href="'+linkAcesso(d)+'">Mandar link pelo WhatsApp</a>')+'<p class="msg" id="mm'+m.id+'"></p></div>'}).join(''):'<div class="card"><p class="hint" style="margin:0">Nenhuma ficha ainda. Quando alguém preencher a ficha na secretaria do site, ela aparece aqui.</p></div>';
+ $('matL').onclick=async e=>{const b=e.target.closest('[data-ap]');if(!b)return;b.disabled=true;const {data,error}=await sb.rpc('matricula_aprovar',{p_mat:+b.dataset.ap});if(error){b.disabled=false;$('mm'+b.dataset.ap).className='msg err';$('mm'+b.dataset.ap).textContent=error.message;return}const m=(M||[]).find(x=>x.id==b.dataset.ap);mat();contaBadges();if(m)window.open(linkAcesso(m.dados||{}),'_blank')};
+}
+function linkAcesso(d){const w=String(d.whatsapp||'').replace(/\D/g,'');const tx='Olá, '+String(d.nome||'').split(' ')[0]+'! Sua matrícula no curso do Professor Cadu foi aprovada. Para entrar na plataforma, acesse https://www.professorcadu.com.br/aluno, toque em "Criar senha" e use este e-mail: '+(d.email||'')+'.';return 'https://wa.me/'+(w?(w.length<=11?'55'+w:w):'')+'?text='+encodeURIComponent(tx)}
+
+/* ---------- equipe ---------- */
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+async function equipe(){
+ const [{data:EQ},{data:CO},{data:AH}]=await Promise.all([sb.from('perfis').select('id,nome,email').eq('papel','corretor').order('nome'),sb.from('correcoes').select('redacao_id,corretor_id').is('acerto_id',null),sb.from('acertos').select('*').order('fechado_em',{ascending:false}).limit(30)]);
+ const nm=id=>{const q=(EQ||[]).find(x=>x.id===id);return q?(q.nome||q.email):'—'};
+ const cs=id=>(CO||[]).filter(c=>c.corretor_id===id);
+ $('eqL').innerHTML=(EQ||[]).length?(EQ||[]).map(q=>'<div class="card"><h2 style="margin:0">'+esc(q.nome||q.email)+'</h2><div class="kpi" style="margin:8px 0"><b>'+cs(q.id).length+'</b><span>correções desde o último acerto</span></div><label class="hint" for="v'+q.id+'">Valor por correção (R$)</label><div style="display:flex;gap:6px;margin-top:4px"><input id="v'+q.id+'" data-q="'+q.id+'" inputmode="decimal" placeholder="ex.: 6,00" style="flex:1;margin:0"><button class="btn sm dark" type="button" data-ac="'+q.id+'">Fechar</button></div><p class="hint" id="tt'+q.id+'" style="margin:6px 0 0"></p></div>').join(''):'<div class="card"><p class="hint" style="margin:0">Ninguém na equipe ainda. Para incluir um corretor: ele cria a senha na plataforma; depois, em Alunos, abra a ficha dele e mude a função para "Corretor da equipe".</p></div>';
+ $('eqH').innerHTML=(AH||[]).length?(AH||[]).map(h=>'<div><span>'+esc(nm(h.corretor_id))+' · '+h.quantidade+' correç'+(h.quantidade===1?'ão':'ões')+' × '+brl(+h.valor_unitario)+'<br><span class="hint">'+new Date(h.fechado_em).toLocaleDateString('pt-BR')+'</span></span><b>'+brl(+h.total)+'</b></div>').join(''):'<div><span class="hint">Nenhum acerto fechado ainda.</span></div>';
+ $('eqL').oninput=e=>{const id=e.target.dataset.q;if(!id)return;const v=parseFloat(e.target.value.replace(',','.'))||0;$('tt'+id).textContent=v?'Total: '+brl(v*cs(id).length):''};
+ $('eqL').onclick=async e=>{const b=e.target.closest('[data-ac]');if(!b)return;const id=b.dataset.ac,v=parseFloat($('v'+id).value.replace(',','.')),L=cs(id);if(!v){$('tt'+id).textContent='Digite o valor por correção.';return}if(!L.length){$('tt'+id).textContent='Não há correções para acertar.';return}
+  b.disabled=true;const {data:a,error}=await sb.from('acertos').insert({corretor_id:id,quantidade:L.length,valor_unitario:v,total:Math.round(v*L.length*100)/100}).select().single();
+  if(error){b.disabled=false;$('tt'+id).textContent=error.message;return}
+  await sb.from('correcoes').update({acerto_id:a.id}).in('redacao_id',L.map(c=>c.redacao_id));equipe()};
 }
 
 /* ---------- relatórios ---------- */
@@ -332,16 +414,25 @@ async function alunos(){
  $('alT').onclick=e=>{const r=e.target.closest('[data-id]');if(r)ficha((A||[]).find(a=>a.id===r.dataset.id))};
 }
 async function ficha(a){
- const {data:L}=await sb.from('liberacoes').select('curso_id').eq('aluno_id',a.id);const lib=new Set((L||[]).map(l=>l.curso_id));
- $('drB').innerHTML='<div class="row2"><h2 style="margin:0">'+esc(a.nome||a.email)+'</h2><button class="btn ghost sm" type="button" data-x="1">Fechar</button></div><p class="hint">'+esc(a.email)+'</p>'+
+ const [{data:L},{data:RH}]=await Promise.all([sb.from('liberacoes').select('curso_id').eq('aluno_id',a.id),sb.from('redacoes').select('id,status,enviada_em,correcao:correcoes(nota_total)').eq('aluno_id',a.id).order('enviada_em',{ascending:false})]);const lib=new Set((L||[]).map(l=>l.curso_id));
+ const corr=(RH||[]).filter(r=>r.status==='corrigida');const notas=corr.map(r=>{const c=Array.isArray(r.correcao)?r.correcao[0]:r.correcao;return c&&c.nota_total}).filter(n=>n!=null);
+ let hist='Ainda sem redação corrigida.';
+ if(corr.length){const ult5=corr.slice(0,5).map(r=>r.id);const {data:MK}=await sb.from('marcacoes').select('redacao_id,preset_id,comentario').in('redacao_id',ult5).eq('status','aprovada');
+  if(!PRESETS){const {data}=await sb.from('presets').select('*').eq('positivo',false);PRESETS=data||[]}
+  const G={};(MK||[]).forEach(m=>{const pr=m.preset_id&&PRESETS.find(p=>p.id===m.preset_id);let n=pr?pr.titulo:((/^([^:]{3,32}):/.exec(m.comentario||'')||[])[1]);if(!n)return;n=n.replace(/!/g,'').trim();n=n===n.toUpperCase()?n.charAt(0)+n.slice(1).toLowerCase():n;(G[n]=G[n]||new Set()).add(m.redacao_id)});
+  const top=Object.entries(G).sort((x,y)=>y[1].size-x[1].size).slice(0,3);
+  hist='Média '+Math.round(notas.reduce((x,y)=>x+y,0)/(notas.length||1))+(top.length?' · '+top.map(([n,st])=>n.toLowerCase()+' em '+st.size+' das últimas '+ult5.length).join(' · '):'')}
+ $('drB').innerHTML='<div class="row2"><h2 style="margin:0">'+esc(a.nome||a.email)+'</h2><button class="btn ghost sm" type="button" data-x="1">Fechar</button></div><p class="hint">'+esc(a.email)+(a.tipo?' · '+(a.tipo==='presencial'?'Presencial':'Online'):'')+(a.turma_id?' · '+(a.turma_id==='dourados'?'Dourados':'Campo Grande'):'')+' · '+corr.length+(a.tipo==='presencial'?' de 140':'')+' correç'+(corr.length===1?'ão':'ões')+'</p>'+
+ '<label for="fPapel">Função</label><select id="fPapel"><option value="aluno"'+(a.papel==='aluno'?' selected':'')+'>Aluno</option><option value="corretor"'+(a.papel==='corretor'?' selected':'')+'>Corretor da equipe</option></select>'+
  '<label for="fTipo">Tipo</label><select id="fTipo"><option value="">—</option><option value="presencial"'+(a.tipo==='presencial'?' selected':'')+'>Presencial</option><option value="online"'+(a.tipo==='online'?' selected':'')+'>Online</option></select>'+
  '<label for="fTurma">Turma</label><select id="fTurma"><option value="">—</option><option value="campo-grande"'+(a.turma_id==='campo-grande'?' selected':'')+'>Campo Grande (quintas)</option><option value="dourados"'+(a.turma_id==='dourados'?' selected':'')+'>Dourados (quartas)</option></select>'+
- '<div class="lock" style="margin-top:10px"><span><b>Bolsista / com desconto</b></span><button type="button" class="tg '+(a.bolsista?'on':'')+'" id="fBol" aria-label="Bolsista"></button></div>'+
+ '<div class="lock" style="margin-top:10px"><span><b>Bolsista / com desconto</b><br><span class="hint">Avisos mais rígidos; você é avisado já no 1º atraso</span></span><button type="button" class="tg '+(a.bolsista?'on':'')+'" id="fBol" aria-label="Bolsista"></button></div>'+
  '<button class="btn dark sm" type="button" id="fSalvar" style="margin-top:10px">Salvar dados</button> <button class="btn ghost sm" type="button" id="fPacote">Liberar pacote do presencial</button><p class="msg" id="fMsg"></p>'+
+ '<h3 style="margin:18px 0 6px;font-size:19px">Histórico</h3><p class="hint" style="margin:0">'+esc(hist)+'</p>'+
  '<h3 style="margin:18px 0 6px;font-size:19px">Cursos</h3>'+CURSOS.map(c=>'<div class="lock"><span>'+esc(c.nome)+' <span class="hint">· '+c.grupo+'</span></span><button type="button" class="tg '+(lib.has(c.id)?'on':'')+'" data-c="'+c.id+'" aria-label="'+esc(c.nome)+'"></button></div>').join('');
  $('drawer').hidden=false;
  $('fBol').onclick=e=>e.currentTarget.classList.toggle('on');
- $('fSalvar').onclick=async()=>{const {error}=await sb.from('perfis').update({tipo:$('fTipo').value||null,turma_id:$('fTurma').value||null,bolsista:$('fBol').classList.contains('on')}).eq('id',a.id);$('fMsg').className='msg '+(error?'err':'ok');$('fMsg').textContent=error?error.message:'Salvo.'};
+ $('fSalvar').onclick=async()=>{const {error}=await sb.from('perfis').update({papel:$('fPapel').value,tipo:$('fTipo').value||null,turma_id:$('fTurma').value||null,bolsista:$('fBol').classList.contains('on')}).eq('id',a.id);$('fMsg').className='msg '+(error?'err':'ok');$('fMsg').textContent=error?error.message:'Salvo.'};
  $('fPacote').onclick=async()=>{const pac=['p-enem','p-ufms','p-uems','p-ufgd','enem','analise-enem','ufgd','fapec'];const {error}=await sb.from('liberacoes').upsert(pac.map(c=>({aluno_id:a.id,curso_id:c,origem:'matricula'})));$('fMsg').className='msg '+(error?'err':'ok');$('fMsg').textContent=error?error.message:'Pacote do presencial liberado.';if(!error)ficha(a)};
  $('drB').onclick=async e=>{if(e.target.dataset.x){$('drawer').hidden=true;alunos();return}const t=e.target.closest('[data-c]');if(!t)return;const on=!t.classList.contains('on');t.disabled=true;
   const r=on?await sb.from('liberacoes').insert({aluno_id:a.id,curso_id:t.dataset.c,origem:'professor'}):await sb.from('liberacoes').delete().eq('aluno_id',a.id).eq('curso_id',t.dataset.c);t.disabled=false;if(!r.error)t.classList.toggle('on',on)};
@@ -349,11 +440,16 @@ async function ficha(a){
 $('drawer').onclick=e=>{if(e.target.id==='drawer'){$('drawer').hidden=true;alunos()}};
 
 /* ---------- temas ---------- */
+const prazoTurma=(lib,dia,dias)=>{const d=new Date(lib);d.setHours(0,0,0,0);d.setDate(d.getDate()+(dias||7));while(d.getDay()!==dia)d.setDate(d.getDate()+1);return d};
 async function temas(){
  $('tmCurso').innerHTML=CURSOS.map(c=>'<option value="'+c.id+'">'+esc(c.nome)+'</option>').join('');
- const {data:T}=await sb.from('temas').select('*').order('ordem',{nullsFirst:false});
- const prox=(T||[]).find(t=>!t.publicado);
- $('tmT').innerHTML=(T||[]).length?(T||[]).map(t=>'<tr><td>'+(t.ordem??'')+'</td><td><b>'+esc(t.titulo)+'</b><br><span class="hint">'+esc(((CURSOS.find(c=>c.id===t.curso_id)||{}).nome||'')+' · '+(t.proposta_path?'com proposta':'sem proposta'))+'</span></td><td>'+(t.publicado?'<span class="pill dk">Liberado</span><br><span class="hint">'+new Date(t.liberado_em).toLocaleDateString('pt-BR')+'</span>':t===prox?'<span class="pill or">Próximo</span>':'<span class="pill">Aguardando</span>')+'</td><td>'+(t.publicado?'':'<button class="btn sm" type="button" data-lib="'+t.id+'">Liberar</button>')+'</td></tr>').join(''):'<tr><td colspan="4"><div class="empty">Nenhum tema cadastrado ainda.</div></td></tr>';
+ const {data:T}=await sb.from('temas').select('*').order('ordem',{nullsFirst:false}).order('id');
+ const prox=(T||[]).find(t=>!t.publicado);const hoje=new Date();hoje.setHours(0,0,0,0);
+ const dm=d=>d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+ const prz=t=>{const d=prazoTurma(t.liberado_em,3,t.prazo_dias),c=prazoTurma(t.liberado_em,4,t.prazo_dias);return d<hoje&&c<hoje?'encerrado':'Dourados até '+dm(d)+' · Campo Grande até '+dm(c)};
+ $('tmT').innerHTML=(T||[]).length?(T||[]).map((t,k)=>'<tr'+(t===prox?' style="background:#fff4ef"':'')+'><td>'+(t.ordem??k+1)+'</td><td><b>'+esc(t.titulo)+'</b>'+(t.publicado&&t.liberado_em?'<br><span class="hint">'+prz(t)+'</span>':'')+'</td><td>'+esc((t.etiquetas||[]).join(' · ')||((CURSOS.find(c=>c.id===t.curso_id)||{}).nome||''))+'</td><td>'+(t.publicado?'<span class="pill dk">Liberado</span>':t===prox?'<span class="pill or">Próximo</span>':'<span class="pill ln">Aguardando</span>')+'</td><td style="text-align:right;white-space:nowrap">'+
+  (t===prox?'<select data-pz="'+t.id+'" style="width:auto;margin:0 6px 0 0;min-height:36px;padding:4px 8px;font-size:13px" title="Prazo"><option value="7"'+((t.prazo_dias||7)===7?' selected':'')+'>1 semana</option><option value="14"'+(t.prazo_dias===14?' selected':'')+'>2 semanas</option><option value="21"'+(t.prazo_dias===21?' selected':'')+'>3 semanas</option></select><button class="btn sm" type="button" data-lib="'+t.id+'">Liberar</button>':'')+'</td></tr>').join(''):'<tr><td colspan="5"><div class="empty">Nenhum tema cadastrado ainda. Use "+ Cadastrar tema" logo abaixo, na ordem da apostila.</div></td></tr>';
+ $('tmT').onchange=async e=>{const s2=e.target.closest('[data-pz]');if(s2)await sb.from('temas').update({prazo_dias:+s2.value}).eq('id',s2.dataset.pz)};
  $('tmT').onclick=async e=>{const b=e.target.closest('[data-lib]');if(!b)return;b.disabled=true;await sb.from('temas').update({publicado:true,liberado_em:new Date().toISOString()}).eq('id',b.dataset.lib);temas()};
 }
 $('tmForm').onsubmit=async e=>{e.preventDefault();const et=$('tmEtq').value.split(',').map(s=>s.trim()).filter(Boolean);
@@ -493,15 +589,24 @@ async function verCorrecao(r,titulo){
 }
 
 /* ---------- equipe: fila ---------- */
-let filtroFila='abertas';
+let filtroFila='abertas',quemFila='minha';
 $('fiTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;filtroFila=b.dataset.f;[...$('fiTabs').children].forEach(x=>x.classList.toggle('on',x===b));fila()};
 async function fila(){
+ const prof=me.papel==='professor';
+ $('fiQuem').innerHTML=prof&&filtroFila!=='corrigida'?'<button type="button" data-q="minha" class="'+(quemFila==='minha'?'on':'')+'">Minha fila</button><button type="button" data-q="equipe" class="'+(quemFila==='equipe'?'on':'')+'">Equipe</button>':'';
+ $('fiQuem').onclick=e=>{const b=e.target.closest('[data-q]');if(b){quemFila=b.dataset.q;fila()}};
  let q=sb.from('redacoes').select('*,aluno:perfis!redacoes_aluno_id_fkey(nome,email,tipo,turma_id),tema:temas(titulo),correcao:correcoes(nota_total)').order('enviada_em',{ascending:filtroFila!=='corrigida'});
  q=filtroFila==='corrigida'?q.eq('status','corrigida').limit(100):q.neq('status','corrigida');
- const {data:R,error}=await q;
+ let {data:R,error}=await q;
+ let EQN={};
+ if(R&&filtroFila!=='corrigida'){
+  const ids=[...new Set(R.map(r=>r.corretor_id).filter(Boolean))];if(ids.length){const {data:P}=await sb.from('perfis').select('id,nome,email').in('id',ids);(P||[]).forEach(p=>EQN[p.id]=(p.nome||p.email||'').split(' ')[0])}
+  if(prof&&quemFila==='equipe')R=R.filter(r=>r.corretor_id&&r.corretor_id!==me.id);else R=R.filter(r=>!r.corretor_id||r.corretor_id===me.id);
+  R.sort((a,b)=>(b.criterio==='generos')-(a.criterio==='generos')||(a.enviada_em<b.enviada_em?-1:1));
+ }
  const nome=r=>r.tema?r.tema.titulo:(r.curso_id==='p-ufms'?'UFMS':r.curso_id==='fapec'?'FAPEC':r.curso_id==='unioeste'?'Unioeste':((CURSOS.find(c=>c.id===r.curso_id)||{}).nome||'Tema livre'))+(r.genero?' · '+r.genero:'');
  $('fiCount').textContent=(R||[]).length+(filtroFila==='corrigida'?' corrigidas':' para corrigir');
- $('fiT').innerHTML=error?'<tr><td colspan="6" class="msg err">'+esc(error.message)+'</td></tr>':(R||[]).length?(R||[]).map(r=>{const c=Array.isArray(r.correcao)?r.correcao[0]:r.correcao;const tu=r.aluno?.tipo==='presencial'?'Presencial'+(r.aluno.turma_id?' · '+r.aluno.turma_id.replace(/(^|-)(\w)/g,(m,a,b)=>(a?' ':'')+b.toUpperCase()):''):'Online';return '<tr class="row" data-id="'+r.id+'"><td><b>'+esc(r.aluno?.nome||r.aluno?.email||'')+'</b></td><td class="nw">'+esc(tu)+'</td><td>'+esc(nome(r))+'</td><td class="nw">'+dt(r.enviada_em)+'</td><td class="nw">'+(SIT[r.status]||'')+(r.status!=='corrigida'&&r.pre_status==='pronta'?' <span class="hint">pré pronta</span>':r.status!=='corrigida'&&r.pre_status==='rodando'?' <span class="hint">Claude lendo…</span>':'')+'</td><td class="nw"><b>'+(r.status==='corrigida'&&c&&c.nota_total!=null?c.nota_total:'—')+'</b></td></tr>'}).join(''):'<tr><td colspan="6"><div class="empty">'+(filtroFila==='corrigida'?'Nenhuma redação corrigida ainda.':'Nenhuma redação esperando correção.')+'</div></td></tr>';
+ $('fiT').innerHTML=error?'<tr><td colspan="6" class="msg err">'+esc(error.message)+'</td></tr>':(R||[]).length?(R||[]).map(r=>{const c=Array.isArray(r.correcao)?r.correcao[0]:r.correcao;const tu=r.aluno?.tipo==='presencial'?'Presencial'+(r.aluno.turma_id?' · '+r.aluno.turma_id.replace(/(^|-)(\w)/g,(m,a,b)=>(a?' ':'')+b.toUpperCase()):''):'Online';return '<tr class="row" data-id="'+r.id+'"><td><b>'+esc(r.aluno?.nome||r.aluno?.email||'')+'</b></td><td class="nw">'+esc(tu)+'</td><td>'+esc(nome(r))+'</td><td class="nw">'+dt(r.enviada_em)+'</td><td class="nw">'+(r.status==='corrigindo'&&r.corretor_id&&r.corretor_id!==me.id?'<span class="pill">'+esc(EQN[r.corretor_id]||'Equipe')+' corrigindo</span>':r.criterio==='generos'&&r.status!=='corrigida'?'<span class="pill dk">Gêneros</span> '+(SIT[r.status]||''):(SIT[r.status]||''))+(r.status!=='corrigida'&&r.pre_status==='pronta'?' <span class="hint">pré pronta</span>':r.status!=='corrigida'&&r.pre_status==='rodando'?' <span class="hint">Claude lendo…</span>':'')+'</td><td class="nw"><b>'+(r.status==='corrigida'&&c&&c.nota_total!=null?c.nota_total:'—')+'</b></td></tr>'}).join(''):'<tr><td colspan="6"><div class="empty">'+(filtroFila==='corrigida'?'Nenhuma redação corrigida ainda.':'Nenhuma redação esperando correção.')+'</div></td></tr>';
  $('fiT').onclick=e=>{const t=e.target.closest('[data-id]');if(!t)return;const r=R.find(x=>x.id==t.dataset.id);corrigir(r,nome(r))};
  autoPre(R);
 }
