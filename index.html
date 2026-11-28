@@ -149,6 +149,17 @@ tr.row{cursor:pointer}tr.row:hover{background:#fafafa}
 </div>
 </section>
 
+<section class="view" id="v-relatorios" hidden>
+<h1>Relatórios</h1>
+<p class="hint" style="margin-top:0">Os erros mais comuns de cada turma, contados nas redações que você corrige. Os números vão aparecendo conforme você usa a plataforma.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 14px"><div id="rlTu" style="display:flex;gap:8px"></div><select id="rlPer" style="width:auto;margin:0"><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option><option value="0">Desde o início</option></select></div>
+<div class="rlg" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px">
+<div class="card" style="padding:18px"><h2 id="rlTit" style="margin:0 0 10px">Erros da semana</h2><div id="rlErr"></div><p class="hint" id="rlBase" style="margin:10px 0 0"></p><button class="btn" type="button" disabled style="margin-top:14px;opacity:.5">Baixar o PDF da aula (em breve)</button></div>
+<div class="card" style="padding:18px"><h2 style="margin:0 0 10px">Microaulas do PDF</h2><div id="rlMic"></div></div>
+</div>
+<div class="card" style="padding:18px;margin-top:14px"><h2 style="margin:0 0 6px">Relatório mensal</h2><p style="margin:0">Vai sempre para o aluno e, para o responsável, só se ele marcou na ficha. Tom de evolução: entregas, nota no mês e pontos a melhorar. <span class="hint">(envio automático em breve)</span></p></div>
+</section>
+
 <section class="view" id="v-presets" hidden>
 <div class="row2" style="margin-bottom:12px"><h1>Presets</h1><span class="hint" id="prCount"></span></div>
 <p class="hint" style="margin-top:0">Toque para editar o texto. Ao salvar, o preset fica marcado como revisado.</p>
@@ -252,10 +263,10 @@ async function iniciar2(){
 /* ---------- navegação ---------- */
 function nav(){
  const prof=me.papel==='professor';
- const it=me.papel==='aluno'?(TESTE?[['enviar','Enviar texto'],['minhas','Minhas redações']]:[['cursos','Cursos'],['ltemas','Temas'],['enviar','Enviar'],['minhas','Redações']]):prof?[['painel','Painel'],['fila','Correções'],['alunos','Alunos'],['temas','Temas'],['presets','Presets'],['cursos','Cursos']]:[['painel','Painel'],['fila','Correções'],['cursos','Cursos']];
+ const it=me.papel==='aluno'?(TESTE?[['enviar','Enviar texto'],['minhas','Minhas redações']]:[['cursos','Cursos'],['ltemas','Temas'],['enviar','Enviar'],['minhas','Redações']]):prof?[['painel','Painel'],['fila','Correções'],['alunos','Alunos'],['temas','Temas'],['relatorios','Relatórios'],['presets','Presets'],['cursos','Cursos']]:[['painel','Painel'],['fila','Correções'],['relatorios','Relatórios'],['cursos','Cursos']];
  $('nav').innerHTML=it.map(i=>'<button type="button" data-go="'+i[0]+'" class="'+(i[0]===view?'on':'')+'">'+i[1]+'</button>').join('');
  document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+view);
- ({painel,alunos,temas,presets,cursos,fila,enviar,minhas,ltemas})[view]();
+ ({painel,alunos,temas,presets,cursos,fila,enviar,minhas,ltemas,relatorios})[view]();
 }
 $('nav').onclick=e=>{const b=e.target.closest('[data-go]');if(b){view=b.dataset.go;nav()}};
 $('kpis').onclick=e=>{const b=e.target.closest('[data-go]');if(b){view=b.dataset.go;nav()}};
@@ -266,7 +277,41 @@ async function painel(){
  const cnt=async(t,f)=>{let q=sb.from(t).select('*',{count:'exact',head:true});if(f)q=f(q);const {count}=await q;return count??0};
  const [al,fila,mat,pr]=await Promise.all([cnt('perfis',q=>q.eq('papel','aluno')),cnt('redacoes',q=>q.neq('status','corrigida')),cnt('matriculas',q=>q.eq('status','pendente')),cnt('presets')]);
  $('kpis').innerHTML='<div class="card kpi" data-go="fila" style="border:2px solid var(--or);cursor:pointer"><b>'+fila+'</b><span>redações na fila</span></div><div class="card kpi"><b>'+al+'</b><span>alunos cadastrados</span></div><div class="card kpi"><b>'+mat+'</b><span>matrículas para aprovar</span></div>';
- $('passos').innerHTML='<ol style="margin:0;padding-left:18px"><li>✓ Banco de dados, cursos, aulas e '+pr+' presets</li><li>✓ Sua conta de professor</li><li>✓ Envio de redação pelo aluno e tela de correção</li><li>Pré-correção do Claude e áudio (próxima etapa)</li><li>WhatsApp oficial (falta o chip)</li></ol>';
+ $('passos').innerHTML='<ol style="margin:0;padding-left:18px"><li>✓ Banco de dados, cursos, aulas e '+pr+' presets</li><li>✓ Sua conta de professor</li><li>✓ Envio de redação pelo aluno e tela de correção</li><li>✓ Pré-correção do Claude, áudios e relatórios</li><li>Pagamentos pelo Asaas</li><li>WhatsApp oficial (falta o chip)</li></ol>';
+}
+
+/* ---------- relatórios ---------- */
+let rlTurma='dourados';
+async function relatorios(){
+ const TU=[['dourados','Dourados'],['campo-grande','Campo Grande']];
+ $('rlTu').innerHTML=TU.map(t=>'<button type="button" class="btn sm '+(t[0]===rlTurma?'':'ghost')+'" data-tu="'+t[0]+'">'+t[1]+'</button>').join('');
+ $('rlTu').onclick=e=>{const b=e.target.closest('[data-tu]');if(b){rlTurma=b.dataset.tu;relatorios()}};
+ $('rlPer').onchange=relatorios;
+ const dias=+$('rlPer').value,nT=TU.find(t=>t[0]===rlTurma)[1];
+ $('rlTit').textContent='Erros '+(dias===7?'da semana':dias===30?'do mês':'mais comuns')+' · '+nT;
+ $('rlErr').innerHTML='<p class="hint">Carregando…</p>';$('rlMic').innerHTML='';
+ let q=sb.from('redacoes').select('id,aluno:perfis!redacoes_aluno_id_fkey!inner(turma_id),correcao:correcoes!inner(corrigida_em)').eq('status','corrigida').eq('aluno.turma_id',rlTurma);
+ if(dias)q=q.gte('correcao.corrigida_em',new Date(Date.now()-dias*864e5).toISOString());
+ const {data:RD,error}=await q;
+ if(error){$('rlErr').innerHTML='<p class="msg err">'+esc(error.message)+'</p>';return}
+ const ids=(RD||[]).map(r=>r.id);
+ $('rlBase').textContent=ids.length?'% das '+ids.length+' redaç'+(ids.length>1?'ões':'ão')+' corrigida'+(ids.length>1?'s':'')+' da turma com o erro':'';
+ if(!ids.length){$('rlErr').innerHTML='<p class="hint">Ainda não há redação corrigida desta turma neste período. Os erros aparecem aqui conforme você corrige.</p>';$('rlMic').innerHTML='<p class="hint">As microaulas saem dos 3 erros mais comuns da turma.</p>';return}
+ if(!PRESETS){const {data}=await sb.from('presets').select('*').eq('positivo',false).order('categoria').order('titulo');PRESETS=data||[]}
+ const {data:MK}=await sb.from('marcacoes').select('redacao_id,preset_id,comentario,competencia').in('redacao_id',ids).eq('status','aprovada');
+ const nz=t=>(t||'').normalize('NFD').replace(/[\u0300-\u036f!?.]/g,'').toLowerCase().trim();
+ const bonito=t=>{t=(t||'').replace(/[!]/g,'').trim();return t===t.toUpperCase()?t.charAt(0)+t.slice(1).toLowerCase():t};
+ const ELOGIO=/^(boa|otima|pi completa)/;
+ const G={};
+ for(const m of MK||[]){
+  let nome=null;const pr=m.preset_id&&PRESETS.find(p=>p.id===m.preset_id);
+  if(pr)nome=pr.titulo;else{const x=/^([^:]{3,32}):/.exec(m.comentario||'');if(x)nome=x[1]}
+  if(!nome)continue;const k=nz(nome);if(ELOGIO.test(k))continue;
+  (G[k]=G[k]||{nome:bonito(nome),red:new Set(),n:0}).red.add(m.redacao_id);G[k].n++;
+ }
+ const L=Object.values(G).map(g=>({...g,pc:Math.round(g.red.size*100/ids.length)})).sort((a,b)=>b.pc-a.pc||b.n-a.n).slice(0,8);
+ $('rlErr').innerHTML=L.length?L.map(g=>'<div style="display:grid;grid-template-columns:minmax(110px,170px) 1fr 44px;gap:10px;align-items:center;margin:8px 0"><span style="font-size:14px">'+esc(g.nome)+'</span><div style="height:10px;background:#eee;border-radius:6px"><div style="height:100%;width:'+g.pc+'%;background:var(--or);border-radius:6px"></div></div><b style="font-size:14px;text-align:right">'+g.pc+'%</b></div>').join(''):'<p class="hint">As marcações desta turma ainda não têm tipo de erro.</p>';
+ $('rlMic').innerHTML=L.slice(0,3).map((g,i)=>'<div style="padding:10px 0;'+(i?'border-top:1px solid #eee':'')+'"><b>'+esc(g.nome)+'</b><div class="hint">Regra em 3 linhas · 2 trechos reais da outra turma · exercício rápido</div></div>').join('')||'<p class="hint">As microaulas saem dos 3 erros mais comuns da turma.</p>';
 }
 
 /* ---------- alunos ---------- */
