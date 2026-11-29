@@ -199,7 +199,7 @@ nav button b.bdg{display:inline-grid;place-items:center;min-width:20px;height:20
 <p class="hint" style="margin-top:0">Os erros mais comuns de cada turma, contados nas redações que você corrige. Os números vão aparecendo conforme você usa a plataforma.</p>
 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 14px"><div id="rlTu" style="display:flex;gap:8px"></div><select id="rlPer" style="width:auto;margin:0"><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option><option value="0">Desde o início</option></select></div>
 <div class="rlg" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px">
-<div class="card" style="padding:18px"><h2 id="rlTit" style="margin:0 0 10px">Erros da semana</h2><div id="rlErr"></div><p class="hint" id="rlBase" style="margin:10px 0 0"></p><button class="btn" type="button" disabled style="margin-top:14px;opacity:.5">Baixar o PDF da aula (em breve)</button></div>
+<div class="card" style="padding:18px"><h2 id="rlTit" style="margin:0 0 10px">Erros da semana</h2><div id="rlErr"></div><p class="hint" id="rlBase" style="margin:10px 0 0"></p><button class="btn" type="button" id="rlPdf" disabled style="margin-top:14px">Baixar o PDF da aula</button><p class="msg" id="rlPdfMsg"></p></div>
 <div class="card" style="padding:18px"><h2 style="margin:0 0 10px">Microaulas do PDF</h2><div id="rlMic"></div></div>
 </div>
 <div class="card" style="padding:18px;margin-top:14px"><h2 style="margin:0 0 6px">Relatório mensal</h2><p style="margin:0">Vai sempre para o aluno e, para o responsável, só se ele marcou na ficha. Tom de evolução: entregas, nota no mês e pontos a melhorar. <span class="hint">(envio automático em breve)</span></p></div>
@@ -428,12 +428,66 @@ async function relatorios(){
   let nome=null;const pr=m.preset_id&&PRESETS.find(p=>p.id===m.preset_id);
   if(pr)nome=pr.titulo;else{const x=/^([^:]{3,32}):/.exec(m.comentario||'');if(x)nome=x[1]}
   if(!nome)continue;const k=nz(nome);if(ELOGIO.test(k))continue;
-  (G[k]=G[k]||{nome:bonito(nome),red:new Set(),n:0}).red.add(m.redacao_id);G[k].n++;
+  (G[k]=G[k]||{k,nome:bonito(nome),red:new Set(),n:0,coms:new Set()}).red.add(m.redacao_id);G[k].n++;if(m.comentario)G[k].coms.add(m.comentario.slice(0,160));
  }
  const L=Object.values(G).map(g=>({...g,pc:Math.round(g.red.size*100/ids.length)})).sort((a,b)=>b.pc-a.pc||b.n-a.n).slice(0,8);
  $('rlErr').innerHTML=L.length?L.map(g=>'<div style="display:grid;grid-template-columns:minmax(110px,170px) 1fr 44px;gap:10px;align-items:center;margin:8px 0"><span style="font-size:14px">'+esc(g.nome)+'</span><div style="height:10px;background:#eee;border-radius:6px"><div style="height:100%;width:'+g.pc+'%;background:var(--or);border-radius:6px"></div></div><b style="font-size:14px;text-align:right">'+g.pc+'%</b></div>').join(''):'<p class="hint">As marcações desta turma ainda não têm tipo de erro.</p>';
+ $('rlPdf').disabled=!L.length;$('rlPdf').style.opacity=L.length?1:.5;
+ $('rlPdf').onclick=()=>pdfAula(L.slice(0,5),nT,rlTurma,ids.length,dias,nz,bonito);
  $('rlMic').innerHTML=L.slice(0,3).map((g,i)=>'<div style="padding:10px 0;'+(i?'border-top:1px solid #eee':'')+'"><b>'+esc(g.nome)+'</b><div class="hint">Regra em 3 linhas · 2 trechos reais da outra turma · exercício rápido</div></div>').join('')||'<p class="hint">As microaulas saem dos 3 erros mais comuns da turma.</p>';
 }
+
+/* ---------- PDF da aula (microaulas) ---------- */
+async function pdfAula(L,nT,turma,nRed,dias,nz,bonito){
+ const msg=$('rlPdfMsg'),bt=$('rlPdf');const w=window.open('','_blank');
+ if(w)w.document.write('<p style="font:16px Poppins,sans-serif;padding:30px">Montando o PDF da aula… (leva uns 20 segundos)</p>');
+ bt.disabled=true;msg.className='msg';msg.textContent='Montando o PDF da aula: o Claude está escrevendo as microaulas…';
+ try{
+  const top=L.slice(0,3);
+  const [{data:MA,error:e1},rec]=await Promise.all([
+   sb.functions.invoke('microaula',{body:{turma:nT,erros:top.map(g=>({nome:g.nome,exemplos:[...g.coms].slice(0,2)}))}}),
+   recortes(top,turma,nz)]);
+  if(e1||!MA||!MA.microaulas)throw new Error((MA&&MA.erro)||'As microaulas não vieram. Tente de novo.');
+  const M=MA.microaulas;
+  const hoje=new Date().toLocaleDateString('pt-BR');
+  const css='@page{size:A4;margin:14mm}*{box-sizing:border-box}body{font:11.5pt/1.5 Poppins,Arial,sans-serif;color:#1A1A1A;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;margin:0;line-height:1.05}h1{font-size:30pt}h2{font-size:20pt;margin:0 0 6px}.top{background:#1A1A1A;color:#fff;border-radius:12px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}.top small{color:#FF4103;font-weight:700;letter-spacing:.06em}.marca{font-family:Anton,sans-serif;font-size:16pt;text-align:right;line-height:1}.marca span{display:block;font:600 8pt Poppins,sans-serif;color:#bbb}.bars{margin:16px 0 8px}.b{display:grid;grid-template-columns:200px 1fr 46px;gap:10px;align-items:center;margin:7px 0}.t{height:12px;background:#eee;border-radius:99px;overflow:hidden}.t i{display:block;height:100%;background:#FF4103}.b b{text-align:right}.ma{border:2px solid #1A1A1A;border-radius:14px;padding:14px 16px;margin:14px 0;break-inside:avoid}.ma .n{display:inline-block;background:#FF4103;color:#fff;font:700 9pt Poppins;border-radius:99px;padding:2px 10px;margin-bottom:6px}.regra{font-size:12pt;font-weight:600;white-space:pre-line}.dica{background:#fff1eb;border-left:4px solid #FF4103;padding:8px 10px;border-radius:6px;margin:10px 0}.rc{margin:10px 0}.rc img{max-width:100%;border:1px solid #ddd;border-radius:8px;display:block;margin:6px 0}.rc p{font-size:9pt;color:#666;margin:0}ol{padding-left:20px;margin:6px 0}ol li{margin:6px 0}.lin{border-bottom:1px solid #bbb;height:20px;margin:4px 0 8px}.resp{break-before:page}.hint{color:#666;font-size:9.5pt}@media screen{body{max-width:860px;margin:24px auto;padding:0 16px}}';
+  const html='<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Aula da semana · '+esc(nT)+' · '+hoje+'</title><link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet"><style>'+css+'</style></head><body>'+
+   '<div class="top"><div><small>AULA DA SEMANA · TURMA '+esc(nT.toUpperCase())+'</small><h1>Os erros da semana</h1><span style="font-size:10pt;color:#ccc">'+hoje+' · '+nRed+' redaç'+(nRed>1?'ões':'ão')+' corrigida'+(nRed>1?'s':'')+(dias?' nos últimos '+dias+' dias':'')+'</span></div><div class="marca">professor<br>CADU<span>Especialista em Redação</span></div></div>'+
+   '<div class="bars">'+L.map(g=>'<div class="b"><span>'+esc(g.nome)+'</span><span class="t"><i style="width:'+g.pc+'%"></i></span><b>'+g.pc+'%</b></div>').join('')+'<p class="hint">% das redações da turma com o erro</p></div>'+
+   M.map((m,i)=>{const r=rec[i]||[];return '<div class="ma"><span class="n">Microaula '+(i+1)+'</span><h2>'+esc(m.erro||top[i]?.nome||'')+'</h2><div class="regra">'+esc(m.regra||'')+'</div>'+(m.dica?'<div class="dica"><b>Dica:</b> '+esc(m.dica)+'</div>':'')+
+    (r.length?'<div class="rc"><b>Na prática (trechos reais, sem nome)</b>'+r.map(u=>'<img src="'+u+'" alt="Trecho de redação">').join('')+'<p>Trechos de redações de outra turma, usados com autorização.</p></div>':'')+
+    '<b>Exercício: reescreva corrigindo</b><ol>'+(m.exercicio||[]).map(x=>'<li>'+esc(x)+'<div class="lin"></div></li>').join('')+'</ol></div>'}).join('')+
+   '<div class="resp"><h2>Respostas</h2>'+M.map((m,i)=>'<p style="margin:10px 0 4px"><b>Microaula '+(i+1)+' · '+esc(m.erro||'')+'</b></p><ol>'+(m.respostas||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>').join('')+'</div>'+
+   '<scr'+'ipt>document.fonts.ready.then(()=>setTimeout(()=>print(),400))</scr'+'ipt></body></html>';
+  if(w){w.document.open();w.document.write(html);w.document.close()}else{const u=URL.createObjectURL(new Blob([html],{type:'text/html'}));location.href=u}
+  msg.className='msg ok';msg.textContent='Pronto. Na janela que abriu, escolha "Salvar como PDF".';
+ }catch(e){msg.className='msg err';msg.textContent=e.message||'Não foi possível montar o PDF.';if(w)w.close()}
+ bt.disabled=false;
+}
+async function recortes(top,turma,nz){
+ const outra=turma==='dourados'?'campo-grande':'dourados';const out=top.map(()=>[]);
+ try{
+  const {data:RD}=await sb.from('redacoes').select('id,foto_path,aluno:perfis!redacoes_aluno_id_fkey!inner(turma_id,autoriza_trechos)').eq('status','corrigida').eq('aluno.turma_id',outra).eq('aluno.autoriza_trechos',true).not('foto_path','is',null).order('enviada_em',{ascending:false}).limit(60);
+  if(!RD||!RD.length)return out;
+  const {data:MK}=await sb.from('marcacoes').select('redacao_id,preset_id,comentario,x,y,w,h').in('redacao_id',RD.map(r=>r.id)).eq('status','aprovada');
+  const chave=m=>{const pr=m.preset_id&&PRESETS.find(p=>p.id===m.preset_id);const n=pr?pr.titulo:((/^([^:]{3,32}):/.exec(m.comentario||'')||[])[1]);return n?nz(n):null};
+  const fotos={};
+  for(let i=0;i<top.length;i++){
+   const cand=(MK||[]).filter(m=>m.w>0&&m.h>0&&chave(m)===top[i].k);
+   const usados=new Set();
+   for(const m of cand){if(out[i].length>=2)break;if(usados.has(m.redacao_id))continue;
+    const r=RD.find(x=>x.id===m.redacao_id);if(!r)continue;
+    if(!fotos[r.id]){const u=await fotoUrlB('redacoes',r.foto_path);fotos[r.id]=u?await carregaImg(u):null}
+    const img=fotos[r.id];if(!img)continue;
+    const W=img.naturalWidth,H=img.naturalHeight;const x0=Math.max(0,m.x-.02)*W,y0=Math.max(0,m.y-.012)*H,x1=Math.min(1,m.x+m.w+.02)*W,y1=Math.min(1,m.y+m.h+.012)*H;
+    const cw=Math.max(40,x1-x0),ch=Math.max(20,y1-y0);const c=document.createElement('canvas');const k=Math.min(1,1400/cw);c.width=cw*k;c.height=ch*k;
+    try{c.getContext('2d').drawImage(img,x0,y0,cw,ch,0,0,c.width,c.height);out[i].push(c.toDataURL('image/jpeg',.85));usados.add(m.redacao_id)}catch(_){}
+   }
+  }
+ }catch(_){}
+ return out;
+}
+const carregaImg=u=>new Promise(ok=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=u});
 
 /* ---------- alunos ---------- */
 let alFiltro='todos';
