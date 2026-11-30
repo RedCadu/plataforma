@@ -151,8 +151,8 @@ summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:fl
 summary::after{content:"+";font:28px/1 Anton,sans-serif;color:var(--or);flex:none}
 details[open] summary::after{content:"–"}
 details p{margin:8px 0 0;max-width:70ch}
-.faqg{display:grid;grid-template-columns:.75fr 1.25fr;gap:clamp(24px,5vw,64px);align-items:start}
-.faqside{position:sticky;top:96px}
+.faqg{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(24px,5vw,64px);align-items:start}
+.faqside{position:sticky;top:96px;order:2}
 @media(max-width:860px){.faqg{grid-template-columns:1fr}.faqside{position:static;order:2}.faqside .ph{display:none}}
 details{background:var(--card);border:1.5px solid var(--line)!important;border-radius:14px;padding:6px 18px!important;margin-bottom:10px}
 details[open]{border-color:var(--or)!important}
