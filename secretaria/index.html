@@ -131,6 +131,7 @@ footer p{margin:2px 0}
 <a class="tile" href="#enem"><svg aria-hidden="true"><use href="#i-enem"/></svg><b>ENEM Online</b><span>Redação do ENEM</span></a>
 <a class="tile" href="#ufgd"><svg aria-hidden="true"><use href="#i-uni"/></svg><b>Online UFGD</b><span>Banca UFGD/VUNESP</span></a>
 <a class="tile" href="#fapec"><svg aria-hidden="true"><use href="#i-uni"/></svg><b>Online FAPEC</b><span>UFMS e UEMS</span></a>
+<a class="tile" href="#uems"><svg aria-hidden="true"><use href="#i-uni"/></svg><b>Online UEMS</b><span>Em construção · liberação em julho</span></a>
 <a class="tile" href="#unirv"><svg aria-hidden="true"><use href="#i-uni"/></svg><b>Online Uni-RV</b><span>Vestibular Uni-RV</span></a>
 <a class="tile" href="#generos"><svg aria-hidden="true"><use href="#i-gen"/></svg><b>Gêneros Textuais</b><span>8 gêneros</span></a>
 <a class="tile" href="#correcoes"><svg aria-hidden="true"><use href="#i-pen"/></svg><b>Pacotes de correção</b><span>Avulsa ou 15 correções</span></a>
@@ -389,6 +390,7 @@ const ON={
   {n:'Master',p:'R$ 1.750',pay:'Pix R$ 1.575 · até 6x sem juros',items:['Tudo do Premium','Aulas semanais gravadas','Simulados mensais com correção','Banco de temas inéditos','Correções semanais']}]},
  ufgd:vest('UFGD','24 aulas','30 temas',['Correção em áudio do Cadu','3 simulados com correção','Aula de Véspera 2027']),
  fapec:vest('FAPEC','59 aulas','extras',['Banco completo de redações comentadas','3 simulados com correção','Aula de Véspera 2027']),
+ uems:{title:'Online UEMS',sub:'Curso em construção. Liberação prevista para julho de 2027.',soon:1,plans:[]},
  unirv:vest('Uni-RV','12 aulas','30 temas',['Correção em áudio do Cadu','3 simulados com correção']),
  correcoes:{title:'Pacotes de correção',sub:'Correção humana, por competência',plans:[
   {n:'Correção avulsa',p:'R$ 50',pay:'1 redação',items:['Correção por competência, com marcações','Feedback do professor']},
@@ -404,6 +406,7 @@ function renderOnline(k){
  const c=ON[k];
  let h='<h1>'+c.title+'</h1><p class="lead">'+c.sub+'</p>';
  if(c.mentor){h+='<div class="plans"><div class="plan hi"><h3>Pacote de 3 horas</h3><div class="price">R$ 497</div><small>3 horas de atendimento individual, online</small><ul class="ok"><li>Diagnóstico inicial a partir de uma redação sua</li><li>Plano de escrita por competência, feito para a sua prova</li><li>Correções de redação feitas dentro das 3 horas</li><li>Horas divididas em encontros, como você preferir</li></ul></div><div class="plan"><h3>Para quem é</h3><ul class="ok"><li>Vestibulares específicos (UFMS, UEMS, UFGD, UEM e outros)</li><li>ENEM e exames seriados</li><li>Concursos públicos</li></ul></div></div><div class="box or">Todos os encontros são online. Datas e horários são combinados direto com o professor.</div><div class="cta"><a class="btn or" href="#m-mentoria-0">Quero a mentoria</a></div>';document.getElementById('online-body').innerHTML=h;return}
+ if(c.soon){h+='<div class="box or">Estamos montando este curso com temas, vídeos e redações comentadas da UEMS. Quer ser avisado quando abrir?</div><div class="cta"><a class="btn" href="https://wa.me/'+WA+'?text='+encodeURIComponent('Olá, professor! Quero ser avisado quando abrir o curso online da UEMS.')+'" target="_blank" rel="noopener">Quero ser avisado</a></div>';document.getElementById('online-body').innerHTML=h;return}
  if(c.list)h+='<div class="box"><b>Gêneros disponíveis:</b> '+c.list.join(' · ')+'</div>';
  h+='<div class="plans">'+c.plans.map((p,i)=>'<div class="plan'+(p.hi?' hi':'')+'">'+(p.hi?'<span class="tag">Mais escolhido</span>':'')+'<h3 style="margin-top:6px">'+p.n+'</h3><div class="price">'+p.p+'</div><small>'+p.pay+'</small><ul class="ok">'+p.items.map(i=>'<li>'+i+'</li>').join('')+'</ul>'+(()=>{const b=compra(k,c,p,i);return '<a class="btn '+(p.hi?'or':'ghost')+'" style="width:100%;margin-top:12px;text-align:center" href="'+b.href+'">'+b.txt+'</a>'})()+'</div>').join('')+'</div>';
  if(k==='correcoes')h+='<h3 style="margin-top:18px">Cada cor é uma competência</h3><p class="hint" style="margin-top:0">A redação volta com marcações coloridas, e você vê onde perdeu ponto.</p><div class="paper"><img src="redacao.jpg" alt="Exemplo de redação corrigida com marcações coloridas"></div><ul class="leg"><li><i style="background:#e0443e"></i><b>Norma culta</b> gramática, ortografia e pontuação</li><li><i style="background:#3fb4a2"></i><b>Coerência e coesão</b> ligação entre frases e parágrafos</li><li><i style="background:#9b5de5"></i><b>Repertório</b> referências e argumentos</li><li><i style="background:#e3b23c"></i><b>Tema</b> se o texto responde ao que foi pedido</li><li><i style="background:#3b82f6"></i><b>Gênero textual</b> a estrutura que a prova exige</li></ul>';
