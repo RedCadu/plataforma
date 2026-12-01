@@ -249,7 +249,7 @@ nav button b.bdg{display:inline-grid;place-items:center;min-width:20px;height:20
 <div class="ban" id="ban" hidden></div>
 <div id="evTesteAviso" style="max-width:620px;margin-bottom:12px" hidden><div style="background:#FF4103;color:#fff;border-radius:16px;padding:18px 20px;margin-bottom:12px"><div style="font-family:Anton,sans-serif;font-size:24px;line-height:1.1">Período de testes</div><p style="margin:6px 0 0;font-size:15px;font-weight:500">O Professor Cadu agradece: você está fazendo parte do período de aperfeiçoamento da nossa plataforma.</p></div><div class="card"><h3 style="margin:0 0 6px;font-size:17px">Regras exclusivas para o período de testes</h3>
 <ol style="margin:0;padding-left:20px;font-size:14px;line-height:1.55">
-<li>Escreva no alto da folha a prova (UFMS Vestibular ou UFMS Exame seriado) e o tema.</li>
+<li>Escreva no alto da folha a prova (UFMS) e o tema.</li>
 <li>Envie uma foto por texto, com a folha inteira aparecendo.</li>
 <li>Apoie a folha numa mesa, sem dobras, e tire a foto bem de cima, com o celular reto.</li>
 <li>Use boa luz, sem sombra e sem flash estourando o papel.</li>
@@ -258,7 +258,7 @@ nav button b.bdg{display:inline-grid;place-items:center;min-width:20px;height:20
 <li>O feedback aparece em "Minhas redações" quando a correção ficar pronta.</li>
 </ol></div></div>
 <form class="card" id="evForm" style="max-width:620px">
-<div id="evTeste" hidden><span style="font-weight:600">Qual texto você vai enviar?</span><div class="cb" id="evProva"><button type="button" data-v="p-ufms|Vestibular">Texto UFMS · Vestibular</button><button type="button" data-v="p-ufms|Exame seriado">Texto UFMS · Exame seriado</button></div></div>
+<div id="evTeste" hidden><span style="font-weight:600">Qual texto você vai enviar?</span><div class="cb" id="evProva"><button type="button" data-v="p-ufms|">Texto UFMS</button></div></div>
 <div id="evNormal"><label for="evCurso">Curso</label><select id="evCurso"></select>
 <label for="evTema">Tema</label><select id="evTema"></select></div>
 <label for="evFoto">Foto da redação</label><input id="evFoto" type="file" accept="image/*" required>
@@ -901,7 +901,7 @@ let TEMAS_AL=[];
 async function enviar(){
  banners();
  $('evTesteAviso').hidden=!TESTE;$('evTeste').hidden=!TESTE;$('evNormal').hidden=TESTE;$('evMsg').textContent='';
- if(TESTE){PROVA=null;[...$('evProva').children].forEach(b=>{b.style.cssText='border-color:#1A1A1A;color:#1A1A1A'});return}
+ if(TESTE){PROVA='p-ufms|';[...$('evProva').children].forEach(b=>{b.style.cssText='border-color:#FF4103;background:#FF4103;color:#fff'});return}
  const {data:L}=await sb.from('liberacoes').select('curso_id').eq('aluno_id',me.id);const s=LIBS(L);
  const lista=CURSOS.filter(c=>s.has(c.id));
  const {data:T}=await sb.from('temas').select('id,titulo,curso_id,ordem').eq('publicado',true).order('ordem',{nullsFirst:false});TEMAS_AL=T||[];{const {data:TC}=await sb.from('tema_cursos').select('curso_id,tema:temas(id,titulo,ordem)');(TC||[]).forEach(x=>{if(x.tema)TEMAS_AL.push({id:x.tema.id,titulo:x.tema.titulo,ordem:x.tema.ordem,curso_id:x.curso_id})})}
@@ -918,7 +918,7 @@ async function comprimir(f){
 $('evProva').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;PROVA=b.dataset.v;[...$('evProva').children].forEach(x=>{const on=x===b;x.style.cssText=on?'border-color:#FF4103;background:#FF4103;color:#fff':'border-color:#1A1A1A;color:#1A1A1A'})};
 $('evFoto').onchange=e=>{const f=e.target.files[0];if(f){$('evPrev').src=URL.createObjectURL(f);$('evPrev').hidden=false}};
 $('evForm').onsubmit=async e=>{e.preventDefault();const m=$('evMsg'),b=$('evBtn');const f=$('evFoto').files[0];let cid=$('evCurso').value,gen=null;
- let crit=null;if(TESTE){if(!PROVA){m.className='msg err';m.textContent='Escolha a prova: UFMS Vestibular ou UFMS Exame seriado.';return}[cid,gen]=PROVA.split('|');gen=gen||null;if(cid==='p-ufms'){cid='fapec';crit='ufms'}}
+ let crit=null;if(TESTE){if(!PROVA){m.className='msg err';m.textContent='Escolha a prova: UFMS.';return}[cid,gen]=PROVA.split('|');gen=gen||null;if(cid==='p-ufms'){cid='fapec';crit='ufms'}}
  if(!cid){m.className='msg err';m.textContent='Você ainda não tem curso liberado. Fale com o professor.';return}
  if(!f){m.className='msg err';m.textContent='Escolha a foto da redação.';return}
  b.disabled=true;m.className='msg';m.textContent='Enviando…';
