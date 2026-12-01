@@ -214,6 +214,7 @@ nav button b.bdg{display:inline-grid;place-items:center;min-width:20px;height:20
 </section>
 
 <section class="view" id="v-presets" hidden>
+<div class="segFP"></div>
 <div class="row2" style="margin-bottom:12px"><h1>Presets</h1><span class="hint" id="prCount"></span></div>
 <p class="hint" style="margin-top:0">Toque para editar o texto. Ao salvar, o preset fica marcado como revisado.</p>
 <div class="card" style="padding:6px 12px"><table><thead><tr><th>Preset</th><th>Categoria</th><th>Competências</th><th></th></tr></thead><tbody id="prT"></tbody></table></div>
@@ -227,6 +228,7 @@ nav button b.bdg{display:inline-grid;place-items:center;min-width:20px;height:20
 </section>
 
 <section class="view" id="v-fila" hidden>
+<div class="segFP"></div>
 <div class="row2" style="margin-bottom:12px"><h1>Correções</h1><span class="hint" id="fiCount"></span></div>
 <div class="chips" id="fiQuem" style="display:flex;gap:6px;margin-bottom:10px"></div>
 <div class="tabs" id="fiTabs" style="max-width:420px"><button class="on" data-f="abertas" type="button">Para corrigir</button><button data-f="corrigida" type="button">Corrigidas</button></div>
@@ -330,8 +332,9 @@ async function iniciar2(){
 /* ---------- navegação ---------- */
 function nav(){
  const prof=me.papel==='professor';
- const it=me.papel==='aluno'?(false?[['enviar','Enviar texto'],['minhas','Minhas redações']]:[['inicio','Minha área'],['cursos','Cursos'],['ltemas','Temas'],['enviar','Enviar'],['minhas','Redações']]):prof?[['painel','Painel'],['fila','Correções',BADGE.fila],['alunos','Alunos'],['mat','Matrículas',BADGE.mat],['temas','Temas'],['equipe','Equipe'],['relatorios','Relatórios'],['presets','Presets'],['cursos','Cursos']]:[['painel','Painel'],['fila','Minha fila',BADGE.fila],['cursos','Cursos']];
- $('nav').innerHTML=it.map(i=>'<button type="button" data-go="'+i[0]+'" class="'+(i[0]===view?'on':'')+'">'+i[1]+(i[2]?'<b class="bdg">'+i[2]+'</b>':'')+'</button>').join('');
+ const it=me.papel==='aluno'?(false?[['enviar','Enviar texto'],['minhas','Minhas redações']]:[['inicio','Minha área'],['cursos','Cursos'],['ltemas','Temas'],['enviar','Enviar'],['minhas','Redações']]):prof?[['painel','Painel'],['fila','Correções',BADGE.fila],['alunos','Alunos'],['mat','Matrículas',BADGE.mat],['temas','Temas'],['equipe','Equipe'],['relatorios','Relatórios'],['cursos','Cursos']]:[['painel','Painel'],['fila','Minha fila',BADGE.fila],['cursos','Cursos']];
+ if(prof)document.querySelectorAll('.segFP').forEach(d=>{d.innerHTML='<div class="seg" style="max-width:420px"><button type="button" class="'+(view==='fila'?'on':'')+'" data-go="fila">Fila de correções</button><button type="button" class="'+(view==='presets'?'on':'')+'" data-go="presets">Presets</button></div>';d.onclick=e=>{const b=e.target.closest('[data-go]');if(b){view=b.dataset.go;nav()}}});
+ $('nav').innerHTML=it.map(i=>'<button type="button" data-go="'+i[0]+'" class="'+(i[0]===view||(i[0]==='fila'&&view==='presets')?'on':'')+'">'+i[1]+(i[2]?'<b class="bdg">'+i[2]+'</b>':'')+'</button>').join('');
  document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+view);
  ({painel,alunos,temas,presets,cursos,fila,enviar,minhas,ltemas,relatorios,mat,equipe,inicio,aula})[view]();
  if(me.papel!=='aluno')contaBadges();
