@@ -786,7 +786,7 @@ async function matProf(TT){
  const vst=(v,bk)=>M[v]?ok:M[bk]?prod:falta;
  const isCasa=t.curso_id===CASA;
  box.innerHTML=sel+(isCasa?'':'<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;background:#1A1A1A;color:#fff;border-radius:14px;padding:14px 16px;margin:12px 0"><div><b>'+(t.publicado?'Liberado para os alunos':'Ainda não liberado')+'</b><br><span style="font-size:13px;opacity:.8">'+(t.publicado&&t.liberado_em?'Liberado em '+new Date(t.liberado_em).toLocaleDateString('pt-BR'):'Libere na aula, pela fila acima')+'</span></div><span style="width:46px;height:26px;border-radius:99px;background:'+(t.publicado?'#1f9d55':'#555')+';display:inline-block"></span></div>')+
-  '<h3 style="font-size:18px;margin:14px 0 8px">Etapas da aula</h3>'+
+  '<div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px;gap:8px;flex-wrap:wrap"><h3 style="font-size:18px;margin:0">Etapas da aula</h3><button class="btn dark sm" type="button" id="mtVer">👁 Ver como o aluno</button></div>'+
   et(1,'Proposta',t.proposta_path?ok:'<span class="hint">na apostila</span>','')+
   et(2,'Vídeo: introdução ao tema',vst('video_intro','bruto_intro'),ouvir('bruto_intro')+rec('bruto_intro'))+
   et(3,'Vídeo: repertórios do tema',vst('video_repertorio','bruto_repertorio'),ouvir('bruto_repertorio')+rec('bruto_repertorio'))+
@@ -799,6 +799,7 @@ async function matProf(TT){
  const salvar=async(k,blob,ext)=>{msg(1,'Enviando…');const path=t.id+'/'+k+'-'+Date.now()+'.'+ext;const up=await sb.storage.from('materiais').upload(path,blob,{contentType:blob.type||undefined});if(up.error)return msg(0,up.error.message);
   if(M[k])await sb.from('materiais').delete().eq('id',M[k].id);const {error}=await sb.from('materiais').insert({tema_id:t.id,tipo:k,path});if(error)return msg(0,error.message);matProf(TT)};
  $('mtSel').onchange=e=>{MAT_T=+e.target.value;matProf(TT)};
+ $('mtVer').onclick=()=>{AULA=t.id;AULA_VOLTA='temas';view='aula';nav();scrollTo(0,0)};
  box.querySelectorAll('[data-ouv]').forEach(b=>b.onclick=async()=>{const u=await fotoUrlB('materiais',M[b.dataset.ouv].path);if(u)window.open(u,'_blank')});
  let rc=null,parts=[];
  box.querySelectorAll('[data-rec]').forEach(rb=>rb.onclick=async()=>{if(rc){rc.stop();return}try{const st=await navigator.mediaDevices.getUserMedia({audio:true});rc=new MediaRecorder(st);parts=[];rc.ondataavailable=e=>parts.push(e.data);rc.onstop=()=>{st.getTracks().forEach(x=>x.stop());const bl=new Blob(parts,{type:rc.mimeType||'audio/webm'});rc=null;salvar(rb.dataset.rec,bl,/mp4/.test(bl.type)?'m4a':'webm')};rc.start();rb.textContent='■ Parar e salvar';msg(1,'Gravando…')}catch(err){msg(0,'Não consegui acessar o microfone.')}});
