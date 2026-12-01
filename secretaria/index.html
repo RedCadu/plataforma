@@ -402,6 +402,7 @@ const ON={
   {n:'Por gênero',p:'R$ 397',pay:'Pix R$ 357 · até 3x sem juros',items:['Aulas completas do gênero','Mapa mental em PDF','5 temas + 5 correções','Modelos comentados']},
   {n:'Master: todos',p:'R$ 2.000',pay:'Até 5x sem juros',hi:1,items:['Os 8 gêneros','Aula de Véspera de cada prova']}]}
 };
+(()=>{const f=ON.fapec.plans;f[1].items=['Aulas de teoria','12 temas comentados, com mapa mental e áudio do professor (liberados ao longo de 2027)','12 correções com feedback','10 redações comentadas','Grupo no WhatsApp'];f[2].items=['Tudo do Premium','Os 28 temas comentados + os novos temas de 2027','28 correções, uma por tema','Banco completo de redações comentadas','3 simulados com correção','Aula de Véspera 2027']})();
 function renderOnline(k){
  const c=ON[k];
  let h='<h1>'+c.title+'</h1><p class="lead">'+c.sub+'</p>';
