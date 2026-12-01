@@ -585,6 +585,10 @@ async function presets(){
 async function cursos(){
  $('cuAluno').hidden=me.papel!=='aluno';$('cuProf').hidden=me.papel==='aluno';
  if(me.papel==='aluno')return cursosAluno();
+ if(me.papel==='professor'){$('cuAluno').hidden=false;$('cuProf').hidden=true;
+  const card=c=>'<button type="button" class="q'+(c.grupo==='presencial'?' p':'')+'" data-pc="'+c.id+'"><small>'+(c.grupo==='presencial'?'Presencial':'Curso online')+'</small><div><b>'+esc(c.nome.replace('Presencial · ',''))+'</b><em>Ver como o aluno</em></div></button>';
+  $('cuAluno').innerHTML='<h1 style="margin-bottom:6px">Cursos</h1><p class="hint" style="margin:0 0 12px">Toque em um curso para ver a página do jeito que o aluno vê, com os números do curso no topo.</p><h2 style="margin:10px 0">Presencial</h2><div class="sq">'+CURSOS.filter(c=>c.grupo==='presencial').map(card).join('')+'</div><h2 style="margin:24px 0 10px">Cursos online</h2><div class="sq">'+CURSOS.filter(c=>c.grupo==='online').map(card).join('')+'</div>';
+  $('cuAluno').onclick=e=>{const b=e.target.closest('[data-pc]');if(b){$('cuAluno').onclick=null;paginaCurso(b.dataset.pc)}};return}
  let lista=CURSOS;
  if(me.papel==='aluno'){const {data:L}=await sb.from('liberacoes').select('curso_id').eq('aluno_id',me.id);const s=new Set((L||[]).map(l=>l.curso_id));lista=CURSOS.filter(c=>s.has(c.id))}
  $('cuL').innerHTML=lista.length?lista.map(c=>'<button type="button" class="les" data-c="'+c.id+'"><b>'+esc(c.nome)+'</b> <span class="hint">· '+c.grupo+'</span></button>').join(''):'<div class="empty" style="margin:10px 0"><b>Tem um código de turma?</b><br>Digite o código que o professor passou.<div style="display:flex;gap:8px;margin-top:10px"><input id="cuCod" placeholder="ex.: CG2027" autocapitalize="characters"><button class="btn sm" type="button" id="cuCodOk">Usar</button></div><p class="msg" id="cuCodMsg"></p></div>';
@@ -639,14 +643,17 @@ async function paginaCurso(id,sub){
   banners('cuBan');
   (async()=>{const [{data:TC},{data:LB}]=await Promise.all([sb.from('tema_cursos').select('nivel,libera_em,tema:temas(id,titulo,ordem,etiquetas)').eq('curso_id',id),sb.from('liberacoes').select('plano').eq('aluno_id',me.id).eq('curso_id',id)]);
    const L=(TC||[]).filter(x=>x.tema).sort((a,b)=>(a.tema.ordem||0)-(b.tema.ordem||0));if(!L.length||!$('cuTC'))return;
-   const pl=((LB||[])[0]||{}).plano,hoje=new Date().toISOString().slice(0,10);
+   const pl=me.papel!=='aluno'?'master':((LB||[])[0]||{}).plano,hoje=new Date().toISOString().slice(0,10);
    const pode=x=>(pl==='master'||(pl==='premium'&&x.nivel==='premium'))&&(!x.libera_em||x.libera_em<=hoje);
    $('cuTC').innerHTML='<h2 style="font-size:26px;margin:22px 0 4px">Temas comentados <span class="selo" style="font:700 11px Poppins,sans-serif;background:var(--or);color:#fff;border-radius:6px;padding:2px 8px;vertical-align:middle">NOVO 2027</span></h2><p class="hint" style="margin:0 0 10px">Proposta, vídeos, mapa mental e a explicação do professor.</p>'+
     L.map((x,i)=>{const ok=pode(x);return '<button type="button" class="wr'+(ok?'':' off')+'" '+(ok?'data-aula="'+x.tema.id+'"':'')+'><span class="ic'+(ok?' or':'')+'">'+(ok?'✎':'🔒')+'</span><div><small>Tema '+String(i+1).padStart(2,'0')+'<span class="tag'+(x.nivel==='premium'?' o':'')+'">'+(x.nivel==='premium'?'Premium e Master':'Master')+'</span>'+(x.libera_em&&x.libera_em>hoje?'<span class="tag">libera '+x.libera_em.split('-').reverse().slice(0,2).join('/')+'</span>':'')+'</small><b>'+esc(x.tema.titulo)+'</b></div>'+(ok?'<em>›</em>':'')+'</button>'}).join('')+(pl==='master'?'':'<div class="card" style="margin-top:12px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span>🔒 '+(pl==='premium'?'Os temas marcados como <b>Master</b> fazem parte do plano Master.':'Os temas comentados fazem parte dos planos <b>Premium</b> e <b>Master</b>.')+'</span><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/5567999043284?text='+encodeURIComponent('Olá, professor! Quero mudar meu plano do curso '+nm+' para '+(pl==='premium'?'o Master':'Premium ou Master')+'.')+'">Quero liberar</a></div>');
    $('cuTC').onclick=e=>{const b=e.target.closest('[data-aula]');if(b){AULA=+b.dataset.aula;AULA_VOLTA='cursos';view='aula';nav();scrollTo(0,0)}};})();
   if($('cuCont'))$('cuCont').onclick=()=>paginaCurso(id,'aulas');if($('cuTA'))$('cuTA').onclick=()=>paginaCurso(id,'aulas');
  }
- $('cuVolta').onclick=e=>{e.preventDefault();cursosAluno()};
+ $('cuVolta').onclick=e=>{e.preventDefault();me.papel==='aluno'?cursosAluno():cursos()};
+ if(me.papel!=='aluno'){(async()=>{const [{data:LB},{count:nT}]=await Promise.all([sb.from('liberacoes').select('plano,aluno:perfis(teste)').eq('curso_id',id),sb.from('tema_cursos').select('tema_id',{count:'exact',head:true}).eq('curso_id',id)]);
+  const L=(LB||[]).filter(x=>!(x.aluno&&x.aluno.teste)),cnt=p=>L.filter(x=>x.plano===p).length;
+  $('cuAluno').insertAdjacentHTML('afterbegin','<div style="background:#1A1A1A;color:#fff;border-radius:14px;padding:12px 16px;margin:0 0 12px;display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:14px"><b style="color:var(--or)">Visão do professor</b><span>'+L.length+' aluno'+(L.length===1?'':'s')+' com acesso</span><span>Essencial '+cnt('essencial')+' · Premium '+cnt('premium')+' · Master '+cnt('master')+'</span><span>'+(nT||0)+' temas comentados</span></div>')})()}
  if($('cuHub'))$('cuHub').onclick=e=>{e.preventDefault();paginaCurso(id)};
 }
 
