@@ -258,7 +258,7 @@ nav button b.bdg{display:inline-grid;place-items:center;min-width:20px;height:20
 <li>O feedback aparece em "Minhas redações" quando a correção ficar pronta.</li>
 </ol></div></div>
 <form class="card" id="evForm" style="max-width:620px">
-<div id="evTeste" hidden><span style="font-weight:600">Qual texto você vai enviar?</span><div class="cb" id="evProva"><button type="button" data-v="fapec|">Texto FAPEC</button><button type="button" data-v="p-ufms|Vestibular">Texto UFMS · Vestibular</button><button type="button" data-v="p-ufms|Exame seriado">Texto UFMS · Exame seriado</button><button type="button" data-v="unioeste|">Texto Unioeste</button></div></div>
+<div id="evTeste" hidden><span style="font-weight:600">Qual texto você vai enviar?</span><div class="cb" id="evProva"><button type="button" data-v="p-ufms|Vestibular">Texto UFMS · Vestibular</button><button type="button" data-v="p-ufms|Exame seriado">Texto UFMS · Exame seriado</button><button type="button" data-v="unioeste|">Texto Unioeste</button></div></div>
 <div id="evNormal"><label for="evCurso">Curso</label><select id="evCurso"></select>
 <label for="evTema">Tema</label><select id="evTema"></select></div>
 <label for="evFoto">Foto da redação</label><input id="evFoto" type="file" accept="image/*" required>
@@ -918,7 +918,7 @@ async function comprimir(f){
 $('evProva').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;PROVA=b.dataset.v;[...$('evProva').children].forEach(x=>{const on=x===b;x.style.cssText=on?'border-color:#FF4103;background:#FF4103;color:#fff':'border-color:#1A1A1A;color:#1A1A1A'})};
 $('evFoto').onchange=e=>{const f=e.target.files[0];if(f){$('evPrev').src=URL.createObjectURL(f);$('evPrev').hidden=false}};
 $('evForm').onsubmit=async e=>{e.preventDefault();const m=$('evMsg'),b=$('evBtn');const f=$('evFoto').files[0];let cid=$('evCurso').value,gen=null;
- let crit=null;if(TESTE){if(!PROVA){m.className='msg err';m.textContent='Escolha a prova: FAPEC, UFMS Vestibular, UFMS Exame seriado ou Unioeste.';return}[cid,gen]=PROVA.split('|');gen=gen||null;if(cid==='p-ufms'){cid='fapec';crit='ufms'}}
+ let crit=null;if(TESTE){if(!PROVA){m.className='msg err';m.textContent='Escolha a prova: UFMS Vestibular, UFMS Exame seriado ou Unioeste.';return}[cid,gen]=PROVA.split('|');gen=gen||null;if(cid==='p-ufms'){cid='fapec';crit='ufms'}}
  if(!cid){m.className='msg err';m.textContent='Você ainda não tem curso liberado. Fale com o professor.';return}
  if(!f){m.className='msg err';m.textContent='Escolha a foto da redação.';return}
  b.disabled=true;m.className='msg';m.textContent='Enviando…';
