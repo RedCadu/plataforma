@@ -835,7 +835,7 @@ async function matProf(TT){
   et(1,'Proposta',t.proposta_path?ok:'<span class="hint">na apostila</span>',t.proposta_path?'<button class="btn ghost sm" type="button" data-ver="'+esc(t.proposta_path)+'">Ver</button>':'')+
   et(2,'Vídeo: introdução ao tema',vst('video_intro','bruto_intro'),ouvir('bruto_intro')+rec('bruto_intro'))+
   et(3,'Vídeo: repertórios do tema',vst('video_repertorio','bruto_repertorio'),ouvir('bruto_repertorio')+rec('bruto_repertorio'))+
-  et(4,'Mapa mental',M.mapa?ok:'<span style="color:#888;font-weight:700;font-size:13px">Em produção</span>','')+
+  et(4,'Mapa mental',M.mapa?ok:'<span style="color:#888;font-weight:700;font-size:13px">Em produção</span>',M.mapa&&M.mapa.path?'<button class="btn ghost sm" type="button" id="mtMapa">Ver mapa</button>':'')+
   et(5,'Explicação do professor (áudio)',M.audio?ok:falta,'<button class="btn ghost sm" type="button" id="mtRot">💡 Roteiro</button>'+ouvir('audio')+rec('audio'))+'<div id="mtRotBox" style="display:none;border:1px solid #eee;border-left:4px solid var(--or);border-radius:12px;padding:14px 16px;margin:-2px 0 8px;white-space:pre-line;line-height:1.6;font-size:14.5px"></div>'+
   et(6,'Redação · envio','<span class="hint">sempre disponível</span>','')+
   '<p class="hint" style="margin:4px 0 0">Nos vídeos, você grava só o áudio. Depois é só me chamar ("gravei os áudios da semana") que eu monto os vídeos e coloco no lugar.</p>'+
@@ -846,6 +846,7 @@ async function matProf(TT){
  $('mtSel').onchange=e=>{MAT_T=+e.target.value;matProf(TT)};
  $('mtRot').onclick=async()=>{const bx=$('mtRotBox');if(bx.style.display==='block'){bx.style.display='none';return}bx.style.display='block';bx.textContent='Carregando…';const {data:r}=await sb.from('tema_roteiros').select('roteiro').eq('tema_id',t.id).maybeSingle();bx.textContent=r&&r.roteiro?r.roteiro:'Roteiro deste tema ainda não preparado.'};
  box.querySelectorAll('[data-ver]').forEach(b=>b.onclick=()=>abrirProp(b.dataset.ver));
+ if($('mtMapa'))$('mtMapa').onclick=async()=>{const p=M.mapa.path;const u=p.startsWith('drive:')?'https://drive.google.com/file/d/'+encodeURIComponent(p.slice(6))+'/view':await fotoUrlB('materiais',p);if(u)window.open(u,'_blank')};
  $('mtVer').onclick=()=>{AULA=t.id;AULA_VOLTA='temas';view='aula';nav();scrollTo(0,0)};
  box.querySelectorAll('[data-ouv]').forEach(b=>b.onclick=async()=>{const u=await fotoUrlB('materiais',M[b.dataset.ouv].path);if(u)window.open(u,'_blank')});
  let rc=null,parts=[];
