@@ -799,6 +799,7 @@ async function aula(){
  if(!t){$('auL').innerHTML='<div class="empty">Tema não encontrado.</div>';return}
  const {data:R}=await sb.from('redacoes').select('status').eq('aluno_id',me.id).eq('tema_id',t.id);const s=(R||[])[0];
  const tdia=me.turma_id==='dourados'?3:me.turma_id==='campo-grande'?4:null,prazo=t.liberado_em&&tdia!=null?prazoTurma(t.liberado_em,tdia,t.prazo_dias):null;
+ let cEnv=t.curso_id;{const {data:L2}=await sb.from('liberacoes').select('curso_id').eq('aluno_id',me.id);const lb=LIBS(L2);if(!lb.has(cEnv)){const {data:TC2}=await sb.from('tema_cursos').select('curso_id').eq('tema_id',t.id);const k=(TC2||[]).find(x=>lb.has(x.curso_id));if(k)cEnv=k.curso_id}}
  const bc=((t.etiquetas||[])[0])||((CURSOS.find(c=>c.id===t.curso_id)||{}).nome||'').replace('Presencial · ','');
  const st=(n,ok,tp,ti,d,x)=>'<div class="st'+(ok?' ok':'')+'"><span class="nb">'+(ok?'✓':n)+'</span><div class="bd"><span class="tp">'+tp+'</span><h3>'+ti+'</h3><p>'+d+'</p>'+(x||'')+'</div></div>';
  const breve='<p class="hint" style="margin:8px 0 0">Em breve</p>';
@@ -814,7 +815,7 @@ async function aula(){
   st(3,0,'Vídeo','Repertórios do tema','Repertórios e como ligar cada um ao tema.',midia('video_repertorio'))+
   st(4,0,'Mapa mental','Mapa mental do tema','Resumo em uma página do tema.',midia('mapa'))+
   st(5,0,'Áudio','Explicação do professor','Dicas do professor para escrever este tema.',midia('audio'))+
-  st(6,!!s,'Redação','Escreva e envie',s?'Você já enviou esta redação.':'Escreva à mão ou digite e envie até o prazo da sua turma.',s?'':'<div class="sb"><button class="btn sm" type="button" data-env="'+t.id+'" data-c="'+t.curso_id+'">Enviar minha redação</button></div>');
+  st(6,!!s,'Redação','Escreva e envie',s?'Você já enviou esta redação.':'Escreva à mão ou digite e envie até o prazo da sua turma.',s?'':'<div class="sb"><button class="btn sm" type="button" data-env="'+t.id+'" data-c="'+cEnv+'">Enviar minha redação</button></div>');
  $('auL').onclick=async e=>{const p=e.target.closest('[data-prop]');if(p){const w=window.open('','_blank');const u=await fotoUrlB('propostas',p.dataset.prop);if(w)w.location=u;else location.href=u;return}const b=e.target.closest('[data-env]');if(b){TEMA_ESCOLHIDO={curso:b.dataset.c,tema:b.dataset.env};view='enviar';nav()}};
 }
 const fotoUrlB=async(b,p)=>{const {data}=await sb.storage.from(b).createSignedUrl(p,3600);return data&&data.signedUrl};
@@ -828,7 +829,7 @@ async function enviar(){
  if(TESTE){PROVA=null;[...$('evProva').children].forEach(b=>{b.style.cssText='border-color:#1A1A1A;color:#1A1A1A'});return}
  const {data:L}=await sb.from('liberacoes').select('curso_id').eq('aluno_id',me.id);const s=LIBS(L);
  const lista=CURSOS.filter(c=>s.has(c.id));
- const {data:T}=await sb.from('temas').select('id,titulo,curso_id,ordem').eq('publicado',true).order('ordem',{nullsFirst:false});TEMAS_AL=T||[];
+ const {data:T}=await sb.from('temas').select('id,titulo,curso_id,ordem').eq('publicado',true).order('ordem',{nullsFirst:false});TEMAS_AL=T||[];{const {data:TC}=await sb.from('tema_cursos').select('curso_id,tema:temas(id,titulo,ordem)');(TC||[]).forEach(x=>{if(x.tema)TEMAS_AL.push({id:x.tema.id,titulo:x.tema.titulo,ordem:x.tema.ordem,curso_id:x.curso_id})})}
  $('evCurso').innerHTML=lista.length?lista.map(c=>'<option value="'+c.id+'">'+esc(c.nome)+'</option>').join(''):'<option value="">Nenhum curso liberado</option>';
  const fillT=()=>{const t=TEMAS_AL.filter(x=>x.curso_id===$('evCurso').value);$('evTema').innerHTML=t.map(x=>'<option value="'+x.id+'">'+esc(x.titulo)+'</option>').join('')+'<option value="">Tema livre / outro</option>'};
  if(TEMA_ESCOLHIDO&&lista.some(c=>c.id===TEMA_ESCOLHIDO.curso))$('evCurso').value=TEMA_ESCOLHIDO.curso;
