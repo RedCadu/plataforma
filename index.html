@@ -787,7 +787,7 @@ let svg='';
   '<h2 style="margin:26px 0 6px">Cursos online</h2><p class="hint" style="margin:0 0 12px">Os cursos com cadeado o professor libera na mentoria.</p><div class="sq">'+onl.map(c=>lib.has(c.id)?'<button type="button" class="q" data-abrecur="'+c.id+'"><small>Curso online</small><div><b>'+esc(c.nome)+'</b><em>Assistir aulas</em></div></button>':'<div class="q lk"><small>🔒 Bloqueado</small><div><b>'+esc(c.nome)+'</b></div><a class="ask" href="https://wa.me/5567999043284?text='+encodeURIComponent('Olá, professor! Quero liberar o curso '+c.nome+'.')+'" target="_blank" rel="noopener">Pedir ao professor</a></div>').join('')+'</div>';
  const H=[...RD].reverse().slice(0,8);
  $('inHist').innerHTML=H.length?H.map(r=>'<tr class="row" data-rid="'+r.id+'"><td><b>'+esc(r.tema?r.tema.titulo:(r.genero||'Tema livre'))+'</b><br><span class="hint">'+dt(r.enviada_em)+'</span></td><td>'+esc(banca(r))+'</td><td>'+(SIT[r.status]||'')+'</td><td style="text-align:right;font:20px Anton,sans-serif">'+(r.status==='corrigida'&&cor(r)?cor(r).nota_total:'—')+'</td></tr>').join(''):'<tr><td colspan="4"><div class="empty">Você ainda não enviou redação.</div></td></tr>';
- $('inCursos').onclick=async e=>{const a=e.target.closest('[data-aula]');if(a){AULA=+a.dataset.aula;AULA_VOLTA='inicio';view='aula';nav();scrollTo(0,0);return}const c=e.target.closest('[data-casa]');if(c){LT_SUB='casa';view='ltemas';nav();scrollTo(0,0);return}const p=e.target.closest('[data-prop]');if(p){const w=window.open('','_blank');const u=await fotoUrlB('propostas',p.dataset.prop);if(w)w.location=u;else location.href=u}};
+ $('inCursos').onclick=async e=>{const a=e.target.closest('[data-aula]');if(a){AULA=+a.dataset.aula;AULA_VOLTA='inicio';view='aula';nav();scrollTo(0,0);return}const c=e.target.closest('[data-casa]');if(c){LT_SUB='casa';view='ltemas';nav();scrollTo(0,0);return}const p=e.target.closest('[data-prop]');if(p){const w=window.open('','_blank');const u=await propUrl(p.dataset.prop);if(w)w.location=u;else location.href=u}};
  $('inHist').onclick=e=>{const t=e.target.closest('[data-rid]');if(!t)return;const r=RD.find(x=>x.id==t.dataset.rid);if(r&&r.status==='corrigida')verCorrecao(r,r.tema?r.tema.titulo:banca(r))};
 }
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go2]');if(g){view=g.dataset.go2;nav();scrollTo(0,0);return}const c=e.target.closest('[data-abrecur]');if(c){CUR_ABRIR=c.dataset.abrecur;view='cursos';nav()}});
@@ -810,7 +810,7 @@ async function ltemas(){
  ltClick();
 }
 function ltClick(){
- $('ltL').onclick=async e=>{const sb2=e.target.closest('[data-sub]');if(sb2){LT_SUB=sb2.dataset.sub;ltemas();return}const fb=e.target.closest('[data-f]');if(fb){LT_F=fb.dataset.f;ltemas();return}const au=e.target.closest('[data-aula]');if(au){AULA=+au.dataset.aula;AULA_VOLTA='ltemas';view='aula';nav();scrollTo(0,0);return}const p=e.target.closest('[data-prop]');if(p){const w=window.open('','_blank');const u=await fotoUrlB('propostas',p.dataset.prop);if(w)w.location=u;else location.href=u;return}
+ $('ltL').onclick=async e=>{const sb2=e.target.closest('[data-sub]');if(sb2){LT_SUB=sb2.dataset.sub;ltemas();return}const fb=e.target.closest('[data-f]');if(fb){LT_F=fb.dataset.f;ltemas();return}const au=e.target.closest('[data-aula]');if(au){AULA=+au.dataset.aula;AULA_VOLTA='ltemas';view='aula';nav();scrollTo(0,0);return}const p=e.target.closest('[data-prop]');if(p){const w=window.open('','_blank');const u=await propUrl(p.dataset.prop);if(w)w.location=u;else location.href=u;return}
   const b=e.target.closest('[data-env]');if(b){TEMA_ESCOLHIDO={curso:b.dataset.c,tema:b.dataset.env};view='enviar';nav()}};
 }
 let MAT_T=null,TM_SUB='apostila';
@@ -876,8 +876,9 @@ async function aula(){
   st(4,0,'Mapa mental','Mapa mental do tema','Resumo em uma página do tema.',midia('mapa'))+
   st(5,0,'Áudio','Explicação do professor','Dicas do professor para escrever este tema.',midia('audio'))+
   st(6,!!s,'Redação','Escreva e envie',s?'Você já enviou esta redação.':'Escreva à mão ou digite e envie até o prazo da sua turma.',s?'':'<div class="sb"><button class="btn sm" type="button" data-env="'+t.id+'" data-c="'+cEnv+'">Enviar minha redação</button></div>');
- $('auL').onclick=async e=>{const p=e.target.closest('[data-prop]');if(p){const w=window.open('','_blank');const u=await fotoUrlB('propostas',p.dataset.prop);if(w)w.location=u;else location.href=u;return}const b=e.target.closest('[data-env]');if(b){TEMA_ESCOLHIDO={curso:b.dataset.c,tema:b.dataset.env};view='enviar';nav()}};
+ $('auL').onclick=async e=>{const p=e.target.closest('[data-prop]');if(p){const w=window.open('','_blank');const u=await propUrl(p.dataset.prop);if(w)w.location=u;else location.href=u;return}const b=e.target.closest('[data-env]');if(b){TEMA_ESCOLHIDO={curso:b.dataset.c,tema:b.dataset.env};view='enviar';nav()}};
 }
+const propUrl=p=>p.startsWith('drive:')?Promise.resolve('https://drive.google.com/file/d/'+encodeURIComponent(p.slice(6))+'/view'):fotoUrlB('propostas',p);
 const fotoUrlB=async(b,p)=>{const {data}=await sb.storage.from(b).createSignedUrl(p,3600);return data&&data.signedUrl};
 
 /* ---------- aluno: enviar ---------- */
