@@ -727,7 +727,17 @@ let svg='';
   (c?wr('⌂','Tema para casa',esc(c.titulo)+(stT(c)?' <span class="hint">· '+stT(c)+'</span>':''),['Proposta · '+((c.etiquetas||[])[0]||'')],c.proposta_path?'data-prop="'+esc(c.proposta_path)+'"':'',0):wr('⌂','Tema para casa','Semana livre · revisão',[],'',0))+
   wr('🎧','Explicação do professor','Em breve',[],'',0)+'</div>'}).join('')+'</details>'};
  const onl=CURSOS.filter(c=>c.grupo==='online');
- $('inCursos').innerHTML=(pres?'<h2 style="margin:26px 0 6px">Presencial 2027 · mês a mês</h2><p class="hint" style="margin:0 0 12px">Toda semana: o tema da sala, um tema para casa e a explicação do professor.</p><div class="meses">'+MES.map(mesHTML).join('')+'</div>'+
+ let onMes='';
+ if(!pres){const libO=[...lib].filter(id=>(CURSOS.find(c=>c.id===id)||{}).grupo==='online');
+  if(libO.length){const [{data:TCo},{data:LBo}]=await Promise.all([sb.from('tema_cursos').select('curso_id,nivel,tema:temas(id,titulo,ordem)').in('curso_id',libO),sb.from('liberacoes').select('curso_id,plano,liberado_em').eq('aluno_id',me.id)]);
+   const LB={};(LBo||[]).forEach(l=>LB[l.curso_id]=l);
+   onMes=libO.map(cid=>{const l=LB[cid]||{},pl=l.plano;const all=(TCo||[]).filter(x=>x.curso_id===cid&&x.tema).sort((a,b)=>(a.tema.ordem||0)-(b.tema.ordem||0));if(!all.length)return '';
+    const meus=all.filter(x=>pl==='master'||(pl==='premium'&&x.nivel==='premium')),fora=all.length-meus.length,ini=new Date(l.liberado_em||Date.now());ini.setHours(0,0,0,0);
+    const cn=(CURSOS.find(c=>c.id===cid)||{}).nome||cid;
+    return '<h2 style="margin:26px 0 6px">'+esc(cn)+' · semana a semana</h2><p class="hint" style="margin:0 0 12px">Um tema comentado por semana, a partir da sua matrícula: proposta, mapa mental e a explicação do professor.</p><div class="card" style="padding:6px 16px">'+
+     (meus.length?meus.map((x,i)=>{const d=new Date(ini);d.setDate(d.getDate()+7*i);return '<div class="wk"><div class="wk-h">Semana '+(i+1)+' <span class="hint">· '+d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+'</span></div>'+wr('✎','Tema da semana',esc(x.tema.titulo)+(stT(x.tema)?' <span class="hint">· '+stT(x.tema)+'</span>':''),['Proposta'],'data-aula="'+x.tema.id+'"',1)+wr('🎧','Explicação do professor','Em breve',[],'',0)+'</div>'}).join(''):'<div class="wk">'+wr('🔒','Temas comentados',all.length+' temas nos planos Premium e Master',[],'',0)+'</div>')+
+     (fora&&meus.length?'<div class="wk">'+wr('🔒','Plano Master','+'+fora+' temas comentados',[],'',0)+'</div>':'')+'</div>'}).join('')}}
+ $('inCursos').innerHTML=onMes+(pres?'<h2 style="margin:26px 0 6px">Presencial 2027 · mês a mês</h2><p class="hint" style="margin:0 0 12px">Toda semana: o tema da sala, um tema para casa e a explicação do professor.</p><div class="meses">'+MES.map(mesHTML).join('')+'</div>'+
   (nCasa?'<button type="button" class="q p" data-casa="1" style="width:100%;margin-top:14px"><small>Todos os temas para casa · opcional</small><div><b>'+nCasa+' temas extras para treinar</b><em>'+(feitasCasa?feitasCasa+' feitos':'Ver lista')+'</em></div></button>':''):'')+
   '<h2 style="margin:26px 0 6px">Cursos online</h2><p class="hint" style="margin:0 0 12px">Os cursos com cadeado o professor libera na mentoria.</p><div class="sq">'+onl.map(c=>lib.has(c.id)?'<button type="button" class="q" data-abrecur="'+c.id+'"><small>Curso online</small><div><b>'+esc(c.nome)+'</b><em>Assistir aulas</em></div></button>':'<div class="q lk"><small>🔒 Bloqueado</small><div><b>'+esc(c.nome)+'</b></div><a class="ask" href="https://wa.me/5567999043284?text='+encodeURIComponent('Olá, professor! Quero liberar o curso '+c.nome+'.')+'" target="_blank" rel="noopener">Pedir ao professor</a></div>').join('')+'</div>';
  const H=[...RD].reverse().slice(0,8);
