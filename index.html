@@ -563,12 +563,12 @@ async function temas(){
  const prox=(T||[]).find(t=>!t.publicado);const hoje=new Date();hoje.setHours(0,0,0,0);
  const dm=d=>d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
  const prz=t=>{const d=prazoTurma(t.liberado_em,3,t.prazo_dias),c=prazoTurma(t.liberado_em,4,t.prazo_dias);return d<hoje&&c<hoje?'encerrado':'Dourados até '+dm(d)+' · Campo Grande até '+dm(c)};
- $('tmT').innerHTML=(T||[]).length?(T||[]).map((t,k)=>'<tr'+(t===prox?' style="background:#fff4ef"':'')+'><td>'+(t.ordem??k+1)+'</td><td><b>'+esc(t.titulo)+'</b>'+(t.publicado&&t.liberado_em?'<br><span class="hint">'+prz(t)+'</span>':'')+'</td><td>'+esc((t.etiquetas||[]).join(' · ')||((CURSOS.find(c=>c.id===t.curso_id)||{}).nome||''))+'</td><td>'+(t.publicado?'<span class="pill dk">Liberado</span>':t===prox?'<span class="pill or">Próximo</span>':'<span class="pill ln">Aguardando</span>')+'</td><td style="text-align:right;white-space:nowrap">'+(t.proposta_path?'<button class="btn ghost sm" type="button" data-ver="'+esc(t.proposta_path)+'" style="margin-right:6px">Ver</button>':'')+
+ $('tmT').innerHTML=(T||[]).length?(T||[]).map((t,k)=>'<tr data-mt="'+t.id+'" style="cursor:pointer'+(t===prox||t.id===MAT_T?';background:#fff4ef':'')+'"><td>'+(t.ordem??k+1)+'</td><td><b>'+esc(t.titulo)+'</b>'+(t.publicado&&t.liberado_em?'<br><span class="hint">'+prz(t)+'</span>':'')+'</td><td>'+esc((t.etiquetas||[]).join(' · ')||((CURSOS.find(c=>c.id===t.curso_id)||{}).nome||''))+'</td><td>'+(t.publicado?'<span class="pill dk">Liberado</span>':t===prox?'<span class="pill or">Próximo</span>':'<span class="pill ln">Aguardando</span>')+'</td><td style="text-align:right;white-space:nowrap">'+(t.proposta_path?'<button class="btn ghost sm" type="button" data-ver="'+esc(t.proposta_path)+'" style="margin-right:6px">Ver</button>':'')+
   (t===prox?'<select data-pz="'+t.id+'" style="width:auto;margin:0 6px 0 0;min-height:36px;padding:4px 8px;font-size:13px" title="Prazo"><option value="7"'+((t.prazo_dias||7)===7?' selected':'')+'>1 semana</option><option value="14"'+(t.prazo_dias===14?' selected':'')+'>2 semanas</option><option value="21"'+(t.prazo_dias===21?' selected':'')+'>3 semanas</option></select><button class="btn sm" type="button" data-lib="'+t.id+'">Liberar</button>':'')+'</td></tr>').join(''):'<tr><td colspan="5"><div class="empty">Nenhum tema cadastrado ainda. Use "+ Cadastrar tema" logo abaixo, na ordem da apostila.</div></td></tr>';
  $('tmT').onchange=async e=>{const s2=e.target.closest('[data-pz]');if(s2)await sb.from('temas').update({prazo_dias:+s2.value}).eq('id',s2.dataset.pz)};
  if(nCasa)$('tmT').insertAdjacentHTML('beforeend','<tr><td colspan="5"><span class="hint">+ '+nCasa+' temas para casa já publicados para os alunos do presencial (opcionais, sem prazo).</span></td></tr>');
  matProf(T);
- $('tmT').onclick=async e=>{const v=e.target.closest('[data-ver]');if(v){abrirProp(v.dataset.ver);return}const b=e.target.closest('[data-lib]');if(!b)return;b.disabled=true;await sb.from('temas').update({publicado:true,liberado_em:new Date().toISOString()}).eq('id',b.dataset.lib);temas()};
+ $('tmT').onclick=async e=>{const v=e.target.closest('[data-ver]');if(v){abrirProp(v.dataset.ver);return}const b=e.target.closest('[data-lib]');if(!b){if(e.target.closest('select'))return;const tr=e.target.closest('[data-mt]');if(tr){MAT_T=+tr.dataset.mt;temas();setTimeout(()=>$('tmMat').scrollIntoView({behavior:'smooth'}),400)}return}b.disabled=true;await sb.from('temas').update({publicado:true,liberado_em:new Date().toISOString()}).eq('id',b.dataset.lib);temas()};
 }
 $('tmForm').onsubmit=async e=>{e.preventDefault();const et=$('tmEtq').value.split(',').map(s=>s.trim()).filter(Boolean);
  $('tmMsg').className='msg';$('tmMsg').textContent='Salvando…';let proposta_path=null;const f=$('tmProp').files[0];
@@ -832,7 +832,7 @@ async function matProf(TT){
  const isCasa=t.curso_id===CASA;
  box.innerHTML=sel+(isCasa?'':'<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;background:#1A1A1A;color:#fff;border-radius:14px;padding:14px 16px;margin:12px 0"><div><b>'+(t.publicado?'Liberado para os alunos':'Ainda não liberado')+'</b><br><span style="font-size:13px;opacity:.8">'+(t.publicado&&t.liberado_em?'Liberado em '+new Date(t.liberado_em).toLocaleDateString('pt-BR'):'Libere na aula, pela fila acima')+'</span></div><span style="width:46px;height:26px;border-radius:99px;background:'+(t.publicado?'#FF4103':'#555')+';display:inline-block"></span></div>')+
   '<div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px;gap:8px;flex-wrap:wrap"><h3 style="font-size:18px;margin:0">Etapas da aula</h3><button class="btn dark sm" type="button" id="mtVer">👁 Ver como o aluno</button></div>'+
-  et(1,'Proposta',t.proposta_path?ok:'<span class="hint">na apostila</span>','')+
+  et(1,'Proposta',t.proposta_path?ok:'<span class="hint">na apostila</span>',t.proposta_path?'<button class="btn ghost sm" type="button" data-ver="'+esc(t.proposta_path)+'">Ver</button>':'')+
   et(2,'Vídeo: introdução ao tema',vst('video_intro','bruto_intro'),ouvir('bruto_intro')+rec('bruto_intro'))+
   et(3,'Vídeo: repertórios do tema',vst('video_repertorio','bruto_repertorio'),ouvir('bruto_repertorio')+rec('bruto_repertorio'))+
   et(4,'Mapa mental',M.mapa?ok:'<span style="color:#888;font-weight:700;font-size:13px">Em produção</span>','')+
@@ -844,6 +844,7 @@ async function matProf(TT){
  const salvar=async(k,blob,ext)=>{msg(1,'Enviando…');const path=t.id+'/'+k+'-'+Date.now()+'.'+ext;const up=await sb.storage.from('materiais').upload(path,blob,{contentType:blob.type||undefined});if(up.error)return msg(0,up.error.message);
   if(M[k])await sb.from('materiais').delete().eq('id',M[k].id);const {error}=await sb.from('materiais').insert({tema_id:t.id,tipo:k,path});if(error)return msg(0,error.message);matProf(TT)};
  $('mtSel').onchange=e=>{MAT_T=+e.target.value;matProf(TT)};
+ box.querySelectorAll('[data-ver]').forEach(b=>b.onclick=()=>abrirProp(b.dataset.ver));
  $('mtVer').onclick=()=>{AULA=t.id;AULA_VOLTA='temas';view='aula';nav();scrollTo(0,0)};
  box.querySelectorAll('[data-ouv]').forEach(b=>b.onclick=async()=>{const u=await fotoUrlB('materiais',M[b.dataset.ouv].path);if(u)window.open(u,'_blank')});
  let rc=null,parts=[];
