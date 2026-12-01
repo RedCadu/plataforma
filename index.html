@@ -616,6 +616,20 @@ async function cursosAluno(){
  if(CUR_ABRIR){const x=CUR_ABRIR;CUR_ABRIR=null;return paginaCurso(x)}
  if($('cuCodOk'))$('cuCodOk').onclick=async()=>{const m=$('cuCodMsg');const {error}=await sb.rpc('usar_codigo',{p_codigo:$('cuCod').value});if(error){m.className='msg err';m.textContent=error.message;return}const {data:p}=await sb.from('perfis').select('*').eq('id',me.id).single();if(p)me=p;cursos()};
 }
+function mesAMesHTML(temasP,T,st,abertoMes){
+ const MES=['Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro'];
+ const semanas=m=>{const o=[];const d=new Date(2027,m,1);while(d.getDay()!==1)d.setDate(d.getDate()+1);while(d.getMonth()===m){o.push(new Date(d));d.setDate(d.getDate()+7)}return o};
+ const stT=t=>st[t.id]==='corrigida'?'Corrigida':st[t.id]?'Enviada':'';
+ const wr=(ic,rot,tit,tags,attr,or)=>'<button type="button" class="wr'+(attr?'':' off')+'" '+(attr||'')+'><span class="ic'+(or?' or':'')+'">'+ic+'</span><div><small>'+rot+(tags||[]).map((g,j)=>'<span class="tag'+(j===0?' o':'')+'">'+esc(g)+'</span>').join('')+'</small><b>'+tit+'</b></div>'+(attr?'<em>›</em>':'')+'</button>';
+ const bancaT=t=>((t.etiquetas||[])[0])||((CURSOS.find(c=>c.id===t.curso_id)||{}).nome||'').replace('Presencial · ','');
+ const CS=(T||[]).filter(t=>t.curso_id===CASA).sort((a,b)=>(a.ordem||0)-(b.ordem||0)),CV=CS.filter(t=>!(t.etiquetas||[]).includes('ENEM')),CE=CS.filter(t=>(t.etiquetas||[]).includes('ENEM')),posE=[4,8,11,15,19,23,27,30,34,38];
+ const DIST=[];{let v=0,e=0,sl=0;MES.forEach((nm,k)=>semanas(k+1).forEach(()=>{if(k===5){DIST.push('ferias');return}sl++;DIST.push(posE.includes(sl)?CE[e++]:CV[v++])}))}
+ let nW=0;
+ return MES.map((nm,k)=>{const m=k+1,ws=semanas(m);return '<details class="mes"'+(m===abertoMes?' open':'')+'><summary><b>'+nm+(k===5?' · férias':'')+'</b><span class="hint">'+ws.length+' semanas</span></summary>'+ws.map((w,i)=>{const f=new Date(w);f.setDate(f.getDate()+7);const ts=temasP.filter(t=>t.liberado_em&&new Date(t.liberado_em)>=w&&new Date(t.liberado_em)<f);const c=DIST[nW++];const hd='<div class="wk"><div class="wk-h">Semana '+(i+1)+' <span class="hint">· '+w.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+'</span></div>';
+  if(c==='ferias')return hd+'<div class="hint" style="padding:4px 0">Férias · sem tema</div></div>';
+  return hd+(ts.length?ts.map(t=>wr('✎','Tema da sala',esc(t.titulo)+(stT(t)?' <span class="hint">· '+stT(t)+'</span>':''),[bancaT(t),'Proposta'],'data-aula="'+t.id+'"',1)).join(''):wr('✎','Tema da sala','Liberado na aula',[],'',0))+
+  (c?wr('⌂','Tema para casa',esc(c.titulo)+(stT(c)?' <span class="hint">· '+stT(c)+'</span>':''),['Proposta · '+((c.etiquetas||[])[0]||'')],'data-aula="'+c.id+'"',0):wr('⌂','Tema para casa','Semana livre · revisão',[],'',0))+
+  wr('🎧','Explicação do professor','Em breve',[],'',0)+'</div>'}).join('')+'</details>'}).join('')}
 async function paginaCurso(id,sub){
  const c=CURSOS.find(x=>x.id===id)||{nome:id,grupo:'online'};scrollTo(0,0);
  const [{data:A},{data:PG},{data:T},{data:R}]=await Promise.all([sb.from('aulas').select('*').eq('curso_id',id).order('ordem'),sb.from('progresso').select('aula_id').eq('aluno_id',me.id),sb.from('temas').select('*').eq('curso_id',id).eq('publicado',true).order('ordem',{nullsFirst:false}),sb.from('redacoes').select('id,tema_id,status,tema:temas(titulo),correcao:correcoes(nota_total)').eq('aluno_id',me.id).eq('curso_id',id).order('enviada_em')]);
@@ -641,7 +655,11 @@ async function paginaCurso(id,sub){
    '<h2 style="font-size:28px;margin:22px 0 10px">Meu desempenho em '+esc(nm)+'</h2><div class="cstats"><div><b>'+CR.length+'</b><span>redações corrigidas</span></div><div><b>'+pend+'</b><span>temas para fazer</span></div><div><b>'+(media??'–')+'</b><span>nota média</span></div><div><b>'+pc+'%</b><span>das aulas assistidas</span><div class="barra" style="margin:8px 0 0;height:8px"><i style="width:'+pc+'%"></i></div></div></div>'+
    '<div class="card"><h2 style="font-size:22px">Minhas notas por tema</h2><p class="hint" style="margin-top:-6px">Nota de 0 a 1000</p>'+(CR.length?CR.map(r=>'<div class="cbar" style="grid-template-columns:minmax(120px,1fr) 2fr 48px"><span>'+esc(r.tema?r.tema.titulo:'Tema livre')+'</span><span class="t"><i style="width:'+cor(r).nota_total/10+'%;background:var(--or)"></i></span><b>'+cor(r).nota_total+'</b></div>').join(''):'<p class="hint">Suas notas aparecem aqui depois da primeira correção.</p>')+'</div>';
   banners('cuBan');
-  (async()=>{const [{data:TC},{data:LB}]=await Promise.all([sb.from('tema_cursos').select('nivel,libera_em,tema:temas(id,titulo,ordem,etiquetas)').eq('curso_id',id),sb.from('liberacoes').select('plano').eq('aluno_id',me.id).eq('curso_id',id)]);
+  if(c.grupo==='presencial'){(async()=>{const [{data:TA},{data:RA}]=await Promise.all([sb.from('temas').select('*').eq('publicado',true).in('curso_id',[id,CASA]).order('ordem',{nullsFirst:false}),sb.from('redacoes').select('tema_id,status').eq('aluno_id',me.id)]);
+   const st2={};(RA||[]).forEach(r=>{if(r.tema_id)st2[r.tema_id]=r.status});const ag=new Date(),mA=ag.getFullYear()<2027?1:ag.getFullYear()>2027?10:Math.min(10,Math.max(1,ag.getMonth()));
+   if(!$('cuTC'))return;$('cuTC').innerHTML='<h2 style="font-size:26px;margin:22px 0 4px">2027 · mês a mês</h2><p class="hint" style="margin:0 0 10px">Toda semana: o tema da sala, um tema para casa e a explicação do professor.</p><div class="meses">'+mesAMesHTML((TA||[]).filter(t=>t.curso_id===id),TA||[],st2,mA)+'</div>';
+   $('cuTC').onclick=e=>{const b=e.target.closest('[data-aula]');if(b){AULA=+b.dataset.aula;AULA_VOLTA='cursos';view='aula';nav();scrollTo(0,0)}}})()}
+  else (async()=>{const [{data:TC},{data:LB}]=await Promise.all([sb.from('tema_cursos').select('nivel,libera_em,tema:temas(id,titulo,ordem,etiquetas)').eq('curso_id',id),sb.from('liberacoes').select('plano').eq('aluno_id',me.id).eq('curso_id',id)]);
    const L=(TC||[]).filter(x=>x.tema).sort((a,b)=>(a.tema.ordem||0)-(b.tema.ordem||0));if(!L.length||!$('cuTC'))return;
    const pl=me.papel!=='aluno'?'master':((LB||[])[0]||{}).plano,hoje=new Date().toISOString().slice(0,10);
    const pode=x=>(pl==='master'||(pl==='premium'&&x.nivel==='premium'))&&(!x.libera_em||x.libera_em<=hoje);
