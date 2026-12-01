@@ -538,7 +538,7 @@ async function ficha(a){
  $('drawer').hidden=false;
  $('fBol').onclick=e=>e.currentTarget.classList.toggle('on');
  $('fSalvar').onclick=async()=>{const {error}=await sb.from('perfis').update({papel:$('fPapel').value,tipo:$('fTipo').value||null,turma_id:$('fTurma').value||null,bolsista:$('fBol').classList.contains('on')}).eq('id',a.id);$('fMsg').className='msg '+(error?'err':'ok');$('fMsg').textContent=error?error.message:'Salvo.'};
- $('fPacote').onclick=async()=>{const pac=['p-enem','p-ufms','p-uems','p-ufgd','enem','analise-enem','ufgd','fapec'];const {error}=await sb.from('liberacoes').upsert(pac.map(c=>({aluno_id:a.id,curso_id:c,origem:'matricula',plano:'master'})));$('fMsg').className='msg '+(error?'err':'ok');$('fMsg').textContent=error?error.message:'Pacote do presencial liberado.';if(!error)ficha(a)};
+ $('fPacote').onclick=async()=>{const pac=['p-2027','enem','analise-enem','ufgd','fapec'];const {error}=await sb.from('liberacoes').upsert(pac.map(c=>({aluno_id:a.id,curso_id:c,origem:'matricula',plano:'master'})));$('fMsg').className='msg '+(error?'err':'ok');$('fMsg').textContent=error?error.message:'Pacote do presencial liberado.';if(!error)ficha(a)};
  $('drB').onclick=async e=>{if(e.target.dataset.x){$('drawer').hidden=true;alunos();return}const t=e.target.closest('[data-c]');if(!t)return;const on=!t.classList.contains('on');t.disabled=true;
   const r=on?await sb.from('liberacoes').insert({aluno_id:a.id,curso_id:t.dataset.c,origem:'professor'}):await sb.from('liberacoes').delete().eq('aluno_id',a.id).eq('curso_id',t.dataset.c);t.disabled=false;if(!r.error)t.classList.toggle('on',on)};
 }
@@ -590,7 +590,7 @@ async function cursos(){
  if(me.papel==='aluno')return cursosAluno();
  if(me.papel==='professor'){$('cuAluno').hidden=false;$('cuProf').hidden=true;
   const card=c=>'<button type="button" class="q'+(c.grupo==='presencial'?' p':'')+'" data-pc="'+c.id+'"><small>'+(c.grupo==='presencial'?'Presencial':'Curso online')+'</small><div><b>'+esc(c.nome.replace('Presencial · ',''))+'</b><em>Ver como o aluno</em></div></button>';
-  $('cuAluno').innerHTML='<h1 style="margin-bottom:6px">Cursos</h1><p class="hint" style="margin:0 0 12px">Toque em um curso para ver a página do jeito que o aluno vê, com os números do curso no topo.</p><h2 style="margin:10px 0">Presencial</h2><div class="sq">'+CURSOS.filter(c=>c.grupo==='presencial').map(card).join('')+'</div><h2 style="margin:24px 0 10px">Cursos online</h2><div class="sq">'+CURSOS.filter(c=>c.grupo==='online').map(card).join('')+'</div>';
+  $('cuAluno').innerHTML='<h1 style="margin-bottom:6px">Cursos</h1><p class="hint" style="margin:0 0 12px">Toque em um curso para ver a página do jeito que o aluno vê, com os números do curso no topo.</p><h2 style="margin:10px 0">Presencial</h2><div class="sq">'+CURSOS.filter(c=>c.grupo==='presencial'&&c.id!==CASA).map(card).join('')+'</div><h2 style="margin:24px 0 10px">Cursos online</h2><div class="sq">'+CURSOS.filter(c=>c.grupo==='online').map(card).join('')+'</div>';
   $('cuAluno').onclick=e=>{const b=e.target.closest('[data-pc]');if(b){$('cuAluno').onclick=null;paginaCurso(b.dataset.pc)}};return}
  let lista=CURSOS;
  if(me.papel==='aluno'){const {data:L}=await sb.from('liberacoes').select('curso_id').eq('aluno_id',me.id);const s=new Set((L||[]).map(l=>l.curso_id));lista=CURSOS.filter(c=>s.has(c.id))}
@@ -613,7 +613,7 @@ let CUR_ABRIR=null;
 async function cursosAluno(){
  const {data:L}=await sb.from('liberacoes').select('curso_id').eq('aluno_id',me.id);const lib=new Set((L||[]).map(l=>l.curso_id));
  const card=c=>lib.has(c.id)?'<button type="button" class="q'+(c.grupo==='presencial'?' p':'')+'" data-cur="'+c.id+'"><small>'+(c.grupo==='presencial'?'Presencial':'Curso online')+'</small><div><b>'+esc(c.nome.replace('Presencial · ',''))+'</b><em>Entrar</em></div></button>':'<div class="q lk"><small>🔒 Bloqueado</small><div><b>'+esc(c.nome)+'</b></div><a class="ask" href="https://wa.me/5567999043284?text='+encodeURIComponent('Olá, professor! Quero liberar o curso '+c.nome+'.')+'" target="_blank" rel="noopener">Pedir ao professor</a></div>';
- const P=CURSOS.filter(c=>c.grupo==='presencial'&&c.id!==CASA&&lib.has(c.id)),O=CURSOS.filter(c=>c.grupo==='online');
+ const P=[],O=CURSOS.filter(c=>c.grupo==='online');
  $('cuAluno').innerHTML='<h1 style="margin-bottom:12px">Meus cursos</h1>'+(P.length?'<h2 style="margin:10px 0 10px">Presencial</h2><div class="sq">'+P.map(card).join('')+'</div>':'')+'<h2 style="margin:24px 0 6px">Cursos online</h2><p class="hint" style="margin:0 0 12px">Os cursos com cadeado o professor libera na mentoria.</p><div class="sq">'+O.map(card).join('')+'</div>'+(lib.size?'':'<div class="empty" style="margin-top:14px"><b>Tem um código de turma?</b><div style="display:flex;gap:8px;margin-top:10px"><input id="cuCod" placeholder="ex.: CG2027" autocapitalize="characters"><button class="btn sm" type="button" id="cuCodOk">Usar</button></div><p class="msg" id="cuCodMsg"></p></div>');
  $('cuAluno').onclick=e=>{const b=e.target.closest('[data-cur]');if(b)paginaCurso(b.dataset.cur)};
  if(CUR_ABRIR){const x=CUR_ABRIR;CUR_ABRIR=null;return paginaCurso(x)}
