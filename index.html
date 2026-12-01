@@ -918,14 +918,14 @@ async function comprimir(f){
 $('evProva').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;PROVA=b.dataset.v;[...$('evProva').children].forEach(x=>{const on=x===b;x.style.cssText=on?'border-color:#FF4103;background:#FF4103;color:#fff':'border-color:#1A1A1A;color:#1A1A1A'})};
 $('evFoto').onchange=e=>{const f=e.target.files[0];if(f){$('evPrev').src=URL.createObjectURL(f);$('evPrev').hidden=false}};
 $('evForm').onsubmit=async e=>{e.preventDefault();const m=$('evMsg'),b=$('evBtn');const f=$('evFoto').files[0];let cid=$('evCurso').value,gen=null;
- if(TESTE){if(!PROVA){m.className='msg err';m.textContent='Escolha a prova: FAPEC, UFMS Vestibular, UFMS Exame seriado ou Unioeste.';return}[cid,gen]=PROVA.split('|');gen=gen||null}
+ let crit=null;if(TESTE){if(!PROVA){m.className='msg err';m.textContent='Escolha a prova: FAPEC, UFMS Vestibular, UFMS Exame seriado ou Unioeste.';return}[cid,gen]=PROVA.split('|');gen=gen||null;if(cid==='p-ufms'){cid='fapec';crit='ufms'}}
  if(!cid){m.className='msg err';m.textContent='Você ainda não tem curso liberado. Fale com o professor.';return}
  if(!f){m.className='msg err';m.textContent='Escolha a foto da redação.';return}
  b.disabled=true;m.className='msg';m.textContent='Enviando…';
  try{const blob=await comprimir(f);const path=me.id+'/'+Date.now()+'.jpg';
   const up=await sb.storage.from('redacoes').upload(path,blob,{contentType:'image/jpeg'});if(up.error)throw up.error;
   const c=CURSOS.find(x=>x.id===cid);
-  const {data:nova,error}=await sb.from('redacoes').insert({aluno_id:me.id,curso_id:cid,tema_id:TESTE?null:(+$('evTema').value||null),genero:gen,criterio:c&&c.criterio||null,foto_path:path,status:'fila'}).select('id').single();if(error)throw error;
+  const {data:nova,error}=await sb.from('redacoes').insert({aluno_id:me.id,curso_id:cid,tema_id:TESTE?null:(+$('evTema').value||null),genero:gen,criterio:crit||(c&&c.criterio)||'enem',foto_path:path,status:'fila'}).select('id').single();if(error)throw error;
   if(nova&&nova.id)sb.functions.invoke('pre-correcao',{body:{redacao_id:nova.id}}).catch(()=>{});
   m.className='msg ok';m.textContent='Redação enviada! Você acompanha em "Minhas redações".';e.target.reset();$('evPrev').hidden=true;const ok=m.textContent;await enviar();m.className='msg ok';m.textContent=ok;
  }catch(err){m.className='msg err';m.textContent='Não deu certo: '+(err.message||err)}
