@@ -183,7 +183,10 @@ nav button b.bdg{display:inline-grid;place-items:center;min-width:20px;height:20
 </section>
 
 <section class="view" id="v-temas" hidden>
-<h1 style="margin-bottom:6px">Temas da apostila</h1>
+<h1 style="margin-bottom:6px">Temas</h1>
+<div id="tmSeg"></div>
+<div id="tmCasa" hidden></div>
+<div id="tmApo">
 <p class="hint" style="margin-top:0">Todos cadastrados, na ordem da apostila. Toque em <b>Liberar</b> no próximo da fila. Prazo de 1 semana pelo dia da aula: Dourados quarta→quarta, Campo Grande quinta→quinta. Aluno online: sem prazo.</p>
 <div class="card" style="padding:6px 12px"><table><thead><tr><th>#</th><th>Tema</th><th>Bancas</th><th>Situação</th><th></th></tr></thead><tbody id="tmT"></tbody></table></div>
 <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">+ Cadastrar tema</summary>
@@ -194,6 +197,7 @@ nav button b.bdg{display:inline-grid;place-items:center;min-width:20px;height:20
 <label for="tmOrd">Posição na apostila</label><input id="tmOrd" type="number" min="1"><label for="tmProp">Proposta (PDF ou foto)</label><input id="tmProp" type="file" accept="application/pdf,image/*">
 <button class="btn" style="margin-top:14px">Cadastrar</button><p class="msg" id="tmMsg"></p></form>
 </details>
+</div>
 <h2 style="margin:26px 0 6px">Materiais de cada tema</h2><p class="hint" style="margin-top:0">Escolha o tema e coloque vídeo, mapa mental e o seu áudio. O aluno vê na aula assim que você salvar.</p>
 <div class="card" id="tmMat"></div>
 </section>
@@ -543,6 +547,13 @@ const prazoTurma=(lib,dia,dias)=>{const d=new Date(lib);d.setHours(0,0,0,0);d.se
 async function temas(){
  $('tmCurso').innerHTML=CURSOS.map(c=>'<option value="'+c.id+'">'+esc(c.nome)+'</option>').join('');
  const {data:T0}=await sb.from('temas').select('*').order('ordem',{nullsFirst:false}).order('id');const T=(T0||[]).filter(t=>t.curso_id!==CASA),nCasa=(T0||[]).length-T.length;
+ $('tmSeg').innerHTML='<div class="seg"><button type="button" class="'+(TM_SUB==='apostila'?'on':'')+'" data-tsub="apostila">Temas da apostila</button><button type="button" class="'+(TM_SUB==='casa'?'on':'')+'" data-tsub="casa">Temas para casa</button></div>';
+ $('tmSeg').onclick=e=>{const b=e.target.closest('[data-tsub]');if(b){TM_SUB=b.dataset.tsub;MAT_T=null;temas()}};
+ $('tmApo').hidden=TM_SUB!=='apostila';$('tmCasa').hidden=TM_SUB!=='casa';
+ if(TM_SUB==='casa'){const CS=(T0||[]).filter(t=>t.curso_id===CASA);const {data:TCa}=await sb.from('tema_cursos').select('tema_id,curso_id,nivel');const NM={fapec:'UFMS',ufgd:'UFGD',enem:'ENEM',uems:'UEMS'};
+  $('tmCasa').innerHTML='<p class="hint" style="margin-top:0">Os '+CS.length+' temas para casa. Já estão liberados para os alunos do presencial e entram nos cursos online marcados. Toque em um tema para ver os materiais.</p><div class="card" style="padding:6px 12px"><table><thead><tr><th>#</th><th>Tema</th><th>Tipo</th><th>Cursos online</th></tr></thead><tbody>'+CS.map(t=>'<tr class="row" data-mt="'+t.id+'" style="cursor:pointer'+(t.id===MAT_T?';background:#fff4ef':'')+'"><td>'+(t.ordem??'')+'</td><td><b>'+esc(t.titulo)+'</b></td><td>'+esc((t.etiquetas||[]).join(' · '))+'</td><td class="hint">'+((TCa||[]).filter(x=>x.tema_id===t.id).map(x=>(NM[x.curso_id]||x.curso_id)+' '+(x.nivel==='premium'?'P':'M')).join(' · ')||'—')+'</td></tr>').join('')+'</tbody></table></div>';
+  $('tmCasa').onclick=e=>{const tr=e.target.closest('[data-mt]');if(tr){MAT_T=+tr.dataset.mt;temas();setTimeout(()=>$('tmMat').scrollIntoView({behavior:'smooth'}),400)}};
+  matProf(CS);return}
  const prox=(T||[]).find(t=>!t.publicado);const hoje=new Date();hoje.setHours(0,0,0,0);
  const dm=d=>d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
  const prz=t=>{const d=prazoTurma(t.liberado_em,3,t.prazo_dias),c=prazoTurma(t.liberado_em,4,t.prazo_dias);return d<hoje&&c<hoje?'encerrado':'Dourados até '+dm(d)+' · Campo Grande até '+dm(c)};
@@ -550,7 +561,7 @@ async function temas(){
   (t===prox?'<select data-pz="'+t.id+'" style="width:auto;margin:0 6px 0 0;min-height:36px;padding:4px 8px;font-size:13px" title="Prazo"><option value="7"'+((t.prazo_dias||7)===7?' selected':'')+'>1 semana</option><option value="14"'+(t.prazo_dias===14?' selected':'')+'>2 semanas</option><option value="21"'+(t.prazo_dias===21?' selected':'')+'>3 semanas</option></select><button class="btn sm" type="button" data-lib="'+t.id+'">Liberar</button>':'')+'</td></tr>').join(''):'<tr><td colspan="5"><div class="empty">Nenhum tema cadastrado ainda. Use "+ Cadastrar tema" logo abaixo, na ordem da apostila.</div></td></tr>';
  $('tmT').onchange=async e=>{const s2=e.target.closest('[data-pz]');if(s2)await sb.from('temas').update({prazo_dias:+s2.value}).eq('id',s2.dataset.pz)};
  if(nCasa)$('tmT').insertAdjacentHTML('beforeend','<tr><td colspan="5"><span class="hint">+ '+nCasa+' temas para casa já publicados para os alunos do presencial (opcionais, sem prazo).</span></td></tr>');
- matProf(T0||[]);
+ matProf(T);
  $('tmT').onclick=async e=>{const b=e.target.closest('[data-lib]');if(!b)return;b.disabled=true;await sb.from('temas').update({publicado:true,liberado_em:new Date().toISOString()}).eq('id',b.dataset.lib);temas()};
 }
 $('tmForm').onsubmit=async e=>{e.preventDefault();const et=$('tmEtq').value.split(',').map(s=>s.trim()).filter(Boolean);
@@ -768,7 +779,7 @@ function ltClick(){
  $('ltL').onclick=async e=>{const sb2=e.target.closest('[data-sub]');if(sb2){LT_SUB=sb2.dataset.sub;ltemas();return}const fb=e.target.closest('[data-f]');if(fb){LT_F=fb.dataset.f;ltemas();return}const au=e.target.closest('[data-aula]');if(au){AULA=+au.dataset.aula;AULA_VOLTA='ltemas';view='aula';nav();scrollTo(0,0);return}const p=e.target.closest('[data-prop]');if(p){const w=window.open('','_blank');const u=await fotoUrlB('propostas',p.dataset.prop);if(w)w.location=u;else location.href=u;return}
   const b=e.target.closest('[data-env]');if(b){TEMA_ESCOLHIDO={curso:b.dataset.c,tema:b.dataset.env};view='enviar';nav()}};
 }
-let MAT_T=null;
+let MAT_T=null,TM_SUB='apostila';
 async function matProf(TT){
  const box=$('tmMat');if(!box)return;
  const opts=TT.slice().sort((a,b)=>(a.curso_id===CASA)-(b.curso_id===CASA)||(a.ordem||0)-(b.ordem||0));
