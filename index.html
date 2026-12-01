@@ -249,7 +249,7 @@ nav button b.bdg{display:inline-grid;place-items:center;min-width:20px;height:20
 <div class="ban" id="ban" hidden></div>
 <div id="evTesteAviso" style="max-width:620px;margin-bottom:12px" hidden><div style="background:#FF4103;color:#fff;border-radius:16px;padding:18px 20px;margin-bottom:12px"><div style="font-family:Anton,sans-serif;font-size:24px;line-height:1.1">Período de testes</div><p style="margin:6px 0 0;font-size:15px;font-weight:500">O Professor Cadu agradece: você está fazendo parte do período de aperfeiçoamento da nossa plataforma.</p></div><div class="card"><h3 style="margin:0 0 6px;font-size:17px">Regras exclusivas para o período de testes</h3>
 <ol style="margin:0;padding-left:20px;font-size:14px;line-height:1.55">
-<li>Escreva no alto da folha a prova (FAPEC, UFMS Vestibular, UFMS Exame seriado ou Unioeste) e o tema.</li>
+<li>Escreva no alto da folha a prova (UFMS Vestibular, UFMS Exame seriado ou Unioeste) e o tema.</li>
 <li>Envie uma foto por texto, com a folha inteira aparecendo.</li>
 <li>Apoie a folha numa mesa, sem dobras, e tire a foto bem de cima, com o celular reto.</li>
 <li>Use boa luz, sem sombra e sem flash estourando o papel.</li>
@@ -723,7 +723,7 @@ async function inicio(){
   sb.from('temas').select('*').eq('publicado',true).order('ordem',{nullsFirst:false})]);
  const RD=R||[],lib=LIBS(L),pres=SIM?SIM==='pres':me.tipo==='presencial';
  const cor=r=>Array.isArray(r.correcao)?r.correcao[0]:r.correcao;
- const banca=r=>r.curso_id==='p-ufms'?'UFMS':r.curso_id==='fapec'?'FAPEC':r.curso_id==='unioeste'?'Unioeste':((CURSOS.find(c=>c.id===r.curso_id)||{}).nome||'Outros').replace('Presencial · ','');
+ const banca=r=>r.curso_id==='p-ufms'?'UFMS':r.curso_id==='fapec'?'UFMS':r.curso_id==='unioeste'?'Unioeste':((CURSOS.find(c=>c.id===r.curso_id)||{}).nome||'Outros').replace('Presencial · ','');
  const tot=pres?140:null,env=RD.length,rest=tot!=null?Math.max(0,tot-env):null;
  const meses=env?Math.max(1,(Date.now()-new Date(RD[0].enviada_em))/(30*864e5)):1;const ritmo=(env/meses).toFixed(1).replace('.',',');
  const tu=(TURMAS.find(t=>t.id===me.turma_id)||{}).nome;
@@ -934,7 +934,7 @@ $('evForm').onsubmit=async e=>{e.preventDefault();const m=$('evMsg'),b=$('evBtn'
 /* ---------- aluno: minhas ---------- */
 async function minhas(){
  const {data:R}=await sb.from('redacoes').select('*,tema:temas(titulo),correcao:correcoes(nota_total)').eq('aluno_id',me.id).order('enviada_em',{ascending:false});
- const nome=r=>r.tema?r.tema.titulo:(r.curso_id==='p-ufms'?'UFMS':r.curso_id==='fapec'?'FAPEC':r.curso_id==='unioeste'?'Unioeste':((CURSOS.find(c=>c.id===r.curso_id)||{}).nome||'Tema livre'))+(r.genero?' · '+r.genero:'');
+ const nome=r=>r.tema?r.tema.titulo:(r.curso_id==='p-ufms'?'UFMS':r.curso_id==='fapec'?'UFMS':r.curso_id==='unioeste'?'Unioeste':((CURSOS.find(c=>c.id===r.curso_id)||{}).nome||'Tema livre'))+(r.genero?' · '+r.genero:'');
  $('miT').innerHTML=(R||[]).length?(R||[]).map(r=>'<tr class="row" data-id="'+r.id+'"><td><b>'+esc(nome(r))+'</b></td><td>'+dt(r.enviada_em)+'</td><td>'+(SIT[r.status]||'')+'</td><td>'+(r.status==='corrigida'&&r.correcao?'<b>'+(Array.isArray(r.correcao)?r.correcao[0]?.nota_total:r.correcao.nota_total)+'</b>':'—')+'</td></tr>').join(''):'<tr><td colspan="4"><div class="empty">Você ainda não enviou redação.</div></td></tr>';
  $('miT').onclick=e=>{const t=e.target.closest('[data-id]');if(!t)return;const r=R.find(x=>x.id==t.dataset.id);if(r.status==='corrigida')verCorrecao(r,nome(r));};
 }
@@ -967,7 +967,7 @@ async function fila(){
   if(prof&&quemFila==='equipe')R=R.filter(r=>r.corretor_id&&r.corretor_id!==me.id);else R=R.filter(r=>!r.corretor_id||r.corretor_id===me.id);
   R.sort((a,b)=>(b.criterio==='generos')-(a.criterio==='generos')||(a.enviada_em<b.enviada_em?-1:1));
  }
- const nome=r=>r.tema?r.tema.titulo:(r.curso_id==='p-ufms'?'UFMS':r.curso_id==='fapec'?'FAPEC':r.curso_id==='unioeste'?'Unioeste':((CURSOS.find(c=>c.id===r.curso_id)||{}).nome||'Tema livre'))+(r.genero?' · '+r.genero:'');
+ const nome=r=>r.tema?r.tema.titulo:(r.curso_id==='p-ufms'?'UFMS':r.curso_id==='fapec'?'UFMS':r.curso_id==='unioeste'?'Unioeste':((CURSOS.find(c=>c.id===r.curso_id)||{}).nome||'Tema livre'))+(r.genero?' · '+r.genero:'');
  $('fiCount').textContent=(R||[]).length+(filtroFila==='corrigida'?' corrigidas':' para corrigir');
  $('fiT').innerHTML=error?'<tr><td colspan="6" class="msg err">'+esc(error.message)+'</td></tr>':(R||[]).length?(R||[]).map(r=>{const c=Array.isArray(r.correcao)?r.correcao[0]:r.correcao;const tu=r.aluno?.tipo==='presencial'?'Presencial'+(r.aluno.turma_id?' · '+r.aluno.turma_id.replace(/(^|-)(\w)/g,(m,a,b)=>(a?' ':'')+b.toUpperCase()):''):'Online';return '<tr class="row" data-id="'+r.id+'"><td><b>'+esc(r.aluno?.nome||r.aluno?.email||'')+'</b></td><td class="nw">'+esc(tu)+'</td><td>'+esc(nome(r))+'</td><td class="nw">'+dt(r.enviada_em)+'</td><td class="nw">'+(r.status==='corrigindo'&&r.corretor_id&&r.corretor_id!==me.id?'<span class="pill">'+esc(EQN[r.corretor_id]||'Equipe')+' corrigindo</span>':r.criterio==='generos'&&r.status!=='corrigida'?'<span class="pill dk">Gêneros</span> '+(SIT[r.status]||''):(SIT[r.status]||''))+(r.status!=='corrigida'&&r.pre_status==='pronta'?' <span class="hint">pré pronta</span>':r.status!=='corrigida'&&r.pre_status==='rodando'?' <span class="hint">Claude lendo…</span>':'')+'</td><td class="nw"><b>'+(r.status==='corrigida'&&c&&c.nota_total!=null?c.nota_total:'—')+'</b></td></tr>'}).join(''):'<tr><td colspan="6"><div class="empty">'+(filtroFila==='corrigida'?'Nenhuma redação corrigida ainda.':'Nenhuma redação esperando correção.')+'</div></td></tr>';
  $('fiT').onclick=e=>{const t=e.target.closest('[data-id]');if(!t)return;const r=R.find(x=>x.id==t.dataset.id);corrigir(r,nome(r))};
