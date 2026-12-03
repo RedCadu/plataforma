@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plataforma RedCadu</title>
 <link rel="icon" href="logo.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/app-180.png">
+<meta name="theme-color" content="#1A1A1A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RedCadu">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 [hidden]{display:none!important}.pop{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:300}.pop>div{background:#fff;border-radius:16px;padding:16px;width:min(560px,92vw);height:min(640px,82vh);display:flex;flex-direction:column}
@@ -309,6 +316,7 @@ nav button b.bdg{display:inline-grid;place-items:center;min-width:20px;height:20
 </section>
 
 <section class="view" id="v-inicio" hidden>
+<div id="instApp" class="card" hidden style="display:flex;gap:14px;align-items:center;margin-bottom:14px;border-color:var(--or)"><img src="/app-192.png" alt="" style="width:56px;height:56px;border-radius:14px;flex:none"><div style="flex:1"><b>Baixe o app RedCadu no seu celular</b><p class="hint" id="instTxt" style="margin:4px 0 0"></p></div><button class="btn" type="button" id="instBtn" hidden>Instalar</button><button type="button" id="instX" aria-label="Fechar" style="background:none;border:0;font-size:20px;cursor:pointer;color:#999">×</button></div>
 <div class="selo-sis" role="note"><img src="logo.png" alt=""><p class="selo-txt">Você está no <b>sistema de redação mais completo do Brasil</b>, criado pelo próprio <b>Professor Cadu</b>.</p><span class="selo-dots"></span></div>
 <div class="row2" style="align-items:end;margin-bottom:16px"><div><p class="hint" style="margin:0 0 4px;font-size:16px" id="inOla">Olá 👋</p><h1>Minha área</h1></div><button class="btn" type="button" data-go2="enviar">+ Enviar redação</button></div>
 <div class="ban" id="banIni" hidden></div>
@@ -974,8 +982,22 @@ async function banners(alvo){const BAN=$(alvo||'ban');
 
 /* ---------- aluno: minha área ---------- */
 let TURMAS=null;
+
+/* ---------- instalar app ---------- */
+let INST=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST=e;instApp()});
+function instApp(){const c=$('instApp');if(!c)return;
+ const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ let fechado=false;try{fechado=localStorage.getItem('instX')==='1'}catch(_){}
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const mob=ios||/android/i.test(navigator.userAgent);
+ if(standalone||fechado||(!mob&&!INST)){c.hidden=true;return}
+ c.hidden=false;
+ if(INST){$('instTxt').textContent='Um toque e o RedCadu fica na sua tela de início, abrindo como aplicativo.';$('instBtn').hidden=false;$('instBtn').onclick=async()=>{INST.prompt();await INST.userChoice;INST=null;c.hidden=true}}
+ else if(ios)$('instTxt').innerHTML='No Safari, toque em <b>Compartilhar</b> (o quadrado com a setinha ⬆️) e depois em <b>Adicionar à Tela de Início</b>.';
+ else $('instTxt').innerHTML='No Chrome, toque nos <b>três pontinhos ⋮</b> e depois em <b>Adicionar à tela inicial</b> (ou <b>Instalar app</b>).';
+ $('instX').onclick=()=>{c.hidden=true;try{localStorage.setItem('instX','1')}catch(_){}}}
 async function inicio(){
- banners('banIni');
+ banners('banIni');instApp();
  $('inOla').textContent='Olá, '+((me.nome||'').split(' ')[0]||'aluno')+' 👋';
  if(!TURMAS){const {data}=await sb.from('turmas').select('*');TURMAS=data||[]}
  const [{data:R},{data:L},{data:T}]=await Promise.all([
