@@ -189,8 +189,14 @@ nav button b.bdg{display:inline-grid;place-items:center;min-width:20px;height:20
 </section>
 
 <section class="view" id="v-mentoria" hidden>
-<h1 style="margin-bottom:6px">Mentoria com o Professor Cadu</h1>
+<h1 style="margin-bottom:6px">Agenda</h1>
 <div id="mentA"></div>
+</section>
+
+<section class="view" id="v-agenda" hidden>
+<h1 style="margin-bottom:6px">Calendário do ano</h1>
+<p class="hint" style="margin-top:0">Marque os dias de aula de cada turma, as aulas online, simulados e dias sem aula. Os alunos veem o calendário da turma deles na aba Agenda.</p>
+<div id="agP"></div>
 </section>
 
 <section class="view" id="v-equipe" hidden>
@@ -361,11 +367,11 @@ function nav(){
  const prof=me.papel==='professor'&&!SIM;
  document.getElementById('simBar')&&document.getElementById('simBar').remove();
  if(SIM){document.body.insertAdjacentHTML('afterbegin','<div id="simBar" style="position:sticky;top:0;z-index:50;background:var(--or);color:#fff;padding:8px 14px;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;font:600 14px Poppins,sans-serif">👁 Você está vendo como o aluno '+(SIM==='pres'?'do presencial':'do online (Master)')+' <button type="button" id="simTroca" style="background:#fff;color:#1A1A1A;border:0;border-radius:99px;padding:4px 12px;font:600 13px Poppins,sans-serif;cursor:pointer">Trocar para '+(SIM==='pres'?'online':'presencial')+'</button><button type="button" id="simSai" style="background:#1A1A1A;color:#fff;border:0;border-radius:99px;padding:4px 12px;font:600 13px Poppins,sans-serif;cursor:pointer">Voltar para professor</button></div>');$('simSai').onclick=()=>{SIM=null;view='painel';nav()};$('simTroca').onclick=()=>{SIM=SIM==='pres'?'online':'pres';view='inicio';nav()}}
- const it=(me.papel==='aluno'||SIM)?(false?[['enviar','Enviar texto'],['minhas','Minhas redações']]:[['inicio','Minha área'],['cursos','Cursos'],['ltemas','Temas'],['enviar','Enviar'],['minhas','Redações'],['mentoria','Mentoria']]):prof?[['painel','Painel'],['__sim','👁 Como o aluno vê'],['fila','Correções',BADGE.fila],['alunos','Alunos'],['mat','Matrículas',BADGE.mat],['fin','Financeiro'],['sim','Simulados'],['ment','Mentorias'],['temas','Temas'],['relatorios','Relatórios'],['cursos','Cursos'],['equipe','Equipe']]:[['painel','Painel'],['fila','Minha fila',BADGE.fila],['cursos','Cursos']];
+ const it=(me.papel==='aluno'||SIM)?(false?[['enviar','Enviar texto'],['minhas','Minhas redações']]:[['inicio','Minha área'],['cursos','Cursos'],['ltemas','Temas'],['enviar','Enviar'],['minhas','Redações'],['mentoria','Agenda']]):prof?[['painel','Painel'],['__sim','👁 Como o aluno vê'],['fila','Correções',BADGE.fila],['alunos','Alunos'],['mat','Matrículas',BADGE.mat],['fin','Financeiro'],['sim','Simulados'],['ment','Mentorias'],['agenda','Calendário'],['temas','Temas'],['relatorios','Relatórios'],['cursos','Cursos'],['equipe','Equipe']]:[['painel','Painel'],['fila','Minha fila',BADGE.fila],['cursos','Cursos']];
  if(prof)document.querySelectorAll('.segFP').forEach(d=>{d.innerHTML='<div class="seg" style="max-width:420px"><button type="button" class="'+(view==='fila'?'on':'')+'" data-go="fila">Fila de correções</button><button type="button" class="'+(view==='presets'?'on':'')+'" data-go="presets">Presets</button></div>';d.onclick=e=>{const b=e.target.closest('[data-go]');if(b){view=b.dataset.go;nav()}}});
  $('nav').innerHTML=it.map(i=>'<button type="button" data-go="'+i[0]+'" class="'+(i[0]===view||(i[0]==='fila'&&view==='presets')?'on':'')+'">'+i[1]+(i[2]?'<b class="bdg">'+i[2]+'</b>':'')+'</button>').join('');
  document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+view);
- ({painel,alunos,temas,presets,cursos,fila,enviar,minhas,ltemas,relatorios,mat,fin,sim,ment,mentoria,equipe,inicio,aula})[view]();
+ ({painel,alunos,temas,presets,cursos,fila,enviar,minhas,ltemas,relatorios,mat,fin,sim,ment,mentoria,agenda,equipe,inicio,aula})[view]();
  if(me.papel!=='aluno')contaBadges();
 }
 $('nav').onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;if(b.dataset.go==='__sim'){SIM='pres';view='inicio';nav();scrollTo(0,0);return}view=b.dataset.go;nav()};
@@ -561,22 +567,6 @@ async function simLote(id){
 /* ---------- mentoria: agendamento ---------- */
 const hm=(t,min)=>{const [h,m]=String(t).split(':').map(Number);const x=h*60+m+min;return String(Math.floor(x/60)).padStart(2,'0')+'h'+String(x%60).padStart(2,'0')};
 const dataBR=d=>new Date(d+'T12:00').toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'});
-async function mentoria(){
- const box=$('mentA');box.innerHTML='<p class="hint">Carregando…</p>';
- const hoje=new Date().toISOString().slice(0,10);
- const [{data:D},{data:O},{data:M}]=await Promise.all([sb.from('mentoria_dias').select('*').gte('data',hoje).order('data'),sb.rpc('mentoria_ocupadas'),sb.from('mentoria_reservas').select('*, mentoria_dias(*)').eq('aluno_id',me.id)]);
- const oc=new Set((O||[]).map(o=>o.dia_id+':'+o.vaga));const minhas=(M||[]).filter(r=>r.mentoria_dias&&r.mentoria_dias.data>=hoje);
- box.innerHTML=(minhas.length?'<div class="card" style="border:2px solid var(--or);margin-bottom:14px"><h2 style="margin-top:0">Sua mentoria</h2>'+minhas.map(r=>{const d=r.mentoria_dias;return '<p style="margin:4px 0"><b>'+dataBR(d.data)+'</b>, às <b>'+hm(d.inicio,(r.vaga-1)*d.duracao)+'</b> · '+esc(d.local)+'</p><button class="btn ghost sm" data-des="'+r.id+'" type="button">Desmarcar</button>'}).join('')+'</div>':'')+
- '<p class="hint" style="margin-top:0">Escolha um horário livre. Cada atendimento dura cerca de 20 minutos, e é uma mentoria por mês para todo mundo ter vez.</p>'+
- '<label class="hint">Sobre o que você quer conversar? (opcional)</label><input id="mAss" placeholder="Ex.: cronograma para o PASSE, repertório, proposta de intervenção">'+
- ((D||[]).length?(D||[]).map(d=>{let livres=0;const bts=Array.from({length:d.vagas},(_,i)=>{const v=i+1,o=oc.has(d.id+':'+v);if(!o)livres++;return '<button type="button" class="btn sm '+(o?'ghost':'')+'" '+(o?'disabled style="opacity:.4"':'data-dia="'+d.id+'" data-vaga="'+v+'"')+'>'+hm(d.inicio,i*d.duracao)+'</button>'}).join(' ');
-  return '<div class="card" style="margin-top:12px"><div class="row2"><b style="text-transform:capitalize">'+dataBR(d.data)+'</b><span class="pill '+(livres?'or':'')+'">'+(livres?livres+' vaga'+(livres>1?'s':''):'lotado')+'</span></div><small class="hint">'+esc(d.local)+'</small><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">'+bts+'</div></div>'}).join(''):'<div class="card" style="margin-top:12px"><p class="hint" style="margin:0">Ainda não há datas abertas. Assim que o professor abrir a agenda, os horários aparecem aqui.</p></div>')+'<p class="msg" id="mMsg"></p>';
- box.onclick=async e=>{const b=e.target.closest('[data-dia]'),x=e.target.closest('[data-des]');
-  if(x){if(!confirm('Desmarcar a sua mentoria?'))return;const {error}=await sb.rpc('mentoria_desmarcar',{p_res:+x.dataset.des});if(error)alert(error.message);return mentoria()}
-  if(!b)return;if(!confirm('Marcar a mentoria para '+b.closest('.card').querySelector('b').textContent+', às '+b.textContent+'?'))return;
-  const {error}=await sb.rpc('mentoria_marcar',{p_dia:+b.dataset.dia,p_vaga:+b.dataset.vaga,p_assunto:$('mAss').value});
-  if(error){$('mMsg').className='msg err';$('mMsg').textContent=error.message;return}mentoria()};
-}
 async function ment(){
  const box=$('mentP');const hoje=new Date().toISOString().slice(0,10);
  const [{data:D},{data:R}]=await Promise.all([sb.from('mentoria_dias').select('*').gte('data',hoje).order('data'),sb.from('mentoria_reservas').select('*, perfis(nome,whatsapp)')]);
@@ -586,6 +576,67 @@ async function ment(){
  box.onclick=async e=>{const f=e.target.closest('[data-fecha]'),t=e.target.closest('[data-tira]');
   if(f){if(!confirm('Fechar este dia? As mentorias marcadas nele serão desmarcadas.'))return;await sb.from('mentoria_dias').delete().eq('id',+f.dataset.fecha);ment()}
   if(t){if(!confirm('Desmarcar esta mentoria?'))return;await sb.rpc('mentoria_desmarcar',{p_res:+t.dataset.tira});ment()}};
+}
+
+/* ---------- calendário (agenda do ano + mentorias) ---------- */
+const AG_TIPO={aula:['Aula presencial','#FF4103'],'aula-online':['Aula online','#1f5fd1'],'sem-aula':['Sem aula','#8a8a8a'],simulado:['Simulado','#7b2cbf'],evento:['Evento','#1A1A1A'],mentoria:['Mentoria','#18a058']};
+const AG_TURMA={dourados:'Dourados','campo-grande':'Campo Grande',online:'Online',todas:'Todas as turmas'};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+function mesGrade(ano,mes,porDia,sel,mini){
+ const p=new Date(ano,mes,1),ini=p.getDay(),n=new Date(ano,mes+1,0).getDate(),hoje=iso(new Date());
+ let h='<div class="cal'+(mini?' mini':'')+'"><div class="calT">'+MESES[mes]+(mini?'':' '+ano)+'</div><div class="calG">'+['D','S','T','Q','Q','S','S'].map(x=>'<span class="calW">'+x+'</span>').join('')+'<span></span>'.repeat(ini);
+ for(let d=1;d<=n;d++){const k=iso(new Date(ano,mes,d)),ev=porDia[k]||[];const cor=ev.length?(AG_TIPO[ev[0].tipo]||AG_TIPO.evento)[1]:'';
+  h+='<button type="button" class="calD'+(k===hoje?' hj':'')+(k===sel?' sel':'')+(ev.length?' tem':'')+'" data-dia="'+k+'" style="'+(cor?'--c:'+cor:'')+'">'+d+(ev.length>1?'<i></i>':'')+'</button>'}
+ return h+'</div></div>'}
+const legAg=t=>'<div class="calL">'+t.map(k=>'<span><i style="background:'+AG_TIPO[k][1]+'"></i>'+AG_TIPO[k][0]+'</span>').join('')+'</div>';
+if(!document.getElementById('calCss')){const st=document.createElement('style');st.id='calCss';st.textContent='.cal{background:#fff;border:1px solid #e8e8e8;border-radius:16px;padding:12px}.calT{font:20px Anton,sans-serif;margin:0 0 8px}.calG{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.calW{font-size:11px;font-weight:700;color:#999;text-align:center}.calD{position:relative;aspect-ratio:1;border:0;border-radius:10px;background:#f4f4f4;font:600 14px Poppins,sans-serif;cursor:pointer;color:#1A1A1A}.calD.tem{background:var(--c);color:#fff}.calD.hj{outline:2px solid #1A1A1A}.calD.sel{outline:3px solid #1A1A1A;outline-offset:1px}.calD i{position:absolute;right:4px;top:4px;width:6px;height:6px;border-radius:50%;background:#fff}.cal.mini .calT{font-size:16px}.cal.mini .calD{font-size:11px;border-radius:7px}.calL{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;margin:8px 0 12px}.calL i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}.calY{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}';document.head.appendChild(st)}
+
+/* área do professor: o ano inteiro */
+let AG_ANO=new Date().getMonth()>=10?new Date().getFullYear()+1:new Date().getFullYear(),AG_SEL=null;
+async function agenda(){
+ const box=$('agP');
+ const [{data:E},{data:MD}]=await Promise.all([sb.from('agenda_eventos').select('*').gte('data',AG_ANO+'-01-01').lte('data',AG_ANO+'-12-31').order('data'),sb.from('mentoria_dias').select('*').gte('data',AG_ANO+'-01-01').lte('data',AG_ANO+'-12-31')]);
+ const pd={};for(const e of E||[])(pd[e.data]=pd[e.data]||[]).push(e);for(const m of MD||[])(pd[m.data]=pd[m.data]||[]).push({tipo:'mentoria',turma:'todas',titulo:'Mentorias ('+m.vagas+' horários)',mid:m.id});
+ const op=(o,v)=>Object.entries(o).map(([k,x])=>'<option value="'+k+'"'+(k===v?' selected':'')+'>'+(Array.isArray(x)?x[0]:x)+'</option>').join('');
+ const sel=AG_SEL&&AG_SEL.startsWith(String(AG_ANO))?AG_SEL:null,evs=sel?(pd[sel]||[]):[];
+ box.innerHTML='<div class="row2" style="margin-bottom:8px"><span><button class="btn ghost sm" id="agAnt" type="button">←</button> <b style="font:26px Anton,sans-serif;margin:0 8px">'+AG_ANO+'</b> <button class="btn ghost sm" id="agPro" type="button">→</button></span></div>'+legAg(['aula','aula-online','simulado','evento','sem-aula','mentoria'])+
+ '<div class="grid g2" style="align-items:start;grid-template-columns:1fr 340px"><div class="calY">'+MESES.map((_,i)=>mesGrade(AG_ANO,i,pd,sel,1)).join('')+'</div><div>'+
+ '<div class="card"><h2 style="margin-top:0">'+(sel?new Date(sel+'T12:00').toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'}):'Toque num dia')+'</h2>'+(sel?(evs.length?'<div class="list">'+evs.map(e=>'<div><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:'+(AG_TIPO[e.tipo]||AG_TIPO.evento)[1]+';margin-right:6px"></i><b>'+(AG_TIPO[e.tipo]||['Evento'])[0]+'</b> · '+AG_TURMA[e.turma]+(e.hora?' · '+esc(e.hora):'')+(e.titulo?'<br><small class="hint">'+esc(e.titulo)+'</small>':'')+'</span>'+(e.id?'<button class="btn ghost sm" data-ag-del="'+e.id+'" type="button">Tirar</button>':'')+'</div>').join('')+'</div>':'<p class="hint">Nada marcado.</p>')+
+ '<label class="hint" style="display:block;margin-top:10px">O que vai ter</label><select id="agTipo">'+op(Object.fromEntries(Object.entries(AG_TIPO).filter(([k])=>k!=='mentoria')),'aula')+'</select><label class="hint">Turma</label><select id="agTur">'+op(AG_TURMA,'todas')+'</select><div class="row2" style="gap:8px"><div style="flex:1"><label class="hint">Horário</label><input id="agHora" placeholder="18h às 20h30"></div></div><label class="hint">Observação</label><input id="agTit" placeholder="Ex.: Aula zero, feriado, simulado ENEM"><button class="btn" id="agAdd" type="button" style="margin-top:10px;width:100%">Marcar neste dia</button>':'<p class="hint" style="margin:0">Toque num dia do calendário para ver ou marcar aula, aula online, simulado, evento ou dia sem aula.</p>')+'</div>'+
+ '<div class="card" style="margin-top:12px"><h2 style="margin-top:0">Aulas da semana inteira</h2><p class="hint" style="margin-top:0">Marca de uma vez a aula de toda semana, entre duas datas.</p><label class="hint">Turma</label><select id="agRT">'+op({dourados:'Dourados (quartas)','campo-grande':'Campo Grande (quintas)',online:'Online'},'dourados')+'</select><label class="hint">Dia da semana</label><select id="agRD">'+['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'].map((d,i)=>'<option value="'+i+'"'+(i===3?' selected':'')+'>'+d+'</option>').join('')+'</select><label class="hint">Tipo</label><select id="agRX">'+op({aula:AG_TIPO.aula,'aula-online':AG_TIPO['aula-online']},'aula')+'</select><div class="row2" style="gap:8px"><div><label class="hint">De</label><input id="agR0" type="date" value="'+AG_ANO+'-02-01"></div><div><label class="hint">Até</label><input id="agR1" type="date" value="'+AG_ANO+'-11-30"></div></div><label class="hint">Horário</label><input id="agRH" value="18h às 20h30"><button class="btn" id="agRep" type="button" style="margin-top:10px;width:100%">Marcar todas</button><p class="msg" id="agMsg"></p></div></div></div>';
+ $('agAnt').onclick=()=>{AG_ANO--;agenda()};$('agPro').onclick=()=>{AG_ANO++;agenda()};
+ $('agRT').onchange=e=>{$('agRD').value=e.target.value==='campo-grande'?'4':e.target.value==='dourados'?'3':$('agRD').value;$('agRX').value=e.target.value==='online'?'aula-online':'aula'};
+ box.onclick=async e=>{const d=e.target.closest('[data-dia]'),x=e.target.closest('[data-ag-del]');if(d){AG_SEL=d.dataset.dia;agenda()}if(x){await sb.from('agenda_eventos').delete().eq('id',+x.dataset.agDel);agenda()}};
+ if($('agAdd'))$('agAdd').onclick=async()=>{await sb.from('agenda_eventos').insert({data:sel,tipo:$('agTipo').value,turma:$('agTur').value,hora:$('agHora').value.trim()||null,titulo:$('agTit').value.trim()||null});agenda()};
+ $('agRep').onclick=async()=>{const a=new Date($('agR0').value+'T12:00'),b=new Date($('agR1').value+'T12:00'),wd=+$('agRD').value,rows=[];if(!(a<=b)){$('agMsg').className='msg err';$('agMsg').textContent='Confira as datas.';return}
+  for(let d=new Date(a);d<=b;d.setDate(d.getDate()+1))if(d.getDay()===wd)rows.push({data:iso(d),turma:$('agRT').value,tipo:$('agRX').value,hora:$('agRH').value.trim()||null});
+  if(!confirm('Marcar '+rows.length+' aulas?'))return;const {error}=await sb.from('agenda_eventos').insert(rows);if(error){$('agMsg').className='msg err';$('agMsg').textContent=error.message;return}agenda()};
+}
+
+/* área do aluno: calendário do mês com as aulas da turma e as mentorias */
+let MT_MES=null,MT_SEL=null;
+async function mentoria(){
+ const box=$('mentA');if(!MT_MES){const n=new Date();MT_MES=[n.getFullYear(),n.getMonth()]}
+ const [ano,mes]=MT_MES,ini=iso(new Date(ano,mes,1)),fim=iso(new Date(ano,mes+1,0)),hoje=iso(new Date());
+ const tur=(SIM==='pres'?'dourados':SIM==='online'?'online':me.turma_id)||(me.tipo==='online'?'online':null);
+ const [{data:E},{data:D},{data:O},{data:M}]=await Promise.all([sb.from('agenda_eventos').select('*').gte('data',ini).lte('data',fim),sb.from('mentoria_dias').select('*').gte('data',ini).lte('data',fim).order('data'),sb.rpc('mentoria_ocupadas'),sb.from('mentoria_reservas').select('*, mentoria_dias(*)').eq('aluno_id',me.id)]);
+ const oc=new Set((O||[]).map(o=>o.dia_id+':'+o.vaga)),pd={};
+ for(const e of E||[])if(e.turma==='todas'||!tur||e.turma===tur)(pd[e.data]=pd[e.data]||[]).push(e);
+ for(const d of D||[]){let l=0;for(let v=1;v<=d.vagas;v++)if(!oc.has(d.id+':'+v))l++;if(d.data>=hoje&&l)(pd[d.data]=pd[d.data]||[]).unshift({tipo:'mentoria',d,l})}
+ const minhas=(M||[]).filter(r=>r.mentoria_dias&&r.mentoria_dias.data>=hoje);
+ const sel=MT_SEL&&MT_SEL.slice(0,7)===ini.slice(0,7)?MT_SEL:null,evs=sel?(pd[sel]||[]):[];
+ box.innerHTML=(minhas.length?'<div class="card" style="border:2px solid var(--or);margin-bottom:14px"><h2 style="margin-top:0">Sua mentoria</h2>'+minhas.map(r=>{const d=r.mentoria_dias;return '<p style="margin:4px 0;text-transform:capitalize"><b>'+dataBR(d.data)+'</b>, às <b>'+hm(d.inicio,(r.vaga-1)*d.duracao)+'</b> · '+esc(d.local)+'</p><button class="btn ghost sm" data-des="'+r.id+'" type="button">Desmarcar</button>'}).join('')+'</div>':'')+
+ legAg(['aula','aula-online','simulado','mentoria'])+'<div class="grid g2" style="align-items:start"><div><div class="row2" style="margin-bottom:8px"><button class="btn ghost sm" id="mtA" type="button">←</button><button class="btn ghost sm" id="mtP" type="button">→</button></div>'+mesGrade(ano,mes,pd,sel)+'</div><div class="card">'+
+ (sel?'<h2 style="margin-top:0;text-transform:capitalize">'+dataBR(sel)+'</h2>'+(evs.length?evs.map(e=>e.tipo!=='mentoria'?'<p style="margin:6px 0"><b style="color:'+(AG_TIPO[e.tipo]||AG_TIPO.evento)[1]+'">'+(AG_TIPO[e.tipo]||['Evento'])[0]+'</b>'+(e.hora?' · '+esc(e.hora):'')+(e.titulo?' · '+esc(e.titulo):'')+'</p>':'<p style="margin:10px 0 6px"><b style="color:#18a058">Mentoria</b> · '+esc(e.d.local)+' · '+e.l+' vaga'+(e.l>1?'s':'')+'</p><div style="display:flex;gap:8px;flex-wrap:wrap">'+Array.from({length:e.d.vagas},(_,i)=>{const o=oc.has(e.d.id+':'+(i+1));return '<button type="button" class="btn sm '+(o?'ghost':'')+'" '+(o?'disabled style="opacity:.4"':'data-mdia="'+e.d.id+'" data-vaga="'+(i+1)+'"')+'>'+hm(e.d.inicio,i*e.d.duracao)+'</button>'}).join('')+'</div><label class="hint" style="display:block;margin-top:10px">Sobre o que você quer conversar? (opcional)</label><input id="mAss" placeholder="Ex.: cronograma, repertório, proposta de intervenção">').join(''):'<p class="hint">Nada marcado neste dia.</p>'):'<h2 style="margin-top:0">Mentoria com o Professor Cadu</h2><p class="hint" style="margin:0">Os dias em <b style="color:#18a058">verde</b> têm horário livre para mentoria. Toque no dia para escolher o horário. É uma mentoria por mês, de cerca de 20 minutos, para todo mundo ter vez.</p>')+
+ '<p class="msg" id="mMsg"></p></div></div>';
+ $('mtA').onclick=()=>{MT_MES=mes?[ano,mes-1]:[ano-1,11];MT_SEL=null;mentoria()};$('mtP').onclick=()=>{MT_MES=mes<11?[ano,mes+1]:[ano+1,0];MT_SEL=null;mentoria()};
+ box.onclick=async e=>{const d=e.target.closest('[data-dia]'),b=e.target.closest('[data-mdia]'),x=e.target.closest('[data-des]');
+  if(d){MT_SEL=d.dataset.dia;return mentoria()}
+  if(x){if(!confirm('Desmarcar a sua mentoria?'))return;const {error}=await sb.rpc('mentoria_desmarcar',{p_res:+x.dataset.des});if(error)alert(error.message);return mentoria()}
+  if(!b)return;if(!confirm('Marcar a mentoria às '+b.textContent+'?'))return;
+  const {error}=await sb.rpc('mentoria_marcar',{p_dia:+b.dataset.mdia,p_vaga:+b.dataset.vaga,p_assunto:($('mAss')||{}).value||''});
+  if(error){$('mMsg').className='msg err';$('mMsg').textContent=error.message;return}mentoria()};
 }
 async function equipe(){
  const [{data:EQ},{data:CO},{data:AH}]=await Promise.all([sb.from('perfis').select('id,nome,email').eq('papel','corretor').order('nome'),sb.from('correcoes').select('redacao_id,corretor_id').is('acerto_id',null),sb.from('acertos').select('*').order('fechado_em',{ascending:false}).limit(30)]);
