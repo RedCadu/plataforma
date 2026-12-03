@@ -527,9 +527,10 @@ async function simLote(id){
  const box=$('simP');clearTimeout(simTimer);
  const [{data:l},{data:P}]=await Promise.all([sb.from('lotes').select('*').eq('id',id).single(),sb.from('lote_paginas').select('*').eq('lote_id',id).order('ordem')]);
  const ok=(P||[]).filter(p=>p.status==='pronta').length,tot=(P||[]).length;
- box.innerHTML='<button class="voltar" id="sVolta" type="button">← Lotes</button><div class="row2"><h2 style="margin:0">'+esc(l?l.nome:'')+'</h2><span><span class="pill '+(ok===tot?'dk':'or')+'">'+ok+'/'+tot+' prontas</span> <button class="btn sm" id="sPdf" type="button"'+(ok?'':' disabled')+'>Baixar PDF</button></span></div>'+
- '<p class="hint">'+(ok<tot?'Corrigindo… cada página leva cerca de 1 a 2 minutos. Esta tela se atualiza sozinha.':'Tudo pronto. Revise e baixe o PDF. Ao baixar, as redações deste lote são apagadas da plataforma.')+'</p><div class="grid g2" id="sPags"></div><p class="msg" id="sPm"></p>';
+ box.innerHTML='<button class="voltar" id="sVolta" type="button">← Lotes</button><div class="row2"><h2 style="margin:0">'+esc(l?l.nome:'')+'</h2><span><span class="pill '+(ok===tot?'dk':'or')+'">'+ok+'/'+tot+' prontas</span> <button class="btn sm" id="sPdf" type="button"'+(ok?'':' disabled')+'>Baixar PDF</button> <button class="btn ghost sm" id="sFim" type="button">Finalizar e apagar</button></span></div>'+
+ '<p class="hint">'+(ok<tot?'Corrigindo… cada página leva cerca de 1 a 2 minutos. Esta tela se atualiza sozinha.':'Tudo pronto. Revise e baixe o PDF. Quando terminar a correção, toque em Finalizar e apagar: as redações saem da plataforma.')+'</p><div class="grid g2" id="sPags"></div><p class="msg" id="sPm"></p>';
  $('sVolta').onclick=()=>{LOTE=null;clearTimeout(simTimer);sim()};
+ $('sFim').onclick=async()=>{if(!confirm('Finalizar este lote? As redações escaneadas e as correções serão apagadas da plataforma. Baixe o PDF antes, se ainda não baixou.'))return;await sb.storage.from('simulados').remove((P||[]).map(p=>p.foto_path));await sb.from('lotes').delete().eq('id',id);LOTE=null;clearTimeout(simTimer);sim()};
  const cvs=[];
  for(const p of P||[]){const d=document.createElement('div');d.className='card';d.innerHTML='<div class="row2"><b>Página '+p.ordem+(p.resultado&&p.resultado.aluno?' · '+esc(p.resultado.aluno):'')+'</b><span class="pill '+(p.status==='pronta'?'dk':p.status==='erro'?'or':'')+'">'+({fila:'na fila',rodando:'corrigindo',pronta:'pronta',erro:'erro'})[p.status]+'</span></div>'+(p.erro?'<p class="msg err">'+esc(p.erro)+'</p>':'')+'<canvas style="width:100%;margin-top:8px;border-radius:8px"></canvas>'+(p.status==='erro'?'<button class="btn ghost sm" data-refaz="'+p.id+'" type="button">Refazer</button>':'');$('sPags').appendChild(d);
   const cv=d.querySelector('canvas');cvs.push([cv,p]);imgDe(p.foto_path).then(img=>{const go=()=>desenhaMao(cv,img,p.status==='pronta'?p.resultado:null);document.fonts&&document.fonts.load('600 20px Caveat').then(go,go)||go()}).catch(()=>{})}
@@ -542,9 +543,7 @@ async function simLote(id){
   let yy=200;doc.text('Pág.',80,yy);doc.text('Aluno',180,yy);ks.forEach((k,i)=>doc.text(k,700+i*85,yy));doc.text('Total',1125,yy,{align:'right'});doc.setFont('helvetica','normal');
   for(const p of pr){yy+=44;if(yy>1690){doc.addPage([1240,1754],'p');yy=120}const r=p.resultado||{},N=r.notas||{},t=ks.reduce((a,k)=>a+(+N[k]||0),0),f=v=>String((+v||0).toFixed(1)).replace('.',',');doc.text(String(p.ordem),80,yy);doc.text(String(r.aluno||'').slice(0,34),180,yy);ks.forEach((k,i)=>doc.text(f(N[k]),700+i*85,yy));doc.text(f(t),1125,yy,{align:'right'})}
   doc.save((l?l.nome:'simulado').replace(/[^\w\- ]+/g,'')+'.pdf');
-  /* o professor não guarda as redações da escola: apaga tudo depois do download */
-  if(ok===tot){$('sPm').textContent='PDF baixado. Apagando as redações deste lote…';await new Promise(r=>setTimeout(r,2500));await sb.storage.from('simulados').remove((P||[]).map(p=>p.foto_path));await sb.from('lotes').delete().eq('id',id);LOTE=null;alert('PDF baixado. As redações deste lote foram apagadas da plataforma.');sim()}
-  else $('sPm').textContent='PDF baixado só com as páginas prontas. O lote fica guardado até todas ficarem prontas; quando você baixar o PDF completo, ele é apagado.'};
+  $('sPm').textContent='PDF baixado. Quando terminar de revisar, toque em Finalizar e apagar.'};
  if(view==='sim'&&ok<tot)simTimer=setTimeout(()=>{if(view==='sim'&&LOTE===id)simLote(id)},15000);
 }
 async function equipe(){
