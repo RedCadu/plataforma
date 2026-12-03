@@ -174,6 +174,12 @@ nav button b.bdg{display:inline-grid;place-items:center;min-width:20px;height:20
 <div id="finP"></div>
 </section>
 
+<section class="view" id="v-sim" hidden>
+<h1 style="margin-bottom:6px">Simulados</h1>
+<p class="hint" style="margin-top:0">Correção à mão em lote das redações escaneadas da escola. O resultado é para você revisar antes de devolver.</p>
+<div id="simP"></div>
+</section>
+
 <section class="view" id="v-equipe" hidden>
 <h1 style="margin-bottom:6px">Equipe e acerto</h1>
 <p class="hint" style="margin-top:0">A contagem vai desde o último acerto. Na hora de pagar, você digita o valor por correção e fecha; a contagem recomeça do zero.</p>
@@ -341,11 +347,11 @@ function nav(){
  const prof=me.papel==='professor'&&!SIM;
  document.getElementById('simBar')&&document.getElementById('simBar').remove();
  if(SIM){document.body.insertAdjacentHTML('afterbegin','<div id="simBar" style="position:sticky;top:0;z-index:50;background:var(--or);color:#fff;padding:8px 14px;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;font:600 14px Poppins,sans-serif">👁 Você está vendo como o aluno '+(SIM==='pres'?'do presencial':'do online (Master)')+' <button type="button" id="simTroca" style="background:#fff;color:#1A1A1A;border:0;border-radius:99px;padding:4px 12px;font:600 13px Poppins,sans-serif;cursor:pointer">Trocar para '+(SIM==='pres'?'online':'presencial')+'</button><button type="button" id="simSai" style="background:#1A1A1A;color:#fff;border:0;border-radius:99px;padding:4px 12px;font:600 13px Poppins,sans-serif;cursor:pointer">Voltar para professor</button></div>');$('simSai').onclick=()=>{SIM=null;view='painel';nav()};$('simTroca').onclick=()=>{SIM=SIM==='pres'?'online':'pres';view='inicio';nav()}}
- const it=(me.papel==='aluno'||SIM)?(false?[['enviar','Enviar texto'],['minhas','Minhas redações']]:[['inicio','Minha área'],['cursos','Cursos'],['ltemas','Temas'],['enviar','Enviar'],['minhas','Redações']]):prof?[['painel','Painel'],['__sim','👁 Como o aluno vê'],['fila','Correções',BADGE.fila],['alunos','Alunos'],['mat','Matrículas',BADGE.mat],['fin','Financeiro'],['temas','Temas'],['relatorios','Relatórios'],['cursos','Cursos'],['equipe','Equipe']]:[['painel','Painel'],['fila','Minha fila',BADGE.fila],['cursos','Cursos']];
+ const it=(me.papel==='aluno'||SIM)?(false?[['enviar','Enviar texto'],['minhas','Minhas redações']]:[['inicio','Minha área'],['cursos','Cursos'],['ltemas','Temas'],['enviar','Enviar'],['minhas','Redações']]):prof?[['painel','Painel'],['__sim','👁 Como o aluno vê'],['fila','Correções',BADGE.fila],['alunos','Alunos'],['mat','Matrículas',BADGE.mat],['fin','Financeiro'],['sim','Simulados'],['temas','Temas'],['relatorios','Relatórios'],['cursos','Cursos'],['equipe','Equipe']]:[['painel','Painel'],['fila','Minha fila',BADGE.fila],['cursos','Cursos']];
  if(prof)document.querySelectorAll('.segFP').forEach(d=>{d.innerHTML='<div class="seg" style="max-width:420px"><button type="button" class="'+(view==='fila'?'on':'')+'" data-go="fila">Fila de correções</button><button type="button" class="'+(view==='presets'?'on':'')+'" data-go="presets">Presets</button></div>';d.onclick=e=>{const b=e.target.closest('[data-go]');if(b){view=b.dataset.go;nav()}}});
  $('nav').innerHTML=it.map(i=>'<button type="button" data-go="'+i[0]+'" class="'+(i[0]===view||(i[0]==='fila'&&view==='presets')?'on':'')+'">'+i[1]+(i[2]?'<b class="bdg">'+i[2]+'</b>':'')+'</button>').join('');
  document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+view);
- ({painel,alunos,temas,presets,cursos,fila,enviar,minhas,ltemas,relatorios,mat,fin,equipe,inicio,aula})[view]();
+ ({painel,alunos,temas,presets,cursos,fila,enviar,minhas,ltemas,relatorios,mat,fin,sim,equipe,inicio,aula})[view]();
  if(me.papel!=='aluno')contaBadges();
 }
 $('nav').onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;if(b.dataset.go==='__sim'){SIM='pres';view='inicio';nav();scrollTo(0,0);return}view=b.dataset.go;nav()};
@@ -462,6 +468,74 @@ async function fin(){
 
 /* ---------- equipe ---------- */
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+
+/* ---------- simulados: correção à mão em lote ---------- */
+const COR_MAO={C1:'#d62828',C2:'#e9b400',C3:'#7b2cbf',C4:'#8a1538',C5:'#1f5fd1'};
+const carregaJs=src=>new Promise((ok,er)=>{if(document.querySelector('script[src="'+src+'"]'))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=er;document.head.appendChild(s)});
+async function pdfjs(){await carregaJs('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';return pdfjsLib}
+if(!document.getElementById('fCaveat')){const l=document.createElement('link');l.id='fCaveat';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap';document.head.appendChild(l)}
+const imgDe=async p=>{const r=await sb.storage.from('simulados').download(p);if(r.error)throw r.error;const u=URL.createObjectURL(r.data);return await new Promise((ok,er)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=er;i.src=u})};
+function desenhaMao(cv,img,res){
+ const W=img.naturalWidth,H=img.naturalHeight;cv.width=W;cv.height=H;const c=cv.getContext('2d');c.drawImage(img,0,0);if(!res)return;
+ const lw=Math.max(2,W*0.0026),fs=Math.max(14,H*0.0135),mao=f=>'600 '+f+'px Caveat, "Comic Sans MS", cursive';
+ const escreve=(t,x,y,cor,f)=>{c.font=mao(f||fs);c.lineWidth=Math.max(3,(f||fs)*0.22);c.strokeStyle='rgba(255,255,255,.85)';c.lineJoin='round';c.strokeText(t,x,y);c.fillStyle=cor;c.fillText(t,x,y)};
+ for(const m of res.marcas||[]){const cor=COR_MAO[m.comp]||'#d62828',x=m.x*W,y=m.y*H,w=m.w*W,h=m.h*H;c.strokeStyle=cor;c.lineWidth=lw;c.lineCap='round';
+  if(m.forma==='marca'){c.fillStyle=cor+'40';c.fillRect(x,y+h*0.15,w,h*0.8)}
+  else if(m.forma==='bolinha'){c.beginPath();c.ellipse(x+w/2,y+h*0.55,w/2+lw*2,h*0.55,0,0,Math.PI*2);c.stroke()}
+  else if(m.forma==='sublinhado'){c.beginPath();c.moveTo(x,y+h*0.98);c.lineTo(x+w,y+h*0.98);c.stroke()}
+  else if(m.forma==='circunflexo'){const b=y+h,s=Math.max(8,h*0.28);c.beginPath();c.moveTo(x-s*0.6,b+s*0.5);c.lineTo(x,b-s*0.2);c.lineTo(x+s*0.6,b+s*0.5);c.stroke()}
+  else if(m.forma==='chave'){const bx=Math.min(W*0.955,Math.max(x+w,W*0.9)),r=W*0.012;c.beginPath();c.moveTo(bx,y);c.quadraticCurveTo(bx+r,y,bx+r,y+h*0.25);c.lineTo(bx+r,y+h*0.45);c.quadraticCurveTo(bx+r,y+h/2,bx+r*2,y+h/2);c.quadraticCurveTo(bx+r,y+h/2,bx+r,y+h*0.55);c.lineTo(bx+r,y+h*0.75);c.quadraticCurveTo(bx+r,y+h,bx,y+h);c.stroke()}
+  else if(m.forma==='colchete'){const bx=Math.max(W*0.035,Math.min(x,W*0.07)),r=W*0.01;c.beginPath();c.moveTo(bx+r,y);c.lineTo(bx,y);c.lineTo(bx,y+h);c.lineTo(bx+r,y+h);c.stroke()}
+  else if(m.forma==='risco'){c.beginPath();c.moveTo(x,y+h*0.2);c.lineTo(x,y+h*0.95);c.stroke()}
+  if(m.nota){let tx=x,ty=y+h*0.15;if(m.forma==='colchete'){tx=Math.max(4,W*0.005);ty=y-fs*0.2}else if(m.forma==='chave'){tx=Math.min(W*0.62,x);ty=y+h+fs*0.95}c.font=mao(fs);const tw=c.measureText(m.nota).width;if(tx+tw>W-6)tx=W-6-tw;escreve(m.nota,Math.max(4,tx),ty,cor)}
+ }
+ const ra=res.rodape_area||{y0:0.9,y1:0.98};let y0=ra.y0*H,y1=Math.max(ra.y1*H,y0+fs*2),itens=(res.rodape||[]).map(t=>'✓ '+t);
+ let f=fs*1.05;const linhas=Math.max(1,itens.length);while(f>10&&linhas*f*1.15>(y1-y0))f-=1;
+ itens.forEach((t,i)=>escreve(t,W*0.07,y0+f*(i+1)*1.1,'#c1121f',f));
+ const N=res.notas||{};const comps=['C1','C2','C3','C4','C5'];const tot=comps.reduce((s,k)=>s+(+N[k]||0),0);const q=res.quadro_notas;
+ const bx=q?q.x*W:W*0.74,by=q?q.y*H:Math.max(y0,H*0.86),bw=q?q.w*W:W*0.23,bh=q?q.h*H:H*0.11;const rh=bh/6,nf=Math.min(fs*1.3,rh*0.9);
+ comps.forEach((k,i)=>escreve(k+': '+String((+N[k]||0).toFixed(1)).replace('.',','),bx+bw*0.08,by+rh*(i+1)-rh*0.15,COR_MAO[k],nf));
+ escreve('Total: '+String(tot.toFixed(1)).replace('.',','),bx+bw*0.08,by+rh*6-rh*0.1,'#d62828',nf*1.1);
+}
+let LOTE=null;
+async function sim(){
+ const box=$('simP');
+ if(LOTE)return simLote(LOTE);
+ const {data:L}=await sb.from('lotes').select('*, lote_paginas(status)').order('criado_em',{ascending:false});
+ box.innerHTML='<div class="card"><h2 style="margin-top:0">Nova correção em lote</h2><p class="hint" style="margin-top:0">Suba o PDF escaneado (ou as fotos) das redações. Cada página é corrigida à mão no padrão aprovado, com as cores por competência, o rodapé e as notas. No fim você revisa e baixa um PDF único.</p>'+
+ '<label class="hint">Nome</label><input id="sNome" placeholder="Ex.: Simulado 3º ano · dezembro">'+
+ '<label class="hint" style="display:block;margin-top:8px">Arquivo (PDF ou fotos)</label><input id="sArq" type="file" accept="application/pdf,image/*" multiple>'+
+ '<button class="btn" id="sIr" type="button" style="margin-top:12px">Enviar e corrigir</button><p class="msg" id="sMsg"></p></div>'+
+ '<h2 style="margin:22px 0 8px">Lotes</h2>'+((L||[]).length?(L||[]).map(l=>{const ps=l.lote_paginas||[],ok=ps.filter(p=>p.status==='pronta').length,er=ps.filter(p=>p.status==='erro').length;return '<div class="card" style="margin-bottom:10px;cursor:pointer" data-lote="'+l.id+'"><div class="row2"><b>'+esc(l.nome)+'</b><span class="pill '+(ok===ps.length?'dk':'or')+'">'+ok+'/'+ps.length+' prontas'+(er?' · '+er+' com erro':'')+'</span></div><small class="hint">'+new Date(l.criado_em).toLocaleDateString('pt-BR')+'</small></div>'}).join(''):'<div class="card"><p class="hint" style="margin:0">Nenhum lote ainda.</p></div>');
+ box.onclick=e=>{const c=e.target.closest('[data-lote]');if(c){LOTE=+c.dataset.lote;sim()}};
+ $('sIr').onclick=async()=>{const fs=[...$('sArq').files],nome=$('sNome').value.trim()||('Simulado '+new Date().toLocaleDateString('pt-BR')),msg=t=>{$('sMsg').className='msg';$('sMsg').textContent=t};
+  if(!fs.length){$('sMsg').className='msg err';$('sMsg').textContent='Escolha o arquivo.';return}
+  $('sIr').disabled=true;
+  try{
+   msg('Preparando as páginas…');const pags=[];
+   for(const f of fs){if(f.type==='application/pdf'){const lib=await pdfjs();const doc=await lib.getDocument({data:await f.arrayBuffer()}).promise;for(let i=1;i<=doc.numPages;i++){msg('Lendo a página '+i+' de '+doc.numPages+'…');const p=await doc.getPage(i);const v0=p.getViewport({scale:1});const v=p.getViewport({scale:Math.min(3,1700/v0.width)});const cv=document.createElement('canvas');cv.width=v.width;cv.height=v.height;await p.render({canvasContext:cv.getContext('2d'),viewport:v}).promise;pags.push(await new Promise(ok=>cv.toBlob(ok,'image/jpeg',0.85)))}}else pags.push(f)}
+   const {data:lt,error:le}=await sb.from('lotes').insert({nome}).select('id').single();if(le)throw le;
+   for(let i=0;i<pags.length;i++){msg('Enviando '+(i+1)+' de '+pags.length+'…');const path=lt.id+'/'+String(i+1).padStart(3,'0')+'.jpg';const up=await sb.storage.from('simulados').upload(path,pags[i],{contentType:'image/jpeg',upsert:true});if(up.error)throw up.error;const {error}=await sb.from('lote_paginas').insert({lote_id:lt.id,ordem:i+1,foto_path:path});if(error)throw error}
+   LOTE=lt.id;sim();
+  }catch(e){$('sIr').disabled=false;$('sMsg').className='msg err';$('sMsg').textContent=e.message||String(e)}};
+}
+let simTimer=null;
+async function simLote(id){
+ const box=$('simP');clearTimeout(simTimer);
+ const [{data:l},{data:P}]=await Promise.all([sb.from('lotes').select('*').eq('id',id).single(),sb.from('lote_paginas').select('*').eq('lote_id',id).order('ordem')]);
+ const ok=(P||[]).filter(p=>p.status==='pronta').length,tot=(P||[]).length;
+ box.innerHTML='<button class="voltar" id="sVolta" type="button">← Lotes</button><div class="row2"><h2 style="margin:0">'+esc(l?l.nome:'')+'</h2><span><span class="pill '+(ok===tot?'dk':'or')+'">'+ok+'/'+tot+' prontas</span> <button class="btn sm" id="sPdf" type="button"'+(ok?'':' disabled')+'>Baixar PDF</button></span></div>'+
+ '<p class="hint">'+(ok<tot?'Corrigindo… cada página leva cerca de 1 a 2 minutos. Esta tela se atualiza sozinha.':'Tudo pronto. Revise e baixe o PDF.')+'</p><div class="grid g2" id="sPags"></div><p class="msg" id="sPm"></p>';
+ $('sVolta').onclick=()=>{LOTE=null;clearTimeout(simTimer);sim()};
+ const cvs=[];
+ for(const p of P||[]){const d=document.createElement('div');d.className='card';d.innerHTML='<div class="row2"><b>Página '+p.ordem+(p.resultado&&p.resultado.aluno?' · '+esc(p.resultado.aluno):'')+'</b><span class="pill '+(p.status==='pronta'?'dk':p.status==='erro'?'or':'')+'">'+({fila:'na fila',rodando:'corrigindo',pronta:'pronta',erro:'erro'})[p.status]+'</span></div>'+(p.erro?'<p class="msg err">'+esc(p.erro)+'</p>':'')+'<canvas style="width:100%;margin-top:8px;border-radius:8px"></canvas>'+(p.status==='erro'?'<button class="btn ghost sm" data-refaz="'+p.id+'" type="button">Refazer</button>':'');$('sPags').appendChild(d);
+  const cv=d.querySelector('canvas');cvs.push([cv,p]);imgDe(p.foto_path).then(img=>{const go=()=>desenhaMao(cv,img,p.status==='pronta'?p.resultado:null);document.fonts&&document.fonts.load('600 20px Caveat').then(go,go)||go()}).catch(()=>{})}
+ $('sPags').onclick=async e=>{const b=e.target.closest('[data-refaz]');if(!b)return;b.disabled=true;const p=(P||[]).find(x=>x.id==b.dataset.refaz);await sb.from('lote_paginas').delete().eq('id',p.id);await sb.from('lote_paginas').insert({lote_id:p.lote_id,ordem:p.ordem,foto_path:p.foto_path});simLote(id)};
+ $('sPdf').onclick=async()=>{$('sPm').textContent='Montando o PDF…';await carregaJs('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');const {jsPDF}=window.jspdf;let doc=null;
+  for(const [cv,p] of cvs){if(p.status!=='pronta'||!cv.width)continue;const w=cv.width,h=cv.height,o=w>h?'l':'p';if(!doc)doc=new jsPDF({orientation:o,unit:'px',format:[w,h],hotfixes:['px_scaling']});else doc.addPage([w,h],o);doc.addImage(cv.toDataURL('image/jpeg',0.82),'JPEG',0,0,w,h)}
+  if(doc)doc.save((l?l.nome:'simulado').replace(/[^\w\- ]+/g,'')+'.pdf');$('sPm').textContent=''};
+ if(view==='sim'&&ok<tot)simTimer=setTimeout(()=>{if(view==='sim'&&LOTE===id)simLote(id)},15000);
+}
 async function equipe(){
  const [{data:EQ},{data:CO},{data:AH}]=await Promise.all([sb.from('perfis').select('id,nome,email').eq('papel','corretor').order('nome'),sb.from('correcoes').select('redacao_id,corretor_id').is('acerto_id',null),sb.from('acertos').select('*').order('fechado_em',{ascending:false}).limit(30)]);
  const nm=id=>{const q=(EQ||[]).find(x=>x.id===id);return q?(q.nome||q.email):'—'};
