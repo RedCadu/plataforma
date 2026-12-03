@@ -123,6 +123,7 @@ nav button b.bdg{display:inline-grid;place-items:center;min-width:20px;height:20
 .list>div{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #eee}.list>div:last-child{border:0}
 .pill.ln{background:#fff;border:1px solid #c9c9c9}
 .chips button{border:1.5px solid #1A1A1A;background:#fff;border-radius:99px;padding:5px 12px;font-weight:600;font-size:13px;min-height:36px;cursor:pointer}.chips button.on{background:#1A1A1A;color:#fff}
+.selo-sis{display:flex;align-items:center;gap:14px;background:#1A1A1A;color:#fff;border-radius:16px;padding:14px 18px;margin:0 0 16px;border-left:6px solid var(--or)}.selo-sis img{width:44px;height:44px;object-fit:contain;flex:none;filter:brightness(0) invert(1)}.selo-sis p{margin:0;font-size:15px;line-height:1.4}.selo-sis b{color:#fff}.selo-sis b:first-of-type{color:var(--or)}
 </style>
 </head>
 <body>
@@ -157,6 +158,7 @@ nav button b.bdg{display:inline-grid;place-items:center;min-width:20px;height:20
 <main class="wrap">
 
 <section class="view" id="v-painel">
+<div class="selo-sis" role="note"><img src="logo.png" alt=""><p>Você está no <b>sistema de redação mais completo do Brasil</b>, criado pelo próprio <b>Professor Cadu</b>.</p></div>
 <div class="row2" style="margin-bottom:16px"><h1 id="ola">Olá</h1><button class="btn" data-go="fila" type="button">Abrir a fila</button></div>
 <div class="grid g3" id="kpis"></div>
 <div class="grid g2" style="margin-top:14px" id="pnl2"></div>
@@ -279,6 +281,7 @@ nav button b.bdg{display:inline-grid;place-items:center;min-width:20px;height:20
 </section>
 
 <section class="view" id="v-inicio" hidden>
+<div class="selo-sis" role="note"><img src="logo.png" alt=""><p>Você está no <b>sistema de redação mais completo do Brasil</b>, criado pelo próprio <b>Professor Cadu</b>.</p></div>
 <div class="row2" style="align-items:end;margin-bottom:16px"><div><p class="hint" style="margin:0 0 4px;font-size:16px" id="inOla">Olá 👋</p><h1>Minha área</h1></div><button class="btn" type="button" data-go2="enviar">+ Enviar redação</button></div>
 <div class="ban" id="banIni" hidden></div>
 <div class="grid" style="grid-template-columns:1.3fr .7fr" id="inTopo"></div>
