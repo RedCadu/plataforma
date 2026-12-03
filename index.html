@@ -384,7 +384,8 @@ async function iniciar2(){
  if(me.papel==='aluno'&&user.user_metadata&&user.user_metadata.codigo){const {count}=await sb.from('liberacoes').select('*',{count:'exact',head:true}).eq('aluno_id',me.id);if(!count){try{await sb.rpc('usar_codigo',{p_codigo:user.user_metadata.codigo})}catch(_){}}}
  const {data:c}=await sb.from('cursos').select('*').order('grupo').order('ordem');CURSOS=c||[];
  view=me.papel==='aluno'?'inicio':'painel';
- {const h=decodeURIComponent(location.hash.slice(1));const ok=me.papel==='aluno'?['inicio','cursos','ltemas','enviar','minhas','mentoria']:me.papel==='professor'?['painel','fila','presets','alunos','mat','fin','sim','ment','agenda','temas','relatorios','cursos','equipe']:['painel','fila','cursos'];if(ok.includes(h))view=h}
+ {const h=decodeURIComponent(location.hash.slice(1));const ok=me.papel==='aluno'?['inicio','cursos','ltemas','enviar','minhas','mentoria']:me.papel==='professor'?['painel','fila','presets','alunos','mat','fin','sim','ment','agenda','temas','relatorios','cursos','equipe']:['painel','fila','cursos'];if(ok.includes(h))view=h;
+  const mc=/^fila\/c(\d+)$/.exec(h);if(mc&&me.papel!=='aluno'){view='fila';nav();const {data:R2}=await sb.from('redacoes').select('*,aluno:perfis!redacoes_aluno_id_fkey(nome,email),tema:temas(titulo)').eq('id',+mc[1]).maybeSingle();if(R2)corrigir(R2,R2.tema?R2.tema.titulo:'Redação');return}}
  nav();
 }
 
@@ -970,7 +971,7 @@ const dt=d=>d?new Date(d).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-dig
 const SIT={fila:'<span class="pill or">Na fila</span>',corrigindo:'<span class="pill">Corrigindo</span>',corrigida:'<span class="pill dk">Corrigida</span>'};
 const fotoUrl=async p=>{const T=ms=>new Promise(ok=>setTimeout(()=>ok({}),ms));for(let k=0;k<2;k++){try{const r=await Promise.race([sb.storage.from('redacoes').createSignedUrl(p,3600),T(8000)]);if(r&&r.data&&r.data.signedUrl)return r.data.signedUrl}catch(e){}}try{const r=await Promise.race([sb.storage.from('redacoes').download(p),T(15000)]);if(r&&r.data)return URL.createObjectURL(r.data)}catch(e){}return ''};
 function marcasHtml(M){return M.map((m,i)=>'<div class="mk'+(m.status==='sugerida'?' novo':'')+'" data-mi="'+m.id+'" style="left:'+m.x*100+'%;top:'+m.y*100+'%;width:'+m.w*100+'%;height:'+m.h*100+'%;border-color:'+cor(m.competencia)+';background:'+cor(m.competencia)+'1f"><i style="background:'+cor(m.competencia)+'">'+(i+1)+'</i></div>').join('')}
-function fechaCorr(){$('corr').hidden=true;$('corr').innerHTML='';document.body.style.overflow=''}
+function fechaCorr(){$('corr').hidden=true;$('corr').innerHTML='';document.body.style.overflow='';try{if(/^#fila\/c/.test(location.hash))history.replaceState(null,'','#'+view)}catch(_){}}
 
 /* ---------- banners ---------- */
 let banTimer=null;
@@ -1280,7 +1281,7 @@ async function corrigir(r,titulo){
  let mAud=null,mRec=null,dit=null,modo='marcar',RO={};
  let M=M0||[],novo=null,grupo=[],sugAtual=null,comp=COMP[0][0],presetSel=null;const PRE=(r.pre_correcao&&!r.pre_correcao.erro)?r.pre_correcao:null;const notas=Object.assign(Object.fromEntries(COMP.map(c=>[c[0],null])),(!C0&&PRE&&PRE.notas)?Object.fromEntries(Object.entries(PRE.notas).filter(([k])=>COMP.some(c=>c[0]===k))):{},(C0&&C0.notas)||{});
  $('corr').innerHTML='<div class="top"><button class="sair" type="button" id="cX">← Fila</button><div><b>'+esc(r.aluno?.nome||'')+'</b><br><span class="hint">'+esc(titulo)+' · '+dt(r.enviada_em)+'</span></div></div><div class="body"><div class="folha"><div class="pg" id="pg"><img src="'+url+'" alt="Redação" id="pgImg"><div id="mks"></div></div></div><div class="lado" id="lado"></div></div>';
- $('corr').hidden=false;$('corr').dataset.rid=r.id;if(r.pre_status==='rodando')esperaPre(r,titulo);document.body.style.overflow='hidden';
+ $('corr').hidden=false;$('corr').dataset.rid=r.id;try{history.replaceState(null,'','#fila/c'+r.id)}catch(_){}if(r.pre_status==='rodando')esperaPre(r,titulo);document.body.style.overflow='hidden';
  $('cX').onclick=()=>{fechaCorr();fila()};
  const caixaNova=b=>'<div class="mk novo" style="left:'+b.x*100+'%;top:'+b.y*100+'%;width:'+b.w*100+'%;height:'+b.h*100+'%;border-color:'+cor(comp)+';background:'+cor(comp)+'1f"></div>';
  const desenha=()=>{$('mks').innerHTML=marcasHtml(M.filter(m=>m.status!=='sugerida'))+grupo.map(caixaNova).join('')+(novo?caixaNova(novo):'')};
