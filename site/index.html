@@ -184,6 +184,8 @@ footer p{margin:3px 0}
 .nums b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(34px,4.4vw,52px);line-height:1;color:#FF4103}
 .nums span:not(.cnt){display:block;margin-top:8px;font-size:14px;line-height:1.35;color:#ddd}
 @media(max-width:760px){.nums{grid-template-columns:1fr}.nums>div{display:flex;align-items:center;gap:14px}.nums span:not(.cnt){margin-top:0}.nums b{flex:none;width:118px;white-space:nowrap;font-size:38px}}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -244,7 +246,7 @@ footer p{margin:3px 0}
 <div class="hb"><div><span class="kick">Resultados</span>
 <h2>Meus alunos no <span class="rab" data-r="circ">topo</span> da lista</h2>
 <p class="lead mute">Mais de 300 alunos acima de 900 na redação do ENEM 2024.</p></div><img class="bn" src="b/joinha.webp" alt="" loading="lazy"></div>
-<div class="nums"><div><b><span class="cnt" data-n="300" data-p="+">+300</span></b><span>alunos acima de 900 na redação do ENEM 2024</span></div><div><b><span class="cnt" data-n="10">10</span></b><span>gabaritos na redação da UEM nos últimos três anos</span></div><div><b><span class="cnt" data-n="30">30</span> anos</b><span>preparando alunos para a redação</span></div></div>
+<div class="nums"><div><b><span class="cnt" data-n="300" data-p="+">+300</span></b><span>alunos acima de 900 na redação do ENEM 2024</span></div><div><b><span class="cnt" data-n="11">11</span></b><span>alunos gabaritaram a redação da UEM em três anos</span></div><div><b><span class="cnt" data-n="30">30</span> anos</b><span>preparando alunos para a redação</span></div></div>
 <div class="podio">
 <div><b>1º</b><span>Medicina · UFMS</span><small>João Pedro</small></div>
 <div><b>1º</b><span>Direito · UFMS</span><small>João Vitor</small></div>
@@ -360,8 +362,13 @@ document.querySelector('.arr.next').addEventListener('click',()=>row.scrollBy({l
 const F={sub:'M2 9 C 30 3, 60 12, 98 5 M 8 12 C 40 8, 70 13, 95 10',circ:'M 52 6 C 20 4, 2 22, 6 40 C 10 58, 40 64, 70 58 C 96 52, 100 22, 80 10 C 66 2, 40 2, 28 8'};
 document.querySelectorAll('.rab').forEach(el=>{const t=el.dataset.r||'sub';el.insertAdjacentHTML('beforeend','<svg viewBox="0 0 100 '+(t==='circ'?66:15)+'" preserveAspectRatio="none" aria-hidden="true"><path d="'+F[t]+'"/></svg>');const p=el.querySelector('path');if(red)return;const L=p.getTotalLength?p.getTotalLength():400;p.style.strokeDasharray=L*3;p.style.strokeDashoffset=L*3});
 const conta=el=>{const n=+el.dataset.n,pre=el.dataset.p||'';if(red){el.textContent=pre+n;return}const t0=performance.now(),d=1400;const f=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=pre+Math.round(n*e);if(k<1)requestAnimationFrame(f)};el.textContent=pre+'0';requestAnimationFrame(f)};
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);if(el.classList.contains('cnt'))conta(el);else{el.classList.add('vai');const p=el.querySelector('path');if(p)setTimeout(()=>p.style.strokeDashoffset=0,150)}}),{threshold:.6});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);if(el.classList.contains('cnt'))conta(el);else{el.classList.add('vai');const p=el.querySelector('path');if(p)setTimeout(()=>p.style.strokeDashoffset=0,150)}}),{threshold:.3,rootMargin:'0px 0px -10% 0px'});
 document.querySelectorAll('.rab,.cnt').forEach(el=>io.observe(el));})();
+</script>
+<script>
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const sel='.band h2,.band h3,.band .lead,.nums>div,.podio>div,.ap>div,.poster,.art,.igc,details,.bn,.ph';const els=[...document.querySelectorAll(sel)].filter(e=>e.getBoundingClientRect().top>innerHeight);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target;const sib=[...el.parentNode.children].filter(x=>x.classList.contains('rv'));el.style.transitionDelay=Math.min(sib.indexOf(el),6)*90+'ms';el.classList.add('on');io.unobserve(el)}}),{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+els.forEach(e=>{e.classList.add('rv');io.observe(e)})})();
 </script>
 </body>
 </html>
