@@ -417,7 +417,9 @@ async function mat(){
   box.outerHTML='<p style="margin:10px 0 8px;font-size:14px">✓ Cobrança gerada ('+data.parcelas+' parcela'+(data.parcelas>1?'s':'')+') e acesso liberado.</p><a class="btn sm" target="_blank" rel="noopener" href="'+zapCobranca((m&&m.dados)||{},data.link)+'">Mandar acesso e cobrança pelo WhatsApp</a> <a class="btn ghost sm" target="_blank" rel="noopener" href="'+esc(data.link)+'">Ver cobrança</a>'}));
  $('matL').onclick=async e=>{const b=e.target.closest('[data-ap]');if(!b)return;if(!confirm('Liberar o acesso sem gerar cobrança?'))return;b.disabled=true;const {data,error}=await sb.rpc('matricula_aprovar',{p_mat:+b.dataset.ap});if(error){b.disabled=false;$('mm'+b.dataset.ap).className='msg err';$('mm'+b.dataset.ap).textContent=error.message;return}const m=(M||[]).find(x=>x.id==b.dataset.ap);mat();contaBadges();if(m)window.open(linkAcesso(m.dados||{}),'_blank')};
 }
-function linkAcesso(d){const w=String(d.whatsapp||'').replace(/\D/g,'');const tx='Olá, '+String(d.nome||'').split(' ')[0]+'! Sua matrícula no curso do Professor Cadu foi aprovada. Para entrar na plataforma, acesse https://www.professorcadu.com.br/aluno, toque em "Criar senha" e use este e-mail: '+(d.email||'')+'.';return 'https://wa.me/'+(w?(w.length<=11?'55'+w:w):'')+'?text='+encodeURIComponent(tx)}
+/* número do WhatsApp: tira o 55, corrige um 9 a mais digitado (ex.: 67 9 9984-3439 com 12 dígitos) e põe o 55 de volta */
+function zapNum(w){w=String(w||'').replace(/\D/g,'');if(!w)return '';if(w.length>=12&&w.startsWith('55'))w=w.slice(2);if(w.length===12&&w[2]==='9'&&w[3]==='9')w=w.slice(0,2)+w.slice(3);return w.length>=10&&w.length<=11?'55'+w:w}
+function linkAcesso(d){const w=String(d.whatsapp||'').replace(/\D/g,'');const tx='Olá, '+String(d.nome||'').split(' ')[0]+'! Sua matrícula no curso do Professor Cadu foi aprovada. Para entrar na plataforma, acesse https://www.professorcadu.com.br/aluno, toque em "Criar senha" e use este e-mail: '+(d.email||'')+'.';return 'https://wa.me/'+zapNum(w)+'?text='+encodeURIComponent(tx)}
 
 /* ---------- financeiro ---------- */
 let PRECOS=null;
@@ -440,7 +442,7 @@ function formFin(m,P){const d=m.dados||{};const k=chavePreco(d);const pr=P.find(
 function calcFin(box,quem){const g=f=>box.querySelector('[data-f="'+f+'"]');const v=+g('valor').value||0,n=+g('n').value||1,c=g('cond').checked&&g('forma').value==='BOLETO';
  if(quem==='final'){const fv=+g('final').value||0;g('pct').value=v?Math.max(0,+((1-fv/v)*100).toFixed(2)):0}else g('final').value=(v*(1-(+g('pct').value||0)/100)).toFixed(2);
  const fin=+g('final').value||0,tem=fin<v;const tot=c?v:fin;g('res').textContent=n+'x de '+brl(tot/n)+(tem&&c?' · pagando em dia: '+n+'x de '+brl(fin/n):'')}
-function zapCobranca(d,link){const w=String(d.whatsapp||'').replace(/\D/g,'');const tx='Olá, '+String(d.nome||'').split(' ')[0]+'! Sua matrícula no curso do Professor Cadu está confirmada. 🎉\n\nPara entrar na plataforma, acesse https://www.professorcadu.com.br/aluno, toque em "Criar senha" e use este e-mail: '+(d.email||'')+'.\n\nSuas cobranças já foram geradas e chegam também por e-mail. Link de pagamento: '+link;return 'https://wa.me/'+(w?(w.length<=11?'55'+w:w):'')+'?text='+encodeURIComponent(tx)}
+function zapCobranca(d,link){const w=String(d.whatsapp||'').replace(/\D/g,'');const tx='Olá, '+String(d.nome||'').split(' ')[0]+'! Sua matrícula no curso do Professor Cadu está confirmada. 🎉\n\nPara entrar na plataforma, acesse https://www.professorcadu.com.br/aluno, toque em "Criar senha" e use este e-mail: '+(d.email||'')+'.\n\nSuas cobranças já foram geradas e chegam também por e-mail. Link de pagamento: '+link;return 'https://wa.me/'+zapNum(w)+'?text='+encodeURIComponent(tx)}
 const STP={PENDING:['a vencer',''],OVERDUE:['atrasada','or'],RECEIVED:['paga','dk'],CONFIRMED:['paga','dk'],RECEIVED_IN_CASH:['paga','dk'],REFUNDED:['estornada',''],DELETED:['cancelada','']};
 async function fin(){
  $('finP').innerHTML='<p class="hint">Carregando…</p>';
