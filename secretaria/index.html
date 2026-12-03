@@ -134,7 +134,7 @@ footer p{margin:2px 0}
 <a class="tile" href="#uems"><svg aria-hidden="true"><use href="#i-uni"/></svg><b>Online UEMS</b><span>Em construção · liberação em julho</span></a>
 <a class="tile" href="#unirv"><svg aria-hidden="true"><use href="#i-uni"/></svg><b>Online Uni-RV</b><span>Vestibular Uni-RV</span></a>
 <a class="tile" href="#espcex"><svg aria-hidden="true"><use href="#i-uni"/></svg><b>Online EsPCEx</b><span>11 temas · 8 correções</span></a>
-<a class="tile" href="#generos"><svg aria-hidden="true"><use href="#i-gen"/></svg><b>Gêneros Textuais</b><span>8 gêneros</span></a>
+<a class="tile" href="#generos"><svg aria-hidden="true"><use href="#i-gen"/></svg><b>Gêneros Textuais</b><span>9 gêneros</span></a>
 <a class="tile" href="#correcoes"><svg aria-hidden="true"><use href="#i-pen"/></svg><b>Pacotes de correção</b><span>Avulsa ou 15 correções</span></a>
 <a class="tile" href="#mentoria"><svg aria-hidden="true"><use href="#i-user"/></svg><b>Mentoria individual</b><span>Atendimento individualizado · online</span></a>
 </nav>
@@ -399,7 +399,7 @@ const ON={
   {n:'Pacote 15 correções',p:'R$ 300',pay:'Sai a R$ 20 por redação',hi:1,items:['15 redações corrigidas por competência','Marcações e feedback do professor']}]},
  mentoria:{title:'Mentoria individual',sub:'Atendimento individual com o Professor Cadu, feito para a sua prova.',mentor:1,plans:[{n:'Pacote de 3 horas',p:'R$ 497',pay:'Atendimento individual online'}]},
  generos:{title:'Gêneros Textuais',sub:'Acesso até a prova · Garantia de 7 dias',
-  list:['Carta Aberta','Carta de Solicitação','Artigo de Opinião','Narração','Comentário de Rede Social','Resposta Argumentativa','Resposta Interpretativa','Comentário Interpretativo-Crítico'],
+  list:['Carta (UEM)','Carta Aberta','Carta de Solicitação','Artigo de Opinião','Narração','Comentário de Rede Social','Resposta Argumentativa','Resposta Interpretativa','Comentário Interpretativo-Crítico'],
   plans:[
   {n:'Por gênero',p:'R$ 397',pay:'Pix R$ 357 · até 3x sem juros',items:['Aulas completas do gênero','Mapa mental em PDF','10 temas com textos motivadores','5 correções com feedback','Modelos comentados']},
   {n:'Todos os gêneros',p:'R$ 1.497',pay:'Pix R$ 1.347 · até 6x sem juros',hi:1,items:['Todos os gêneros do curso','5 correções por gênero','Aula de Véspera de cada prova']}]},
@@ -443,6 +443,9 @@ function modoFicha(pl){
  plano=pl;const F=$('ficha');F.classList.toggle('online',!!pl);
  $('r_forma').innerHTML='<option value="">Escolha</option>'+(pl?'<option>Pix</option><option>Cartão de crédito</option>':'<option>Boleto</option><option>Cartão de crédito</option><option>À vista</option>');
  $('mPlano').hidden=!pl;
+ const lb=document.querySelector('label[for=a_prova]'),ip=$('a_prova');
+ if(pl&&pl.k==='generos'&&pl.p.n==='Por gênero'){lb.textContent='Qual gênero você quer?';ip.placeholder='Ex.: Carta (UEM), Artigo de Opinião';ip.required=true}
+ else{lb.textContent='Para qual prova você vai estudar?';ip.placeholder='Ex.: ENEM 2027, UFMS';ip.required=false}
  if(pl){$('mPlano').innerHTML='<b>'+pl.c.title+'</b> · plano <b>'+pl.p.n+'</b> · '+pl.p.p+'<br><small>'+pl.p.pay+'</small>';$('mLead').textContent='';$('mBack').href='#'+pl.k;$('mBack').textContent='← Voltar aos planos'}
  else{$('mLead').textContent='Curso Presencial 2027.';$('mBack').href='#presencial';$('mBack').textContent='← Voltar ao curso presencial'}
  fillVezes();
