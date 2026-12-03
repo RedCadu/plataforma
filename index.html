@@ -164,8 +164,14 @@ nav button b.bdg{display:inline-grid;place-items:center;min-width:20px;height:20
 
 <section class="view" id="v-mat" hidden>
 <h1 style="margin-bottom:6px">Matrículas</h1>
-<p class="hint" style="margin-top:0">As fichas da secretaria chegam aqui. Ao aprovar, o sistema libera os cursos das provas marcadas e você manda ao aluno o link para criar a senha.</p>
+<p class="hint" style="margin-top:0">As fichas da secretaria chegam aqui. Confira o valor e toque em Finalizar: o Asaas gera as cobranças, o acesso do aluno é liberado na hora e você manda o link pelo WhatsApp.</p>
 <div class="grid g2" id="matL"></div>
+</section>
+
+<section class="view" id="v-fin" hidden>
+<h1 style="margin-bottom:6px">Financeiro</h1>
+<p class="hint" style="margin-top:0">Cobranças geradas no Asaas quando você finaliza uma matrícula. Atraso não bloqueia ninguém: você decide.</p>
+<div id="finP"></div>
 </section>
 
 <section class="view" id="v-equipe" hidden>
@@ -335,11 +341,11 @@ function nav(){
  const prof=me.papel==='professor'&&!SIM;
  document.getElementById('simBar')&&document.getElementById('simBar').remove();
  if(SIM){document.body.insertAdjacentHTML('afterbegin','<div id="simBar" style="position:sticky;top:0;z-index:50;background:var(--or);color:#fff;padding:8px 14px;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;font:600 14px Poppins,sans-serif">👁 Você está vendo como o aluno '+(SIM==='pres'?'do presencial':'do online (Master)')+' <button type="button" id="simTroca" style="background:#fff;color:#1A1A1A;border:0;border-radius:99px;padding:4px 12px;font:600 13px Poppins,sans-serif;cursor:pointer">Trocar para '+(SIM==='pres'?'online':'presencial')+'</button><button type="button" id="simSai" style="background:#1A1A1A;color:#fff;border:0;border-radius:99px;padding:4px 12px;font:600 13px Poppins,sans-serif;cursor:pointer">Voltar para professor</button></div>');$('simSai').onclick=()=>{SIM=null;view='painel';nav()};$('simTroca').onclick=()=>{SIM=SIM==='pres'?'online':'pres';view='inicio';nav()}}
- const it=(me.papel==='aluno'||SIM)?(false?[['enviar','Enviar texto'],['minhas','Minhas redações']]:[['inicio','Minha área'],['cursos','Cursos'],['ltemas','Temas'],['enviar','Enviar'],['minhas','Redações']]):prof?[['painel','Painel'],['__sim','👁 Como o aluno vê'],['fila','Correções',BADGE.fila],['alunos','Alunos'],['mat','Matrículas',BADGE.mat],['temas','Temas'],['relatorios','Relatórios'],['cursos','Cursos'],['equipe','Equipe']]:[['painel','Painel'],['fila','Minha fila',BADGE.fila],['cursos','Cursos']];
+ const it=(me.papel==='aluno'||SIM)?(false?[['enviar','Enviar texto'],['minhas','Minhas redações']]:[['inicio','Minha área'],['cursos','Cursos'],['ltemas','Temas'],['enviar','Enviar'],['minhas','Redações']]):prof?[['painel','Painel'],['__sim','👁 Como o aluno vê'],['fila','Correções',BADGE.fila],['alunos','Alunos'],['mat','Matrículas',BADGE.mat],['fin','Financeiro'],['temas','Temas'],['relatorios','Relatórios'],['cursos','Cursos'],['equipe','Equipe']]:[['painel','Painel'],['fila','Minha fila',BADGE.fila],['cursos','Cursos']];
  if(prof)document.querySelectorAll('.segFP').forEach(d=>{d.innerHTML='<div class="seg" style="max-width:420px"><button type="button" class="'+(view==='fila'?'on':'')+'" data-go="fila">Fila de correções</button><button type="button" class="'+(view==='presets'?'on':'')+'" data-go="presets">Presets</button></div>';d.onclick=e=>{const b=e.target.closest('[data-go]');if(b){view=b.dataset.go;nav()}}});
  $('nav').innerHTML=it.map(i=>'<button type="button" data-go="'+i[0]+'" class="'+(i[0]===view||(i[0]==='fila'&&view==='presets')?'on':'')+'">'+i[1]+(i[2]?'<b class="bdg">'+i[2]+'</b>':'')+'</button>').join('');
  document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+view);
- ({painel,alunos,temas,presets,cursos,fila,enviar,minhas,ltemas,relatorios,mat,equipe,inicio,aula})[view]();
+ ({painel,alunos,temas,presets,cursos,fila,enviar,minhas,ltemas,relatorios,mat,fin,equipe,inicio,aula})[view]();
  if(me.papel!=='aluno')contaBadges();
 }
 $('nav').onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;if(b.dataset.go==='__sim'){SIM='pres';view='inicio';nav();scrollTo(0,0);return}view=b.dataset.go;nav()};
@@ -390,17 +396,65 @@ document.addEventListener('click',e=>{const g=e.target.closest('#v-painel [data-
 
 /* ---------- matrículas ---------- */
 async function mat(){
- const {data:M,error}=await sb.from('matriculas').select('*').order('recebida_em',{ascending:false}).limit(60);
+ const [{data:M,error},P]=await Promise.all([sb.from('matriculas').select('*').order('recebida_em',{ascending:false}).limit(60),precos()]);
  if(error){$('matL').innerHTML='<p class="msg err">'+esc(error.message)+'</p>';return}
  $('matL').innerHTML=(M||[]).length?(M||[]).map(m=>{const d=m.dados||{};const pres=(d.tipo||'presencial')==='presencial';
   return '<div class="card"><div class="row2"><h2 style="margin:0">'+esc(d.nome||'')+'</h2>'+(m.status==='pendente'?'<span class="pill or">aguardando</span>':'<span class="pill dk">aprovada</span>')+'</div>'+
   '<p class="hint" style="margin:6px 0">'+esc(pres?[d.turma,d.tipo_matricula].filter(Boolean).join(' · '):[d.curso_nome,'plano '+(d.plano||''),d.preco].filter(Boolean).join(' · '))+' · '+esc(d.email||'')+'</p>'+
   (pres&&(m.provas||[]).length?'<p style="margin:4px 0"><b>Provas:</b> '+esc(m.provas.join(', '))+'</p>':'')+((m.extras||[]).length?'<p style="margin:4px 0"><b>Também quer:</b> '+esc(m.extras.join(', '))+'</p>':'')+
   '<p class="hint" style="margin:6px 0 12px">Pagamento: '+esc([d.pagamento,d.vezes].filter(Boolean).join(' · ')||'—')+(d.desconto&&d.desconto!=='Não'?' · desconto: '+esc(d.desconto):'')+'<br>Imagem: '+(d.imagem?'autoriza':'não')+' · Trechos sem nome: '+(d.trechos?'autoriza':'não')+' · Relatório ao responsável: '+(d.relatorio?'sim':'não')+'</p>'+
-  (m.status==='pendente'?'<button class="btn" type="button" data-ap="'+m.id+'">Aprovar e criar acesso</button>':'<p style="margin:0 0 8px;font-size:14px">✓ Aprovada. '+(m.aluno_id?'Cursos liberados na conta do aluno.':'Os cursos são liberados quando o aluno criar a senha com o e-mail '+esc(d.email||'')+'.')+'</p><a class="btn ghost sm" target="_blank" rel="noopener" href="'+linkAcesso(d)+'">Mandar link pelo WhatsApp</a>')+'<p class="msg" id="mm'+m.id+'"></p></div>'}).join(''):'<div class="card"><p class="hint" style="margin:0">Nenhuma ficha ainda. Quando alguém preencher a ficha na secretaria do site, ela aparece aqui.</p></div>';
- $('matL').onclick=async e=>{const b=e.target.closest('[data-ap]');if(!b)return;b.disabled=true;const {data,error}=await sb.rpc('matricula_aprovar',{p_mat:+b.dataset.ap});if(error){b.disabled=false;$('mm'+b.dataset.ap).className='msg err';$('mm'+b.dataset.ap).textContent=error.message;return}const m=(M||[]).find(x=>x.id==b.dataset.ap);mat();contaBadges();if(m)window.open(linkAcesso(m.dados||{}),'_blank')};
+  (m.status==='pendente'?formFin(m,P):'<p style="margin:0 0 8px;font-size:14px">✓ Aprovada. '+(m.aluno_id?'Cursos liberados na conta do aluno.':'Os cursos são liberados quando o aluno criar a senha com o e-mail '+esc(d.email||'')+'.')+'</p><a class="btn ghost sm" target="_blank" rel="noopener" href="'+linkAcesso(d)+'">Mandar link pelo WhatsApp</a>')+'<p class="msg" id="mm'+m.id+'"></p></div>'}).join(''):'<div class="card"><p class="hint" style="margin:0">Nenhuma ficha ainda. Quando alguém preencher a ficha na secretaria do site, ela aparece aqui.</p></div>';
+ window._M=M;document.querySelectorAll('#matL [data-fm]').forEach(calcFin);
+ $('matL').oninput=$('matL').onchange=e=>{const box=e.target.closest('[data-fm]');if(!box)return;if(e.target.dataset.f==='preco'){const o=e.target.selectedOptions[0];if(o&&o.dataset.v)box.querySelector('[data-f=valor]').value=o.dataset.v}calcFin(box)};
+ if(!window._finB)(window._finB=1,$('matL').addEventListener('click',async e=>{const b=e.target.closest('[data-fz]');if(!b)return;const box=b.closest('[data-fm]'),g=f=>box.querySelector('[data-f="'+f+'"]'),id=+b.dataset.fz,msg=$('mm'+id);
+  const v=+g('valor').value||0;if(!v){msg.className='msg err';msg.textContent='Digite o valor do curso.';return}
+  if(!confirm('Gerar no Asaas '+g('res').textContent+' e liberar o acesso agora?'))return;
+  b.disabled=true;b.textContent='Gerando no Asaas…';
+  const {data,error}=await sb.functions.invoke('financeiro',{body:{acao:'finalizar',matricula_id:id,valor:v,desconto_pct:+g('pct').value||0,desconto_cond:g('cond').checked,forma:g('forma').value,parcelas:+g('n').value||1,vencimento:g('venc').value}});
+  let er=data&&data.erro;if(error&&!er){try{er=(await error.context.json()).erro}catch(_){er=error.message}}
+  if(er){b.disabled=false;b.textContent='Finalizar: gerar cobrança e liberar acesso';msg.className='msg err';msg.textContent=er;return}
+  const m=(window._M||[]).find(x=>x.id==id);contaBadges();
+  box.outerHTML='<p style="margin:10px 0 8px;font-size:14px">✓ Cobrança gerada ('+data.parcelas+' parcela'+(data.parcelas>1?'s':'')+') e acesso liberado.</p><a class="btn sm" target="_blank" rel="noopener" href="'+zapCobranca((m&&m.dados)||{},data.link)+'">Mandar acesso e cobrança pelo WhatsApp</a> <a class="btn ghost sm" target="_blank" rel="noopener" href="'+esc(data.link)+'">Ver cobrança</a>'}));
+ $('matL').onclick=async e=>{const b=e.target.closest('[data-ap]');if(!b)return;if(!confirm('Liberar o acesso sem gerar cobrança?'))return;b.disabled=true;const {data,error}=await sb.rpc('matricula_aprovar',{p_mat:+b.dataset.ap});if(error){b.disabled=false;$('mm'+b.dataset.ap).className='msg err';$('mm'+b.dataset.ap).textContent=error.message;return}const m=(M||[]).find(x=>x.id==b.dataset.ap);mat();contaBadges();if(m)window.open(linkAcesso(m.dados||{}),'_blank')};
 }
 function linkAcesso(d){const w=String(d.whatsapp||'').replace(/\D/g,'');const tx='Olá, '+String(d.nome||'').split(' ')[0]+'! Sua matrícula no curso do Professor Cadu foi aprovada. Para entrar na plataforma, acesse https://www.professorcadu.com.br/aluno, toque em "Criar senha" e use este e-mail: '+(d.email||'')+'.';return 'https://wa.me/'+(w?(w.length<=11?'55'+w:w):'')+'?text='+encodeURIComponent(tx)}
+
+/* ---------- financeiro ---------- */
+let PRECOS=null;
+async function precos(){if(!PRECOS){const {data}=await sb.from('precos').select('*').order('ordem');PRECOS=data||[]}return PRECOS}
+function chavePreco(d){if((d.tipo||'presencial')==='presencial')return /rematr/i.test(d.tipo_matricula||'')?'presencial-rematricula':'presencial';return (d.curso||'')+':'+(d.plano||'')}
+function proxVenc(d){const n=new Date();let dia=+String(d.vencimento||'').replace(/\D/g,'')||10;dia=Math.min(28,Math.max(1,dia));let a=n.getFullYear(),m=n.getMonth()+1;if(m>11){m=0;a++}return a+'-'+String(m+1).padStart(2,'0')+'-'+String(dia).padStart(2,'0')}
+function formFin(m,P){const d=m.dados||{};const k=chavePreco(d);const pr=P.find(x=>x.id===k);
+ const dpct=+String(d.desconto||'').replace(/[^\d]/g,'')||0;const vz=+String(d.vezes||'').replace(/\D/g,'')||1;const cart=/cart/i.test(d.pagamento||'');
+ return '<div class="fin" data-fm="'+m.id+'" style="border-top:1px solid #eee;margin-top:10px;padding-top:12px">'+
+ '<p style="margin:0 0 8px;font-weight:700">Finalizar matrícula</p>'+
+ '<label class="hint">Curso</label><select data-f="preco">'+P.map(x=>'<option value="'+esc(x.id)+'" data-v="'+x.valor+'"'+(x.id===k?' selected':'')+'>'+esc(x.nome)+' · '+brl(+x.valor)+'</option>').join('')+'<option value="__">Outro (digitar valor)</option></select>'+
+ '<div class="row2" style="gap:8px;margin-top:8px;align-items:flex-end"><div style="flex:1"><label class="hint">Valor do curso (R$)</label><input data-f="valor" type="number" step="0.01" min="0" value="'+(pr?pr.valor:'')+'"></div><div style="flex:1"><label class="hint">Desconto (%)</label><input data-f="pct" type="number" min="0" max="100" value="'+dpct+'"></div></div>'+
+ '<label style="display:flex;gap:8px;align-items:center;margin:8px 0;font-size:14px"><input data-f="cond" type="checkbox" checked style="width:auto"> Desconto só vale com pagamento em dia</label>'+
+ '<div class="row2" style="gap:8px;align-items:flex-end"><div style="flex:1"><label class="hint">Forma</label><select data-f="forma"><option value="BOLETO">Boleto + Pix</option><option value="CREDIT_CARD"'+(cart?' selected':'')+'>Cartão de crédito</option></select></div><div style="flex:1"><label class="hint">Parcelas</label><select data-f="n">'+Array.from({length:12},(_,i)=>'<option'+(i+1===Math.min(12,vz)?' selected':'')+'>'+(i+1)+'</option>').join('')+'</select></div></div>'+
+ '<label class="hint" style="display:block;margin-top:8px">1º vencimento</label><input data-f="venc" type="date" value="'+proxVenc(d)+'">'+
+ '<p data-f="res" style="margin:10px 0;font-weight:600"></p>'+
+ '<button class="btn" type="button" data-fz="'+m.id+'" style="width:100%">Finalizar: gerar cobrança e liberar acesso</button>'+
+ '<button class="btn ghost sm" type="button" data-ap="'+m.id+'" style="margin-top:8px">Liberar sem cobrança (bolsa/cortesia)</button></div>'}
+function calcFin(box){const g=f=>box.querySelector('[data-f="'+f+'"]');const v=+g('valor').value||0,p=+g('pct').value||0,n=+g('n').value||1,c=g('cond').checked;
+ const tot=c?v:v*(1-p/100);g('res').textContent=n+'x de '+brl(tot/n)+(p&&c?' · pagando em dia: '+n+'x de '+brl(v*(1-p/100)/n):'')}
+function zapCobranca(d,link){const w=String(d.whatsapp||'').replace(/\D/g,'');const tx='Olá, '+String(d.nome||'').split(' ')[0]+'! Sua matrícula no curso do Professor Cadu está confirmada. 🎉\n\nPara entrar na plataforma, acesse https://www.professorcadu.com.br/aluno, toque em "Criar senha" e use este e-mail: '+(d.email||'')+'.\n\nSuas cobranças já foram geradas e chegam também por e-mail. Link de pagamento: '+link;return 'https://wa.me/'+(w?(w.length<=11?'55'+w:w):'')+'?text='+encodeURIComponent(tx)}
+const STP={PENDING:['a vencer',''],OVERDUE:['atrasada','or'],RECEIVED:['paga','dk'],CONFIRMED:['paga','dk'],RECEIVED_IN_CASH:['paga','dk'],REFUNDED:['estornada',''],DELETED:['cancelada','']};
+async function fin(){
+ $('finP').innerHTML='<p class="hint">Carregando…</p>';
+ const [{data:C},{data:PA},P]=await Promise.all([sb.from('cobrancas').select('*').order('criado_em',{ascending:false}),sb.from('parcelas').select('*').order('vencimento'),precos()]);
+ const hoje=new Date().toISOString().slice(0,7);let rec=0,aber=0,atr=0;
+ for(const x of PA||[]){const pago=['RECEIVED','CONFIRMED','RECEIVED_IN_CASH'].includes(x.status);if(pago&&String(x.pago_em||'').slice(0,7)===hoje)rec+=+x.valor;else if(x.status==='OVERDUE')atr+=+x.valor;else if(x.status==='PENDING')aber+=+x.valor}
+ $('finP').innerHTML='<div class="grid g3"><div class="card kpi"><b>'+brl(rec)+'</b><span>recebido neste mês</span></div><div class="card kpi"><b>'+brl(aber)+'</b><span>a receber</span></div><div class="card kpi" style="'+(atr?'border:2px solid var(--or)':'')+'"><b>'+brl(atr)+'</b><span>em atraso</span></div></div>'+
+ '<div class="row2" style="margin:18px 0 8px"><h2 style="margin:0">Alunos e parcelas</h2><button class="btn ghost sm" type="button" id="finUp">Atualizar com o Asaas</button></div>'+
+ ((C||[]).length?(C||[]).map(c=>{const ps=(PA||[]).filter(x=>x.cobranca_id===c.id);const at=ps.filter(x=>x.status==='OVERDUE').length,pg=ps.filter(x=>STP[x.status]&&STP[x.status][1]==='dk').length;
+  return '<details class="card" style="margin-bottom:10px"><summary style="cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center"><span><b>'+esc(c.aluno_nome)+'</b><br><small class="hint">'+esc(c.curso||'')+' · '+brl(+c.valor_total)+' em '+c.parcelas+'x · '+(c.forma==='CREDIT_CARD'?'cartão':'boleto')+'</small></span><span class="pill '+(at?'or':'')+'">'+(at?at+' atrasada'+(at>1?'s':''):pg+'/'+c.parcelas+' pagas')+'</span></summary>'+
+  '<div class="list" style="margin-top:10px">'+ps.map(x=>'<div><span>'+x.numero+'ª · '+String(x.vencimento||'').split('-').reverse().join('/')+' · '+brl(+x.valor)+'</span><span><span class="pill '+((STP[x.status]||[])[1]||'')+'">'+((STP[x.status]||[x.status])[0])+'</span> '+(x.link?'<a href="'+esc(x.link)+'" target="_blank" rel="noopener" class="hint">ver</a>':'')+'</span></div>').join('')+'</div>'+
+  (c.desconto_pct>0?'<p class="hint" style="margin:8px 0 0">Desconto de '+(+c.desconto_pct)+'%'+(c.desconto_cond?' só pagando em dia':'')+'.</p>':'')+'</details>'}).join(''):'<div class="card"><p class="hint" style="margin:0">Nenhuma cobrança ainda. Elas aparecem aqui quando você finaliza uma matrícula.</p></div>')+
+ '<h2 style="margin:22px 0 8px">Tabela de preços</h2><p class="hint" style="margin-top:0">Esses valores já vêm preenchidos quando você finaliza uma matrícula. Mudar aqui não altera cobranças já geradas.</p><div class="card"><div class="list">'+P.map(x=>'<div><span>'+esc(x.nome)+'</span><span style="display:flex;gap:6px;align-items:center">R$ <input data-pr="'+esc(x.id)+'" type="number" step="0.01" value="'+x.valor+'" style="width:110px;padding:6px 8px"></span></div>').join('')+'</div><p class="msg" id="prMsg"></p></div>';
+ $('finUp').onclick=async()=>{const b=$('finUp');b.disabled=true;b.textContent='Atualizando…';const {data,error}=await sb.functions.invoke('financeiro',{body:{acao:'atualizar'}});b.disabled=false;b.textContent='Atualizar com o Asaas';if(error||data?.erro){alert((data&&data.erro)||'Não consegui falar com o Asaas.');return}fin()};
+ $('finP').onchange=async e=>{const i=e.target.closest('[data-pr]');if(!i)return;const {error}=await sb.from('precos').update({valor:+i.value||0}).eq('id',i.dataset.pr);$('prMsg').className='msg'+(error?' err':'');$('prMsg').textContent=error?error.message:'Preço salvo.';PRECOS=null};
+}
 
 /* ---------- equipe ---------- */
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
