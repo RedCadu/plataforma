@@ -133,6 +133,7 @@ footer p{margin:2px 0}
 <a class="tile" href="#fapec"><svg aria-hidden="true"><use href="#i-uni"/></svg><b>Online UFMS</b><span>Vestibular e PASSE</span></a>
 <a class="tile" href="#uems"><svg aria-hidden="true"><use href="#i-uni"/></svg><b>Online UEMS</b><span>Em construção · liberação em julho</span></a>
 <a class="tile" href="#unirv"><svg aria-hidden="true"><use href="#i-uni"/></svg><b>Online Uni-RV</b><span>Vestibular Uni-RV</span></a>
+<a class="tile" href="#unesp"><svg aria-hidden="true"><use href="#i-uni"/></svg><b>Online UNESP</b><span>16 temas · 10 correções</span></a>
 <a class="tile" href="#espcex"><svg aria-hidden="true"><use href="#i-uni"/></svg><b>Online EsPCEx</b><span>11 temas · 8 correções</span></a>
 <a class="tile" href="#generos"><svg aria-hidden="true"><use href="#i-gen"/></svg><b>Gêneros Textuais</b><span>9 gêneros</span></a>
 <a class="tile" href="#correcoes"><svg aria-hidden="true"><use href="#i-pen"/></svg><b>Pacotes de correção</b><span>Avulsa ou 15 correções</span></a>
@@ -374,6 +375,7 @@ const CHECKOUT={
  fapec:{Essencial:'',Premium:'',Master:''},
  unirv:{Essencial:'',Premium:'',Master:''},
  espcex:{'EsPCEx':''},
+ unesp:{'UNESP':''},
  generos:{'Por gênero':'','Todos os gêneros':''},
  correcoes:{'Correção avulsa':'','Pacote 15 correções':''}
 };
@@ -403,6 +405,8 @@ const ON={
   plans:[
   {n:'Por gênero',p:'R$ 397',pay:'Pix R$ 357 · até 3x sem juros',items:['Aulas completas do gênero','Mapa mental em PDF','10 temas com textos motivadores','5 correções com feedback','Modelos comentados']},
   {n:'Todos os gêneros',p:'R$ 1.497',pay:'Pix R$ 1.347 · até 6x sem juros',hi:1,items:['Todos os gêneros do curso','5 correções por gênero','Aula de Véspera de cada prova']}]},
+ unesp:{title:'Online UNESP',sub:'Redação da UNESP (Vunesp) · Acesso até a prova · Garantia de 7 dias',plans:[
+  {n:'UNESP',p:'R$ 497',pay:'Pix, boleto ou cartão · até 3x sem juros',hi:1,items:['16 temas no padrão UNESP, com textos motivadores','10 correções com feedback, pelos critérios da Teoria Geral','Dissertação argumentativa no formato da Vunesp']}]},
  espcex:{title:'Online EsPCEx',sub:'Redação da EsPCEx · Acesso até a prova · Garantia de 7 dias',plans:[
   {n:'EsPCEx',p:'R$ 497',pay:'Pix, boleto ou cartão · até 3x sem juros',hi:1,items:['11 temas no padrão EsPCEx, com textos motivadores','8 correções com feedback, pelos critérios da Teoria Geral','Dissertação de 25 a 30 linhas em 3ª pessoa']}]}
 };
@@ -415,7 +419,7 @@ function renderOnline(k){
  if(c.list)h+='<div class="box"><b>Gêneros disponíveis:</b> '+c.list.join(' · ')+'</div>';
  h+='<div class="plans">'+c.plans.map((p,i)=>'<div class="plan'+(p.hi?' hi':'')+'">'+(p.hi?'<span class="tag">Mais escolhido</span>':'')+'<h3 style="margin-top:6px">'+p.n+'</h3><div class="price">'+p.p+'</div><small>'+p.pay+'</small><ul class="ok">'+p.items.map(i=>'<li>'+i+'</li>').join('')+'</ul>'+(()=>{const b=compra(k,c,p,i);return '<a class="btn '+(p.hi?'or':'ghost')+'" style="width:100%;margin-top:12px;text-align:center" href="'+b.href+'">'+b.txt+'</a>'})()+'</div>').join('')+'</div>';
  if(k==='correcoes')h+='<h3 style="margin-top:18px">Cada cor é uma competência</h3><p class="hint" style="margin-top:0">A redação volta com marcações coloridas, e você vê onde perdeu ponto.</p><div class="paper"><img src="redacao.jpg" alt="Exemplo de redação corrigida com marcações coloridas"></div><ul class="leg"><li><i style="background:#e0443e"></i><b>Norma culta</b> gramática, ortografia e pontuação</li><li><i style="background:#3fb4a2"></i><b>Coerência e coesão</b> ligação entre frases e parágrafos</li><li><i style="background:#9b5de5"></i><b>Repertório</b> referências e argumentos</li><li><i style="background:#e3b23c"></i><b>Tema</b> se o texto responde ao que foi pedido</li><li><i style="background:#3b82f6"></i><b>Gênero textual</b> a estrutura que a prova exige</li></ul>';
- h+='<div class="box or">'+(k==='correcoes'?'Escolha o pacote e pague direto, sem precisar falar comigo.':'Escolha o plano e faça a matrícula direto, com acesso à plataforma.')+'</div><div class="cta"><a class="btn ghost" href="https://wa.me/'+WA+'" target="_blank" rel="noopener">Tirar dúvida no WhatsApp</a></div>';
+ h+='<div class="box or">'+(k==='correcoes'?'Escolha o pacote e preencha a ficha. Você recebe a cobrança e o acesso logo em seguida.':'Escolha o plano e preencha a ficha. Você recebe a cobrança e o acesso à plataforma logo em seguida.')+'</div><div class="cta"><a class="btn ghost" href="https://wa.me/'+WA+'" target="_blank" rel="noopener">Tirar dúvida no WhatsApp</a></div>';
  document.getElementById('online-body').innerHTML=h;
 }
 
@@ -473,7 +477,7 @@ $('ficha').addEventListener('submit',e=>{
  $('err').textContent='';
  const d=(id,v)=>{const el=$(id);return el.offsetParent===null?'':el.value.trim()};
  const nasc=$('a_nasc').value?$('a_nasc').value.split('-').reverse().join('/'):'';
- texto='*FICHA DE MATRÍCULA – '+(plano?plano.c.title.toUpperCase()+'*\nPlano: '+plano.p.n+' ('+plano.p.p+')':'PRESENCIAL 2027*')+'\n'+fields.map(([l,id])=>{let v=id==='a_nasc'?nasc:d(id);return v?l+': '+v:''}).filter(Boolean).join('\n')+(plano?($('a_prova').value.trim()?'\nProva: '+$('a_prova').value.trim():''):'\nProvas: '+pv.join(', '))+(ex.length?'\nTambém quer: '+ex.join(', '):'')+($('a_outras').value.trim()?'\nOutras provas: '+$('a_outras').value.trim():'')+'\n\nCiente: '+(plano?'garantia de 7 dias; acesso liberado após o pagamento.':'curso anual, valor e forma de pagamento confirmados no contrato (não é mensalidade), cobranças pelo Asaas, desconto só no boleto em dia.')+'\nLGPD: autorizado.\nUso de imagem: '+($('c5').checked?'autorizado':'não autorizado')+'\nTrechos sem nome nas aulas: '+($('c6').checked?'autorizado':'não autorizado')+'\nRelatório mensal ao responsável: '+($('c7').checked?'sim':'não');
+ texto='*FICHA DE MATRÍCULA – '+(plano?plano.c.title.toUpperCase()+'*\nPlano: '+plano.p.n+' ('+plano.p.p+')':'PRESENCIAL 2027*')+'\n'+fields.map(([l,id])=>{let v=id==='a_nasc'?nasc:d(id);return v?l+': '+v:''}).filter(Boolean).join('\n')+(plano?($('a_prova').value.trim()?'\nProva: '+$('a_prova').value.trim():''):'\nProvas: '+pv.join(', '))+(ex.length?'\nTambém quer: '+ex.join(', '):'')+($('a_outras').value.trim()?'\nOutras provas: '+$('a_outras').value.trim():'')+'\n\nCiente: '+(plano?'garantia de 7 dias; acesso liberado quando o professor confirmar a matrícula e gerar a cobrança.':'curso anual, valor e forma de pagamento confirmados no contrato (não é mensalidade), cobranças pelo Asaas, desconto só no boleto em dia.')+'\nLGPD: autorizado.\nUso de imagem: '+($('c5').checked?'autorizado':'não autorizado')+'\nTrechos sem nome nas aulas: '+($('c6').checked?'autorizado':'não autorizado')+'\nRelatório mensal ao responsável: '+($('c7').checked?'sim':'não');
  $('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(texto);
  const lk=plano?(CHECKOUT[plano.k]||{})[plano.p.n]:'';$('pag').hidden=!lk;if(lk)$('pag').href=lk;
  try{const v=id=>{const el=$(id);return el&&el.offsetParent!==null?el.value.trim():''};
