@@ -178,13 +178,13 @@ footer p{margin:3px 0}
 .rab[data-r="sub"] svg{left:-3%;width:106%;bottom:-.18em;height:.42em}
 .rab[data-r="circ"] svg{left:-10%;top:-18%;width:120%;height:136%}
 .rab path{fill:none;stroke:#FF4103;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.rab.vai path{transition:stroke-dashoffset 1.1s cubic-bezier(.65,0,.35,1)}
+.rab.vai path{transition:stroke-dashoffset 1.4s cubic-bezier(.45,.05,.25,1)}
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:8px 0 26px}
 .nums>div{background:#1A1A1A;color:#fff;border-radius:18px;padding:18px 16px;border-bottom:4px solid #FF4103}
 .nums b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(34px,4.4vw,52px);line-height:1;color:#FF4103}
 .nums span:not(.cnt){display:block;margin-top:8px;font-size:14px;line-height:1.35;color:#ddd}
 @media(max-width:760px){.nums{grid-template-columns:1fr}.nums>div{display:flex;align-items:center;gap:14px}.nums span:not(.cnt){margin-top:0}.nums b{flex:none;width:118px;white-space:nowrap;font-size:38px}}
-.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.rv.on{opacity:1;transform:none}
+.rv{opacity:0;transform:translateY(12px);transition:opacity 1s ease-out,transform 1.1s cubic-bezier(.16,1,.3,1)}.rv.on{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){.rv{transform:none}}
 .gauges{display:flex;gap:clamp(10px,2vw,22px);margin-top:22px;flex-wrap:wrap}
 .ga{display:flex;flex-direction:column;align-items:center;text-align:center;width:clamp(96px,11vw,128px)}
@@ -192,10 +192,10 @@ footer p{margin:3px 0}
 .gr svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
 .gr b{position:absolute;inset:0;display:grid;place-items:center;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(24px,2.6vw,32px);color:#1A1A1A}
 .gb{fill:none;stroke:#eee;stroke-width:9}
-.gf{fill:none;stroke:#FF4103;stroke-width:9;stroke-linecap:round;stroke-dasharray:326.73;stroke-dashoffset:326.73;transition:stroke-dashoffset 1.6s cubic-bezier(.3,.8,.3,1) .2s}
+.gf{fill:none;stroke:#FF4103;stroke-width:9;stroke-linecap:round;stroke-dasharray:326.73;stroke-dashoffset:326.73;transition:stroke-dashoffset 2s cubic-bezier(.16,1,.3,1) .1s}
 .gauges.on .gf{stroke-dashoffset:var(--p)}
 .gd{fill:#eee;transition:fill .25s,transform .25s;transform-origin:center;transform-box:fill-box}
-.gauges.on .gd{fill:#FF4103;transition-delay:var(--d)}
+.gauges.on .gd{fill:#FF4103;transition-delay:var(--d)}.gd{transition:fill .5s ease}
 .ga>span{font-size:13px;line-height:1.3;margin-top:8px;color:#444}
 @media(max-width:760px){.gauges{justify-content:space-between;gap:8px}.ga{width:31%}}
 </style>
@@ -373,13 +373,13 @@ document.querySelector('.arr.next').addEventListener('click',()=>row.scrollBy({l
 (()=>{const red=false;
 const F={sub:'M2 9 C 30 3, 60 12, 98 5 M 8 12 C 40 8, 70 13, 95 10',circ:'M 52 6 C 20 4, 2 22, 6 40 C 10 58, 40 64, 70 58 C 96 52, 100 22, 80 10 C 66 2, 40 2, 28 8'};
 document.querySelectorAll('.rab').forEach(el=>{const t=el.dataset.r||'sub';el.insertAdjacentHTML('beforeend','<svg viewBox="0 0 100 '+(t==='circ'?66:15)+'" preserveAspectRatio="none" aria-hidden="true"><path d="'+F[t]+'"/></svg>');const p=el.querySelector('path');if(red)return;const rc=el.getBoundingClientRect(),L=Math.ceil(3*(rc.width+rc.height))+20;p.style.strokeDasharray=L;p.style.strokeDashoffset=L});
-const conta=el=>{const n=+el.dataset.n,pre=el.dataset.p||'';if(red){el.textContent=pre+n;return}const t0=performance.now(),d=1400;const f=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=pre+Math.round(n*e);if(k<1)requestAnimationFrame(f)};el.textContent=pre+'0';requestAnimationFrame(f)};
+const conta=el=>{const n=+el.dataset.n,pre=el.dataset.p||'';if(red){el.textContent=pre+n;return}const t0=performance.now(),d=2000;const f=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,4);el.textContent=pre+Math.round(n*e);if(k<1)requestAnimationFrame(f)};el.textContent=pre+'0';requestAnimationFrame(f)};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);if(el.classList.contains('gauges')){el.classList.add('on');return}if(el.classList.contains('cnt'))conta(el);else{el.classList.add('vai');const p=el.querySelector('path');if(p)setTimeout(()=>p.style.strokeDashoffset=0,150)}}),{threshold:.3,rootMargin:'0px 0px -10% 0px'});
 document.querySelectorAll('.rab,.cnt,.gauges').forEach(el=>io.observe(el));})();
 </script>
 <script>
 (()=>{const sel='.band h2,.band .lead,.nums>div,.poster,.bn,.ph';const els=[...document.querySelectorAll(sel)].filter(e=>e.getBoundingClientRect().top>innerHeight);
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target;const sib=[...el.parentNode.children].filter(x=>x.classList.contains('rv'));el.style.transitionDelay=Math.min(sib.indexOf(el),6)*90+'ms';el.classList.add('on');io.unobserve(el)}}),{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target;const sib=[...el.parentNode.children].filter(x=>x.classList.contains('rv'));el.style.transitionDelay=Math.min(sib.indexOf(el),4)*60+'ms';el.classList.add('on');io.unobserve(el)}}),{threshold:.05,rootMargin:'0px 0px -4% 0px'});
 els.forEach(e=>{e.classList.add('rv');io.observe(e)})})();
 </script>
 </body>
