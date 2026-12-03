@@ -23,13 +23,13 @@ button.wr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;ba
 details.mes{border:1px solid #e6e6e6;border-radius:14px;margin:0 0 10px;background:#fff}details.mes>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-size:17px}details.mes>summary::-webkit-details-marker{display:none}details.mes[open]>summary{border-bottom:1px solid #eee}.wk{padding:12px 16px;border-bottom:1px solid #f2f2f2}.wk:last-child{border-bottom:0}.wk-h{font-weight:700;margin-bottom:6px}.wk-i{display:grid;grid-template-columns:150px 1fr auto;gap:8px;align-items:baseline;padding:4px 0;font-size:14px}.wk-i em{font-style:normal;font-size:12px;color:var(--mute)}@media(max-width:560px){.wk-i{grid-template-columns:1fr}}
 nav button{flex:none;background:none;border:0;color:#cfcfcf;padding:8px 12px;border-radius:99px;font-weight:600;font-size:14px;white-space:nowrap;min-height:40px;cursor:pointer}
 nav button.on{background:#fff;color:#1A1A1A}
-.barra{background:#f6f6f6;border-bottom:1px solid #e8e8e8;position:sticky;top:54px;z-index:19}
-.barra nav{gap:8px;padding:10px 0}
-.barra nav button{display:flex;flex-direction:column;align-items:center;gap:3px;background:#fff;border:1px solid #e8e8e8;color:#1A1A1A;border-radius:14px;padding:8px 6px;min-width:86px;min-height:0;font-size:12px;position:relative}
-.barra nav button i{font-style:normal;font-size:22px;line-height:1}
-.barra nav button:hover{border-color:var(--or)}
-.barra nav button.on{background:var(--or);border-color:var(--or);color:#fff}
-.barra nav button b.bdg{position:absolute;top:-6px;right:-4px;margin:0;background:#1A1A1A}
+.menuico{background:#f6f6f6;border-bottom:1px solid #e8e8e8;position:sticky;top:54px;z-index:19}
+.menuico nav{gap:8px;padding:10px 0}
+.menuico nav button{display:flex;flex-direction:column;align-items:center;gap:3px;background:#fff;border:1px solid #e8e8e8;color:#1A1A1A;border-radius:14px;padding:8px 6px;min-width:86px;min-height:0;font-size:12px;position:relative}
+.menuico nav button i{font-style:normal;font-size:22px;line-height:1}
+.menuico nav button:hover{border-color:var(--or)}
+.menuico nav button.on{background:var(--or);border-color:var(--or);color:#fff}
+.menuico nav button b.bdg{position:absolute;top:-6px;right:-4px;margin:0;background:#1A1A1A}
 #v-painel .atalhos{display:none}
 .sair{background:none;border:1px solid #555;color:#ddd;border-radius:99px;padding:6px 12px;font-size:13px;cursor:pointer}
 main.wrap{padding-top:28px;padding-bottom:60px}
@@ -164,7 +164,7 @@ nav button b.bdg{display:inline-grid;place-items:center;min-width:20px;height:20
 
 <!-- APP -->
 <div id="app" hidden>
-<header><div class="wrap"><img src="logo.png" alt="Professor Cadu"><span style="flex:1"></span><button class="sair" id="sair" type="button">Sair</button></div></header><div class="barra"><div class="wrap"><nav id="nav"></nav></div></div>
+<header><div class="wrap"><img src="logo.png" alt="Professor Cadu"><span style="flex:1"></span><button class="sair" id="sair" type="button">Sair</button></div></header><div class="menuico"><div class="wrap"><nav id="nav"></nav></div></div>
 <main class="wrap">
 
 <section class="view" id="v-painel">
