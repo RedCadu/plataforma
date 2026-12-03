@@ -124,6 +124,7 @@ nav button b.bdg{display:inline-grid;place-items:center;min-width:20px;height:20
 .pill.ln{background:#fff;border:1px solid #c9c9c9}
 .chips button{border:1.5px solid #1A1A1A;background:#fff;border-radius:99px;padding:5px 12px;font-weight:600;font-size:13px;min-height:36px;cursor:pointer}.chips button.on{background:#1A1A1A;color:#fff}
 .selo-sis{display:flex;align-items:center;gap:14px;background:#1A1A1A;color:#fff;border-radius:16px;padding:14px 18px;margin:0 0 16px;border-left:6px solid var(--or)}.selo-sis img{width:44px;height:44px;object-fit:contain;flex:none;filter:brightness(0) invert(1)}.selo-sis p{margin:0;font-size:15px;line-height:1.4}.selo-sis b{color:#fff}.selo-sis b:first-of-type{color:var(--or)}
+.selo-txt{transition:opacity .45s;flex:1}.selo-txt.off{opacity:0}.selo-dots{display:flex;gap:5px;flex:none}.selo-dots i{width:7px;height:7px;border-radius:50%;background:#555;cursor:pointer}.selo-dots i.on{background:var(--or)}
 </style>
 </head>
 <body>
@@ -158,7 +159,7 @@ nav button b.bdg{display:inline-grid;place-items:center;min-width:20px;height:20
 <main class="wrap">
 
 <section class="view" id="v-painel">
-<div class="selo-sis" role="note"><img src="logo.png" alt=""><p>Você está no <b>sistema de redação mais completo do Brasil</b>, criado pelo próprio <b>Professor Cadu</b>.</p></div>
+<div class="selo-sis" role="note"><img src="logo.png" alt=""><p class="selo-txt">Você está no <b>sistema de redação mais completo do Brasil</b>, criado pelo próprio <b>Professor Cadu</b>.</p><span class="selo-dots"></span></div>
 <div class="row2" style="margin-bottom:16px"><h1 id="ola">Olá</h1><button class="btn" data-go="fila" type="button">Abrir a fila</button></div>
 <div class="grid g3" id="kpis"></div>
 <div class="grid g2" style="margin-top:14px" id="pnl2"></div>
@@ -298,7 +299,7 @@ nav button b.bdg{display:inline-grid;place-items:center;min-width:20px;height:20
 </section>
 
 <section class="view" id="v-inicio" hidden>
-<div class="selo-sis" role="note"><img src="logo.png" alt=""><p>Você está no <b>sistema de redação mais completo do Brasil</b>, criado pelo próprio <b>Professor Cadu</b>.</p></div>
+<div class="selo-sis" role="note"><img src="logo.png" alt=""><p class="selo-txt">Você está no <b>sistema de redação mais completo do Brasil</b>, criado pelo próprio <b>Professor Cadu</b>.</p><span class="selo-dots"></span></div>
 <div class="row2" style="align-items:end;margin-bottom:16px"><div><p class="hint" style="margin:0 0 4px;font-size:16px" id="inOla">Olá 👋</p><h1>Minha área</h1></div><button class="btn" type="button" data-go2="enviar">+ Enviar redação</button></div>
 <div class="ban" id="banIni" hidden></div>
 <div class="grid" style="grid-template-columns:1.3fr .7fr" id="inTopo"></div>
@@ -638,6 +639,17 @@ async function mentoria(){
   const {error}=await sb.rpc('mentoria_marcar',{p_dia:+b.dataset.mdia,p_vaga:+b.dataset.vaga,p_assunto:($('mAss')||{}).value||''});
   if(error){$('mMsg').className='msg err';$('mMsg').textContent=error.message;return}mentoria()};
 }
+
+/* banner que gira com mensagens da RedCadu */
+const SELO_MSG=['Você está no <b>sistema de redação mais completo do Brasil</b>, criado pelo próprio <b>Professor Cadu</b>.',
+ '<b>10 gabaritos</b> na redação da UEM nos últimos três anos. <b>O próximo pode ser você.</b>',
+ 'O Professor Cadu tirou <b>980 na redação do ENEM</b> em todas as edições de 2022 a 2025.',
+ 'Aqui quem corrige é <b>quem corrige de verdade</b>: marcações por competência e <b>áudio do professor</b> em cada texto.',
+ 'Cada redação enviada é <b>um passo a mais rumo à aprovação</b>. Bora escrever? ✍️'];
+(()=>{let i=0;const bs=[...document.querySelectorAll('.selo-sis')];
+ const pinta=()=>bs.forEach(b=>{const t=b.querySelector('.selo-txt');t.classList.add('off');setTimeout(()=>{t.innerHTML=SELO_MSG[i];t.classList.remove('off')},450);b.querySelector('.selo-dots').innerHTML=SELO_MSG.map((_,k)=>'<i class="'+(k===i?'on':'')+'" data-k="'+k+'"></i>').join('')});
+ bs.forEach(b=>b.querySelector('.selo-dots').addEventListener('click',e=>{const k=e.target.dataset.k;if(k!==undefined){i=+k;pinta()}}));
+ pinta();setInterval(()=>{i=(i+1)%SELO_MSG.length;pinta()},6000)})();
 async function equipe(){
  const [{data:EQ},{data:CO},{data:AH}]=await Promise.all([sb.from('perfis').select('id,nome,email').eq('papel','corretor').order('nome'),sb.from('correcoes').select('redacao_id,corretor_id').is('acerto_id',null),sb.from('acertos').select('*').order('fechado_em',{ascending:false}).limit(30)]);
  const nm=id=>{const q=(EQ||[]).find(x=>x.id===id);return q?(q.nome||q.email):'—'};
