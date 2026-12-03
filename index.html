@@ -477,7 +477,7 @@ if(!document.getElementById('fCaveat')){const l=document.createElement('link');l
 const imgDe=async p=>{const r=await sb.storage.from('simulados').download(p);if(r.error)throw r.error;const u=URL.createObjectURL(r.data);return await new Promise((ok,er)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=er;i.src=u})};
 function desenhaMao(cv,img,res){
  const W=img.naturalWidth,H=img.naturalHeight;cv.width=W;cv.height=H;const c=cv.getContext('2d');c.drawImage(img,0,0);if(!res)return;
- const lw=Math.max(2,W*0.0026),fs=Math.max(14,H*0.0135),mao=f=>'600 '+f+'px Caveat, "Comic Sans MS", cursive';
+ const lw=Math.max(2,W*0.0026),fs=Math.max(16,H*0.017),mao=f=>'600 '+f+'px Caveat, "Comic Sans MS", cursive';
  const escreve=(t,x,y,cor,f)=>{c.font=mao(f||fs);c.lineWidth=Math.max(3,(f||fs)*0.22);c.strokeStyle='rgba(255,255,255,.85)';c.lineJoin='round';c.strokeText(t,x,y);c.fillStyle=cor;c.fillText(t,x,y)};
  for(const m of res.marcas||[]){const cor=COR_MAO[m.comp]||'#d62828',x=m.x*W,y=m.y*H,w=m.w*W,h=m.h*H;c.strokeStyle=cor;c.lineWidth=lw;c.lineCap='round';
   if(m.forma==='marca'){c.fillStyle=cor+'40';c.fillRect(x,y+h*0.15,w,h*0.8)}
@@ -487,14 +487,14 @@ function desenhaMao(cv,img,res){
   else if(m.forma==='chave'){const bx=Math.min(W*0.955,Math.max(x+w,W*0.9)),r=W*0.012;c.beginPath();c.moveTo(bx,y);c.quadraticCurveTo(bx+r,y,bx+r,y+h*0.25);c.lineTo(bx+r,y+h*0.45);c.quadraticCurveTo(bx+r,y+h/2,bx+r*2,y+h/2);c.quadraticCurveTo(bx+r,y+h/2,bx+r,y+h*0.55);c.lineTo(bx+r,y+h*0.75);c.quadraticCurveTo(bx+r,y+h,bx,y+h);c.stroke()}
   else if(m.forma==='colchete'){const bx=Math.max(W*0.035,Math.min(x,W*0.07)),r=W*0.01;c.beginPath();c.moveTo(bx+r,y);c.lineTo(bx,y);c.lineTo(bx,y+h);c.lineTo(bx+r,y+h);c.stroke()}
   else if(m.forma==='risco'){c.beginPath();c.moveTo(x,y+h*0.2);c.lineTo(x,y+h*0.95);c.stroke()}
-  if(m.nota){let tx=x,ty=y+h*0.15;if(m.forma==='colchete'){tx=Math.max(4,W*0.005);ty=y-fs*0.2}else if(m.forma==='chave'){tx=Math.min(W*0.62,x);ty=y+h+fs*0.95}c.font=mao(fs);const tw=c.measureText(m.nota).width;if(tx+tw>W-6)tx=W-6-tw;escreve(m.nota,Math.max(4,tx),ty,cor)}
+  if(m.nota){let tx=x,ty=y+h*0.15;if(m.forma==='colchete'){tx=Math.max(4,W*0.005);ty=y-fs*0.2}else if(m.forma==='chave'){tx=Math.min(W*0.62,x);ty=y+h+fs*0.95}c.font=mao(fs);const tw=c.measureText(m.nota).width;if(tx+tw>W-6)tx=W-6-tw;escreve(m.nota,Math.max(4,tx),ty,m.comp==='C2'?'#a87b00':cor)}
  }
  const ra=res.rodape_area||{y0:0.9,y1:0.98};let y0=ra.y0*H,y1=Math.max(ra.y1*H,y0+fs*2),itens=(res.rodape||[]).map(t=>'✓ '+t);
  let f=fs*1.05;const linhas=Math.max(1,itens.length);while(f>10&&linhas*f*1.15>(y1-y0))f-=1;
  itens.forEach((t,i)=>escreve(t,W*0.07,y0+f*(i+1)*1.1,'#c1121f',f));
  const N=res.notas||{};const comps=['C1','C2','C3','C4','C5'];const tot=comps.reduce((s,k)=>s+(+N[k]||0),0);const q=res.quadro_notas;
  const bx=q?q.x*W:W*0.74,by=q?q.y*H:Math.max(y0,H*0.86),bw=q?q.w*W:W*0.23,bh=q?q.h*H:H*0.11;const rh=bh/6,nf=Math.min(fs*1.3,rh*0.9);
- comps.forEach((k,i)=>escreve(k+': '+String((+N[k]||0).toFixed(1)).replace('.',','),bx+bw*0.08,by+rh*(i+1)-rh*0.15,COR_MAO[k],nf));
+ comps.forEach((k,i)=>escreve(k+': '+String((+N[k]||0).toFixed(1)).replace('.',','),bx+bw*0.08,by+rh*(i+1)-rh*0.15,k==='C2'?'#a87b00':COR_MAO[k],nf));
  escreve('Total: '+String(tot.toFixed(1)).replace('.',','),bx+bw*0.08,by+rh*6-rh*0.1,'#d62828',nf*1.1);
 }
 let LOTE=null;
