@@ -182,6 +182,17 @@ nav button b.bdg{display:inline-grid;place-items:center;min-width:20px;height:20
 <div id="simP"></div>
 </section>
 
+<section class="view" id="v-ment" hidden>
+<h1 style="margin-bottom:6px">Mentorias</h1>
+<p class="hint" style="margin-top:0">Abra os dias e horários. Os alunos marcam pela área deles, uma mentoria por mês.</p>
+<div id="mentP"></div>
+</section>
+
+<section class="view" id="v-mentoria" hidden>
+<h1 style="margin-bottom:6px">Mentoria com o Professor Cadu</h1>
+<div id="mentA"></div>
+</section>
+
 <section class="view" id="v-equipe" hidden>
 <h1 style="margin-bottom:6px">Equipe e acerto</h1>
 <p class="hint" style="margin-top:0">A contagem vai desde o último acerto. Na hora de pagar, você digita o valor por correção e fecha; a contagem recomeça do zero.</p>
@@ -350,11 +361,11 @@ function nav(){
  const prof=me.papel==='professor'&&!SIM;
  document.getElementById('simBar')&&document.getElementById('simBar').remove();
  if(SIM){document.body.insertAdjacentHTML('afterbegin','<div id="simBar" style="position:sticky;top:0;z-index:50;background:var(--or);color:#fff;padding:8px 14px;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;font:600 14px Poppins,sans-serif">👁 Você está vendo como o aluno '+(SIM==='pres'?'do presencial':'do online (Master)')+' <button type="button" id="simTroca" style="background:#fff;color:#1A1A1A;border:0;border-radius:99px;padding:4px 12px;font:600 13px Poppins,sans-serif;cursor:pointer">Trocar para '+(SIM==='pres'?'online':'presencial')+'</button><button type="button" id="simSai" style="background:#1A1A1A;color:#fff;border:0;border-radius:99px;padding:4px 12px;font:600 13px Poppins,sans-serif;cursor:pointer">Voltar para professor</button></div>');$('simSai').onclick=()=>{SIM=null;view='painel';nav()};$('simTroca').onclick=()=>{SIM=SIM==='pres'?'online':'pres';view='inicio';nav()}}
- const it=(me.papel==='aluno'||SIM)?(false?[['enviar','Enviar texto'],['minhas','Minhas redações']]:[['inicio','Minha área'],['cursos','Cursos'],['ltemas','Temas'],['enviar','Enviar'],['minhas','Redações']]):prof?[['painel','Painel'],['__sim','👁 Como o aluno vê'],['fila','Correções',BADGE.fila],['alunos','Alunos'],['mat','Matrículas',BADGE.mat],['fin','Financeiro'],['sim','Simulados'],['temas','Temas'],['relatorios','Relatórios'],['cursos','Cursos'],['equipe','Equipe']]:[['painel','Painel'],['fila','Minha fila',BADGE.fila],['cursos','Cursos']];
+ const it=(me.papel==='aluno'||SIM)?(false?[['enviar','Enviar texto'],['minhas','Minhas redações']]:[['inicio','Minha área'],['cursos','Cursos'],['ltemas','Temas'],['enviar','Enviar'],['minhas','Redações'],['mentoria','Mentoria']]):prof?[['painel','Painel'],['__sim','👁 Como o aluno vê'],['fila','Correções',BADGE.fila],['alunos','Alunos'],['mat','Matrículas',BADGE.mat],['fin','Financeiro'],['sim','Simulados'],['ment','Mentorias'],['temas','Temas'],['relatorios','Relatórios'],['cursos','Cursos'],['equipe','Equipe']]:[['painel','Painel'],['fila','Minha fila',BADGE.fila],['cursos','Cursos']];
  if(prof)document.querySelectorAll('.segFP').forEach(d=>{d.innerHTML='<div class="seg" style="max-width:420px"><button type="button" class="'+(view==='fila'?'on':'')+'" data-go="fila">Fila de correções</button><button type="button" class="'+(view==='presets'?'on':'')+'" data-go="presets">Presets</button></div>';d.onclick=e=>{const b=e.target.closest('[data-go]');if(b){view=b.dataset.go;nav()}}});
  $('nav').innerHTML=it.map(i=>'<button type="button" data-go="'+i[0]+'" class="'+(i[0]===view||(i[0]==='fila'&&view==='presets')?'on':'')+'">'+i[1]+(i[2]?'<b class="bdg">'+i[2]+'</b>':'')+'</button>').join('');
  document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+view);
- ({painel,alunos,temas,presets,cursos,fila,enviar,minhas,ltemas,relatorios,mat,fin,sim,equipe,inicio,aula})[view]();
+ ({painel,alunos,temas,presets,cursos,fila,enviar,minhas,ltemas,relatorios,mat,fin,sim,ment,mentoria,equipe,inicio,aula})[view]();
  if(me.papel!=='aluno')contaBadges();
 }
 $('nav').onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;if(b.dataset.go==='__sim'){SIM='pres';view='inicio';nav();scrollTo(0,0);return}view=b.dataset.go;nav()};
@@ -545,6 +556,36 @@ async function simLote(id){
   doc.save((l?l.nome:'simulado').replace(/[^\w\- ]+/g,'')+'.pdf');
   $('sPm').textContent='PDF baixado. Quando terminar de revisar, toque em Finalizar e apagar.'};
  if(view==='sim'&&ok<tot)simTimer=setTimeout(()=>{if(view==='sim'&&LOTE===id)simLote(id)},15000);
+}
+
+/* ---------- mentoria: agendamento ---------- */
+const hm=(t,min)=>{const [h,m]=String(t).split(':').map(Number);const x=h*60+m+min;return String(Math.floor(x/60)).padStart(2,'0')+'h'+String(x%60).padStart(2,'0')};
+const dataBR=d=>new Date(d+'T12:00').toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'});
+async function mentoria(){
+ const box=$('mentA');box.innerHTML='<p class="hint">Carregando…</p>';
+ const hoje=new Date().toISOString().slice(0,10);
+ const [{data:D},{data:O},{data:M}]=await Promise.all([sb.from('mentoria_dias').select('*').gte('data',hoje).order('data'),sb.rpc('mentoria_ocupadas'),sb.from('mentoria_reservas').select('*, mentoria_dias(*)').eq('aluno_id',me.id)]);
+ const oc=new Set((O||[]).map(o=>o.dia_id+':'+o.vaga));const minhas=(M||[]).filter(r=>r.mentoria_dias&&r.mentoria_dias.data>=hoje);
+ box.innerHTML=(minhas.length?'<div class="card" style="border:2px solid var(--or);margin-bottom:14px"><h2 style="margin-top:0">Sua mentoria</h2>'+minhas.map(r=>{const d=r.mentoria_dias;return '<p style="margin:4px 0"><b>'+dataBR(d.data)+'</b>, às <b>'+hm(d.inicio,(r.vaga-1)*d.duracao)+'</b> · '+esc(d.local)+'</p><button class="btn ghost sm" data-des="'+r.id+'" type="button">Desmarcar</button>'}).join('')+'</div>':'')+
+ '<p class="hint" style="margin-top:0">Escolha um horário livre. Cada atendimento dura cerca de 20 minutos, e é uma mentoria por mês para todo mundo ter vez.</p>'+
+ '<label class="hint">Sobre o que você quer conversar? (opcional)</label><input id="mAss" placeholder="Ex.: cronograma para o PASSE, repertório, proposta de intervenção">'+
+ ((D||[]).length?(D||[]).map(d=>{let livres=0;const bts=Array.from({length:d.vagas},(_,i)=>{const v=i+1,o=oc.has(d.id+':'+v);if(!o)livres++;return '<button type="button" class="btn sm '+(o?'ghost':'')+'" '+(o?'disabled style="opacity:.4"':'data-dia="'+d.id+'" data-vaga="'+v+'"')+'>'+hm(d.inicio,i*d.duracao)+'</button>'}).join(' ');
+  return '<div class="card" style="margin-top:12px"><div class="row2"><b style="text-transform:capitalize">'+dataBR(d.data)+'</b><span class="pill '+(livres?'or':'')+'">'+(livres?livres+' vaga'+(livres>1?'s':''):'lotado')+'</span></div><small class="hint">'+esc(d.local)+'</small><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">'+bts+'</div></div>'}).join(''):'<div class="card" style="margin-top:12px"><p class="hint" style="margin:0">Ainda não há datas abertas. Assim que o professor abrir a agenda, os horários aparecem aqui.</p></div>')+'<p class="msg" id="mMsg"></p>';
+ box.onclick=async e=>{const b=e.target.closest('[data-dia]'),x=e.target.closest('[data-des]');
+  if(x){if(!confirm('Desmarcar a sua mentoria?'))return;const {error}=await sb.rpc('mentoria_desmarcar',{p_res:+x.dataset.des});if(error)alert(error.message);return mentoria()}
+  if(!b)return;if(!confirm('Marcar a mentoria para '+b.closest('.card').querySelector('b').textContent+', às '+b.textContent+'?'))return;
+  const {error}=await sb.rpc('mentoria_marcar',{p_dia:+b.dataset.dia,p_vaga:+b.dataset.vaga,p_assunto:$('mAss').value});
+  if(error){$('mMsg').className='msg err';$('mMsg').textContent=error.message;return}mentoria()};
+}
+async function ment(){
+ const box=$('mentP');const hoje=new Date().toISOString().slice(0,10);
+ const [{data:D},{data:R}]=await Promise.all([sb.from('mentoria_dias').select('*').gte('data',hoje).order('data'),sb.from('mentoria_reservas').select('*, perfis(nome,whatsapp)')]);
+ box.innerHTML='<div class="card"><h2 style="margin-top:0">Abrir um dia</h2><div class="row2" style="gap:8px;align-items:flex-end;flex-wrap:wrap"><div><label class="hint">Data</label><input id="mdData" type="date" min="'+hoje+'"></div><div><label class="hint">Começa às</label><input id="mdIni" type="time" value="16:00"></div><div><label class="hint">Atendimentos</label><input id="mdVag" type="number" min="1" max="12" value="4" style="width:90px"></div><div><label class="hint">Minutos cada</label><input id="mdDur" type="number" min="10" max="120" value="20" style="width:90px"></div><div style="flex:1;min-width:160px"><label class="hint">Onde</label><input id="mdLoc" value="Online (link pelo WhatsApp)"></div></div><button class="btn" id="mdAdd" type="button" style="margin-top:12px">Abrir agenda</button><p class="msg" id="mdMsg"></p></div>'+
+ '<h2 style="margin:22px 0 8px">Próximos dias</h2>'+((D||[]).length?(D||[]).map(d=>{const rs=(R||[]).filter(r=>r.dia_id===d.id);return '<div class="card" style="margin-bottom:10px"><div class="row2"><b style="text-transform:capitalize">'+dataBR(d.data)+'</b><span><span class="pill '+(rs.length>=d.vagas?'dk':'or')+'">'+rs.length+'/'+d.vagas+' marcadas</span> <button class="btn ghost sm" data-fecha="'+d.id+'" type="button">Fechar dia</button></span></div><small class="hint">'+esc(d.local)+'</small><div class="list" style="margin-top:8px">'+Array.from({length:d.vagas},(_,i)=>{const r=rs.find(x=>x.vaga===i+1);return '<div><span><b>'+hm(d.inicio,i*d.duracao)+'</b> · '+(r?esc((r.perfis||{}).nome||'Aluno')+(r.assunto?' <span class="hint">— '+esc(r.assunto)+'</span>':''):'<span class="hint">livre</span>')+'</span>'+(r?'<button class="btn ghost sm" data-tira="'+r.id+'" type="button">Desmarcar</button>':'')+'</div>'}).join('')+'</div></div>'}).join(''):'<div class="card"><p class="hint" style="margin:0">Nenhum dia aberto. Abra um dia acima e os alunos já veem as vagas na área deles.</p></div>');
+ $('mdAdd').onclick=async()=>{const data=$('mdData').value;if(!data){$('mdMsg').className='msg err';$('mdMsg').textContent='Escolha a data.';return}const {error}=await sb.from('mentoria_dias').insert({data,inicio:$('mdIni').value||'16:00',vagas:+$('mdVag').value||4,duracao:+$('mdDur').value||20,local:$('mdLoc').value||'Online'});if(error){$('mdMsg').className='msg err';$('mdMsg').textContent=error.message;return}ment()};
+ box.onclick=async e=>{const f=e.target.closest('[data-fecha]'),t=e.target.closest('[data-tira]');
+  if(f){if(!confirm('Fechar este dia? As mentorias marcadas nele serão desmarcadas.'))return;await sb.from('mentoria_dias').delete().eq('id',+f.dataset.fecha);ment()}
+  if(t){if(!confirm('Desmarcar esta mentoria?'))return;await sb.rpc('mentoria_desmarcar',{p_res:+t.dataset.tira});ment()}};
 }
 async function equipe(){
  const [{data:EQ},{data:CO},{data:AH}]=await Promise.all([sb.from('perfis').select('id,nome,email').eq('papel','corretor').order('nome'),sb.from('correcoes').select('redacao_id,corretor_id').is('acerto_id',null),sb.from('acertos').select('*').order('fechado_em',{ascending:false}).limit(30)]);
