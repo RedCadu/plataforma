@@ -141,6 +141,18 @@ nav button b.bdg{display:inline-grid;place-items:center;min-width:20px;height:20
 .chips button{border:1.5px solid #1A1A1A;background:#fff;border-radius:99px;padding:5px 12px;font-weight:600;font-size:13px;min-height:36px;cursor:pointer}.chips button.on{background:#1A1A1A;color:#fff}
 .selo-sis{display:flex;align-items:center;gap:14px;background:#1A1A1A;color:#fff;border-radius:16px;padding:14px 18px;margin:0 0 16px;border-left:6px solid var(--or)}.selo-sis img{width:44px;height:44px;object-fit:contain;flex:none}.selo-sis p{margin:0;font-size:15px;line-height:1.4}.selo-sis b{color:#fff}.selo-sis b:first-of-type{color:var(--or)}
 .selo-sis{transition:background .6s,border-color .6s;overflow:hidden}.selo-txt{transition:opacity .3s,transform .3s;flex:1}.selo-txt.off{opacity:0;transform:translateX(30px)}
+#login{position:relative;overflow:hidden}#login>*:not(.lgFoto){position:relative;z-index:1}
+.lgFoto{position:absolute;top:0;right:0;bottom:0;width:46%;z-index:0}.lgFoto img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:grayscale(.15) brightness(.8) contrast(1.05)}
+.fumo{position:absolute;left:-2%;top:0;height:100%;width:55%;pointer-events:none}
+.lgFoto::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(transparent,#1A1A1A)}
+@media(max-width:860px){.lgFoto{left:0;width:100%;bottom:auto;height:300px;opacity:.55}.lgFoto .fumo{display:none}.lgFoto::after{height:200px}#login{padding-top:120px}}
+.heroAl{position:relative;display:flex;min-height:190px;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:0 0 16px}
+.heroTx{position:relative;z-index:1;padding:20px;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.heroFt{position:absolute;top:0;right:0;bottom:0;width:42%}.heroFt img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+@media(max-width:640px){.heroFt{width:48%;opacity:.9}.heroTx{padding-right:46%}}
+.selo-face{flex:none;width:70px;align-self:stretch;margin:-14px 0 -14px auto;background:url(/cadu-rosto.jpg) center 20%/cover;-webkit-mask-image:linear-gradient(to right,transparent,#000 70%);mask-image:linear-gradient(to right,transparent,#000 70%);filter:grayscale(.1)}
+.selo-sis .selo-txt{flex:1}
+
 .selo-sis.c1{background:#FF4103;border-left-color:#1A1A1A}.selo-sis.c1 b,.selo-sis.c1 b:first-of-type{color:#1A1A1A}.selo-sis.c1 .selo-dots i.on{background:#fff}
 .selo-sis.c2{background:linear-gradient(110deg,#1A1A1A 0%,#7a1f00 55%,#FF4103 100%);border-left-color:#FF4103}.selo-sis.c2 b:first-of-type{color:#ffd2c2}
 .selo-sis.c3{background:#fff;color:#1A1A1A;border:2px solid #FF4103;border-left-width:6px}.selo-sis.c3 b{color:#1A1A1A}.selo-sis.c3 b:first-of-type{color:#FF4103}
@@ -154,6 +166,7 @@ nav button b.bdg{display:inline-grid;place-items:center;min-width:20px;height:20
 
 <!-- LOGIN -->
 <section id="login" hidden>
+<div class="lgFoto" aria-hidden="true"><img src="/cadu-p.jpg" alt=""><svg class="fumo" viewBox="0 0 300 600" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="fumL" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="4" seed="7"/><feDisplacementMap in="SourceGraphic" scale="90"/><feGaussianBlur stdDeviation="6"/></filter><linearGradient id="fumLg" x1="0" x2="1"><stop offset="0" stop-color="#1A1A1A"/><stop offset=".45" stop-color="#1A1A1A" stop-opacity=".85"/><stop offset="1" stop-color="#1A1A1A" stop-opacity="0"/></linearGradient></defs><rect x="-40" y="-40" width="300" height="680" fill="url(#fumLg)" filter="url(#fumL)"/><rect x="-40" y="-40" width="180" height="680" fill="#1A1A1A" opacity=".55" filter="url(#fumL)"/></svg></div>
 <img src="logo.png" alt="Professor Cadu">
 <div class="card">
 <h1 style="text-align:center;font-size:30px">Plataforma RedCadu</h1>
@@ -182,7 +195,7 @@ nav button b.bdg{display:inline-grid;place-items:center;min-width:20px;height:20
 <main class="wrap">
 
 <section class="view" id="v-painel">
-<div class="selo-sis" role="note"><img src="logo.png" alt=""><p class="selo-txt">Você está no <b>sistema de redação mais completo do Brasil</b>, criado pelo próprio <b>Professor Cadu</b>.</p><span class="selo-dots"></span></div>
+<div class="selo-sis" role="note"><img src="logo.png" alt=""><p class="selo-txt">Você está no <b>sistema de redação mais completo do Brasil</b>, criado pelo próprio <b>Professor Cadu</b>.</p><span class="selo-face" aria-hidden="true"></span><span class="selo-dots"></span></div>
 <div class="row2" style="margin-bottom:16px"><h1 id="ola">Olá</h1><button class="btn" data-go="fila" type="button">Abrir a fila</button></div>
 <div class="grid g3" id="kpis"></div>
 <div class="atalhos"><button type="button" data-go="fila"><span>✍️</span>Correções</button><button type="button" data-go="mat"><span>📝</span>Matrículas</button><button type="button" data-go="fin"><span>💳</span>Financeiro</button><button type="button" data-go="agenda"><span>📅</span>Calendário</button><button type="button" data-go="ment"><span>🤝</span>Mentorias</button><button type="button" data-go="sim"><span>📄</span>Simulados</button><button type="button" data-go="alunos"><span>👥</span>Alunos</button><button type="button" data-go="temas"><span>📚</span>Temas</button></div>
@@ -324,8 +337,8 @@ nav button b.bdg{display:inline-grid;place-items:center;min-width:20px;height:20
 
 <section class="view" id="v-inicio" hidden>
 <div id="instApp" class="card" hidden style="display:flex;gap:14px;align-items:center;margin-bottom:14px;border-color:var(--or)"><img src="/app-192.png" alt="" style="width:56px;height:56px;border-radius:14px;flex:none"><div style="flex:1"><b>Baixe o app RedCadu no seu celular</b><p class="hint" id="instTxt" style="margin:4px 0 0"></p></div><button class="btn" type="button" id="instBtn" hidden>Instalar</button><button type="button" id="instX" aria-label="Fechar" style="background:none;border:0;font-size:20px;cursor:pointer;color:#999">×</button></div>
-<div class="selo-sis" role="note"><img src="logo.png" alt=""><p class="selo-txt">Você está no <b>sistema de redação mais completo do Brasil</b>, criado pelo próprio <b>Professor Cadu</b>.</p><span class="selo-dots"></span></div>
-<div class="row2" style="align-items:end;margin-bottom:16px"><div><p class="hint" style="margin:0 0 4px;font-size:16px" id="inOla">Olá 👋</p><h1>Minha área</h1></div><button class="btn" type="button" data-go2="enviar">+ Enviar redação</button></div>
+<div class="selo-sis" role="note"><img src="logo.png" alt=""><p class="selo-txt">Você está no <b>sistema de redação mais completo do Brasil</b>, criado pelo próprio <b>Professor Cadu</b>.</p><span class="selo-face" aria-hidden="true"></span><span class="selo-dots"></span></div>
+<div class="heroAl"><div class="heroTx"><p class="hint" style="margin:0 0 4px;font-size:16px" id="inOla">Olá 👋</p><h1>Minha área</h1><div style="height:12px"></div><button class="btn" type="button" data-go2="enviar">+ Enviar redação</button></div><div class="heroFt" aria-hidden="true"><img src="/cadu-p.jpg" alt=""><svg class="fumo" viewBox="0 0 300 600" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="fumA" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="4" seed="7"/><feDisplacementMap in="SourceGraphic" scale="90"/><feGaussianBlur stdDeviation="6"/></filter><linearGradient id="fumAg" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#ffffff" stop-opacity=".85"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><rect x="-40" y="-40" width="300" height="680" fill="url(#fumAg)" filter="url(#fumA)"/><rect x="-40" y="-40" width="180" height="680" fill="#ffffff" opacity=".55" filter="url(#fumA)"/></svg></div></div>
 <div class="ban" id="banIni" hidden></div>
 <div class="grid" style="grid-template-columns:1.3fr .7fr" id="inTopo"></div>
 <h2 style="margin:26px 0 12px">Meu desempenho</h2><div id="inPerf" class="perf"></div>
