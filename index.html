@@ -494,7 +494,8 @@ async function mat(){
 }
 /* número do WhatsApp: tira o 55, corrige um 9 a mais digitado (ex.: 67 9 9984-3439 com 12 dígitos) e põe o 55 de volta */
 function zapNum(w){w=String(w||'').replace(/\D/g,'');if(!w)return '';if(w.length>=12&&w.startsWith('55'))w=w.slice(2);if(w.length===12&&w[2]==='9'&&w[3]==='9')w=w.slice(0,2)+w.slice(3);return w.length>=10&&w.length<=11?'55'+w:w}
-function linkAcesso(d){const w=String(d.whatsapp||'').replace(/\D/g,'');const tx='Olá, '+String(d.nome||'').split(' ')[0]+'! Sua matrícula no curso do Professor Cadu foi aprovada. Para entrar na plataforma, acesse https://www.professorcadu.com.br/aluno, toque em "Criar senha" e use este e-mail: '+(d.email||'')+'.';return 'https://wa.me/'+zapNum(w)+'?text='+encodeURIComponent(tx)}
+const COMUNIDADE='https://chat.whatsapp.com/CZds9LSyZpSBAMyhTnOPNk';
+function linkAcesso(d){const w=String(d.whatsapp||'').replace(/\D/g,'');const tx='Olá, '+String(d.nome||'').split(' ')[0]+'! Sua matrícula no curso do Professor Cadu foi aprovada. Para entrar na plataforma, acesse https://www.professorcadu.com.br/aluno, toque em "Criar senha" e use este e-mail: '+(d.email||'')+'.'+((d.tipo||'presencial')==='presencial'?'\n\nEntre também na comunidade da turma RedCadu 2027 no WhatsApp, onde saem os avisos do curso: '+COMUNIDADE:'');return 'https://wa.me/'+zapNum(w)+'?text='+encodeURIComponent(tx)}
 
 /* ---------- financeiro ---------- */
 let PRECOS=null;
