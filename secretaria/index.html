@@ -458,7 +458,7 @@ modoFicha(null);
 
 const fields=[['Aluno','a_nome'],['E-mail do aluno','a_email'],['WhatsApp do aluno','a_whats'],['Instagram','a_insta'],['Nascimento','a_nasc'],['Escola e série 2027','a_escola'],['Turma','a_turma'],['Tipo','a_tipo'],['Responsável financeiro','r_nome'],['CPF','r_cpf'],['Telefone','r_tel'],['E-mail do responsável','r_email'],['Pagamento','r_forma'],['Dividir em','r_vezes'],['Vencimento','r_venc'],['Desconto','r_desc']];
 let texto='';
-$('ficha').addEventListener('submit',e=>{
+$('ficha').addEventListener('submit',async e=>{
  e.preventDefault();
  const f=$('r_forma').value;
  $('r_vezes').required=f&&f!=='À vista';
@@ -485,8 +485,10 @@ $('ficha').addEventListener('submit',e=>{
    nome:v('a_nome'),email:v('a_email'),whatsapp:v('a_whats'),instagram:v('a_insta'),nascimento:$('a_nasc').value,escola:v('a_escola'),turma:v('a_turma'),tipo_matricula:v('a_tipo'),prova:plano?v('a_prova'):null,
    responsavel:v('r_nome'),cpf:v('r_cpf'),telefone_responsavel:v('r_tel'),email_responsavel:v('r_email'),pagamento:v('r_forma'),vezes:v('r_vezes'),vencimento:v('r_venc'),desconto:v('r_desc')||'Não',
    imagem:$('c5').checked,trechos:$('c6').checked,relatorio:$('c7').checked};
-  fetch('https://bdccqqxdxtnlisranqpn.supabase.co/rest/v1/rpc/matricula_enviar',{method:'POST',headers:{'Content-Type':'application/json',apikey:'sb_publishable_b2xnEQAgIxQCyKGUThmE_w_EYLo8jpV'},body:JSON.stringify({p_dados:dados,p_provas:plano?[]:pv,p_extras:plano?[]:ex})}).catch(()=>{});
- }catch(_){}
+  let salvo=false,erro='';
+  for(let t=0;t<2&&!salvo;t++){try{const r=await fetch('https://bdccqqxdxtnlisranqpn.supabase.co/rest/v1/rpc/matricula_enviar',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:'sb_publishable_b2xnEQAgIxQCyKGUThmE_w_EYLo8jpV'},body:JSON.stringify({p_dados:dados,p_provas:plano?[]:pv,p_extras:plano?[]:ex})});salvo=r.ok;if(!r.ok)erro=(await r.text()).slice(0,200)}catch(er){erro=String(er)}}
+  if(!salvo){texto+='\n\n⚠️ Esta ficha NÃO foi registrada na plataforma ('+erro+'). Lançar manualmente.';$('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(texto)}
+ }catch(er){texto+='\n\n⚠️ Esta ficha NÃO foi registrada na plataforma ('+String(er)+'). Lançar manualmente.';$('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(texto)}
  location.hash='enviada';
 });
 $('copy').addEventListener('click',async()=>{
