@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/comunidade",
+      "destination": "https://chat.whatsapp.com/CZds9LSyZpSBAMyhTnOPNk",
+      "permanent": false
+    },
+    {
       "source": "/",
       "has": [
         {
