@@ -181,6 +181,12 @@ html.escuro #corr .pg img,html.escuro #corr img.folha{filter:none}
 .miE{width:34px;height:34px;border-radius:50%;background:#f3f3f3;display:grid;place-items:center;font-size:17px}.mi.ok .miE{background:#FF4103;color:#fff;font-weight:700}
 .mi.ok .miT{text-decoration:line-through;color:#999}.miB{height:8px;background:#eee;border-radius:9px;overflow:hidden}.miB i{display:block;height:100%;background:#FF4103;border-radius:9px;transition:width 1s}
 .mi small{color:#888;text-align:right}
+.conqBox{position:relative;background:radial-gradient(120% 90% at 100% 0,#3a1406 0,#1A1A1A 55%);color:#fff;border-radius:20px;padding:18px;margin:0 0 16px;border:1px solid #2a2a2a;box-shadow:0 10px 30px rgba(255,65,3,.12)}
+.conqTop{display:flex;justify-content:space-between;align-items:center;gap:10px}.conqTop h2{margin:0;color:#fff;font-size:24px}.conqTop span{font-size:13px;color:#ccc}.conqTop span b{color:#FF4103}
+.conqPct b{font-family:Anton,sans-serif;font-weight:400;font-size:34px;color:#FF4103}
+.conqBar{height:10px;background:#2c2c2c;border-radius:9px;overflow:hidden;margin:10px 0 16px}.conqBar i{display:block;height:100%;background:linear-gradient(90deg,#ff8a4c,#FF4103);border-radius:9px;transition:width 1.2s}
+.conqBox .med{background:#232323;border-color:#2f2f2f}.conqBox .med b{color:#fff}.conqBox .med small{color:#9a9a9a}.conqBox .hex{background:#3a3a3a}
+.conqBox .med.ok{background:#2a1a12;border-color:#FF4103}.conqBox .medalhas{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
 .medalhas{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:12px}
 .med{text-align:center;padding:12px 6px;border-radius:16px;background:#fff;border:1px solid var(--line)}
 .med{position:relative;cursor:pointer}.mdesc{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%) translateY(6px);width:180px;background:#1A1A1A;color:#fff;font-size:12px;line-height:1.35;padding:8px 10px;border-radius:10px;opacity:0;pointer-events:none;transition:.2s;z-index:5;box-shadow:0 6px 18px rgba(0,0,0,.25)}.mdesc::after{content:"";position:absolute;left:50%;top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:#1A1A1A}
@@ -400,12 +406,12 @@ html.escuro #corr .pg img,html.escuro #corr img.folha{filter:none}
 <div class="selo-sis" role="note"><img src="logo.png" alt=""><p class="selo-txt">Você está no <b>sistema de redação mais completo do Brasil</b>, criado pelo próprio <b>Professor Cadu</b>.</p><span class="selo-face" aria-hidden="true"></span><span class="selo-dots"></span></div>
 <div id="inCapa"></div>
 <div class="heroAl"><div class="heroTx"><button type="button" class="avatar" id="avBt" title="Trocar foto" aria-label="Trocar foto de perfil"><span id="avIn">📷</span></button><input type="file" id="avFile" accept="image/*" hidden><p class="hint" style="margin:0 0 4px;font-size:16px" id="inOla">Olá 👋</p><h1>Minha área</h1><div style="height:12px"></div><button class="btn" type="button" data-go2="enviar">+ Enviar redação</button></div><div class="heroFt" aria-hidden="true"><img src="/cadu-p.jpg" alt=""><svg class="fumo" viewBox="0 0 300 600" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="fumA" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="4" seed="7"/><feDisplacementMap in="SourceGraphic" scale="90"/><feGaussianBlur stdDeviation="6"/></filter><linearGradient id="fumAg" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#ffffff" stop-opacity=".85"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><rect x="-40" y="-40" width="300" height="680" fill="url(#fumAg)" filter="url(#fumA)"/><rect x="-40" y="-40" width="180" height="680" fill="#ffffff" opacity=".55" filter="url(#fumA)"/></svg></div></div>
+<div id="inConq"></div>
 <div id="inMiss"></div>
 <div class="ban" id="banIni" hidden></div>
 <div class="grid" style="grid-template-columns:1.3fr .7fr" id="inTopo"></div>
 <h2 style="margin:26px 0 12px">Meu desempenho</h2><div id="inPerf" class="perf"></div>
 <div class="grid" style="grid-template-columns:1.3fr .7fr;margin-top:16px" id="inGraf"></div>
-<h2 style="margin:26px 0 12px">Conquistas</h2><div id="inConq"></div>
 <div id="inCursos"></div>
 <div class="card" style="margin-top:22px"><h2 style="font-size:24px">Últimas redações</h2><table><thead><tr><th>Tema</th><th>Banca</th><th>Situação</th><th style="text-align:right">Nota</th></tr></thead><tbody id="inHist"></tbody></table></div>
 </section>
@@ -1138,7 +1144,8 @@ async function gami(RD){
  let vistos=[];try{vistos=JSON.parse(localStorage.getItem('conq_'+me.id)||'[]')}catch(_){}
  const ganhou=MEDALHAS.filter(m=>val[m[0][0]]>=m[4]).map(m=>m[0]);
  $('inConq').onclick=e=>{const m=e.target.closest('.med');document.querySelectorAll('.med.aberta').forEach(x=>{if(x!==m)x.classList.remove('aberta')});if(m)m.classList.toggle('aberta')};
- $('inConq').innerHTML='<div class="medalhas">'+MEDALHAS.map(m=>{const v=val[m[0][0]],ok=v>=m[4];return '<div class="med'+(ok?' ok':'')+(ok&&!vistos.includes(m[0])?' nova':'')+'" tabindex="0" role="button" title="'+esc(MED_DESC[m[0]]||'')+'"><div class="mdesc">'+(ok?'':'🔒 ')+esc(MED_DESC[m[0]]||'')+'</div><div class="hex"><span>'+m[1]+'</span></div><b>'+m[2]+'</b><small>'+(ok?'conquistada':Math.min(v,m[4])+'/'+m[4]+' '+m[3])+'</small></div>'}).join('')+'</div>';
+ const nG=MEDALHAS.filter(m=>val[m[0][0]]>=m[4]).length,prox=MEDALHAS.find(m=>val[m[0][0]]<m[4]);
+ $('inConq').innerHTML='<div class="conqBox"><div class="conqTop"><div><h2>🏆 Suas conquistas</h2><span><b>'+nG+'</b> de '+MEDALHAS.length+' medalhas'+(prox?' · próxima: <b>'+prox[2]+'</b>':'')+'</span></div><div class="conqPct"><b>'+Math.round(nG/MEDALHAS.length*100)+'%</b></div></div><div class="conqBar"><i style="width:'+(nG/MEDALHAS.length*100)+'%"></i></div><div class="medalhas">'+MEDALHAS.map(m=>{const v=val[m[0][0]],ok=v>=m[4];return '<div class="med'+(ok?' ok':'')+(ok&&!vistos.includes(m[0])?' nova':'')+'" tabindex="0" role="button" title="'+esc(MED_DESC[m[0]]||'')+'"><div class="mdesc">'+(ok?'':'🔒 ')+esc(MED_DESC[m[0]]||'')+'</div><div class="hex"><span>'+m[1]+'</span></div><b>'+m[2]+'</b><small>'+(ok?'conquistada':Math.min(v,m[4])+'/'+m[4]+' '+m[3])+'</small></div>'}).join('')+'</div></div>';
  const novas=ganhou.filter(k=>!vistos.includes(k));
  if(novas.length&&!SIM){try{localStorage.setItem('conq_'+me.id,JSON.stringify(ganhou))}catch(_){}
   if(vistos.length||ganhou.length){const m=MEDALHAS.find(x=>x[0]===novas[novas.length-1]);const t=document.createElement('div');t.className='conqToast';t.innerHTML='<div class="hex big"><span>'+m[1]+'</span></div><div><small>'+(m[0]==='b1'?'Seu primeiro prêmio!':'Nova conquista!')+'</small><b class="cqN">'+m[2]+'</b>'+(novas.length>1?'<span class="hint" style="display:block">e mais '+(novas.length-1)+'</span>':'')+'</div>';document.body.appendChild(t);setTimeout(()=>rabisca(t.querySelector('.cqN')),300);setTimeout(()=>t.classList.add('sai'),4800);setTimeout(()=>t.remove(),5600);t.onclick=()=>t.remove()}}
