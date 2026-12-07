@@ -171,6 +171,16 @@ html.escuro .btn.ghost{color:var(--ink);border-color:#444}
 html.escuro .heroFt{opacity:.55}html.escuro .heroFt .fumo{display:none}html.escuro .heroFt::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#1b1b1b,transparent 60%)}
 html.escuro #corr .pg img,html.escuro #corr img.folha{filter:none}
 /* foto do aluno */
+.heroTx .avatar{float:none}
+#inNivel{margin:-2px 0 8px}
+.nivel{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #eee;border-radius:14px;padding:6px 12px 6px 8px;max-width:340px}
+.nvI{font-size:28px;line-height:1}.nivel b{font:700 14px Poppins,sans-serif;display:block}.nivel small{display:block;font-size:11px;color:var(--mute);line-height:1.3}
+.nvB{display:block;height:6px;background:#eee;border-radius:9px;overflow:hidden;margin:3px 0}.nvB i{display:block;height:100%;border-radius:9px}
+.nv-bronze{border-color:#d9a07a}.nv-bronze .nvB i{background:linear-gradient(90deg,#c8844f,#a0602e)}
+.nv-prata{border-color:#c7ccd3}.nv-prata .nvB i{background:linear-gradient(90deg,#d5d9df,#9aa1ab)}
+.nv-ouro{border-color:#f0c64a}.nv-ouro .nvB i{background:linear-gradient(90deg,#ffd75e,#e0a800)}
+.nv-mestre{border-color:#FF4103;background:linear-gradient(90deg,#fff1ea,#fff)}.nv-mestre .nvB i{background:#FF4103}
+html.escuro .nivel{background:#1f1f1f}html.escuro .nvB{background:#333}
 .lnk{background:none;border:0;padding:0;color:var(--or);font:600 13px Poppins,sans-serif;text-decoration:underline;cursor:pointer}
 .avatar{width:64px;height:64px;border-radius:50%;border:3px solid var(--or);background:#f1f1f1 center/cover;margin-bottom:10px;cursor:pointer;display:grid;place-items:center;font-size:22px;padding:0}
 .avatar.tem span{display:none}.avatar.pers{background:none;overflow:hidden}.avatar svg{width:100%;height:100%;display:block}
@@ -424,7 +434,7 @@ html.escuro .conqBox{background:linear-gradient(180deg,#2a1810 0,#1b1b1b 120px);
 <div class="selo-sis" role="note"><img src="logo.png" alt=""><p class="selo-txt">Você está no <b>sistema de redação mais completo do Brasil</b>, criado pelo próprio <b>Professor Cadu</b>.</p><span class="selo-face" aria-hidden="true"></span><span class="selo-dots"></span></div>
 <div class="inGrid"><div class="inMain">
 <div id="inCapa"></div>
-<div class="heroAl"><div class="heroTx"><button type="button" class="avatar" id="avBt" title="Trocar foto" aria-label="Trocar foto de perfil"><span id="avIn">📷</span></button><input type="file" id="avFile" accept="image/*" hidden><p class="hint" style="margin:0 0 4px;font-size:16px" id="inOla">Olá 👋</p><h1>Minha área</h1><p class="hint" id="inDados" style="margin:4px 0 12px;font-size:13px"></p><button class="btn" type="button" data-go2="enviar">+ Enviar redação</button></div><div class="heroFt" aria-hidden="true"><img src="/cadu-p.jpg" alt=""><svg class="fumo" viewBox="0 0 300 600" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="fumA" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="4" seed="7"/><feDisplacementMap in="SourceGraphic" scale="90"/><feGaussianBlur stdDeviation="6"/></filter><linearGradient id="fumAg" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#ffffff" stop-opacity=".85"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><rect x="-40" y="-40" width="300" height="680" fill="url(#fumAg)" filter="url(#fumA)"/><rect x="-40" y="-40" width="180" height="680" fill="#ffffff" opacity=".55" filter="url(#fumA)"/></svg></div></div>
+<div class="heroAl"><div class="heroTx"><button type="button" class="avatar" id="avBt" title="Trocar foto" aria-label="Trocar foto de perfil"><span id="avIn">📷</span></button><input type="file" id="avFile" accept="image/*" hidden><div id="inNivel"></div><p class="hint" style="margin:0 0 4px;font-size:16px" id="inOla">Olá 👋</p><h1>Minha área</h1><p class="hint" id="inDados" style="margin:4px 0 12px;font-size:13px"></p><button class="btn" type="button" data-go2="enviar">+ Enviar redação</button></div><div class="heroFt" aria-hidden="true"><img src="/cadu-p.jpg" alt=""><svg class="fumo" viewBox="0 0 300 600" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="fumA" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="4" seed="7"/><feDisplacementMap in="SourceGraphic" scale="90"/><feGaussianBlur stdDeviation="6"/></filter><linearGradient id="fumAg" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#ffffff" stop-opacity=".85"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><rect x="-40" y="-40" width="300" height="680" fill="url(#fumAg)" filter="url(#fumA)"/><rect x="-40" y="-40" width="180" height="680" fill="#ffffff" opacity=".55" filter="url(#fumA)"/></svg></div></div>
 </div><aside class="inAside"><div id="inMiss"></div>
 <div id="inConq"></div></aside><div class="inMain">
 <div class="ban" id="banIni" hidden></div>
@@ -1159,13 +1169,30 @@ async function gami(RD){
  const val={b:1,r:nr,a:na,o:no,n:subiu,s:s};
  // missões da semana
  const rSem=RD.filter(r=>new Date(r.enviada_em).getTime()>=ini).length,aSem=(PG||[]).length,oSem=RD.filter(r=>r.audio_ouvido_em&&new Date(r.audio_ouvido_em).getTime()>=ini).length;
- const M=[['✍️','Envie a redação da semana',Math.min(rSem,1),1,'enviar'],['🎬','Assista 2 aulas',Math.min(aSem,2),2,'cursos'],['🎧','Ouça o áudio de uma correção',Math.min(oSem,1),1,'minhas']];
+ // nível: constância + média (normalizada para 1000)
+ const nn=RD.map(r=>{const c=cor(r);if(!c||c.nota_total==null)return null;const mx=(r.criterio==='unioeste'||r.curso_id==='unioeste')?900:1000;return c.nota_total*1000/mx}).filter(v=>v!=null);
+ const med=nn.length?nn.reduce((a,b)=>a+b,0)/nn.length:0;
+ const NIV=[['bronze','🥉','Bronze',0,0],['prata','🥈','Prata',5,600],['ouro','🥇','Ouro',12,760],['mestre','👑','Mestre da Redação',20,880]];
+ let li=0;NIV.forEach((n,i)=>{if(nr>=n[3]&&med>=n[4])li=i});const NV=NIV[li],PX=NIV[li+1];
+ const falta=PX?[nr<PX[3]?(PX[3]-nr)+(PX[3]-nr===1?' redação':' redações'):'',med<PX[4]?'média '+PX[4]:''].filter(Boolean).join(' e '):'';
+ const pct=PX?Math.round(100*Math.min(1,(Math.min(1,nr/PX[3])+(PX[4]?Math.min(1,med/PX[4]):1))/2)):100;
+ if($('inNivel'))$('inNivel').innerHTML='<div class="nivel nv-'+NV[0]+'" title="'+(PX?'Próximo: '+PX[2]+' — falta '+falta:'Nível máximo!')+'"><span class="nvI">'+NV[1]+'</span><div><b>'+NV[2]+'</b><span class="nvB"><i style="width:'+pct+'%"></i></span><small>'+(PX?'Próximo: '+PX[1]+' '+PX[2]+' · falta '+falta:'Você chegou ao topo!')+'</small></div></div>';
+ // missões por nível
+ const ini2=ini,semR=RD.filter(r=>new Date(r.enviada_em).getTime()>=ini2);
+ const bancas=RD.map(r=>r.criterio||r.curso_id);const freq={};bancas.forEach(b=>freq[b]=(freq[b]||0)+1);const princ=Object.keys(freq).sort((a,b)=>freq[b]-freq[a])[0];
+ const outraB=semR.some(r=>(r.criterio||r.curso_id)!==princ)?1:0;
+ let reesc=0;try{reesc=localStorage.getItem('reesc_'+me.id)==String(ini)?1:0}catch(_){}
+ const M=li===0?[['✍️','Envie a redação da semana',Math.min(rSem,1),1,'enviar'],['🎬','Assista 2 aulas',Math.min(aSem,2),2,'cursos'],['🎧','Ouça o áudio de uma correção',Math.min(oSem,1),1,'minhas']]
+  :li===1?[['✍️','Envie a redação da semana',Math.min(rSem,1),1,'enviar'],['🎬','Assista 2 aulas',Math.min(aSem,2),2,'cursos'],['🎧','Ouça o áudio de uma correção',Math.min(oSem,1),1,'minhas'],['📝','Reescreva um parágrafo corrigido (toque quando fizer)',reesc,1,'__reesc']]
+  :li===2?[['✍️','Envie 2 redações na semana',Math.min(rSem,2),2,'enviar'],['🎧','Ouça os áudios das suas correções',Math.min(oSem,1),1,'minhas'],['🎬','Assista 1 aula',Math.min(aSem,1),1,'cursos']]
+  :[['✍️','Envie 2 redações na semana',Math.min(rSem,2),2,'enviar'],['🌎','Uma delas de outra banca',outraB,1,'enviar'],['🎧','Ouça os áudios das suas correções',Math.min(oSem,1),1,'minhas']];
  const feitas=M.filter(m=>m[2]>=m[3]).length;
- $('inMiss').innerHTML='<div class="miss"><div class="missTop"><div><h3 style="margin:0">Missões da semana</h3><span class="hint">'+feitas+' de 3 concluídas · renovam na segunda</span></div><div class="fogo" title="semanas seguidas entregando redação"><span>🔥</span><b>'+s+'</b><small>'+(s===1?'semana':'semanas')+'<br>seguidas</small></div></div>'+
-  M.map(m=>{const ok=m[2]>=m[3];return '<button type="button" class="mi'+(ok?' ok':'')+'" data-go2="'+m[4]+'"><span class="miE">'+(ok?'✔':m[0])+'</span><span class="miT">'+m[1]+'</span><span class="miB"><i style="width:'+Math.round(m[2]/m[3]*100)+'%"></i></span><small>'+m[2]+'/'+m[3]+'</small></button>'}).join('')+'</div>';
+ $('inMiss').innerHTML='<div class="miss"><div class="missTop"><div><h3 style="margin:0">Missões da semana</h3><span class="hint">'+feitas+' de '+M.length+' concluídas · nível '+NV[2]+' · renovam na segunda</span></div><div class="fogo" title="semanas seguidas entregando redação"><span>🔥</span><b>'+s+'</b><small>'+(s===1?'semana':'semanas')+'<br>seguidas</small></div></div>'+
+  M.map(m=>{const ok=m[2]>=m[3];return '<button type="button" class="mi'+(ok?' ok':'')+'" '+(m[4]==='__reesc'?'data-reesc="1"':'data-go2="'+m[4]+'"')+'><span class="miE">'+(ok?'✔':m[0])+'</span><span class="miT">'+m[1]+'</span><span class="miB"><i style="width:'+Math.round(m[2]/m[3]*100)+'%"></i></span><small>'+m[2]+'/'+m[3]+'</small></button>'}).join('')+'</div>';
  // conquistas
  let vistos=[];try{vistos=JSON.parse(localStorage.getItem('conq_'+me.id)||'[]')}catch(_){}
  const ganhou=MEDALHAS.filter(m=>val[m[0][0]]>=m[4]).map(m=>m[0]);
+ $('inMiss').onclick=e=>{const b=e.target.closest('[data-reesc]');if(!b)return;try{localStorage.setItem('reesc_'+me.id,String(ini))}catch(_){}gami(RD)};
  $('inConq').onclick=e=>{const m=e.target.closest('.med');document.querySelectorAll('.med.aberta').forEach(x=>{if(x!==m)x.classList.remove('aberta')});if(m)m.classList.toggle('aberta')};
  const nG=MEDALHAS.filter(m=>val[m[0][0]]>=m[4]).length,prox=MEDALHAS.find(m=>val[m[0][0]]<m[4]);
  $('inConq').innerHTML='<div class="conqBox"><div class="conqTop"><div><h2>🏆 Suas conquistas</h2><span><b>'+nG+'</b> de '+MEDALHAS.length+' medalhas'+(prox?' · próxima: <b>'+prox[2]+'</b>':'')+'</span></div><div class="conqPct"><b>'+Math.round(nG/MEDALHAS.length*100)+'%</b></div></div><div class="conqBar"><i style="width:'+(nG/MEDALHAS.length*100)+'%"></i></div><div class="medalhas">'+MEDALHAS.map(m=>{const v=val[m[0][0]],ok=v>=m[4];return '<div class="med'+(ok?' ok':'')+(ok&&!vistos.includes(m[0])?' nova':'')+'" tabindex="0" role="button" title="'+esc(MED_DESC[m[0]]||'')+'"><div class="mdesc">'+(ok?'':'🔒 ')+esc(MED_DESC[m[0]]||'')+'</div><div class="hex"><span>'+m[1]+'</span></div><b>'+m[2]+'</b><small>'+(ok?'conquistada':Math.min(v,m[4])+'/'+m[4]+' '+m[3])+'</small></div>'}).join('')+'</div></div>';
