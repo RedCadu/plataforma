@@ -206,6 +206,20 @@ html.escuro .evChk{background:#262626}html.escuro .evChk.bom{background:#163322;
 .achips{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}.achips button{display:inline-flex;align-items:center;border:1.5px solid #ddd;background:#fff;border-radius:30px;padding:7px 13px;font:600 13px Poppins,sans-serif;cursor:pointer;color:#1a1a1a}
 .achips button small{margin-left:6px;color:#999;font-weight:600}.achips button.on{background:#1A1A1A;color:#fff;border-color:#1A1A1A}.achips button.on small{color:#bbb}
 html.escuro .achips button{background:#222;border-color:#444;color:#eee}html.escuro .achips button.on{background:#FF4103;border-color:#FF4103}
+.wkL{padding:4px 12px 12px}
+.wk2{display:flex;gap:12px;align-items:stretch;padding:8px 0;border-bottom:1px solid #f0f0f0}.wk2:last-child{border-bottom:0}
+.wkD{width:54px;flex:none;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}.wkD b{font:400 22px Anton,sans-serif;line-height:1}.wkD small{font-size:11px;color:#999}.wkD em{font-style:normal;font:700 9px Poppins,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#fff;background:#FF4103;border-radius:8px;padding:2px 6px;margin-top:3px}
+.wkT{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}
+.tl{position:relative;text-align:left;border:0;border-left:6px solid var(--ac,#ddd);background:color-mix(in srgb,var(--ac,#ddd) 12%,#fff);border-radius:12px;padding:9px 12px;font:inherit;color:#1a1a1a;cursor:pointer;min-width:0;display:flex;flex-direction:column;gap:1px}
+.tl small{font:700 10px Poppins,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#777}
+.tl b{font:700 15px/1.2 Poppins,sans-serif;overflow:hidden;text-overflow:ellipsis}
+.tl .tst{font-style:normal;font-size:11px;color:#888}.tl .tst.ok{color:#16733a;font-weight:600}
+.tl.lock{filter:saturate(.35);opacity:.75;cursor:default}.tl.off{cursor:default}.tl.vz{background:#f6f6f6;border-left-color:#e2e2e2}.tl.vz b{color:#aaa;font-weight:600}
+.tl:not(.off):hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(0,0,0,.08)}
+.wk2.now{background:#fff6f1;border-radius:14px;padding:10px;margin:4px -6px;border:2px solid #FF4103}
+.mdots{display:inline-flex;gap:3px;margin:0 auto 0 12px}.mdots .adot{width:9px;height:9px;margin:0}
+html.escuro .tl{background:color-mix(in srgb,var(--ac,#555) 22%,#1c1c1c);color:#eee}html.escuro .tl.vz{background:#1f1f1f}html.escuro .tl small{color:#aaa}html.escuro .wk2{border-color:#2a2a2a}html.escuro .wk2.now{background:#2a1a12}
+@media(max-width:560px){.wkD{width:40px}.tl b{font-size:13.5px}.tl{padding:8px 9px}}
 .lnk{background:none;border:0;padding:0;color:var(--or);font:600 13px Poppins,sans-serif;text-decoration:underline;cursor:pointer}
 .avatar{width:64px;height:64px;border-radius:50%;border:3px solid var(--or);background:#f1f1f1 center/cover;margin-bottom:10px;cursor:pointer;display:grid;place-items:center;font-size:22px;padding:0}
 .avatar.tem span{display:none}.avatar.pers{background:none;overflow:hidden}.avatar svg{width:100%;height:100%;display:block}
@@ -583,7 +597,7 @@ async function painel(){
   sb.from('redacoes').select('aluno_id,enviada_em'),
   sb.from('perfis').select('id,nome,email').eq('papel','corretor'),
   sb.from('correcoes').select('corretor_id').is('acerto_id',null),
-  sb.from('temas').select('id,titulo,ordem,publicado,area').order('ordem',{nullsFirst:false})]);
+  sb.from('temas').select('id,titulo,ordem,publicado,area,curto').order('ordem',{nullsFirst:false})]);
  const ult={};(RD||[]).forEach(r=>{if(!ult[r.aluno_id]||r.enviada_em>ult[r.aluno_id])ult[r.aluno_id]=r.enviada_em});
  const gen=(FL||[]).filter(r=>r.criterio==='generos').length;
  $('kpis').innerHTML='<div class="card kpi" data-go="fila" style="border:2px solid var(--or);cursor:pointer"><b>'+(FL||[]).length+'</b><span>na fila · '+gen+' de gêneros (só suas)</span></div><div class="card kpi" data-go="mat" style="cursor:pointer"><b>'+(mat||0)+'</b><span>matrículas para aprovar</span></div><div class="card kpi"><b>'+(sem||0)+'</b><span>correções nesta semana</span></div>';
@@ -1050,6 +1064,15 @@ async function cursosAluno(){
  if(CUR_ABRIR){const x=CUR_ABRIR;CUR_ABRIR=null;return paginaCurso(x)}
  if($('cuCodOk'))$('cuCodOk').onclick=async()=>{const m=$('cuCodMsg');const {error}=await sb.rpc('usar_codigo',{p_codigo:$('cuCod').value});if(error){m.className='msg err';m.textContent=error.message;return}const {data:p}=await sb.from('perfis').select('*').eq('id',me.id).single();if(p)me=p;cursos()};
 }
+function wk2(w,i,ts,sw,c,st,casaAttr){
+ const ds=w.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}),f=new Date(w);f.setDate(f.getDate()+7);const now=Date.now()>=w.getTime()&&Date.now()<f.getTime();
+ const nm=t=>esc(t.curto||t.titulo),cr=t=>(AREAS[t.area]||[])[1]||'#bbb',sx=t=>st[t.id]==='corrigida'?'<i class="tst ok">✓ corrigida</i>':st[t.id]?'<i class="tst">enviada</i>':'';
+ const tl=(ic,rot,t,attr,lock)=>'<button type="button" class="tl'+(lock?' lock':'')+(attr?'':' off')+'" style="--ac:'+cr(t)+'" '+(attr||'')+' title="'+esc(t.titulo)+'"><small>'+ic+' '+rot+'</small><b>'+nm(t)+'</b>'+(lock?'<i class="tst">🔒 abre na aula</i>':sx(t))+'</button>';
+ const vz=(ic,rot,txt)=>'<div class="tl off vz"><small>'+ic+' '+rot+'</small><b>'+txt+'</b></div>';
+ const sala=ts.length?ts.map(t=>tl('🏫','Sala',t,'data-aula="'+t.id+'"')).join(''):sw?(sw.publicado?tl('🏫','Sala',sw,'data-aula="'+sw.id+'"'):tl('🏫','Sala',sw,'',1)):vz('🏫','Sala','Revisão');
+ const casa=c&&c!=='ferias'?tl('🏠','Casa',c,casaAttr(c)):vz('🏠','Casa','Livre');
+ return '<div class="wk2'+(now?' now':'')+'"><div class="wkD"><b>S'+(i+1)+'</b><small>'+ds+'</small>'+(now?'<em>agora</em>':'')+'</div>'+(c==='ferias'?'<div class="wkT"><div class="tl off vz"><b>🏖️ Férias</b></div></div>':'<div class="wkT">'+sala+casa+'</div>')+'</div>'}
+function mesDots(L){return '<span class="mdots">'+L.filter(t=>t&&t!=='ferias'&&t.area).map(t=>aDot(t.area)).join('')+'</span>'}
 function mesAMesHTML(temasP,T,st,abertoMes){
  const MES=['Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro'];
  const semanas=m=>{const o=[];const d=new Date(2027,m,1);while(d.getDay()!==1)d.setDate(d.getDate()+1);while(d.getMonth()===m){o.push(new Date(d));d.setDate(d.getDate()+7)}return o};
@@ -1059,11 +1082,8 @@ function mesAMesHTML(temasP,T,st,abertoMes){
  const CS=(T||[]).filter(t=>t.curso_id===CASA).sort((a,b)=>(a.ordem||0)-(b.ordem||0)),CV=CS.filter(t=>!(t.etiquetas||[]).includes('ENEM')),CE=CS.filter(t=>(t.etiquetas||[]).includes('ENEM')),posE=[4,8,11,15,19,23,27,30,34,38];
  const DIST=[];{let v=0,e=0,sl=0;MES.forEach((nm,k)=>semanas(k+1).forEach(()=>{if(k===5){DIST.push('ferias');return}sl++;DIST.push(posE.includes(sl)?CE[e++]:CV[v++])}))}
  let nW=0,SW=0;
- return MES.map((nm,k)=>{const m=k+1,ws=semanas(m);return '<details class="mes"'+(m===abertoMes?' open':'')+'><summary><b>'+nm+(k===5?' · férias':'')+'</b><span class="hint">'+ws.length+' semanas</span></summary>'+ws.map((w,i)=>{const f=new Date(w);f.setDate(f.getDate()+7);const ts=temasP.filter(t=>t.liberado_em&&new Date(t.liberado_em)>=w&&new Date(t.liberado_em)<f);const c=DIST[nW-0];const sw=c==='ferias'?null:SALA[SW++];nW++;const hd='<div class="wk"><div class="wk-h">Semana '+(i+1)+' <span class="hint">· '+w.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+'</span></div>';
-  if(c==='ferias')return hd+'<div class="hint" style="padding:4px 0">Férias · sem tema</div></div>';
-  return hd+(ts.length?ts.map(t=>wr('✎','Tema da sala',aDot(t.area)+esc(t.titulo)+(stT(t)?' <span class="hint">· '+stT(t)+'</span>':''),[bancaT(t),'Proposta'],'data-aula="'+t.id+'"',1)).join(''):sw?(sw.publicado?wr('✎','Tema da sala · '+String(sw.ordem).padStart(2,'0'),aDot(sw.area)+esc(sw.titulo)+(stT(sw)?' <span class="hint">· '+stT(sw)+'</span>':''),[(sw.etiquetas||[])[0]||'','Proposta'],'data-aula="'+sw.id+'"',1):wr('✎','Tema da sala · '+String(sw.ordem).padStart(2,'0'),esc(sw.titulo)+' <span class="hint">· liberado na aula</span>',[(sw.etiquetas||[])[0]||''],'',0)):wr('✎','Tema da sala','Semana livre · revisão',[],'',0))+
-  (c?wr('⌂','Tema para casa',aDot(c.area)+esc(c.titulo)+(stT(c)?' <span class="hint">· '+stT(c)+'</span>':''),['Proposta · '+((c.etiquetas||[])[0]||'')],'data-aula="'+c.id+'"',0):wr('⌂','Tema para casa','Semana livre · revisão',[],'',0))+
-  wr('🎧','Explicação do professor','Em breve',[],'',0)+'</div>'}).join('')+'</details>'}).join('')}
+ return MES.map((nm,k)=>{const m=k+1,ws=semanas(m);const rows=[],ls=[];ws.forEach((w,i)=>{const f=new Date(w);f.setDate(f.getDate()+7);const ts=temasP.filter(t=>t.liberado_em&&new Date(t.liberado_em)>=w&&new Date(t.liberado_em)<f);const c=DIST[nW];const sw=c==='ferias'?null:SALA[SW++];nW++;ls.push(sw,c);rows.push(wk2(w,i,ts,sw,c,st,x=>'data-aula="'+x.id+'"'))});
+  return '<details class="mes"'+(m===abertoMes?' open':'')+'><summary><b>'+nm+(k===5?' · férias':'')+'</b>'+mesDots(ls)+'<span class="hint">'+ws.length+' semanas</span></summary><div class="wkL">'+rows.join('')+'</div></details>'}).join('')}
 async function paginaCurso(id,sub){
  const c=CURSOS.find(x=>x.id===id)||{nome:id,grupo:'online'};scrollTo(0,0);
  const [{data:A},{data:PG},{data:T},{data:R}]=await Promise.all([sb.from('aulas').select('*').eq('curso_id',id).order('ordem'),sb.from('progresso').select('aula_id').eq('aluno_id',me.id),sb.from('temas').select('*').eq('curso_id',id).eq('publicado',true).order('ordem',{nullsFirst:false}),sb.from('redacoes').select('id,tema_id,status,tema:temas(titulo),correcao:correcoes(nota_total)').eq('aluno_id',me.id).eq('curso_id',id).order('enviada_em')]);
@@ -1093,7 +1113,7 @@ async function paginaCurso(id,sub){
    const st2={};(RA||[]).forEach(r=>{if(r.tema_id)st2[r.tema_id]=r.status});const ag=new Date(),mA=ag.getFullYear()<2027?1:ag.getFullYear()>2027?10:Math.min(10,Math.max(1,ag.getMonth()));
    if(!$('cuTC'))return;$('cuTC').innerHTML='<h2 style="font-size:26px;margin:22px 0 4px">2027 · mês a mês</h2><p class="hint" style="margin:0 0 10px">Toda semana: o tema da sala, um tema para casa e a explicação do professor.</p><div class="meses">'+mesAMesHTML((TA||[]).filter(t=>t.curso_id===id),TA||[],st2,mA)+'</div>';
    $('cuTC').onclick=e=>{const b=e.target.closest('[data-aula]');if(b){AULA=+b.dataset.aula;AULA_VOLTA='cursos';view='aula';nav();scrollTo(0,0)}}})()}
-  else (async()=>{const [{data:TC},{data:LB}]=await Promise.all([sb.from('tema_cursos').select('nivel,libera_em,tema:temas(id,titulo,ordem,etiquetas,area)').eq('curso_id',id),sb.from('liberacoes').select('plano').eq('aluno_id',me.id).eq('curso_id',id)]);
+  else (async()=>{const [{data:TC},{data:LB}]=await Promise.all([sb.from('tema_cursos').select('nivel,libera_em,tema:temas(id,titulo,ordem,etiquetas,area,curto)').eq('curso_id',id),sb.from('liberacoes').select('plano').eq('aluno_id',me.id).eq('curso_id',id)]);
    const L=(TC||[]).filter(x=>x.tema).sort((a,b)=>(a.tema.ordem||0)-(b.tema.ordem||0));if(!L.length||!$('cuTC'))return;
    const pl=(me.papel!=='aluno'||SIM)?'master':((LB||[])[0]||{}).plano,hoje=new Date().toISOString().slice(0,10);
    const pode=x=>(pl==='master'||(pl==='premium'&&x.nivel==='premium'))&&(!x.libera_em||x.libera_em<=hoje);
@@ -1333,16 +1353,12 @@ let svg='';
  const CS=(T||[]).filter(t=>t.curso_id===CASA).sort((a,b)=>(a.ordem||0)-(b.ordem||0)),CV=CS.filter(t=>!(t.etiquetas||[]).includes('ENEM')),CE=CS.filter(t=>(t.etiquetas||[]).includes('ENEM')),posE=[4,8,11,15,19,23,27,30,34,38];
  const DIST=[];{let v=0,e=0,sl=0;MES.forEach((nm,k)=>semanas(k+1).forEach(()=>{if(k===5){DIST.push('ferias');return}sl++;DIST.push(posE.includes(sl)?CE[e++]:CV[v++])}))}
  let nW=0,SW=0;
- const mesHTML=(nm,k)=>{const m=k+1,ws=semanas(m);return '<details class="mes"'+(m===mAt?' open':'')+'><summary><b>'+nm+(k===5?' · férias':'')+'</b><span class="hint">'+ws.length+' semanas</span></summary>'+ws.map((w,i)=>{const f=new Date(w);f.setDate(f.getDate()+7);const ts=temasP.filter(t=>t.liberado_em&&new Date(t.liberado_em)>=w&&new Date(t.liberado_em)<f);const c=DIST[nW-0];const sw=c==='ferias'?null:SALA[SW++];nW++;
-  if(c==='ferias')return '<div class="wk"><div class="wk-h">Semana '+(i+1)+' <span class="hint">· '+w.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+'</span></div><div class="hint" style="padding:4px 0">Férias · sem tema</div></div>';
-  return '<div class="wk"><div class="wk-h">Semana '+(i+1)+' <span class="hint">· '+w.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+'</span></div>'+
-  (ts.length?ts.map(t=>wr('✎','Tema da sala',aDot(t.area)+esc(t.titulo)+(stT(t)?' <span class="hint">· '+stT(t)+'</span>':''),[bancaT(t),'Proposta'],'data-aula="'+t.id+'"',1)).join(''):sw?(sw.publicado?wr('✎','Tema da sala · '+String(sw.ordem).padStart(2,'0'),aDot(sw.area)+esc(sw.titulo)+(stT(sw)?' <span class="hint">· '+stT(sw)+'</span>':''),[(sw.etiquetas||[])[0]||'','Proposta'],'data-aula="'+sw.id+'"',1):wr('✎','Tema da sala · '+String(sw.ordem).padStart(2,'0'),esc(sw.titulo)+' <span class="hint">· liberado na aula</span>',[(sw.etiquetas||[])[0]||''],'',0)):wr('✎','Tema da sala','Semana livre · revisão',[],'',0))+
-  (c?wr('⌂','Tema para casa',aDot(c.area)+esc(c.titulo)+(stT(c)?' <span class="hint">· '+stT(c)+'</span>':''),['Proposta · '+((c.etiquetas||[])[0]||'')],c.proposta_path?'data-prop="'+esc(c.proposta_path)+'"':'',0):wr('⌂','Tema para casa','Semana livre · revisão',[],'',0))+
-  wr('🎧','Explicação do professor','Em breve',[],'',0)+'</div>'}).join('')+'</details>'};
+ const mesHTML=(nm,k)=>{const m=k+1,ws=semanas(m);const rows=[],ls=[];ws.forEach((w,i)=>{const f=new Date(w);f.setDate(f.getDate()+7);const ts=temasP.filter(t=>t.liberado_em&&new Date(t.liberado_em)>=w&&new Date(t.liberado_em)<f);const c=DIST[nW];const sw=c==='ferias'?null:SALA[SW++];nW++;ls.push(sw,c);rows.push(wk2(w,i,ts,sw,c,st,x=>x.proposta_path?'data-prop="'+esc(x.proposta_path)+'"':''))});
+  return '<details class="mes"'+(m===mAt?' open':'')+'><summary><b>'+nm+(k===5?' · férias':'')+'</b>'+mesDots(ls)+'<span class="hint">'+ws.length+' semanas</span></summary><div class="wkL">'+rows.join('')+'</div></details>'};
  const onl=CURSOS.filter(c=>c.grupo==='online');
  let onMes='';
  if(!pres){const libO=[...lib].filter(id=>(CURSOS.find(c=>c.id===id)||{}).grupo==='online');
-  if(libO.length){const [{data:TCo},{data:LBo}]=await Promise.all([sb.from('tema_cursos').select('curso_id,nivel,tema:temas(id,titulo,ordem,area)').in('curso_id',libO),sb.from('liberacoes').select('curso_id,plano,liberado_em').eq('aluno_id',me.id)]);
+  if(libO.length){const [{data:TCo},{data:LBo}]=await Promise.all([sb.from('tema_cursos').select('curso_id,nivel,tema:temas(id,titulo,ordem,area,curto)').in('curso_id',libO),sb.from('liberacoes').select('curso_id,plano,liberado_em').eq('aluno_id',me.id)]);
    const LB={};(LBo||[]).forEach(l=>LB[l.curso_id]=l);if(SIM)libO.forEach(c=>LB[c]={plano:'master',liberado_em:new Date().toISOString()});
    onMes=libO.map(cid=>{const l=LB[cid]||{},pl=l.plano;const all=(TCo||[]).filter(x=>x.curso_id===cid&&x.tema).sort((a,b)=>(a.tema.ordem||0)-(b.tema.ordem||0));if(!all.length)return '';
     const meus=all.filter(x=>pl==='master'||(pl==='premium'&&x.nivel==='premium')),fora=all.length-meus.length,ini=new Date(l.liberado_em||Date.now());ini.setHours(0,0,0,0);
@@ -1350,7 +1366,7 @@ let svg='';
     return '<h2 style="margin:26px 0 6px">'+esc(cn)+' · semana a semana</h2><p class="hint" style="margin:0 0 12px">Um tema comentado por semana, a partir da sua matrícula: proposta, mapa mental e a explicação do professor.</p><div class="card" style="padding:6px 16px">'+
      (meus.length?meus.map((x,i)=>{const d=new Date(ini);d.setDate(d.getDate()+7*i);return '<div class="wk"><div class="wk-h">Semana '+(i+1)+' <span class="hint">· '+d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+'</span></div>'+wr('✎','Tema da semana',esc(x.tema.titulo)+(stT(x.tema)?' <span class="hint">· '+stT(x.tema)+'</span>':''),['Proposta'],'data-aula="'+x.tema.id+'"',1)+wr('🎧','Explicação do professor','Em breve',[],'',0)+'</div>'}).join(''):'<div class="wk">'+wr('🔒','Temas comentados',all.length+' temas nos planos Premium e Master',[],'',0)+'</div>')+
      (fora&&meus.length?'<div class="wk">'+wr('🔒','Plano Master','+'+fora+' temas comentados',[],'',0)+'</div>':'')+'</div>'}).join('')}}
- $('inCursos').innerHTML=onMes+(pres?'<h2 style="margin:26px 0 6px">Presencial 2027 · mês a mês</h2><p class="hint" style="margin:0 0 12px">Toda semana: o tema da sala, um tema para casa e a explicação do professor.</p><div class="meses">'+MES.map(mesHTML).join('')+'</div>'+
+ $('inCursos').innerHTML=onMes+(pres?'<h2 style="margin:26px 0 6px">Presencial 2027 · mês a mês</h2><p class="hint" style="margin:0 0 12px">🏫 tema da sala · 🏠 tema para casa · a cor é a área do tema. Toque para abrir.</p><div class="meses">'+MES.map(mesHTML).join('')+'</div>'+
   (nCasa?'<button type="button" class="q p" data-casa="1" style="width:100%;margin-top:14px"><small>Todos os temas para casa · opcional</small><div><b>'+nCasa+' temas extras para treinar</b><em>'+(feitasCasa?feitasCasa+' feitos':'Ver lista')+'</em></div></button>':''):'')+
   '<h2 style="margin:26px 0 6px">Cursos online</h2><p class="hint" style="margin:0 0 12px">Os cursos com cadeado o professor libera na mentoria.</p><div class="sq">'+onl.map(c=>lib.has(c.id)?'<button type="button" class="q" data-abrecur="'+c.id+'"><small>Curso online</small><div><b>'+esc(c.nome)+'</b><em>Assistir aulas</em></div></button>':'<div class="q lk"><small>🔒 Bloqueado</small><div><b>'+esc(c.nome)+'</b></div><a class="ask" href="https://wa.me/5567999043284?text='+encodeURIComponent('Olá, professor! Quero liberar o curso '+c.nome+'.')+'" target="_blank" rel="noopener">Pedir ao professor</a></div>').join('')+'</div>';
  const H=[...RD].reverse().slice(0,8);
@@ -1458,7 +1474,7 @@ async function aula(){
 
 async function abrirProp(p){const w=window.open('','_blank');
  if(!p.startsWith('pg:')){const u=await propUrl(p);if(w)w.location=u;else location.href=u;return}
- const id=+p.slice(3);const [{data:t},{data:x}]=await Promise.all([sb.from('temas').select('titulo,etiquetas,ordem,curso_id,area').eq('id',id).maybeSingle(),sb.from('tema_textos').select('*').eq('tema_id',id).maybeSingle()]);
+ const id=+p.slice(3);const [{data:t},{data:x}]=await Promise.all([sb.from('temas').select('titulo,etiquetas,ordem,curso_id,area,curto').eq('id',id).maybeSingle(),sb.from('tema_textos').select('*').eq('tema_id',id).maybeSingle()]);
  if(!t||!x){if(w)w.document.write('<p style="font-family:sans-serif;padding:24px">Proposta ainda não liberada.</p>');return}
  const css=':root{--or:#FF4103;--ink:#1A1A1A;--mute:#6b6b6b;--line:#e8e8e8}*{box-sizing:border-box}body{margin:0;font-family:Poppins,sans-serif;color:var(--ink);background:#f6f5f3;line-height:1.6}.top{background:#fff;border-bottom:1px solid var(--line);padding:12px 18px;display:flex;align-items:center;justify-content:space-between}.top b{font-family:Anton,sans-serif;font-weight:400;font-size:20px;letter-spacing:.5px}.top b i{color:var(--or);font-style:normal}.wrap{max-width:760px;margin:0 auto;padding:22px 16px 60px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.chip{font-size:12px;font-weight:600;padding:4px 12px;border-radius:99px;background:#fff;border:1px solid var(--line)}.chip.or{background:var(--or);color:#fff;border-color:var(--or)}h1{font-family:Anton,sans-serif;font-weight:400;font-size:30px;line-height:1.1;margin:6px 0 18px}.card{background:#fff;border-radius:16px;padding:18px 20px;margin:0 0 14px;border:1px solid var(--line)}.rot{font-family:Anton,sans-serif;font-weight:400;font-size:16px;margin:0 0 8px}.rot b{font-weight:400;background:var(--ink);color:#fff;border-radius:8px;padding:1px 10px}.card p,.card .q{margin:0}.card img{max-width:100%;height:auto;display:block;margin:4px auto;border-radius:8px}.fonte{font-size:12.5px;color:var(--mute);text-align:right;margin-top:10px!important;font-style:italic}.ped{border-left:5px solid var(--or)}.tema{margin-top:14px;padding:16px;background:#fff4ef;border-radius:12px;font-weight:700;font-size:18px;line-height:1.4}.tema small{display:block;font-weight:600;font-size:11px;letter-spacing:.08em;color:var(--or);margin-bottom:4px}.btn{font:600 14px Poppins,sans-serif;border-radius:10px;padding:9px 14px;border:2px solid var(--ink);background:#fff;cursor:pointer}@media print{body{background:#fff}.btn{display:none}.card{break-inside:avoid;border:1px solid #000}}';
  const rom=['I','II','III','IV','V','VI'];
@@ -1478,7 +1494,7 @@ async function enviar(){
  if(TESTE){PROVA='p-ufms|';[...$('evProva').children].forEach(b=>{b.style.cssText='border-color:#FF4103;background:#FF4103;color:#fff'});return}
  const {data:L}=await sb.from('liberacoes').select('curso_id').eq('aluno_id',me.id);const s=LIBS(L);
  const lista=CURSOS.filter(c=>s.has(c.id));
- const {data:T}=await sb.from('temas').select('id,titulo,curso_id,ordem,area').eq('publicado',true).order('ordem',{nullsFirst:false});TEMAS_AL=T||[];{const {data:TC}=await sb.from('tema_cursos').select('curso_id,tema:temas(id,titulo,ordem,area)');(TC||[]).forEach(x=>{if(x.tema)TEMAS_AL.push({id:x.tema.id,titulo:x.tema.titulo,ordem:x.tema.ordem,curso_id:x.curso_id})})}
+ const {data:T}=await sb.from('temas').select('id,titulo,curso_id,ordem,area,curto').eq('publicado',true).order('ordem',{nullsFirst:false});TEMAS_AL=T||[];{const {data:TC}=await sb.from('tema_cursos').select('curso_id,tema:temas(id,titulo,ordem,area,curto)');(TC||[]).forEach(x=>{if(x.tema)TEMAS_AL.push({id:x.tema.id,titulo:x.tema.titulo,ordem:x.tema.ordem,curso_id:x.curso_id})})}
  $('evCurso').innerHTML=lista.length?lista.map(c=>'<option value="'+c.id+'">'+esc(c.nome)+'</option>').join(''):'<option value="">Nenhum curso liberado</option>';
  const fillT=()=>{const t=TEMAS_AL.filter(x=>x.curso_id===$('evCurso').value);$('evTema').innerHTML=t.map(x=>'<option value="'+x.id+'">'+esc(x.titulo)+'</option>').join('')+'<option value="">Tema livre / outro</option>'};
  if(TEMA_ESCOLHIDO&&lista.some(c=>c.id===TEMA_ESCOLHIDO.curso))$('evCurso').value=TEMA_ESCOLHIDO.curso;
