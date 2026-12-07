@@ -211,15 +211,15 @@ html.escuro .achips button{background:#222;border-color:#444;color:#eee}html.esc
 .wk2{display:flex;gap:12px;align-items:stretch;padding:8px 0;border-bottom:1px solid #f0f0f0}.wk2:last-child{border-bottom:0}
 .wkD{width:54px;flex:none;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}.wkD b{font:400 22px Anton,sans-serif;line-height:1}.wkD small{font-size:11px;color:#999}.wkD em{font-style:normal;font:700 9px Poppins,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#fff;background:#FF4103;border-radius:8px;padding:2px 6px;margin-top:3px}
 .wkT{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}
-.tl{position:relative;text-align:left;border:0;border-left:6px solid var(--ac,#ddd);background:color-mix(in srgb,var(--ac,#ddd) 12%,#fff);border-radius:12px;padding:9px 12px;font:inherit;color:#1a1a1a;cursor:pointer;min-width:0;display:flex;flex-direction:column;gap:1px}
+.tl{position:relative;text-align:left;align-items:flex-start;border:1px solid #ececec;background:#fff;border-radius:12px;padding:9px 12px;font:inherit;color:#1a1a1a;cursor:pointer;min-width:0;display:flex;flex-direction:column;gap:1px}
 .tl small{font:700 10px Poppins,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#777}
 .tl b{font:700 15px/1.2 Poppins,sans-serif;overflow:hidden;text-overflow:ellipsis}
-.tl .tst{font-style:normal;font-size:11px;color:#888}.tl .tst.ok{color:#16733a;font-weight:600}
-.tl.lock{filter:saturate(.35);opacity:.75;cursor:default}.tl.off{cursor:default}.tl.vz{background:#f6f6f6;border-left-color:#e2e2e2}.tl.vz b{color:#aaa;font-weight:600}
-.tl:not(.off):hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(0,0,0,.08)}
+.tl .tst{font-style:normal;font-size:11px;color:#888;display:flex;align-items:center}.tl .tst .adot{width:8px;height:8px;margin-right:5px}.tl .tst.ok{color:#16733a;font-weight:600}
+.tl.lock{opacity:.6;cursor:default}.tl.off{cursor:default}.tl.vz{background:#fafafa}.tl.vz b{color:#aaa;font-weight:600}
+.tl:not(.off):hover{border-color:#FF4103}
 .wk2.now{background:#fff6f1;border-radius:14px;padding:10px;margin:4px -6px;border:2px solid #FF4103}
 .mdots{display:inline-flex;gap:3px;margin:0 auto 0 12px}.mdots .adot{width:9px;height:9px;margin:0}
-html.escuro .tl{background:color-mix(in srgb,var(--ac,#555) 22%,#1c1c1c);color:#eee}html.escuro .tl.vz{background:#1f1f1f}html.escuro .tl small{color:#aaa}html.escuro .wk2{border-color:#2a2a2a}html.escuro .wk2.now{background:#2a1a12}
+html.escuro .tl{background:#1c1c1c;border-color:#2e2e2e;color:#eee}html.escuro .tl.vz{background:#1f1f1f}html.escuro .tl small{color:#aaa}html.escuro .wk2{border-color:#2a2a2a}html.escuro .wk2.now{background:#2a1a12}
 @media(max-width:560px){.wkD{width:40px}.tl b{font-size:13.5px}.tl{padding:8px 9px}}
 .asel{display:inline-flex;align-items:center;gap:8px;margin:2px 0 12px;background:#fff;border:1.5px solid #e3e3e3;border-radius:30px;padding:2px 6px 2px 14px}
 .asel label{font:700 11px Poppins,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#999;margin:0}
@@ -1072,12 +1072,12 @@ async function cursosAluno(){
 function wk2(w,i,ts,sw,c,st,casaAttr){
  const ds=w.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}),f=new Date(w);f.setDate(f.getDate()+7);const now=Date.now()>=w.getTime()&&Date.now()<f.getTime();
  const nm=t=>esc(t.curto||t.titulo),cr=t=>(AREAS[t.area]||[])[1]||'#bbb',sx=t=>st[t.id]==='corrigida'?'<i class="tst ok">✓ corrigida</i>':st[t.id]?'<i class="tst">enviada</i>':'';
- const tl=(ic,rot,t,attr,lock)=>'<button type="button" class="tl'+(lock?' lock':'')+(attr?'':' off')+'" style="--ac:'+cr(t)+'" '+(attr||'')+' title="'+esc(t.titulo)+'"><small>'+ic+' '+rot+'</small><b>'+nm(t)+'</b>'+(lock?'<i class="tst">🔒 abre na aula</i>':sx(t))+'</button>';
+ const tl=(ic,rot,t,attr,lock)=>'<button type="button" class="tl'+(lock?' lock':'')+(attr?'':' off')+'" '+(attr||'')+' title="'+esc(t.titulo)+'"><small>'+rot+'</small><b>'+nm(t)+'</b>'+'<i class="tst">'+aDot(t.area)+((AREAS[t.area]||[''])[0])+(lock?' · 🔒 abre na aula':'')+'</i>'+sx(t)+'</button>';
  const vz=(ic,rot,txt)=>'<div class="tl off vz"><small>'+ic+' '+rot+'</small><b>'+txt+'</b></div>';
  const sala=ts.length?ts.map(t=>tl('🏫','Sala',t,'data-aula="'+t.id+'"')).join(''):sw?(sw.publicado?tl('🏫','Sala',sw,'data-aula="'+sw.id+'"'):tl('🏫','Sala',sw,'',1)):vz('🏫','Sala','Revisão');
  const casa=c&&c!=='ferias'?tl('🏠','Casa',c,casaAttr(c)):vz('🏠','Casa','Livre');
  return '<div class="wk2'+(now?' now':'')+'"><div class="wkD"><b>S'+(i+1)+'</b><small>'+ds+'</small>'+(now?'<em>agora</em>':'')+'</div>'+(c==='ferias'?'<div class="wkT"><div class="tl off vz"><b>🏖️ Férias</b></div></div>':'<div class="wkT">'+sala+casa+'</div>')+'</div>'}
-function mesDots(L){return '<span class="mdots">'+L.filter(t=>t&&t!=='ferias'&&t.area).map(t=>aDot(t.area)).join('')+'</span>'}
+function mesDots(L){return '<span style="flex:1"></span>'}
 function mesAMesHTML(temasP,T,st,abertoMes){
  const MES=['Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro'];
  const semanas=m=>{const o=[];const d=new Date(2027,m,1);while(d.getDay()!==1)d.setDate(d.getDate()+1);while(d.getMonth()===m){o.push(new Date(d));d.setDate(d.getDate()+7)}return o};
@@ -1123,7 +1123,7 @@ async function paginaCurso(id,sub){
    const pl=(me.papel!=='aluno'||SIM)?'master':((LB||[])[0]||{}).plano,hoje=new Date().toISOString().slice(0,10);
    const pode=x=>(pl==='master'||(pl==='premium'&&x.nivel==='premium'))&&(!x.libera_em||x.libera_em<=hoje);
    $('cuTC').innerHTML='<h2 style="font-size:26px;margin:22px 0 4px">Temas comentados <span class="selo" style="font:700 11px Poppins,sans-serif;background:var(--or);color:#fff;border-radius:6px;padding:2px 8px;vertical-align:middle">NOVO 2027</span></h2><p class="hint" style="margin:0 0 10px">Proposta, vídeos, mapa mental e a explicação do professor.</p>'+
-    '<div class="tlG">'+L.map((x,i)=>{const ok=pode(x),t=x.tema,cr=(AREAS[t.area]||[])[1]||'#bbb';return '<button type="button" class="tl'+(ok?'':' lock off')+'" style="--ac:'+cr+'" '+(ok?'data-aula="'+t.id+'"':'')+' title="'+esc(t.titulo)+'"><small>Tema '+String(i+1).padStart(2,'0')+' · '+(x.nivel==='premium'?'Premium':'Master')+'</small><b>'+esc(t.curto||t.titulo)+'</b><i class="tst">'+(ok?(AREAS[t.area]||[''])[0]:(x.libera_em&&x.libera_em>hoje?'🔒 libera '+x.libera_em.split('-').reverse().slice(0,2).join('/'):'🔒 plano '+(x.nivel==='premium'?'Premium':'Master')))+'</i></button>'}).join('')+'</div>'+(pl==='master'?'':'<div class="card" style="margin-top:12px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span>🔒 '+(pl==='premium'?'Os temas marcados como <b>Master</b> fazem parte do plano Master.':'Os temas comentados fazem parte dos planos <b>Premium</b> e <b>Master</b>.')+'</span><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/5567999043284?text='+encodeURIComponent('Olá, professor! Quero mudar meu plano do curso '+nm+' para '+(pl==='premium'?'o Master':'Premium ou Master')+'.')+'">Quero liberar</a></div>');
+    '<div class="tlG">'+L.map((x,i)=>{const ok=pode(x),t=x.tema,cr=(AREAS[t.area]||[])[1]||'#bbb';return '<button type="button" class="tl'+(ok?'':' lock off')+'" '+(ok?'data-aula="'+t.id+'"':'')+' title="'+esc(t.titulo)+'"><small>Tema '+String(i+1).padStart(2,'0')+' · '+(x.nivel==='premium'?'Premium':'Master')+'</small><b>'+esc(t.curto||t.titulo)+'</b><i class="tst">'+(ok?aDot(t.area)+(AREAS[t.area]||[''])[0]:(x.libera_em&&x.libera_em>hoje?'🔒 libera '+x.libera_em.split('-').reverse().slice(0,2).join('/'):'🔒 plano '+(x.nivel==='premium'?'Premium':'Master')))+'</i></button>'}).join('')+'</div>'+(pl==='master'?'':'<div class="card" style="margin-top:12px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span>🔒 '+(pl==='premium'?'Os temas marcados como <b>Master</b> fazem parte do plano Master.':'Os temas comentados fazem parte dos planos <b>Premium</b> e <b>Master</b>.')+'</span><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/5567999043284?text='+encodeURIComponent('Olá, professor! Quero mudar meu plano do curso '+nm+' para '+(pl==='premium'?'o Master':'Premium ou Master')+'.')+'">Quero liberar</a></div>');
    $('cuTC').onclick=e=>{const b=e.target.closest('[data-aula]');if(b){AULA=+b.dataset.aula;AULA_VOLTA='cursos';view='aula';nav();scrollTo(0,0)}};})();
   if($('cuCont'))$('cuCont').onclick=()=>paginaCurso(id,'aulas');if($('cuTA'))$('cuTA').onclick=()=>paginaCurso(id,'aulas');
  }
