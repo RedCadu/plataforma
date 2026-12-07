@@ -6,6 +6,7 @@
 <title>Plataforma RedCadu</title>
 <link rel="icon" href="logo.png">
 <link rel="manifest" href="/manifest.json">
+<script>try{if(localStorage.getItem('modo')==='escuro')document.documentElement.classList.add('escuro')}catch(_){}</script>
 <link rel="apple-touch-icon" href="/app-180.png">
 <meta name="theme-color" content="#1A1A1A">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -141,6 +142,24 @@ nav button b.bdg{display:inline-grid;place-items:center;min-width:20px;height:20
 .chips button{border:1.5px solid #1A1A1A;background:#fff;border-radius:99px;padding:5px 12px;font-weight:600;font-size:13px;min-height:36px;cursor:pointer}.chips button.on{background:#1A1A1A;color:#fff}
 .selo-sis{display:flex;align-items:center;gap:14px;background:#1A1A1A;color:#fff;border-radius:16px;padding:14px 18px;margin:0 0 16px;border-left:6px solid var(--or)}.selo-sis img{width:44px;height:44px;object-fit:contain;flex:none}.selo-sis p{margin:0;font-size:15px;line-height:1.4}.selo-sis b{color:#fff}.selo-sis b:first-of-type{color:var(--or)}
 .selo-sis{transition:background .6s,border-color .6s;overflow:hidden}.selo-txt{transition:opacity .3s,transform .3s;flex:1}.selo-txt.off{opacity:0;transform:translateX(30px)}
+
+/* modo escuro */
+html.escuro{color-scheme:dark;--ink:#ececec;--mute:#a3a3a3;--line:#2b2b2b;--bg:#0f0f0f}
+html.escuro body{background:var(--bg);color:var(--ink)}
+html.escuro .card,html.escuro .heroAl,html.escuro .miss,html.escuro .med,html.escuro .menuico button,html.escuro .capaPickBox,html.escuro [style*="background:#fff"]{background:#1b1b1b!important;color:var(--ink)}
+html.escuro .menuico{background:#141414;border-color:#222}
+html.escuro .menuico button.on{background:var(--or)!important;color:#fff}
+html.escuro input,html.escuro select,html.escuro textarea{background:#141414;color:var(--ink);border-color:#333}
+html.escuro .hint,html.escuro .mi small,html.escuro .med small{color:var(--mute)}
+html.escuro .mi{color:var(--ink)}html.escuro .miE,html.escuro .miB{background:#2a2a2a}
+html.escuro .hex{background:#2a2a2a}html.escuro .gb{stroke:#2a2a2a}
+html.escuro .btn.ghost{color:var(--ink);border-color:#444}
+html.escuro .heroFt{opacity:.55}html.escuro .heroFt .fumo{display:none}html.escuro .heroFt::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#1b1b1b,transparent 60%)}
+html.escuro #corr .pg img,html.escuro #corr img.folha{filter:none}
+/* foto do aluno */
+.avatar{width:64px;height:64px;border-radius:50%;border:3px solid var(--or);background:#f1f1f1 center/cover;margin-bottom:10px;cursor:pointer;display:grid;place-items:center;font-size:22px;padding:0}
+.avatar.tem span{display:none}
+
 .capa{position:relative;border-radius:18px;overflow:hidden;margin:0 0 14px;height:140px;background:#141414}
 .capa .capaArt{position:absolute;inset:0;width:100%;height:100%}
 .capaTx{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 22px;color:#fff;max-width:62%}
@@ -228,7 +247,7 @@ nav button b.bdg{display:inline-grid;place-items:center;min-width:20px;height:20
 
 <!-- APP -->
 <div id="app" hidden>
-<header><div class="wrap"><img src="logo.png" alt="Professor Cadu"><span style="flex:1"></span><button class="sair" id="sair" type="button">Sair</button></div></header><div class="menuico"><div class="wrap"><nav id="nav"></nav></div></div>
+<header><div class="wrap"><img src="logo.png" alt="Professor Cadu"><span style="flex:1"></span><button class="sair" id="modoBt" type="button" title="Modo escuro" aria-label="Alternar modo escuro" style="margin-right:8px;font-size:16px;padding:6px 12px">🌙</button><button class="sair" id="sair" type="button">Sair</button></div></header><div class="menuico"><div class="wrap"><nav id="nav"></nav></div></div>
 <main class="wrap">
 
 <section class="view" id="v-painel">
@@ -376,7 +395,7 @@ nav button b.bdg{display:inline-grid;place-items:center;min-width:20px;height:20
 <div id="instApp" class="card" hidden style="display:flex;gap:14px;align-items:center;margin-bottom:14px;border-color:var(--or)"><img src="/app-192.png" alt="" style="width:56px;height:56px;border-radius:14px;flex:none"><div style="flex:1"><b>Baixe o app RedCadu no seu celular</b><p class="hint" id="instTxt" style="margin:4px 0 0"></p></div><button class="btn" type="button" id="instBtn" hidden>Instalar</button><button type="button" id="instX" aria-label="Fechar" style="background:none;border:0;font-size:20px;cursor:pointer;color:#999">×</button></div>
 <div class="selo-sis" role="note"><img src="logo.png" alt=""><p class="selo-txt">Você está no <b>sistema de redação mais completo do Brasil</b>, criado pelo próprio <b>Professor Cadu</b>.</p><span class="selo-face" aria-hidden="true"></span><span class="selo-dots"></span></div>
 <div id="inCapa"></div>
-<div class="heroAl"><div class="heroTx"><p class="hint" style="margin:0 0 4px;font-size:16px" id="inOla">Olá 👋</p><h1>Minha área</h1><div style="height:12px"></div><button class="btn" type="button" data-go2="enviar">+ Enviar redação</button></div><div class="heroFt" aria-hidden="true"><img src="/cadu-p.jpg" alt=""><svg class="fumo" viewBox="0 0 300 600" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="fumA" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="4" seed="7"/><feDisplacementMap in="SourceGraphic" scale="90"/><feGaussianBlur stdDeviation="6"/></filter><linearGradient id="fumAg" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#ffffff" stop-opacity=".85"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><rect x="-40" y="-40" width="300" height="680" fill="url(#fumAg)" filter="url(#fumA)"/><rect x="-40" y="-40" width="180" height="680" fill="#ffffff" opacity=".55" filter="url(#fumA)"/></svg></div></div>
+<div class="heroAl"><div class="heroTx"><button type="button" class="avatar" id="avBt" title="Trocar foto" aria-label="Trocar foto de perfil"><span id="avIn">📷</span></button><input type="file" id="avFile" accept="image/*" hidden><p class="hint" style="margin:0 0 4px;font-size:16px" id="inOla">Olá 👋</p><h1>Minha área</h1><div style="height:12px"></div><button class="btn" type="button" data-go2="enviar">+ Enviar redação</button></div><div class="heroFt" aria-hidden="true"><img src="/cadu-p.jpg" alt=""><svg class="fumo" viewBox="0 0 300 600" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="fumA" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="4" seed="7"/><feDisplacementMap in="SourceGraphic" scale="90"/><feGaussianBlur stdDeviation="6"/></filter><linearGradient id="fumAg" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#ffffff" stop-opacity=".85"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><rect x="-40" y="-40" width="300" height="680" fill="url(#fumAg)" filter="url(#fumA)"/><rect x="-40" y="-40" width="180" height="680" fill="#ffffff" opacity=".55" filter="url(#fumA)"/></svg></div></div>
 <div id="inMiss"></div>
 <div class="ban" id="banIni" hidden></div>
 <div class="grid" style="grid-template-columns:1.3fr .7fr" id="inTopo"></div>
@@ -1118,6 +1137,12 @@ async function gami(RD){
   if(vistos.length||ganhou.length){const m=MEDALHAS.find(x=>x[0]===novas[novas.length-1]);const t=document.createElement('div');t.className='conqToast';t.innerHTML='<div class="hex big"><span>'+m[1]+'</span></div><div><small>Nova conquista!</small><b class="cqN">'+m[2]+'</b>'+(novas.length>1?'<span class="hint" style="display:block">e mais '+(novas.length-1)+'</span>':'')+'</div>';document.body.appendChild(t);setTimeout(()=>rabisca(t.querySelector('.cqN')),300);setTimeout(()=>t.classList.add('sai'),4800);setTimeout(()=>t.remove(),5600);t.onclick=()=>t.remove()}}
 }
 
+
+/* ---------- modo escuro + foto do aluno ---------- */
+(function(){let e=false;try{e=localStorage.getItem('modo')==='escuro'}catch(_){}document.documentElement.classList.toggle('escuro',e);const b=document.getElementById('modoBt');if(b){b.textContent=e?'☀️':'🌙';b.onclick=()=>{const v=!document.documentElement.classList.contains('escuro');document.documentElement.classList.toggle('escuro',v);b.textContent=v?'☀️':'🌙';try{localStorage.setItem('modo',v?'escuro':'claro')}catch(_){}}}})();
+async function avatarMostra(){const b=$('avBt');if(!b)return;if(me.foto_path){const {data}=await sb.storage.from('avatares').createSignedUrl(me.foto_path,3600);if(data){b.style.backgroundImage='url("'+data.signedUrl+'")';b.classList.add('tem')}}else{b.style.backgroundImage='';b.classList.remove('tem')}
+ b.onclick=()=>$('avFile').click();$('avFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;b.style.opacity=.5;try{const img=await createImageBitmap(f);const S=320,c=document.createElement('canvas');c.width=c.height=S;const k=Math.max(S/img.width,S/img.height),w=img.width*k,h=img.height*k;c.getContext('2d').drawImage(img,(S-w)/2,(S-h)/2,w,h);const bl=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));const path=me.id+'/foto-'+Date.now()+'.jpg';const {error}=await sb.storage.from('avatares').upload(path,bl,{contentType:'image/jpeg'});if(error)throw error;const old=me.foto_path;await sb.rpc('definir_foto',{p_path:path});me.foto_path=path;if(old)sb.storage.from('avatares').remove([old]);await avatarMostra()}catch(err){alert('Não deu para trocar a foto: '+(err.message||err))}b.style.opacity=1;e.target.value=''}}
+
 async function inicio(){
  banners('banIni');instApp();
  $('inOla').textContent='Olá, '+((me.nome||'').split(' ')[0]||'aluno')+' 👋';
@@ -1126,7 +1151,7 @@ async function inicio(){
   sb.from('redacoes').select('id,curso_id,criterio,genero,status,enviada_em,audio_ouvido_em,tema_id,tema:temas(titulo),correcao:correcoes(nota_total,notas,corrigida_em)').eq('aluno_id',me.id).order('enviada_em',{ascending:true}),
   sb.from('liberacoes').select('curso_id').eq('aluno_id',me.id),
   sb.from('temas').select('*').eq('publicado',true).order('ordem',{nullsFirst:false})]);
- gami(R||[]);
+ gami(R||[]);avatarMostra();
  const RD=R||[],lib=LIBS(L),pres=SIM?SIM==='pres':me.tipo==='presencial';
  const cor=r=>Array.isArray(r.correcao)?r.correcao[0]:r.correcao;
  const banca=r=>r.curso_id==='p-ufms'?'UFMS':r.curso_id==='fapec'?'UFMS':r.curso_id==='unioeste'?'Unioeste':((CURSOS.find(c=>c.id===r.curso_id)||{}).nome||'Outros').replace('Presencial · ','');
