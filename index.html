@@ -1109,6 +1109,7 @@ function capaHTML(){const k=me.capa,nome=(CAPAS.find(c=>c[0]===k)||[])[1];
 function capaPicker(){const d=document.createElement('div');d.className='capaPick';d.innerHTML='<div class="capaPickBox"><h3 style="margin:0 0 4px">Escolha a sua capa</h3><p class="hint" style="margin:0 0 12px">Pelo curso que você quer fazer.</p><div class="capaGrid">'+CAPAS.map(c=>'<button type="button" data-capa="'+c[0]+'">'+capaArte(c[0],1)+'<span>'+c[1]+'</span></button>').join('')+'</div><button class="btn ghost sm" type="button" data-capa="" style="margin-top:12px">Fechar</button></div>';
  document.body.appendChild(d);d.onclick=async e=>{const b=e.target.closest('[data-capa]');if(!b&&e.target!==d)return;const k=b?b.dataset.capa:'';if(k){await sb.rpc('definir_capa',{p_capa:k});me.capa=k;$('inCapa').innerHTML=capaHTML();$('capaEsc').onclick=capaPicker}d.remove()}}
 const MEDALHAS=[
+ ['b1','🎉','Bem-vindo à RedCadu','primeiro acesso',1],
  ['r1','✍️','Primeira redação','redações entregues',1],['r5','✍️','5 redações','redações entregues',5],['r10','✍️','10 redações','redações entregues',10],['r20','🏅','20 redações','redações entregues',20],['r30','👑','30 redações','redações entregues',30],
  ['a1','🎬','Primeira aula','aulas assistidas',1],['a5','🎬','5 aulas','aulas assistidas',5],['a10','🎬','10 aulas','aulas assistidas',10],['a25','📚','25 aulas','aulas assistidas',25],['a50','🎓','50 aulas','aulas assistidas',50],
  ['o1','🎧','Ouviu o professor','áudios de correção ouvidos',1],['o5','🎧','Ouvinte fiel','áudios de correção ouvidos',5],
@@ -1123,7 +1124,7 @@ async function gami(RD){
  let subiu=0;for(let i=1;i<notas.length;i++)if(notas[i]>notas[i-1])subiu=1;
  // sequência de semanas com redação entregue
  const sem=new Set(RD.map(r=>semanaIni(r.enviada_em)));let s=0,w=ini;if(!sem.has(w))w-=7*864e5;while(sem.has(w)){s++;w-=7*864e5}
- const val={r:nr,a:na,o:no,n:subiu,s:s};
+ const val={b:1,r:nr,a:na,o:no,n:subiu,s:s};
  // missões da semana
  const rSem=RD.filter(r=>new Date(r.enviada_em).getTime()>=ini).length,aSem=(PG||[]).length,oSem=RD.filter(r=>r.audio_ouvido_em&&new Date(r.audio_ouvido_em).getTime()>=ini).length;
  const M=[['✍️','Envie a redação da semana',Math.min(rSem,1),1,'enviar'],['🎬','Assista 2 aulas',Math.min(aSem,2),2,'cursos'],['🎧','Ouça o áudio de uma correção',Math.min(oSem,1),1,'minhas']];
@@ -1136,7 +1137,7 @@ async function gami(RD){
  $('inConq').innerHTML='<div class="medalhas">'+MEDALHAS.map(m=>{const v=val[m[0][0]],ok=v>=m[4];return '<div class="med'+(ok?' ok':'')+(ok&&!vistos.includes(m[0])?' nova':'')+'"><div class="hex"><span>'+m[1]+'</span></div><b>'+m[2]+'</b><small>'+(ok?'conquistada':Math.min(v,m[4])+'/'+m[4]+' '+m[3])+'</small></div>'}).join('')+'</div>';
  const novas=ganhou.filter(k=>!vistos.includes(k));
  if(novas.length&&!SIM){try{localStorage.setItem('conq_'+me.id,JSON.stringify(ganhou))}catch(_){}
-  if(vistos.length||ganhou.length){const m=MEDALHAS.find(x=>x[0]===novas[novas.length-1]);const t=document.createElement('div');t.className='conqToast';t.innerHTML='<div class="hex big"><span>'+m[1]+'</span></div><div><small>Nova conquista!</small><b class="cqN">'+m[2]+'</b>'+(novas.length>1?'<span class="hint" style="display:block">e mais '+(novas.length-1)+'</span>':'')+'</div>';document.body.appendChild(t);setTimeout(()=>rabisca(t.querySelector('.cqN')),300);setTimeout(()=>t.classList.add('sai'),4800);setTimeout(()=>t.remove(),5600);t.onclick=()=>t.remove()}}
+  if(vistos.length||ganhou.length){const m=MEDALHAS.find(x=>x[0]===novas[novas.length-1]);const t=document.createElement('div');t.className='conqToast';t.innerHTML='<div class="hex big"><span>'+m[1]+'</span></div><div><small>'+(m[0]==='b1'?'Seu primeiro prêmio!':'Nova conquista!')+'</small><b class="cqN">'+m[2]+'</b>'+(novas.length>1?'<span class="hint" style="display:block">e mais '+(novas.length-1)+'</span>':'')+'</div>';document.body.appendChild(t);setTimeout(()=>rabisca(t.querySelector('.cqN')),300);setTimeout(()=>t.classList.add('sai'),4800);setTimeout(()=>t.remove(),5600);t.onclick=()=>t.remove()}}
 }
 
 
