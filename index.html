@@ -194,6 +194,13 @@ html.escuro .nivel{background:#1f1f1f}html.escuro .nvB{background:#333}
 .evForca{display:block;margin-top:10px;background:none;border:0;color:#777;text-decoration:underline;font-size:12px;cursor:pointer;padding:0}
 .evSpin{width:16px;height:16px;border-radius:50%;border:3px solid #ddd;border-top-color:#FF4103;animation:evg .8s linear infinite;display:inline-block}@keyframes evg{to{transform:rotate(360deg)}}
 html.escuro .evChk{background:#262626}html.escuro .evChk.bom{background:#163322;color:#7be09f}html.escuro .evChk.ruim{background:#2a1a12}
+.tutG{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.tutI{position:relative;border:0;padding:0;background:none;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.tutI img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;display:block}
+.tutI span{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#FF4103;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.tutI b{display:block;font-size:12px;line-height:1.25;margin-top:6px}
+.tutPlay{background:#111;border-radius:18px;padding:12px;max-width:380px;width:92vw;text-align:center}.tutPlay video{width:100%;max-height:75vh;border-radius:12px;background:#000;display:block;margin-bottom:10px}
+@media(max-width:700px){.tutG{grid-template-columns:repeat(5,42%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.tutI{scroll-snap-align:start}}
 .lnk{background:none;border:0;padding:0;color:var(--or);font:600 13px Poppins,sans-serif;text-decoration:underline;cursor:pointer}
 .avatar{width:64px;height:64px;border-radius:50%;border:3px solid var(--or);background:#f1f1f1 center/cover;margin-bottom:10px;cursor:pointer;display:grid;place-items:center;font-size:22px;padding:0}
 .avatar.tem span{display:none}.avatar.pers{background:none;overflow:hidden}.avatar svg{width:100%;height:100%;display:block}
@@ -452,6 +459,7 @@ html.escuro .conqBox{background:linear-gradient(180deg,#2a1810 0,#1b1b1b 120px);
 </div><aside class="inAside"><div id="inMiss"></div>
 <div id="inConq"></div></aside><div class="inMain">
 <div class="ban" id="banIni" hidden></div>
+<div class="card tutBox"><h3 style="margin:0 0 2px">🎬 Como usar a plataforma</h3><p class="hint" style="margin:0 0 12px">Vídeos curtos do Professor Cadu.</p><div class="tutG" id="tutG"></div></div>
 <div class="grid" style="grid-template-columns:1.3fr .7fr" id="inTopo"></div>
 <h2 style="margin:26px 0 12px">Meu desempenho</h2><div id="inPerf" class="perf"></div>
 <div class="grid" style="grid-template-columns:1.3fr .7fr;margin-top:16px" id="inGraf"></div>
@@ -1184,7 +1192,11 @@ function vidBV(RD){const c=$('inVid');if(!c)return;const vis=!!me.boas_vindas_em
   v.addEventListener('timeupdate',async()=>{if(ok||me.boas_vindas_em||!v.duration||v.currentTime<v.duration*0.9)return;ok=true;if(SIM)return;await sb.rpc('boas_vindas_vista');me.boas_vindas_em=new Date().toISOString();gami(RD)})};
  if(vis){$('bvAbre').onclick=()=>{box.hidden=!box.hidden;if(!box.innerHTML)mk()}}else mk();
 }
+const TUT=[['t1','Como enviar a redação'],['t2','Como ler a correção'],['t3','Ouça o áudio'],['t4','Níveis e missões'],['t5','Agenda e mentoria']];
+function tutRender(){const g=$('tutG');if(!g||g.dataset.ok)return;g.dataset.ok=1;g.innerHTML=TUT.map(t=>'<button type="button" class="tutI" data-tut="'+t[0]+'"><img src="/tut/'+t[0]+'.jpg" alt="" loading="lazy"><span>▶</span><b>'+t[1]+'</b></button>').join('');
+ g.onclick=e=>{const b=e.target.closest('[data-tut]');if(!b)return;const d=document.createElement('div');d.className='capaPick';d.innerHTML='<div class="tutPlay"><video src="/tut/'+b.dataset.tut+'.mp4" controls autoplay playsinline></video><button type="button" class="btn" id="tutX">Fechar</button></div>';document.body.appendChild(d);const fe=()=>d.remove();d.querySelector('#tutX').onclick=fe;d.onclick=ev=>{if(ev.target===d)fe()}}}
 async function gami(RD){
+ tutRender();
  if(!$('inCapa'))return;
  $('inCapa').innerHTML=capaHTML();$('capaEsc').onclick=capaPicker;
  const {count:NA}=await sb.from('progresso').select('aula_id',{count:'exact',head:true}).eq('aluno_id',me.id);
