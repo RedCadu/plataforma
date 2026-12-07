@@ -1543,6 +1543,17 @@ function esperaPre(r,titulo){const id=r.id;const tick=async()=>{const c=$('corr'
 
 /* ---------- equipe: correção ---------- */
 let PRESETS=null;
+async function jpgPdf(jpg){const bmp=await createImageBitmap(jpg);const W=bmp.width,H=bmp.height;const by=new Uint8Array(await jpg.arrayBuffer());
+ const pw=595.28,ph=841.89,k=Math.min(pw/W,ph/H),dw=W*k,dh=H*k,x=(pw-dw)/2,y=(ph-dh)/2;const en=new TextEncoder(),parts=[],xr=[];let off=0;
+ const put=d=>{const b=typeof d==='string'?en.encode(d):d;parts.push(b);off+=b.length};const obj=(n,b)=>{xr[n]=off;put(n+' 0 obj\n');[].concat(b).forEach(put);put('\nendobj\n')};
+ put('%PDF-1.4\n');obj(1,'<< /Type /Catalog /Pages 2 0 R >>');obj(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+ obj(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+pw+' '+ph+'] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>');
+ obj(4,['<< /Type /XObject /Subtype /Image /Width '+W+' /Height '+H+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+by.length+' >>\nstream\n',by,'\nendstream']);
+ const cs='q '+dw.toFixed(2)+' 0 0 '+dh.toFixed(2)+' '+x.toFixed(2)+' '+y.toFixed(2)+' cm /Im0 Do Q';obj(5,'<< /Length '+cs.length+' >>\nstream\n'+cs+'\nendstream');
+ const xo=off;put('xref\n0 6\n0000000000 65535 f \n'+[1,2,3,4,5].map(n=>String(xr[n]).padStart(10,'0')+' 00000 n \n').join(''));put('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xo+'\n%%EOF');
+ return new Blob(parts,{type:'application/pdf'})}
+async function baixaPdf(url,nome){const b=await (await fetch(url)).blob();let j=b;if(b.type!=='image/jpeg'){const bm=await createImageBitmap(b);const c=document.createElement('canvas');c.width=bm.width;c.height=bm.height;c.getContext('2d').drawImage(bm,0,0);j=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.9))}
+ const pdf=await jpgPdf(j);const a=document.createElement('a');a.href=URL.createObjectURL(pdf);a.download=(nome||'redacao').replace(/[\\/:*?"<>|]/g,'-')+'.pdf';document.body.appendChild(a);a.click();a.remove()}
 async function corrigir(r,titulo){
  setGrade(r);
  if(!PRESETS){const {data}=await sb.from('presets').select('*').eq('positivo',false).order('categoria').order('titulo');PRESETS=data||[]}
@@ -1552,9 +1563,10 @@ async function corrigir(r,titulo){
  let mAud=null,mRec=null,dit=null,modo='marcar',RO={};
  let PAUT=(r.pre_correcao&&r.pre_correcao.pautas)||[],drag=null;
  let M=M0||[],novo=null,grupo=[],sugAtual=null,comp=COMP[0][0],presetSel=null;const PRE=(r.pre_correcao&&!r.pre_correcao.erro)?r.pre_correcao:null;const notas=Object.assign(Object.fromEntries(COMP.map(c=>[c[0],null])),(!C0&&PRE&&PRE.notas)?Object.fromEntries(Object.entries(PRE.notas).filter(([k])=>COMP.some(c=>c[0]===k))):{},(C0&&C0.notas)||{});
- $('corr').innerHTML='<div class="top"><button class="sair" type="button" id="cX">← Fila</button><div><b>'+esc(r.aluno?.nome||'')+'</b><br><span class="hint">'+esc(titulo)+' · '+dt(r.enviada_em)+'</span></div></div><div class="body"><div class="folha"><div class="pg" id="pg"><img src="'+url+'" alt="Redação" id="pgImg"><div id="mks"></div></div></div><div class="lado" id="lado"></div></div>';
+ $('corr').innerHTML='<div class="top"><button class="sair" type="button" id="cX">← Fila</button><div><b>'+esc(r.aluno?.nome||'')+'</b><br><span class="hint">'+esc(titulo)+' · '+dt(r.enviada_em)+'</span></div><span style="flex:1"></span><button class="sair" type="button" id="cPdf" title="Baixar a redação em PDF">📄 PDF</button></div><div class="body"><div class="folha"><div class="pg" id="pg"><img src="'+url+'" alt="Redação" id="pgImg"><div id="mks"></div></div></div><div class="lado" id="lado"></div></div>';
  $('corr').hidden=false;$('corr').dataset.rid=r.id;try{history.replaceState(null,'','#fila/c'+r.id)}catch(_){}if(r.pre_status==='rodando')esperaPre(r,titulo);document.body.style.overflow='hidden';
  $('cX').onclick=()=>{fechaCorr();fila()};
+ $('cPdf').onclick=async()=>{const b=$('cPdf');b.disabled=true;b.textContent='Gerando…';try{await baixaPdf(url,(r.aluno?.nome||'Aluno')+' - '+titulo)}catch(e){alert('Não deu para gerar o PDF.')}b.disabled=false;b.textContent='📄 PDF'};
  const caixaNova=b=>'<div class="mk novo" style="left:'+b.x*100+'%;top:'+b.y*100+'%;width:'+b.w*100+'%;height:'+b.h*100+'%;border-color:'+cor(comp)+';background:'+cor(comp)+'1f"></div>';
  const desenha=()=>{$('mks').innerHTML=marcasHtml(M.filter(m=>m.status==='aprovada'||m.status==='auto'),sel&&sel.id)+grupo.map(caixaNova).join('')+(novo?caixaNova(novo):'')};
  const qtd=()=>{const n=grupo.length+(novo?1:0),e=$('pQt');if(e)e.textContent=n>1?' ('+n+' trechos)':'';const f=$('pFeitas');if(f)f.textContent=n};
