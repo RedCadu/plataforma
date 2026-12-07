@@ -189,7 +189,7 @@ html.escuro #corr .pg img,html.escuro #corr img.folha{filter:none}
 .capaGrid button{border:2px solid transparent;border-radius:14px;overflow:hidden;padding:0;background:#141414;cursor:pointer;text-align:left;color:#fff}
 .capaGrid button:hover{border-color:#FF4103}.capaGrid .capaArt{display:block;width:100%;height:70px}.capaGrid span{display:block;padding:6px 10px;font:600 13px Poppins,sans-serif}
 @media(max-width:560px){.capaGrid{grid-template-columns:1fr 1fr}}
-.miss{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 16px}
+.miss{background:#fff;border:1.5px solid var(--or);border-radius:18px;padding:16px;margin:0 0 16px;box-shadow:0 8px 24px rgba(255,65,3,.10)}
 .missTop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
 .fogo{display:flex;align-items:center;gap:6px;background:#1A1A1A;color:#fff;border-radius:14px;padding:6px 12px}.fogo span{font-size:24px}.fogo b{font-family:Anton,sans-serif;font-weight:400;font-size:28px;color:#FF4103}.fogo small{font-size:10px;line-height:1.1;opacity:.8}
 .mi{display:grid;grid-template-columns:34px 1fr 90px 34px;align-items:center;gap:10px;width:100%;background:none;border:0;border-top:1px solid var(--line);padding:10px 0;text-align:left;cursor:pointer;font:500 14px Poppins,sans-serif;color:#1A1A1A}
@@ -425,8 +425,8 @@ html.escuro .conqBox{background:linear-gradient(180deg,#2a1810 0,#1b1b1b 120px);
 <div class="inGrid"><div class="inMain">
 <div id="inCapa"></div>
 <div class="heroAl"><div class="heroTx"><button type="button" class="avatar" id="avBt" title="Trocar foto" aria-label="Trocar foto de perfil"><span id="avIn">📷</span></button><input type="file" id="avFile" accept="image/*" hidden><p class="hint" style="margin:0 0 4px;font-size:16px" id="inOla">Olá 👋</p><h1>Minha área</h1><p class="hint" id="inDados" style="margin:4px 0 12px;font-size:13px"></p><button class="btn" type="button" data-go2="enviar">+ Enviar redação</button></div><div class="heroFt" aria-hidden="true"><img src="/cadu-p.jpg" alt=""><svg class="fumo" viewBox="0 0 300 600" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="fumA" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="4" seed="7"/><feDisplacementMap in="SourceGraphic" scale="90"/><feGaussianBlur stdDeviation="6"/></filter><linearGradient id="fumAg" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#ffffff" stop-opacity=".85"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><rect x="-40" y="-40" width="300" height="680" fill="url(#fumAg)" filter="url(#fumA)"/><rect x="-40" y="-40" width="180" height="680" fill="#ffffff" opacity=".55" filter="url(#fumA)"/></svg></div></div>
-</div><aside class="inAside"><div id="inConq"></div>
-<div id="inMiss"></div></aside><div class="inMain">
+</div><aside class="inAside"><div id="inMiss"></div>
+<div id="inConq"></div></aside><div class="inMain">
 <div class="ban" id="banIni" hidden></div>
 <div class="grid" style="grid-template-columns:1.3fr .7fr" id="inTopo"></div>
 <h2 style="margin:26px 0 12px">Meu desempenho</h2><div id="inPerf" class="perf"></div>
