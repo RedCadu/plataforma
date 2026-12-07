@@ -220,6 +220,10 @@ html.escuro .achips button{background:#222;border-color:#444;color:#eee}html.esc
 .mdots{display:inline-flex;gap:3px;margin:0 auto 0 12px}.mdots .adot{width:9px;height:9px;margin:0}
 html.escuro .tl{background:color-mix(in srgb,var(--ac,#555) 22%,#1c1c1c);color:#eee}html.escuro .tl.vz{background:#1f1f1f}html.escuro .tl small{color:#aaa}html.escuro .wk2{border-color:#2a2a2a}html.escuro .wk2.now{background:#2a1a12}
 @media(max-width:560px){.wkD{width:40px}.tl b{font-size:13.5px}.tl{padding:8px 9px}}
+.asel{display:inline-flex;align-items:center;gap:8px;margin:2px 0 12px;background:#fff;border:1.5px solid #e3e3e3;border-radius:30px;padding:2px 6px 2px 14px}
+.asel label{font:700 11px Poppins,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#999;margin:0}
+.asel select{border:0;background:transparent;font:600 14px Poppins,sans-serif;padding:7px 4px;min-height:0;width:auto;max-width:72vw;margin:0;box-shadow:none;cursor:pointer}
+html.escuro .asel{background:#1f1f1f;border-color:#3a3a3a}html.escuro .asel select{color:#eee}
 .lnk{background:none;border:0;padding:0;color:var(--or);font:600 13px Poppins,sans-serif;text-decoration:underline;cursor:pointer}
 .avatar{width:64px;height:64px;border-radius:50%;border:3px solid var(--or);background:#f1f1f1 center/cover;margin-bottom:10px;cursor:pointer;display:grid;place-items:center;font-size:22px;padding:0}
 .avatar.tem span{display:none}.avatar.pers{background:none;overflow:hidden}.avatar svg{width:100%;height:100%;display:block}
@@ -1388,7 +1392,8 @@ async function ltemas(){
  const lista0=todos.filter(t=>LT_SUB==='casa'?t.curso_id===CASA&&(LT_F==='Todos'||(t.etiquetas||[]).includes(LT_F)):t.curso_id!==CASA);
  const lista=LT_A?lista0.filter(t=>t.area===LT_A):lista0;
  const cnt={};lista0.forEach(t=>{if(t.area)cnt[t.area]=(cnt[t.area]||0)+1});
- const areasH=Object.keys(cnt).length>1?'<div class="achips"><button type="button" class="'+(LT_A?'':'on')+'" data-ar="">Na ordem da apostila</button>'+Object.keys(AREAS).filter(k=>cnt[k]).map(k=>'<button type="button" class="'+(LT_A===k?'on':'')+'" data-ar="'+k+'">'+aDot(k)+esc(AREAS[k][0])+' <small>'+cnt[k]+'</small></button>').join('')+'</div>':'';
+ const EMO={ambiente:'🟢',saude:'🔴',tecnologia:'🔵',educacao:'🟡',trabalho:'🟠',direitos:'🟣',sociedade:'🩷',violencia:'⚫'};
+ const areasH=Object.keys(cnt).length>1?'<div class="asel"><label for="ltArea">Área</label><select id="ltArea"><option value="">Todas · na ordem da apostila</option>'+Object.keys(AREAS).filter(k=>cnt[k]).map(k=>'<option value="'+k+'"'+(LT_A===k?' selected':'')+'>'+EMO[k]+' '+esc(AREAS[k][0])+' ('+cnt[k]+')</option>').join('')+'</select></div>':'';
  const seg=temCasa?'<div class="seg"><button type="button" class="'+(LT_SUB==='apostila'?'on':'')+'" data-sub="apostila">Temas da apostila</button><button type="button" class="'+(LT_SUB==='casa'?'on':'')+'" data-sub="casa">Temas para casa</button></div>'+(LT_SUB==='casa'?'<p class="hint" style="margin:0 0 10px">Opcionais e sem prazo. Escolha os que quiser.</p><div class="fch">'+['Todos','Vestibular','ENEM'].map(f=>'<button type="button" class="'+(f===LT_F?'on':'')+'" data-f="'+f+'">'+f+'</button>').join('')+'</div>':''):'';
  if(!lista.length&&LT_SUB==='apostila'&&temCasa){$('ltL').innerHTML=seg+'<div class="empty">Os temas da apostila aparecem aqui conforme o professor libera nas aulas.</div>';ltClick();return}
  if(!lista.length){$('ltL').innerHTML='<div class="empty">'+(lib.size?'Nenhum tema liberado ainda. Assim que o professor liberar, ele aparece aqui.':'Você ainda não tem curso liberado. Use o código da turma na aba Cursos.')+'</div>';return}
@@ -1397,7 +1402,7 @@ async function ltemas(){
   const tdia=me.tipo==='presencial'&&t.curso_id!==CASA?(me.turma_id==='dourados'?3:me.turma_id==='campo-grande'?4:null):null;const prazo=t.liberado_em&&tdia!=null?prazoTurma(t.liberado_em,tdia,t.prazo_dias):null;const s=st[t.id];
   return '<div class="card">'+(t.area?'<div style="margin:-2px 0 6px">'+aTag(t.area)+'</div>':'')+'<div class="row2"><b style="font-size:16px">'+esc(t.titulo)+'</b>'+(s?SIT[s]:t.curso_id===CASA?'<span class="pill ln">Opcional</span>':'<span class="pill">Pendente</span>')+'</div>'+(t.curso_id===CASA&&(t.etiquetas||[]).length?'<p class="hint" style="margin:6px 0 0">'+esc(t.etiquetas.join(' · '))+'</p>':'')+(prazo?'<p class="hint" style="margin:6px 0 0">Entregar até '+prazo.toLocaleDateString('pt-BR')+'</p>':'')+
   '<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">'+(t.curso_id!==CASA?'<button class="btn dark sm" type="button" data-aula="'+t.id+'">Abrir aula</button>':'')+(t.proposta_path?'<button class="btn ghost sm" type="button" data-prop="'+esc(t.proposta_path)+'">Ver proposta</button>':'')+(s?'':'<button class="btn sm" type="button" data-env="'+t.id+'" data-c="'+t.curso_id+'">Enviar redação</button>')+'</div></div>'}).join('')+'</div>').join('');
- ltClick();
+ ltClick();if($('ltArea'))$('ltArea').onchange=e=>{LT_A=e.target.value;ltemas()};
 }
 function ltClick(){
  $('ltL').onclick=async e=>{const sb2=e.target.closest('[data-sub]');if(sb2){LT_SUB=sb2.dataset.sub;LT_A='';ltemas();return}const ar=e.target.closest('[data-ar]');if(ar){LT_A=ar.dataset.ar;ltemas();return}const fb=e.target.closest('[data-f]');if(fb){LT_F=fb.dataset.f;ltemas();return}const au=e.target.closest('[data-aula]');if(au){AULA=+au.dataset.aula;AULA_VOLTA='ltemas';view='aula';nav();scrollTo(0,0);return}const p=e.target.closest('[data-prop]');if(p){abrirProp(p.dataset.prop);return}
