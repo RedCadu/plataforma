@@ -239,14 +239,14 @@ html.escuro .tl{background:color-mix(in srgb,var(--ac,#555) 22%,#1c1c1c);color:#
 .capaGrid button:hover{border-color:#FF4103}.capaGrid .capaArt{display:block;width:100%;height:70px}.capaGrid span{display:block;padding:6px 10px;font:600 13px Poppins,sans-serif}
 @media(max-width:560px){.capaGrid{grid-template-columns:1fr 1fr}}
 .miss{background:#fff;border:1.5px solid var(--or);border-radius:18px;padding:16px;margin:0 0 16px;box-shadow:0 8px 24px rgba(255,65,3,.10)}
-.missTop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
-.fogo{display:flex;align-items:center;gap:6px;background:#1A1A1A;color:#fff;border-radius:14px;padding:6px 12px}.fogo span{font-size:24px}.fogo b{font-family:Anton,sans-serif;font-weight:400;font-size:28px;color:#FF4103}.fogo small{font-size:10px;line-height:1.1;opacity:.8}
-.mi{display:grid;grid-template-columns:34px 1fr 90px 34px;align-items:center;gap:10px;width:100%;background:none;border:0;border-top:1px solid var(--line);padding:10px 0;text-align:left;cursor:pointer;font:500 14px Poppins,sans-serif;color:#1A1A1A}
+.missTop{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:10px}
+.fogo{display:inline-flex;align-items:center;gap:6px;background:#1A1A1A;color:#fff;border-radius:30px;padding:4px 14px 4px 10px}.fogo span{font-size:18px}.fogo b{font-family:Anton,sans-serif;font-weight:400;font-size:20px;color:#FF4103}.fogo small{font-size:12px;opacity:.85}
+.mi{display:grid;grid-template-columns:34px 1fr 34px;align-items:center;gap:10px;width:100%;background:none;border:0;border-top:1px solid var(--line);padding:10px 0;text-align:left;cursor:pointer;font:500 14px Poppins,sans-serif;color:#1A1A1A}
 .miE{width:34px;height:34px;border-radius:50%;background:#f3f3f3;display:grid;place-items:center;font-size:17px}.mi.ok .miE{background:#FF4103;color:#fff;font-weight:700}
-.mi.ok .miT{text-decoration:line-through;color:#999}.miB{height:8px;background:#eee;border-radius:9px;overflow:hidden}.miB i{display:block;height:100%;background:#FF4103;border-radius:9px;transition:width 1s}
+.mi.ok .miT{text-decoration:line-through;color:#999}.miT{display:block;line-height:1.3}.miB{display:block;height:6px;background:#eee;border-radius:9px;overflow:hidden;margin-top:6px}.miB i{display:block;height:100%;background:#FF4103;border-radius:9px;transition:width 1s}
 .mi small{color:#888;text-align:right}
 .inGrid{display:block}
-@media(min-width:1000px){.inGrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0 20px;align-items:start}.inMain{grid-column:1}.inAside{grid-column:2;grid-row:1 / span 2;position:sticky;top:96px}.inAside .conqBox .medalhas{grid-template-columns:repeat(3,1fr)}.inAside .mi{grid-template-columns:30px 1fr 60px 30px;gap:8px;font-size:13px}.inAside .conqTop h2{font-size:20px}}
+@media(min-width:1000px){.inGrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0 20px;align-items:start}.inMain{grid-column:1}.inAside{grid-column:2;grid-row:1 / span 2;position:sticky;top:96px}.inAside .conqBox .medalhas{grid-template-columns:repeat(3,1fr)}.inAside .mi{grid-template-columns:30px 1fr 30px;gap:10px;font-size:13px}.inAside .conqTop h2{font-size:20px}}
 .conqBox{position:relative;background:linear-gradient(180deg,#fff1ea 0,#fff 120px);color:var(--ink);border-radius:20px;padding:18px;margin:0 0 16px;border:1.5px solid #ffc9b3;box-shadow:0 8px 24px rgba(255,65,3,.10)}
 .conqTop{display:flex;justify-content:space-between;align-items:center;gap:10px}.conqTop h2{margin:0;color:var(--ink);font-size:24px}.conqTop span{font-size:13px;color:var(--mute)}.conqTop span b{color:#FF4103}
 .conqPct b{font-family:Anton,sans-serif;font-weight:400;font-size:34px;color:#FF4103}
@@ -1255,8 +1255,8 @@ async function gami(RD){
   :li===2?[['✍️','Envie 2 redações na semana',Math.min(rSem,2),2,'enviar'],['🎧','Ouça os áudios das suas correções',Math.min(oSem,1),1,'minhas'],['🎬','Assista 1 aula',Math.min(aSem,1),1,'cursos']]
   :[['✍️','Envie 2 redações na semana',Math.min(rSem,2),2,'enviar'],['🌎','Uma delas de outra banca',outraB,1,'enviar'],['🎧','Ouça os áudios das suas correções',Math.min(oSem,1),1,'minhas']];
  const feitas=M.filter(m=>m[2]>=m[3]).length;
- $('inMiss').innerHTML='<div class="miss"><div class="missTop"><div><h3 style="margin:0">Missões da semana</h3><span class="hint">'+feitas+' de '+M.length+' concluídas · nível '+NV[2]+' · renovam na segunda</span></div><div class="fogo" title="semanas seguidas entregando redação"><span>🔥</span><b>'+s+'</b><small>'+(s===1?'semana':'semanas')+'<br>seguidas</small></div></div>'+
-  M.map(m=>{const ok=m[2]>=m[3];return '<button type="button" class="mi'+(ok?' ok':'')+'" '+(m[4]==='__reesc'?'data-reesc="1"':'data-go2="'+m[4]+'"')+'><span class="miE">'+(ok?'✔':m[0])+'</span><span class="miT">'+m[1]+'</span><span class="miB"><i style="width:'+Math.round(m[2]/m[3]*100)+'%"></i></span><small>'+m[2]+'/'+m[3]+'</small></button>'}).join('')+'</div>';
+ $('inMiss').innerHTML='<div class="miss"><div class="missTop"><div><h3 style="margin:0">Missões da semana</h3><span class="hint">'+feitas+' de '+M.length+' concluídas · nível '+NV[2]+' · renovam na segunda</span></div><div class="fogo" title="semanas seguidas entregando redação"><span>🔥</span><b>'+s+'</b><small>'+(s===1?'semana seguida':'semanas seguidas')+'</small></div></div>'+
+  M.map(m=>{const ok=m[2]>=m[3];return '<button type="button" class="mi'+(ok?' ok':'')+'" '+(m[4]==='__reesc'?'data-reesc="1"':'data-go2="'+m[4]+'"')+'><span class="miE">'+(ok?'✔':m[0])+'</span><span class="miT">'+m[1]+'<span class="miB"><i style="width:'+Math.round(m[2]/m[3]*100)+'%"></i></span></span><small>'+m[2]+'/'+m[3]+'</small></button>'}).join('')+'</div>';
  // conquistas
  let vistos=[];try{vistos=JSON.parse(localStorage.getItem('conq_'+me.id)||'[]')}catch(_){}
  const ganhou=MEDALHAS.filter(m=>val[m[0][0]]>=m[4]).map(m=>m[0]);
