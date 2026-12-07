@@ -31,6 +31,15 @@ button.wr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;ba
 details.mes{border:1px solid #e6e6e6;border-radius:14px;margin:0 0 10px;background:#fff}details.mes>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-size:17px}details.mes>summary::-webkit-details-marker{display:none}details.mes[open]>summary{border-bottom:1px solid #eee}.wk{padding:12px 16px;border-bottom:1px solid #f2f2f2}.wk:last-child{border-bottom:0}.wk-h{font-weight:700;margin-bottom:6px}.wk-i{display:grid;grid-template-columns:150px 1fr auto;gap:8px;align-items:baseline;padding:4px 0;font-size:14px}.wk-i em{font-style:normal;font-size:12px;color:var(--mute)}@media(max-width:560px){.wk-i{grid-template-columns:1fr}}
 nav button{flex:none;background:none;border:0;color:#cfcfcf;padding:8px 12px;border-radius:99px;font-weight:600;font-size:14px;white-space:nowrap;min-height:40px;cursor:pointer}
 nav button.on{background:#fff;color:#1A1A1A}
+.pgTit{color:#fff;font:600 15px Poppins,sans-serif;margin-left:14px;padding-left:14px;border-left:1px solid #444;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pgTit:empty{display:none}
+.appsBt{margin-right:8px;display:grid;place-items:center;padding:6px 12px}
+body.lanca .menuico{display:none}
+body.lanca.menuAberto .menuico{display:block;position:fixed;top:84px;right:max(16px,calc((100vw - 1180px)/2));left:auto;width:min(440px,calc(100vw - 32px));border:1px solid #e8e8e8;border-radius:20px;box-shadow:0 18px 50px rgba(0,0,0,.25);z-index:60;animation:mnIn .18s ease-out}
+body.lanca.menuAberto .menuico .wrap{padding:0;max-width:none}
+body.lanca.menuAberto .menuico nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px;overflow:visible}
+body.lanca.menuAberto .menuico nav button{min-width:0;padding:12px 6px;font-size:13px}
+@keyframes mnIn{from{opacity:0;transform:translateY(-8px)}}
+@media(max-width:560px){.pgTit{font-size:13px;margin-left:8px;padding-left:8px}}
 .menuico{background:#f6f6f6;border-bottom:1px solid #e8e8e8;position:sticky;top:80px;z-index:19}
 .menuico nav{gap:8px;padding:10px 0}
 .menuico nav button{display:flex;flex-direction:column;align-items:center;gap:3px;background:#fff;border:1px solid #e8e8e8;color:#1A1A1A;border-radius:14px;padding:8px 6px;min-width:86px;min-height:0;font-size:12px;position:relative}
@@ -257,7 +266,7 @@ html.escuro #corr .pg img,html.escuro #corr img.folha{filter:none}
 
 <!-- APP -->
 <div id="app" hidden>
-<header><div class="wrap"><img src="logo.png" alt="Professor Cadu"><span style="flex:1"></span><button class="sair" id="modoBt" type="button" title="Modo escuro" aria-label="Alternar modo escuro" style="margin-right:8px;font-size:16px;padding:6px 12px">🌙</button><button class="sair" id="sair" type="button">Sair</button></div></header><div class="menuico"><div class="wrap"><nav id="nav"></nav></div></div>
+<header><div class="wrap"><img src="logo.png" alt="Professor Cadu"><span id="pgTit" class="pgTit"></span><span style="flex:1"></span><button class="sair appsBt" id="appsBt" type="button" title="Menu" aria-label="Abrir menu" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><circle cx="5" cy="5" r="2.2"/><circle cx="12" cy="5" r="2.2"/><circle cx="19" cy="5" r="2.2"/><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="12" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/></svg></button><button class="sair" id="modoBt" type="button" title="Modo escuro" aria-label="Alternar modo escuro" style="margin-right:8px;font-size:16px;padding:6px 12px">🌙</button><button class="sair" id="sair" type="button">Sair</button></div></header><div class="menuico"><div class="wrap"><nav id="nav"></nav></div></div>
 <main class="wrap">
 
 <section class="view" id="v-painel">
@@ -481,13 +490,16 @@ function nav(){
  const it=(me.papel==='aluno'||SIM)?(false?[['enviar','Enviar texto'],['minhas','Minhas redações']]:[['inicio','Minha área'],['cursos','Cursos'],['ltemas','Temas'],['enviar','Enviar'],['minhas','Redações'],['mentoria','Agenda']]):prof?[['painel','Painel'],['__sim','👁 Como o aluno vê'],['fila','Correções',BADGE.fila],['alunos','Alunos'],['mat','Matrículas',BADGE.mat],['fin','Financeiro'],['sim','Simulados'],['ment','Mentorias'],['agenda','Calendário'],['temas','Temas'],['relatorios','Relatórios'],['cursos','Cursos'],['equipe','Equipe']]:[['painel','Painel'],['fila','Minha fila',BADGE.fila],['cursos','Cursos']];
  if(prof)document.querySelectorAll('.segFP').forEach(d=>{d.innerHTML='<div class="seg" style="max-width:420px"><button type="button" class="'+(view==='fila'?'on':'')+'" data-go="fila">Fila de correções</button><button type="button" class="'+(view==='presets'?'on':'')+'" data-go="presets">Presets</button></div>';d.onclick=e=>{const b=e.target.closest('[data-go]');if(b){view=b.dataset.go;nav()}}});
  const IC={painel:'🏠',__sim:'👁',fila:'✍️',alunos:'👥',mat:'📝',fin:'💳',sim:'📄',ment:'🤝',agenda:'📅',temas:'📚',relatorios:'📊',cursos:'🎓',equipe:'🧑‍🏫',inicio:'🏠',ltemas:'📚',enviar:'📤',minhas:'🗂️',mentoria:'📅'};
+ {const lan=!(me.papel==='aluno'||SIM);document.body.classList.toggle('lanca',lan);$('appsBt').hidden=!lan;const cur=it.find(x=>x[0]===view||(x[0]==='fila'&&view==='presets'));$('pgTit').textContent=lan&&cur?String(cur[1]).replace('👁 ',''):''}
  $('nav').innerHTML=it.map(i=>'<button type="button" data-go="'+i[0]+'" class="'+(i[0]===view||(i[0]==='fila'&&view==='presets')?'on':'')+'"><i>'+(IC[i[0]]||'•')+'</i>'+String(i[1]).replace('👁 ','')+(i[2]?'<b class="bdg">'+i[2]+'</b>':'')+'</button>').join('');
  document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+view);
  try{if(!SIM&&view!=='aula')history.replaceState(null,'','#'+view)}catch(_){}
  ({painel,alunos,temas,presets,cursos,fila,enviar,minhas,ltemas,relatorios,mat,fin,sim,ment,mentoria,agenda,equipe,inicio,aula})[view]();
  if(me.papel!=='aluno')contaBadges();
 }
-$('nav').onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;if(b.dataset.go==='__sim'){SIM='pres';view='inicio';nav();scrollTo(0,0);return}view=b.dataset.go;nav()};
+$('appsBt').onclick=e=>{e.stopPropagation();document.body.classList.toggle('menuAberto')};
+document.addEventListener('click',e=>{if(document.body.classList.contains('menuAberto')&&!e.target.closest('.menuico'))document.body.classList.remove('menuAberto')});
+$('nav').onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;document.body.classList.remove('menuAberto');if(b.dataset.go==='__sim'){SIM='pres';view='inicio';nav();scrollTo(0,0);return}view=b.dataset.go;nav()};
 $('kpis').onclick=e=>{const b=e.target.closest('[data-go]');if(b){view=b.dataset.go;nav()}};
 
 /* ---------- painel ---------- */
