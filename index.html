@@ -141,6 +141,38 @@ nav button b.bdg{display:inline-grid;place-items:center;min-width:20px;height:20
 .chips button{border:1.5px solid #1A1A1A;background:#fff;border-radius:99px;padding:5px 12px;font-weight:600;font-size:13px;min-height:36px;cursor:pointer}.chips button.on{background:#1A1A1A;color:#fff}
 .selo-sis{display:flex;align-items:center;gap:14px;background:#1A1A1A;color:#fff;border-radius:16px;padding:14px 18px;margin:0 0 16px;border-left:6px solid var(--or)}.selo-sis img{width:44px;height:44px;object-fit:contain;flex:none}.selo-sis p{margin:0;font-size:15px;line-height:1.4}.selo-sis b{color:#fff}.selo-sis b:first-of-type{color:var(--or)}
 .selo-sis{transition:background .6s,border-color .6s;overflow:hidden}.selo-txt{transition:opacity .3s,transform .3s;flex:1}.selo-txt.off{opacity:0;transform:translateX(30px)}
+.capa{position:relative;border-radius:18px;overflow:hidden;margin:0 0 14px;height:140px;background:#141414}
+.capa .capaArt{position:absolute;inset:0;width:100%;height:100%}
+.capaTx{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 22px;color:#fff;max-width:62%}
+.capaTx small{font-size:13px;opacity:.75}.capaTx b{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:.3px}
+.capaTx span{font-size:13px;opacity:.85;margin:4px 0 10px;line-height:1.35}
+.capaTroca{margin-top:6px;background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:99px;padding:4px 12px;font:600 12px Poppins,sans-serif;cursor:pointer}
+.capaPick{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px}
+.capaPickBox{background:#fff;border-radius:20px;padding:18px;max-width:640px;width:100%;max-height:90vh;overflow:auto}
+.capaGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.capaGrid button{border:2px solid transparent;border-radius:14px;overflow:hidden;padding:0;background:#141414;cursor:pointer;text-align:left;color:#fff}
+.capaGrid button:hover{border-color:#FF4103}.capaGrid .capaArt{display:block;width:100%;height:70px}.capaGrid span{display:block;padding:6px 10px;font:600 13px Poppins,sans-serif}
+@media(max-width:560px){.capaGrid{grid-template-columns:1fr 1fr}}
+.miss{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 16px}
+.missTop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.fogo{display:flex;align-items:center;gap:6px;background:#1A1A1A;color:#fff;border-radius:14px;padding:6px 12px}.fogo span{font-size:24px}.fogo b{font-family:Anton,sans-serif;font-weight:400;font-size:28px;color:#FF4103}.fogo small{font-size:10px;line-height:1.1;opacity:.8}
+.mi{display:grid;grid-template-columns:34px 1fr 90px 34px;align-items:center;gap:10px;width:100%;background:none;border:0;border-top:1px solid var(--line);padding:10px 0;text-align:left;cursor:pointer;font:500 14px Poppins,sans-serif;color:#1A1A1A}
+.miE{width:34px;height:34px;border-radius:50%;background:#f3f3f3;display:grid;place-items:center;font-size:17px}.mi.ok .miE{background:#FF4103;color:#fff;font-weight:700}
+.mi.ok .miT{text-decoration:line-through;color:#999}.miB{height:8px;background:#eee;border-radius:9px;overflow:hidden}.miB i{display:block;height:100%;background:#FF4103;border-radius:9px;transition:width 1s}
+.mi small{color:#888;text-align:right}
+.medalhas{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:12px}
+.med{text-align:center;padding:12px 6px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.med b{display:block;font-size:13px;margin-top:8px;line-height:1.2}.med small{display:block;font-size:11px;color:#888;margin-top:3px;line-height:1.25}
+.hex{width:62px;height:70px;margin:0 auto;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#e6e6e6;display:grid;place-items:center;filter:grayscale(1)}
+.hex span{font-size:28px;opacity:.35}
+.med.ok .hex{background:linear-gradient(160deg,#ff8a4c,#FF4103 55%,#b32c00);filter:none}.med.ok .hex span{opacity:1}
+.med.nova{border-color:#FF4103;box-shadow:0 0 0 3px #FF410333;animation:medPop .7s .3s both}
+@keyframes medPop{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+.conqToast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:90;background:#1A1A1A;color:#fff;border-radius:18px;padding:14px 22px 14px 14px;display:flex;align-items:center;gap:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:tIn .5s cubic-bezier(.16,1,.3,1) both;cursor:pointer}
+.conqToast small{display:block;color:#FF4103;font-weight:700;font-size:12px}.conqToast b{font-family:Anton,sans-serif;font-weight:400;font-size:22px}
+.conqToast .hex.big{width:52px;height:58px;background:linear-gradient(160deg,#ff8a4c,#FF4103 55%,#b32c00);filter:none}.conqToast .hex span{opacity:1;font-size:24px}
+.conqToast.sai{animation:tOut .6s both}@keyframes tIn{from{opacity:0;transform:translate(-50%,30px)}}@keyframes tOut{to{opacity:0;transform:translate(-50%,30px)}}
+
 .rbw{position:relative;display:inline-block;z-index:0}.rbs{position:absolute;left:-14%;top:-22%;width:128%;height:144%;overflow:visible;pointer-events:none;z-index:-1}.rbs path{fill:none;stroke:#FF4103;stroke-width:3.5;stroke-linecap:round;vector-effect:non-scaling-stroke}.rbs.go path{animation:rbDraw 1.1s .9s cubic-bezier(.65,0,.35,1) forwards}
 @keyframes rbDraw{to{stroke-dashoffset:0}}
 .evo polyline.go{animation:rbDraw 1.6s .2s ease-out forwards}.evo circle{opacity:0;animation:evoIn .4s 1.5s forwards}@keyframes evoIn{to{opacity:1}}
@@ -343,11 +375,14 @@ nav button b.bdg{display:inline-grid;place-items:center;min-width:20px;height:20
 <section class="view" id="v-inicio" hidden>
 <div id="instApp" class="card" hidden style="display:flex;gap:14px;align-items:center;margin-bottom:14px;border-color:var(--or)"><img src="/app-192.png" alt="" style="width:56px;height:56px;border-radius:14px;flex:none"><div style="flex:1"><b>Baixe o app RedCadu no seu celular</b><p class="hint" id="instTxt" style="margin:4px 0 0"></p></div><button class="btn" type="button" id="instBtn" hidden>Instalar</button><button type="button" id="instX" aria-label="Fechar" style="background:none;border:0;font-size:20px;cursor:pointer;color:#999">×</button></div>
 <div class="selo-sis" role="note"><img src="logo.png" alt=""><p class="selo-txt">Você está no <b>sistema de redação mais completo do Brasil</b>, criado pelo próprio <b>Professor Cadu</b>.</p><span class="selo-face" aria-hidden="true"></span><span class="selo-dots"></span></div>
+<div id="inCapa"></div>
 <div class="heroAl"><div class="heroTx"><p class="hint" style="margin:0 0 4px;font-size:16px" id="inOla">Olá 👋</p><h1>Minha área</h1><div style="height:12px"></div><button class="btn" type="button" data-go2="enviar">+ Enviar redação</button></div><div class="heroFt" aria-hidden="true"><img src="/cadu-p.jpg" alt=""><svg class="fumo" viewBox="0 0 300 600" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="fumA" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="4" seed="7"/><feDisplacementMap in="SourceGraphic" scale="90"/><feGaussianBlur stdDeviation="6"/></filter><linearGradient id="fumAg" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#ffffff" stop-opacity=".85"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><rect x="-40" y="-40" width="300" height="680" fill="url(#fumAg)" filter="url(#fumA)"/><rect x="-40" y="-40" width="180" height="680" fill="#ffffff" opacity=".55" filter="url(#fumA)"/></svg></div></div>
+<div id="inMiss"></div>
 <div class="ban" id="banIni" hidden></div>
 <div class="grid" style="grid-template-columns:1.3fr .7fr" id="inTopo"></div>
 <h2 style="margin:26px 0 12px">Meu desempenho</h2><div id="inPerf" class="perf"></div>
 <div class="grid" style="grid-template-columns:1.3fr .7fr;margin-top:16px" id="inGraf"></div>
+<h2 style="margin:26px 0 12px">Conquistas</h2><div id="inConq"></div>
 <div id="inCursos"></div>
 <div class="card" style="margin-top:22px"><h2 style="font-size:24px">Últimas redações</h2><table><thead><tr><th>Tema</th><th>Banca</th><th>Situação</th><th style="text-align:right">Nota</th></tr></thead><tbody id="inHist"></tbody></table></div>
 </section>
@@ -1026,14 +1061,72 @@ function instApp(){const c=$('instApp');if(!c)return;
  else if(ios)$('instTxt').innerHTML='No Safari, toque em <b>Compartilhar</b> (o quadrado com a setinha ⬆️) e depois em <b>Adicionar à Tela de Início</b>.';
  else $('instTxt').innerHTML='No Chrome, toque nos <b>três pontinhos ⋮</b> e depois em <b>Adicionar à tela inicial</b> (ou <b>Instalar app</b>).';
  $('instX').onclick=()=>{c.hidden=true;try{localStorage.setItem('instX','1')}catch(_){}}}
+/* ---------- gamificação: capa, missões, sequência, conquistas ---------- */
+const ICO={
+medicina:'<path d="M30 14v22a16 16 0 0 0 32 0V14"/><path d="M46 52v14a14 14 0 0 0 28 0v-8"/><circle cx="74" cy="52" r="7"/><path d="M24 14h12M56 14h12"/>',
+direito:'<path d="M50 12v66M30 78h40M20 26h60"/><path d="M20 26l-10 24h20zM80 26l-10 24h20z"/><path d="M10 50a10 6 0 0 0 20 0M70 50a10 6 0 0 0 20 0"/>',
+engenharia:'<circle cx="50" cy="46" r="14"/><path d="M50 14v10M50 68v10M18 46h10M72 46h10M27 23l7 7M66 62l7 7M27 69l7-7M66 30l7-7"/><circle cx="50" cy="46" r="26"/>',
+psicologia:'<path d="M66 78V64c10-4 16-14 16-26 0-16-14-28-32-28S18 22 18 40c0 8 2 12-2 18l8 4v10c0 4 4 6 8 6h10v0"/><path d="M40 34c4-6 14-6 16 2 6-2 10 4 6 10 4 6-4 12-10 8-4 6-14 4-14-4-6 0-8-10-2-12"/>',
+odontologia:'<path d="M30 16c-12 0-16 12-12 26 4 12 4 22 6 34 2 8 10 8 12 0l4-18c2-6 8-6 10 0l4 18c2 8 10 8 12 0 2-12 2-22 6-34 4-14 0-26-12-26-8 0-12 4-15 4s-7-4-15-4z"/>',
+veterinaria:'<ellipse cx="50" cy="62" rx="16" ry="13"/><ellipse cx="26" cy="42" rx="7" ry="9"/><ellipse cx="74" cy="42" rx="7" ry="9"/><ellipse cx="38" cy="24" rx="7" ry="9"/><ellipse cx="62" cy="24" rx="7" ry="9"/>',
+arquitetura:'<path d="M14 80h72M22 80V40l28-22 28 22v40"/><path d="M40 80V56h20v24M34 44h8M58 44h8"/>',
+administracao:'<path d="M14 80h72M22 80V60M40 80V46M58 80V52M76 80V28"/><path d="M18 50l20-16 16 8 26-22"/><path d="M70 18h10v10"/>',
+computacao:'<rect x="16" y="18" width="68" height="44" rx="4"/><path d="M8 72h84l-6 8H14z"/><path d="M40 32l-8 8 8 8M60 32l8 8-8 8M54 28l-8 24"/>',
+comunicacao:'<rect x="38" y="10" width="24" height="42" rx="12"/><path d="M28 40a22 22 0 0 0 44 0M50 62v14M36 78h28"/>',
+enfermagem:'<path d="M42 14h16v18h18v16H58v18H42V48H24V32h18z"/><path d="M30 82c-10-6-16-12-16-20"/>',
+decidindo:'<circle cx="50" cy="46" r="32"/><path d="M50 46l14-22-6 26-22 14z"/><circle cx="50" cy="46" r="3"/>'};
+const CAPAS=[['medicina','Medicina'],['direito','Direito'],['engenharia','Engenharia'],['psicologia','Psicologia'],['odontologia','Odontologia'],['veterinaria','Veterinária'],['arquitetura','Arquitetura'],['administracao','Administração'],['computacao','Computação'],['comunicacao','Comunicação'],['enfermagem','Enfermagem'],['decidindo','Ainda decidindo']];
+function capaArte(k,pequena){const i=ICO[k]||ICO.decidindo,id='cg'+k+(pequena?'p':'');
+ return '<svg class="capaArt" viewBox="0 0 400 140" preserveAspectRatio="xMaxYMid '+(pequena?'slice':'meet')+'" aria-hidden="true"><defs><radialGradient id="'+id+'" cx="78%" cy="50%" r="60%"><stop offset="0" stop-color="#FF4103" stop-opacity=".45"/><stop offset="1" stop-color="#FF4103" stop-opacity="0"/></radialGradient><filter id="'+id+'f"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><pattern id="'+id+'p" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern></defs><rect width="400" height="140" fill="#141414"/><rect width="400" height="140" fill="url(#'+id+'p)"/><rect width="400" height="140" fill="url(#'+id+')"/>'+
+ '<g transform="translate(262 6) scale(1.28)" fill="none" stroke="#FF4103" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#'+id+'f)">'+i+'</g>'+
+ '<g transform="translate(196 78) scale(.42) rotate(-12)" fill="none" stroke="#FF4103" stroke-opacity=".35" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">'+i+'</g>'+
+ '<g transform="translate(352 96) scale(.3) rotate(14)" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">'+i+'</g></svg>'}
+function semanaIni(d){const x=new Date(d);x.setHours(0,0,0,0);const w=(x.getDay()+6)%7;x.setDate(x.getDate()-w);return x.getTime()}
+function capaHTML(){const k=me.capa,nome=(CAPAS.find(c=>c[0]===k)||[])[1];
+ if(!k)return '<div class="capa capaVazia">'+capaArte('decidindo')+'<div class="capaTx"><b>Qual curso você quer?</b><span>Escolha a capa da sua área. Ela vai te lembrar todo dia do seu objetivo.</span><button class="btn sm" type="button" id="capaEsc">Escolher minha capa</button></div></div>';
+ return '<div class="capa">'+capaArte(k)+'<div class="capaTx"><small>Rumo à</small><b>'+(k==='decidindo'?'sua aprovação':esc(nome))+'</b><button type="button" class="capaTroca" id="capaEsc">trocar capa</button></div></div>'}
+function capaPicker(){const d=document.createElement('div');d.className='capaPick';d.innerHTML='<div class="capaPickBox"><h3 style="margin:0 0 4px">Escolha a sua capa</h3><p class="hint" style="margin:0 0 12px">Pelo curso que você quer fazer.</p><div class="capaGrid">'+CAPAS.map(c=>'<button type="button" data-capa="'+c[0]+'">'+capaArte(c[0],1)+'<span>'+c[1]+'</span></button>').join('')+'</div><button class="btn ghost sm" type="button" data-capa="" style="margin-top:12px">Fechar</button></div>';
+ document.body.appendChild(d);d.onclick=async e=>{const b=e.target.closest('[data-capa]');if(!b&&e.target!==d)return;const k=b?b.dataset.capa:'';if(k){await sb.rpc('definir_capa',{p_capa:k});me.capa=k;$('inCapa').innerHTML=capaHTML();$('capaEsc').onclick=capaPicker}d.remove()}}
+const MEDALHAS=[
+ ['r1','✍️','Primeira redação','redações entregues',1],['r5','✍️','5 redações','redações entregues',5],['r10','✍️','10 redações','redações entregues',10],['r20','🏅','20 redações','redações entregues',20],['r30','👑','30 redações','redações entregues',30],
+ ['a1','🎬','Primeira aula','aulas assistidas',1],['a5','🎬','5 aulas','aulas assistidas',5],['a10','🎬','10 aulas','aulas assistidas',10],['a25','📚','25 aulas','aulas assistidas',25],['a50','🎓','50 aulas','aulas assistidas',50],
+ ['o1','🎧','Ouviu o professor','áudios de correção ouvidos',1],['o5','🎧','Ouvinte fiel','áudios de correção ouvidos',5],
+ ['n1','📈','Subiu a nota','nota maior que a anterior',1],['s4','🔥','4 semanas seguidas','semanas seguidas entregando',4]];
+async function gami(RD){
+ if(!$('inCapa'))return;
+ $('inCapa').innerHTML=capaHTML();$('capaEsc').onclick=capaPicker;
+ const {count:NA}=await sb.from('progresso').select('aula_id',{count:'exact',head:true}).eq('aluno_id',me.id);
+ const {data:PG}=await sb.from('progresso').select('assistida_em').eq('aluno_id',me.id).gte('assistida_em',new Date(semanaIni(Date.now())).toISOString());
+ const ini=semanaIni(Date.now()),nr=RD.length,na=NA||0,no=RD.filter(r=>r.audio_ouvido_em).length;
+ const cor=r=>Array.isArray(r.correcao)?r.correcao[0]:r.correcao;const notas=RD.map(cor).filter(c=>c&&c.nota_total!=null).map(c=>c.nota_total);
+ let subiu=0;for(let i=1;i<notas.length;i++)if(notas[i]>notas[i-1])subiu=1;
+ // sequência de semanas com redação entregue
+ const sem=new Set(RD.map(r=>semanaIni(r.enviada_em)));let s=0,w=ini;if(!sem.has(w))w-=7*864e5;while(sem.has(w)){s++;w-=7*864e5}
+ const val={r:nr,a:na,o:no,n:subiu,s:s};
+ // missões da semana
+ const rSem=RD.filter(r=>new Date(r.enviada_em).getTime()>=ini).length,aSem=(PG||[]).length,oSem=RD.filter(r=>r.audio_ouvido_em&&new Date(r.audio_ouvido_em).getTime()>=ini).length;
+ const M=[['✍️','Envie a redação da semana',Math.min(rSem,1),1,'enviar'],['🎬','Assista 2 aulas',Math.min(aSem,2),2,'cursos'],['🎧','Ouça o áudio de uma correção',Math.min(oSem,1),1,'minhas']];
+ const feitas=M.filter(m=>m[2]>=m[3]).length;
+ $('inMiss').innerHTML='<div class="miss"><div class="missTop"><div><h3 style="margin:0">Missões da semana</h3><span class="hint">'+feitas+' de 3 concluídas · renovam na segunda</span></div><div class="fogo" title="semanas seguidas entregando redação"><span>🔥</span><b>'+s+'</b><small>'+(s===1?'semana':'semanas')+'<br>seguidas</small></div></div>'+
+  M.map(m=>{const ok=m[2]>=m[3];return '<button type="button" class="mi'+(ok?' ok':'')+'" data-go2="'+m[4]+'"><span class="miE">'+(ok?'✔':m[0])+'</span><span class="miT">'+m[1]+'</span><span class="miB"><i style="width:'+Math.round(m[2]/m[3]*100)+'%"></i></span><small>'+m[2]+'/'+m[3]+'</small></button>'}).join('')+'</div>';
+ // conquistas
+ let vistos=[];try{vistos=JSON.parse(localStorage.getItem('conq_'+me.id)||'[]')}catch(_){}
+ const ganhou=MEDALHAS.filter(m=>val[m[0][0]]>=m[4]).map(m=>m[0]);
+ $('inConq').innerHTML='<div class="medalhas">'+MEDALHAS.map(m=>{const v=val[m[0][0]],ok=v>=m[4];return '<div class="med'+(ok?' ok':'')+(ok&&!vistos.includes(m[0])?' nova':'')+'"><div class="hex"><span>'+m[1]+'</span></div><b>'+m[2]+'</b><small>'+(ok?'conquistada':Math.min(v,m[4])+'/'+m[4]+' '+m[3])+'</small></div>'}).join('')+'</div>';
+ const novas=ganhou.filter(k=>!vistos.includes(k));
+ if(novas.length&&!SIM){try{localStorage.setItem('conq_'+me.id,JSON.stringify(ganhou))}catch(_){}
+  if(vistos.length||ganhou.length){const m=MEDALHAS.find(x=>x[0]===novas[novas.length-1]);const t=document.createElement('div');t.className='conqToast';t.innerHTML='<div class="hex big"><span>'+m[1]+'</span></div><div><small>Nova conquista!</small><b class="cqN">'+m[2]+'</b>'+(novas.length>1?'<span class="hint" style="display:block">e mais '+(novas.length-1)+'</span>':'')+'</div>';document.body.appendChild(t);setTimeout(()=>rabisca(t.querySelector('.cqN')),300);setTimeout(()=>t.classList.add('sai'),4800);setTimeout(()=>t.remove(),5600);t.onclick=()=>t.remove()}}
+}
+
 async function inicio(){
  banners('banIni');instApp();
  $('inOla').textContent='Olá, '+((me.nome||'').split(' ')[0]||'aluno')+' 👋';
  if(!TURMAS){const {data}=await sb.from('turmas').select('*');TURMAS=data||[]}
  const [{data:R},{data:L},{data:T}]=await Promise.all([
-  sb.from('redacoes').select('id,curso_id,criterio,genero,status,enviada_em,tema_id,tema:temas(titulo),correcao:correcoes(nota_total,notas,corrigida_em)').eq('aluno_id',me.id).order('enviada_em',{ascending:true}),
+  sb.from('redacoes').select('id,curso_id,criterio,genero,status,enviada_em,audio_ouvido_em,tema_id,tema:temas(titulo),correcao:correcoes(nota_total,notas,corrigida_em)').eq('aluno_id',me.id).order('enviada_em',{ascending:true}),
   sb.from('liberacoes').select('curso_id').eq('aluno_id',me.id),
   sb.from('temas').select('*').eq('publicado',true).order('ordem',{nullsFirst:false})]);
+ gami(R||[]);
  const RD=R||[],lib=LIBS(L),pres=SIM?SIM==='pres':me.tipo==='presencial';
  const cor=r=>Array.isArray(r.correcao)?r.correcao[0]:r.correcao;
  const banca=r=>r.curso_id==='p-ufms'?'UFMS':r.curso_id==='fapec'?'UFMS':r.curso_id==='unioeste'?'Unioeste':((CURSOS.find(c=>c.id===r.curso_id)||{}).nome||'Outros').replace('Presencial · ','');
@@ -1265,6 +1358,7 @@ async function verCorrecao(r,titulo){
  (C&&C.comentario?'<h3 style="margin:16px 0 4px;font-size:17px">Comentário do professor</h3><p style="margin:0;white-space:pre-wrap">'+esc(C.comentario)+'</p>':'')+
  '<h3 style="margin:16px 0 4px;font-size:17px">Marcações</h3>'+((M||[]).map((m,i)=>'<div class="ml"><span class="n" style="background:'+cor(m.competencia)+'">'+(i+1)+'</span><div style="flex:1"><b>'+esc(m.competencia||'')+'</b> '+esc(m.comentario||'')+(MU[m.audio_path]?'<audio controls preload="none" src="'+MU[m.audio_path]+'" style="width:100%;margin-top:6px"></audio>':'')+'</div></div>').join('')||'<p class="hint">Sem marcações.</p>')+'</div></div>';
  $('corr').hidden=false;document.body.style.overflow='hidden';$('cX').onclick=fechaCorr;
+ if(me&&me.papel==='aluno')document.querySelectorAll('#corr audio').forEach(a=>a.addEventListener('play',()=>sb.rpc('audio_ouvido',{p_red:r.id}),{once:true}));
  {const na=document.querySelector('#corr .notaAni');if(na){contaNum(na);if(me&&me.papel==='aluno'){sb.from('redacoes').select('id,correcao:correcoes(nota_total)').eq('aluno_id',me.id).eq('status','corrigida').then(({data})=>{const ns=(data||[]).map(x=>{const c=Array.isArray(x.correcao)?x.correcao[0]:x.correcao;return c&&c.nota_total}).filter(v=>v!=null);if(ns.length>1&&+na.dataset.n>=Math.max(...ns)){rabisca(na);const t=$('melhorTag');if(t)t.innerHTML='<span class="melhor">🏆 Sua melhor nota!</span>'}})}}}
 }
 
