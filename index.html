@@ -1253,13 +1253,13 @@ const MEDALHAS=[
  ['o1','🎧','Ouviu o professor','áudios de correção ouvidos',1],['o5','🎧','Ouvinte fiel','áudios de correção ouvidos',5],
  ['n1','📈','Subiu a nota','nota maior que a anterior',1],['s4','🔥','4 semanas seguidas','semanas seguidas entregando',4],
  ['t10','⏱️','10 horas de estudo','horas de estudo',10],['t25','⏱️','25 horas de estudo','horas de estudo',25],['t50','⏱️','50 horas de estudo','horas de estudo',50]];
-function vidBV(RD){const c=$('inVid');if(!c)return;const vis=!!me.boas_vindas_em;
+function vidBV(RD){const c=$('inVid');if(!c)return;let sv=false;try{sv=SIM&&localStorage.getItem('simBV')==='1'}catch(_){}if(sv&&!me.boas_vindas_em)me.boas_vindas_em=new Date().toISOString();const vis=!!me.boas_vindas_em;
  if(c.dataset.ok===String(vis))return;c.dataset.ok=String(vis);
  if(vis){c.innerHTML='';return}
  c.innerHTML='<div class="bvCard"><div class="bvTx"><span class="bvTag">COMECE POR AQUI</span><h3>Assista ao vídeo de boas-vindas</h3><p>O Professor Cadu mostra como tudo funciona. Assistindo até o fim, você ganha a medalha <b>👟 Começou com o pé direito</b>.</p></div><div id="bvBox"><video id="bvV" src="/boas-vindas.mp4" poster="/boas-vindas.jpg" controls playsinline preload="none"></video></div></div>';
  const v=$('bvV');let ok=false;
  v.addEventListener('timeupdate',async()=>{if(ok||me.boas_vindas_em||!v.duration||v.currentTime<v.duration*0.9)return;ok=true;
-  if(!SIM)await sb.rpc('boas_vindas_vista');me.boas_vindas_em=new Date().toISOString();c.dataset.ok='true';gami(RD)});
+  if(!SIM)await sb.rpc('boas_vindas_vista');else try{localStorage.setItem('simBV','1')}catch(_){}me.boas_vindas_em=new Date().toISOString();c.dataset.ok='true';gami(RD)});
 }
 const TUT=[['bv','Boas-vindas'],['t1','Enviar redação'],['t2','Ler a correção'],['t3','Ouvir o áudio'],['t4','Níveis e missões'],['t5','Agenda e mentoria']];
 function tutRender(){const g=$('tutG');if(!g||g.dataset.ok)return;g.dataset.ok=1;g.innerHTML=TUT.map(t=>'<button type="button" class="tutI" data-tut="'+t[0]+'"><img src="'+(t[0]==='bv'?'/boas-vindas':'/tut/'+t[0])+'.jpg" alt="" loading="lazy"><span>▶</span><b>'+t[1]+'</b></button>').join('');
