@@ -281,6 +281,7 @@ html.escuro #auL .st{background:#1b1b1b;border:1px solid #2a2a2a}
 .igG{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.igQ{min-height:96px}.igQ input{margin:0;font-size:13px}@media(max-width:640px){.igG{grid-template-columns:1fr}}
 #v-equipe .card{border:0;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.04);border-radius:18px;overflow:hidden}#v-equipe .kpi b{font:600 34px/1.1 Poppins,sans-serif;color:#FF4103}
 .eqMini{display:flex;flex-direction:column;gap:2px;font-size:13px;color:#555}.eqMini b{display:inline-block;min-width:26px;font:600 16px Poppins,sans-serif;color:#1A1A1A}
+#v-temas .card,#v-alunos .card,#v-mat .card,#v-fin .card,#v-ment .card,#v-sim .card,#v-relatorios .card,#v-cursos .card{border:0;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.04);border-radius:18px}#v-temas .card{overflow:hidden}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin:0 0 4px}.duo .ban{max-width:none;margin:0 0 16px}.duo .ban[hidden]+#inMiss{grid-column:1/-1}@media(max-width:760px){.duo{grid-template-columns:1fr}}
 .tpAt{display:flex;gap:8px;margin:0 0 14px;overflow-x:auto;scrollbar-width:none}.tpAt button{flex:1 0 auto;min-width:86px;display:flex;flex-direction:column;align-items:center;gap:5px;background:#fff;border:0;border-radius:14px;padding:11px 10px 9px;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.04);font:500 12px Poppins,sans-serif;color:#555}.tpAt svg{width:20px;height:20px;color:#FF4103}.tpAt button:hover{color:#1A1A1A;box-shadow:0 0 0 1.5px #ffd2bf}html.escuro .tpAt button{background:#1b1b1b;color:#ccc}
 .topoA{display:grid;grid-template-columns:210px minmax(170px,1fr) repeat(4,minmax(118px,150px));gap:12px;margin:0 0 14px;--bg:#f3f1ee;--tx:#57534e}
@@ -457,14 +458,14 @@ html.escuro .conqBox{background:linear-gradient(180deg,#2a1810 0,#1b1b1b 120px);
 </section>
 
 <section class="view" id="v-temas" hidden>
-<h1 style="margin-bottom:6px">Temas</h1>
+<h1 style="margin-bottom:10px;font:600 clamp(24px,3.2vw,30px)/1.2 Poppins,sans-serif">Temas</h1>
 <div id="tmSeg"></div>
 <div id="tmCasa" hidden></div>
 <div id="tmApo">
 <p class="hint" style="margin-top:0">Todos cadastrados, na ordem da apostila. Toque em <b>Liberar</b> no próximo da fila. Prazo de 1 semana pelo dia da aula: Dourados quarta→quarta, Campo Grande quinta→quinta. Aluno online: sem prazo.</p>
-<div class="card" style="padding:6px 12px"><table><thead><tr><th>#</th><th>Tema</th><th>Bancas</th><th>Situação</th><th></th></tr></thead><tbody id="tmT"></tbody></table></div>
+<div class="card" style="padding:6px 12px;--fxm:-6px -12px 6px"><div class="fx">Temas da apostila<span>na ordem das aulas</span></div><table><thead><tr><th>#</th><th>Tema</th><th>Bancas</th><th>Situação</th><th></th></tr></thead><tbody id="tmT"></tbody></table></div>
 <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">+ Cadastrar tema</summary>
-<form class="card" id="tmForm" style="margin-top:10px;max-width:560px"><h2>Novo tema</h2>
+<form class="card" id="tmForm" style="margin-top:10px;max-width:560px"><div class="fx">Novo tema</div>
 <label for="tmTit">Título do tema</label><input id="tmTit" required>
 <label for="tmCurso">Curso</label><select id="tmCurso"></select>
 <label for="tmEtq">Bancas (separe por vírgula)</label><input id="tmEtq" placeholder="ENEM, UFMS">
@@ -473,8 +474,7 @@ html.escuro .conqBox{background:linear-gradient(180deg,#2a1810 0,#1b1b1b 120px);
 <button class="btn" style="margin-top:14px">Cadastrar</button><p class="msg" id="tmMsg"></p></form>
 </details>
 </div>
-<h2 style="margin:26px 0 6px">Materiais de cada tema</h2><p class="hint" style="margin-top:0">Escolha o tema e coloque vídeo, mapa mental e o seu áudio. O aluno vê na aula assim que você salvar.</p>
-<div class="card" id="tmMat"></div>
+<div class="card" style="margin-top:22px"><div class="fx">Materiais de cada tema<span>grave e o aluno vê na aula</span></div><div id="tmMat"></div></div>
 </section>
 
 <section class="view" id="v-relatorios" hidden>
@@ -1517,11 +1517,11 @@ async function matProf(TT){
  const ok='<span style="color:#1A1A1A;font-weight:700;font-size:13px">✓ Pronto</span>',falta='<span style="color:var(--or);font-weight:700;font-size:13px">Falta gravar</span>',prod='<span style="color:#888;font-weight:700;font-size:13px">Áudio gravado · vídeo em produção</span>';
  const rec=k=>'<button class="btn sm" type="button" data-rec="'+k+'">🎙 '+(M[k]?'Regravar':'Gravar')+'</button>';
  const ouvir=k=>M[k]&&M[k].path?'<button class="btn ghost sm" type="button" data-ouv="'+k+'">Ouvir</button>':'';
- const et=(n,tit,st,ac)=>'<div style="border:1px solid #eee;border-radius:12px;padding:12px 14px;margin:0 0 8px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><b>'+n+' · '+tit+'</b><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">'+st+ac+'</span></div></div>';
+ const et=(n,tit,st,ac)=>'<div style="background:#faf9f7;border-radius:12px;padding:12px 14px;margin:0 0 8px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><b>'+n+' · '+tit+'</b><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">'+st+ac+'</span></div></div>';
  const vst=(v,bk)=>M[v]?ok:M[bk]?prod:falta;
  const isCasa=t.curso_id===CASA;
- box.innerHTML=sel+(isCasa?'':'<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;background:#1A1A1A;color:#fff;border-radius:14px;padding:14px 16px;margin:12px 0"><div><b>'+(t.publicado?'Liberado para os alunos':'Ainda não liberado')+'</b><br><span style="font-size:13px;opacity:.8">'+(t.publicado&&t.liberado_em?'Liberado em '+new Date(t.liberado_em).toLocaleDateString('pt-BR'):'Libere na aula, pela fila acima')+'</span></div><span style="width:46px;height:26px;border-radius:99px;background:'+(t.publicado?'#FF4103':'#555')+';display:inline-block"></span></div>')+
-  '<div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px;gap:8px;flex-wrap:wrap"><h3 style="font-size:18px;margin:0">Etapas da aula</h3><button class="btn dark sm" type="button" id="mtVer">👁 Ver como o aluno</button></div>'+
+ box.innerHTML=sel+(isCasa?'':'<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff3ec;color:#1A1A1A;border-radius:14px;padding:14px 16px;margin:12px 0"><div><b>'+(t.publicado?'Liberado para os alunos':'Ainda não liberado')+'</b><br><span style="font-size:13px;opacity:.8">'+(t.publicado&&t.liberado_em?'Liberado em '+new Date(t.liberado_em).toLocaleDateString('pt-BR'):'Libere na aula, pela fila acima')+'</span></div><span style="width:46px;height:26px;border-radius:99px;background:'+(t.publicado?'#FF4103':'#555')+';display:inline-block"></span></div>')+
+  '<div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px;gap:8px;flex-wrap:wrap"><h3 style="font-size:18px;margin:0">Etapas da aula</h3><button class="btn ghost sm" type="button" id="mtVer">👁 Ver como o aluno</button></div>'+
   et(1,'Proposta',t.proposta_path?ok:'<span class="hint">na apostila</span>',t.proposta_path?'<button class="btn ghost sm" type="button" data-ver="'+esc(t.proposta_path)+'">Ver</button>':'')+
   et(2,'Vídeo: introdução ao tema',vst('video_intro','bruto_intro'),ouvir('bruto_intro')+rec('bruto_intro'))+
   et(3,'Vídeo: repertórios do tema',vst('video_repertorio','bruto_repertorio'),ouvir('bruto_repertorio')+rec('bruto_repertorio'))+
