@@ -573,7 +573,7 @@ async function iniciar2(){
  if(me.papel==='aluno'&&user.user_metadata&&user.user_metadata.codigo){const {count}=await sb.from('liberacoes').select('*',{count:'exact',head:true}).eq('aluno_id',me.id);if(!count){try{await sb.rpc('usar_codigo',{p_codigo:user.user_metadata.codigo})}catch(_){}}}
  const {data:c}=await sb.from('cursos').select('*').order('grupo').order('ordem');CURSOS=c||[];
  view=me.papel==='aluno'?'inicio':'painel';
- {const h=decodeURIComponent(location.hash.slice(1));const ok=me.papel==='aluno'?['inicio','cursos','ltemas','enviar','minhas','mentoria']:me.papel==='professor'?['painel','fila','presets','alunos','mat','fin','sim','ment','agenda','temas','relatorios','cursos','equipe']:['painel','fila','cursos'];if(ok.includes(h))view=h;
+ {const h=decodeURIComponent(location.hash.slice(1));const ok=me.papel==='aluno'?['inicio','cursos','ltemas','enviar','minhas','mentoria']:me.papel==='professor'?['painel','fila','presets','alunos','mat','fin','sim','ment','agenda','temas','relatorios','cursos','equipe']:['painel','fila','cursos'];if(ok.includes(h))view=h;{const ms=/^aluno-(pres|online)\/(\w+)$/.exec(h);if(ms&&me.papel==='professor'&&['inicio','cursos','ltemas','enviar','minhas','mentoria'].includes(ms[2])){SIM=ms[1];view=ms[2]}}
   const mc=/^fila\/c(\d+)$/.exec(h);if(mc&&me.papel!=='aluno'){view='fila';nav();const {data:R2}=await sb.from('redacoes').select('*,aluno:perfis!redacoes_aluno_id_fkey(nome,email),tema:temas(titulo)').eq('id',+mc[1]).maybeSingle();if(R2)corrigir(R2,R2.tema?R2.tema.titulo:'Redação');return}}
  nav();
 }
@@ -590,7 +590,7 @@ function nav(){
  {const lan=true;document.body.classList.toggle('lanca',lan);$('appsBt').hidden=!lan;const cur=it.find(x=>x[0]===view||(x[0]==='fila'&&view==='presets'));$('pgTit').textContent=lan&&cur?String(cur[1]).replace('👁 ',''):''}
  $('nav').innerHTML=it.map(i=>'<button type="button" data-go="'+i[0]+'" class="'+(i[0]===view||(i[0]==='fila'&&view==='presets')?'on':'')+'"><i>'+(IC[i[0]]||'•')+'</i>'+String(i[1]).replace('👁 ','')+(i[2]?'<b class="bdg">'+i[2]+'</b>':'')+'</button>').join('');
  document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+view);
- try{if(!SIM&&view!=='aula')history.replaceState(null,'','#'+view)}catch(_){}
+ try{if(view!=='aula')history.replaceState(null,'','#'+(SIM?'aluno-'+SIM+'/':'')+view)}catch(_){}
  ({painel,alunos,temas,presets,cursos,fila,enviar,minhas,ltemas,relatorios,mat,fin,sim,ment,mentoria,agenda,equipe,inicio,aula})[view]();
  if(me.papel!=='aluno')contaBadges();
 }
