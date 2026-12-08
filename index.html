@@ -277,11 +277,11 @@ html.escuro .capa.leve{background:#1b1b1b;border:1px solid #2a2a2a}html.escuro .
 .sqA small{font-size:12px;color:#8a8580}.sqA b{font:600 32px/1 Poppins,sans-serif}.sqA b.t{font-size:19px;line-height:1.2}.sqA i{font-style:normal;font-size:12px;color:#8a8580;display:block}
 .sqBar{height:5px;border-radius:9px;background:#eee;overflow:hidden;margin-top:5px}.sqBar u{display:block;height:100%;background:var(--tx)}
 .sqDots{display:flex;gap:4px;margin-top:5px}.sqDots u{flex:1;height:6px;border-radius:9px;background:#eee}.sqDots u.on{background:var(--tx)}
-.tpCont{display:flex;align-items:center;gap:18px;border-radius:20px;background:var(--tx,#57534e);color:#fff;padding:20px 24px;margin:0 0 18px}
-.tpCont>div{flex:1;min-width:0}.tpCont small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.8}.tpCont h3{margin:4px 0 2px;font:600 19px/1.3 Poppins,sans-serif}.tpCont p{margin:0;font-size:13px;opacity:.85}
-.tpPg{height:5px;border-radius:9px;background:rgba(255,255,255,.28);margin-top:10px;max-width:520px}.tpPg u{display:block;height:100%;background:#fff;border-radius:9px}
-.tpCont button{border:0;background:#fff;color:var(--tx);border-radius:12px;padding:11px 18px;font:600 14px Poppins,sans-serif;cursor:pointer;white-space:nowrap}
-html.escuro .sqA{background:#1b1b1b;box-shadow:none;border:1px solid #2a2a2a}html.escuro .tpCv{background:#1f1f1f!important}html.escuro .sqBar,html.escuro .sqDots u{background:#333}
+.tpCont{display:flex;align-items:center;gap:18px;border-radius:20px;background:var(--bg,#fff3ec);color:#1a1a1a;padding:20px 24px;margin:0 0 18px}
+.tpCont>div{flex:1;min-width:0}.tpCont small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--tx);font-weight:600}.tpCont h3{margin:4px 0 2px;font:600 19px/1.3 Poppins,sans-serif}.tpCont p{margin:0;font-size:13px;color:#7a746e}
+.tpPg{height:5px;border-radius:9px;background:rgba(255,65,3,.15);margin-top:10px;max-width:520px}.tpPg u{display:block;height:100%;background:var(--tx);border-radius:9px}
+.tpCont button{border:0;background:var(--tx);color:#fff;border-radius:12px;padding:11px 18px;font:600 14px Poppins,sans-serif;cursor:pointer;white-space:nowrap}
+html.escuro .tpCont{background:#2a1a12;color:#eee}html.escuro .sqA{background:#1b1b1b;box-shadow:none;border:1px solid #2a2a2a}html.escuro .tpCv{background:#1f1f1f!important}html.escuro .sqBar,html.escuro .sqDots u{background:#333}
 @media(max-width:900px){.topoA{grid-template-columns:1fr 1fr}.topoA #inCapa{grid-column:1/-1}.tpCv{min-height:120px}.tpPf{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}.tpPf .avatar{grid-row:1/3;margin:0}.sqA{min-height:118px}.tpCont{flex-direction:column;align-items:flex-start}}
 .capa .capaArt{position:absolute;inset:0;width:100%;height:100%}
 .capaTx{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 22px;color:#fff;max-width:62%}
@@ -1261,7 +1261,7 @@ function capaArte(k,pequena){const i=ICO[k]||ICO.decidindo,id='cg'+k+(pequena?'p
  '<g transform="translate(352 96) scale(.3) rotate(14)" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">'+i+'</g></svg>'}
 function semanaIni(d){const x=new Date(d);x.setHours(0,0,0,0);const w=(x.getDay()+6)%7;x.setDate(x.getDate()-w);return x.getTime()}
 const CAPA_COR={medicina:['#fde9e1','#c2410c'],direito:['#e6eefb','#1e4fa8'],engenharia:['#fdf1d6','#a16207'],psicologia:['#e8f3ec','#2f7a4b'],odontologia:['#e3f4f6','#0e7490'],veterinaria:['#eef5e3','#4d7c0f'],arquitetura:['#f1ebfa','#6d28d9'],administracao:['#eef0f3','#334155'],computacao:['#e6f0fb','#1d4ed8'],comunicacao:['#fdebf3','#be185d'],enfermagem:['#fde8ea','#be123c'],decidindo:['#f3f1ee','#57534e']};
-function topoCor(){const c=CAPA_COR[me.capa]||CAPA_COR.decidindo;['topoA','tpCont'].forEach(id=>{const e=$(id);if(e){e.style.setProperty('--bg',c[0]);e.style.setProperty('--tx',c[1])}})}
+function topoCor(){const c=['#fff3ec','#FF4103'];['topoA','tpCont'].forEach(id=>{const e=$(id);if(e){e.style.setProperty('--bg',c[0]);e.style.setProperty('--tx',c[1])}})}
 function capaHTML(){const k=me.capa,nome=(CAPAS.find(c=>c[0]===k)||[])[1];setTimeout(topoCor,0);
  return '<div class="capa leve tpCv">'+'<svg class="capaIc" viewBox="0 0 100 100" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICO[k]||ICO.decidindo)+'</svg><button type="button" class="capaTroca" id="capaEsc" title="Personalizar a capa">'+(!k?'Escolha sua capa':k==='decidindo'?'Rumo à aprovação':'Rumo à '+esc(nome))+' ✎</button></div>'}
 function capaPicker(){const d=document.createElement('div');d.className='capaPick';d.innerHTML='<div class="capaPickBox"><h3 style="margin:0 0 4px">Escolha a sua capa</h3><p class="hint" style="margin:0 0 12px">Pelo curso que você quer fazer.</p><div class="capaGrid">'+CAPAS.map(c=>'<button type="button" data-capa="'+c[0]+'">'+capaArte(c[0],1)+'<span>'+c[1]+'</span></button>').join('')+'</div><button class="btn ghost sm" type="button" data-capa="" style="margin-top:12px">Fechar</button></div>';
