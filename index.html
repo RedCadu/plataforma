@@ -206,21 +206,30 @@ html.escuro .evChk{background:#262626}html.escuro .evChk.bom{background:#163322;
 .achips{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}.achips button{display:inline-flex;align-items:center;border:1.5px solid #ddd;background:#fff;border-radius:30px;padding:7px 13px;font:600 13px Poppins,sans-serif;cursor:pointer;color:#1a1a1a}
 .achips button small{margin-left:6px;color:#999;font-weight:600}.achips button.on{background:#1A1A1A;color:#fff;border-color:#1A1A1A}.achips button.on small{color:#bbb}
 html.escuro .achips button{background:#222;border-color:#444;color:#eee}html.escuro .achips button.on{background:#FF4103;border-color:#FF4103}
-.wkL{padding:4px 12px 12px}
-.tlG{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.tlG .tl{min-height:84px}
-.wk2{display:flex;gap:12px;align-items:stretch;padding:8px 0;border-bottom:1px solid #f0f0f0}.wk2:last-child{border-bottom:0}
-.wkD{width:54px;flex:none;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}.wkD b{font:400 22px Anton,sans-serif;line-height:1}.wkD small{font-size:11px;color:#999}.wkD em{font-style:normal;font:700 9px Poppins,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#fff;background:#FF4103;border-radius:8px;padding:2px 6px;margin-top:3px}
-.wkT{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}
-.tl{position:relative;text-align:left;align-items:flex-start;border:1px solid #ececec;background:#fff;border-radius:12px;padding:9px 12px;font:inherit;color:#1a1a1a;cursor:pointer;min-width:0;display:flex;flex-direction:column;gap:1px}
-.tl small{font:700 10px Poppins,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#777}
-.tl b{font:700 15px/1.2 Poppins,sans-serif;overflow:hidden;text-overflow:ellipsis}
-.tl .tst{font-style:normal;font-size:11px;color:#888;display:flex;align-items:center}.tl .tst .adot{width:8px;height:8px;margin-right:5px}.tl .tst.ok{color:#16733a;font-weight:600}
-.tl.lock{opacity:.6;cursor:default}.tl.off{cursor:default}.tl.vz{background:#fafafa}.tl.vz b{color:#aaa;font-weight:600}
-.tl:not(.off):hover{border-color:#FF4103}
-.wk2.now{background:#fff6f1;border-radius:14px;padding:10px;margin:4px -6px;border:2px solid #FF4103}
-.mdots{display:inline-flex;gap:3px;margin:0 auto 0 12px}.mdots .adot{width:9px;height:9px;margin:0}
-html.escuro .tl{background:#1c1c1c;border-color:#2e2e2e;color:#eee}html.escuro .tl.vz{background:#1f1f1f}html.escuro .tl small{color:#aaa}html.escuro .wk2{border-color:#2a2a2a}html.escuro .wk2.now{background:#2a1a12}
-@media(max-width:560px){.wkD{width:40px}.tl b{font-size:13.5px}.tl{padding:8px 9px}}
+.wkL{padding:0}
+.mhd{display:flex;align-items:baseline;gap:12px;margin:28px 0 14px}.mhd h2{margin:0;font:600 24px Poppins,sans-serif;letter-spacing:-.3px}.mhd span{font-size:14px;color:#8a8580}
+.mtabs{display:flex;gap:2px;background:#ebe8e4;padding:4px;border-radius:12px;width:max-content;max-width:100%;overflow-x:auto;margin:0 0 14px;scrollbar-width:none}.mtabs::-webkit-scrollbar{display:none}
+.mtabs button{flex:none;border:0;background:none;font:500 14px Poppins,sans-serif;color:#8a8580;padding:8px 15px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.mtabs button.on{background:#fff;color:#1a1a1a;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.mpan{background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05);padding:4px 24px 8px;margin:0 0 10px}
+.mpan .mph{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 12px;border-bottom:1px solid #efedea}.mpan .mph b{font:600 18px Poppins,sans-serif}
+.mpan .mph button{border:0;background:none;font:400 13px Poppins,sans-serif;color:#a29d97;cursor:pointer;padding:0}.mpan .mph button:hover{color:#FF4103}
+.tlG{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.tlG .tl{min-height:84px;background:#fff;border:1px solid #efedea;border-radius:14px;padding:14px 16px}
+.wk2{display:grid;grid-template-columns:64px 1fr;gap:20px;align-items:start;padding:16px 0;border-bottom:1px solid #f3f1ee}.wk2:last-child{border-bottom:0}
+.wkD{display:flex;flex-direction:column;line-height:1.5}.wkD b{font:600 13px Poppins,sans-serif;letter-spacing:.5px;color:#1a1a1a}.wkD small{font-size:12px;color:#a29d97}.wkD em{font-style:normal;font:600 10px Poppins,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#FF4103;margin-top:4px}
+.wkT{display:grid;grid-template-columns:1fr 1fr;gap:24px;min-width:0}
+.tl{position:relative;text-align:left;align-items:flex-start;border:0;background:none;border-radius:10px;padding:0;font:inherit;color:#1a1a1a;cursor:pointer;min-width:0;display:flex;flex-direction:column;gap:3px}
+.tl small{font:500 11px Poppins,sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#b3aea8}
+.tl b{font:500 16px/1.35 Poppins,sans-serif;overflow:hidden;text-overflow:ellipsis}
+.tl .tst{font-style:normal;font-size:13px;color:#8a8580;display:flex;align-items:center;flex-wrap:wrap;column-gap:7px;row-gap:2px}.tl .tst .adot{width:7px;height:7px;margin:0}.tl .tst.ok{color:#16733a;font-weight:500}
+.tl .lk{white-space:nowrap;display:inline-flex;align-items:center;gap:5px;color:#a29d97}.tl .lk svg{width:11px;height:11px}
+.tl .go{position:absolute;right:0;bottom:0;font-style:normal;font-size:13px;font-weight:500;color:#FF4103;opacity:0;transition:opacity .15s}
+.tl:not(.off):hover .go{opacity:1}.tl:not(.off):hover b{color:#FF4103}
+.tl.lock{cursor:default}.tl.lock b{color:#9f9a94;font-weight:400}.tl.lock .adot{opacity:.6}.tl.off{cursor:default}.tl.vz b{color:#b3aea8;font-weight:400}
+.wk2.now{background:#fff8f4;border-radius:12px;box-shadow:inset 3px 0 0 #FF4103;padding:16px 14px;margin:6px -14px;border-bottom:0}
+.mdots{display:none}
+html.escuro .mpan{background:#1b1b1b;box-shadow:none;border:1px solid #2a2a2a}html.escuro .mtabs{background:#222}html.escuro .mtabs button.on{background:#333;color:#eee}html.escuro .mpan .mph{border-color:#2a2a2a}html.escuro .tl{color:#eee}html.escuro .tlG .tl{background:#1c1c1c;border-color:#2e2e2e}html.escuro .wk2{border-color:#262626}html.escuro .wkD b{color:#eee}html.escuro .wk2.now{background:#2a1a12}
+@media(max-width:560px){.mpan{padding:4px 16px 6px}.wk2{grid-template-columns:44px 1fr;gap:12px}.wkT{grid-template-columns:1fr;gap:14px}.tl b{font-size:15px}.tl .go{opacity:1}.wk2.now{margin:6px -10px;padding:14px 10px}}
 .asel{display:inline-flex;align-items:center;gap:8px;margin:2px 0 12px;background:#fff;border:1.5px solid #e3e3e3;border-radius:30px;padding:2px 6px 2px 14px}
 .asel label{font:700 11px Poppins,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#999;margin:0}
 .asel select{border:0;background:transparent;font:600 14px Poppins,sans-serif;padding:7px 4px;min-height:0;width:auto;max-width:72vw;margin:0;box-shadow:none;cursor:pointer}
@@ -1061,7 +1070,7 @@ async function abrirCurso(id){
  tocar(A[0]);$('cuAulas').querySelector('.les').classList.add('on');
 }
 
-const midiaAula=a=>!a.youtube_id&&a.pdf_drive_id?'<iframe src="https://drive.google.com/file/d/'+encodeURIComponent(a.pdf_drive_id)+'/preview" title="'+esc(a.titulo)+'" style="width:100%;height:720px;border:0;display:block"></iframe><a class="hint" style="display:block;padding:8px 14px;font-weight:600;color:#1A1A1A" href="https://drive.google.com/file/d/'+encodeURIComponent(a.pdf_drive_id)+'/view" target="_blank" rel="noopener">Abrir o PDF em outra aba</a>':'<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/'+a.youtube_id+'?rel=0" title="'+esc(a.titulo)+'" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
+const midiaAula=a=>!a.youtube_id&&a.pdf_drive_id?'<iframe src="https://drive.google.com/file/d/'+encodeURIComponent(a.pdf_drive_id)+'/preview" title="'+esc(a.titulo)+'" style="width:100%;height:720px;border:0;display:block"></iframe><a class="hint" style="display:block;padding:8px 14px;font-weight:600;color:#1A1A1A" href="https://drive.google.com/file/d/'+encodeURIComponent(a.pdf_drive_id)+'/view" target="_blank" rel="noopener">Abrir o PDF em outra aba</a>':(a.youtube_id||'').startsWith('drive:')?'<div class="vid"><iframe src="https://drive.google.com/file/d/'+encodeURIComponent(a.youtube_id.slice(6))+'/preview" title="'+esc(a.titulo)+'" allow="autoplay; fullscreen" allowfullscreen></iframe></div>':'<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/'+a.youtube_id+'?rel=0" title="'+esc(a.titulo)+'" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
 let SALA=[],SALA_OK=false;async function carregaSala(){if(SALA_OK)return;const {data}=await sb.rpc('cronograma_sala');SALA=data||[];SALA_OK=true}
 /* ---------- aluno: cursos (estante e página do curso) ---------- */
 let CUR_ABRIR=null;
@@ -1077,11 +1086,14 @@ async function cursosAluno(){
 function wk2(w,i,ts,sw,c,st,casaAttr){
  const ds=w.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}),f=new Date(w);f.setDate(f.getDate()+7);const now=Date.now()>=w.getTime()&&Date.now()<f.getTime();
  const nm=t=>esc(t.curto||t.titulo),cr=t=>(AREAS[t.area]||[])[1]||'#bbb',sx=t=>st[t.id]==='corrigida'?'<i class="tst ok">✓ corrigida</i>':st[t.id]?'<i class="tst">enviada</i>':'';
- const tl=(ic,rot,t,attr,lock)=>'<button type="button" class="tl'+(lock?' lock':'')+(attr?'':' off')+'" '+(attr||'')+' title="'+esc(t.titulo)+'"><small>'+rot+'</small><b>'+nm(t)+'</b>'+'<i class="tst">'+aDot(t.area)+((AREAS[t.area]||[''])[0])+(lock?' · 🔒 abre na aula':'')+'</i>'+sx(t)+'</button>';
- const vz=(ic,rot,txt)=>'<div class="tl off vz"><small>'+ic+' '+rot+'</small><b>'+txt+'</b></div>';
+ const tl=(ic,rot,t,attr,lock)=>'<button type="button" class="tl'+(lock?' lock':'')+(attr?'':' off')+'" '+(attr||'')+' title="'+esc(t.titulo)+'"><small>'+rot+'</small><b>'+nm(t)+'</b>'+'<i class="tst">'+aDot(t.area)+((AREAS[t.area]||[''])[0])+(lock?'<span class="lk">· <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="5.5" width="8" height="5.5" rx="1.2"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5"/></svg>abre na aula</span>':'')+'</i>'+sx(t)+(attr&&!lock?'<i class="go">Abrir →</i>':'')+'</button>';
+ const vz=(ic,rot,txt)=>'<div class="tl off vz"><small>'+rot+'</small><b>'+txt+'</b></div>';
  const sala=ts.length?ts.map(t=>tl('🏫','Sala',t,'data-aula="'+t.id+'"')).join(''):sw?(sw.publicado?tl('🏫','Sala',sw,'data-aula="'+sw.id+'"'):tl('🏫','Sala',sw,'',1)):vz('🏫','Sala','Revisão');
  const casa=c&&c!=='ferias'?tl('🏠','Casa',c,casaAttr(c)):vz('🏠','Casa','Livre');
- return '<div class="wk2'+(now?' now':'')+'"><div class="wkD"><b>S'+(i+1)+'</b><small>'+ds+'</small>'+(now?'<em>agora</em>':'')+'</div>'+(c==='ferias'?'<div class="wkT"><div class="tl off vz"><b>🏖️ Férias</b></div></div>':'<div class="wkT">'+sala+casa+'</div>')+'</div>'}
+ return '<div class="wk2'+(now?' now':'')+'"><div class="wkD"><b>S'+(i+1)+'</b><small>'+ds+'</small>'+(now?'<em>agora</em>':'')+'</div>'+(c==='ferias'?'<div class="wkT"><div class="tl off vz"><small>Pausa</small><b>Férias</b></div></div>':'<div class="wkT">'+sala+casa+'</div>')+'</div>'}
+function mesTabs(nomes,paineis,ab){return '<div class="mtabs">'+nomes.map((n,k)=>'<button type="button" data-mt="'+k+'"'+(k===ab?' class="on"':'')+'>'+n.slice(0,3)+'</button>').join('')+'</div>'+paineis.map((p,k)=>'<div class="mpw" data-mp="'+k+'"'+(k===ab?'':' hidden')+'>'+p+'</div>').join('')}
+function mesPan(nm,k,n,rows,nomes){return '<div class="mpan"><div class="mph"><b>'+nm+(k===5?' · férias':'')+'</b>'+(k<nomes.length-1?'<button type="button" data-mt="'+(k+1)+'">'+n+' semanas · próximo: '+nomes[k+1].toLowerCase()+' →</button>':'<span class="hint">'+n+' semanas</span>')+'</div><div class="wkL">'+rows+'</div></div>'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mt]');if(!b)return;const box=b.closest('.meses');if(!box)return;const k=b.dataset.mt;box.querySelectorAll('.mtabs button').forEach(x=>x.classList.toggle('on',x.dataset.mt===k));box.querySelectorAll('[data-mp]').forEach(x=>x.hidden=x.dataset.mp!==k);const t=box.querySelector('.mtabs');if(b.closest('.mph'))t.scrollIntoView({block:'nearest',behavior:'smooth'})});
 function mesDots(L){return '<span style="flex:1"></span>'}
 function mesAMesHTML(temasP,T,st,abertoMes){
  const MES=['Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro'];
@@ -1092,8 +1104,8 @@ function mesAMesHTML(temasP,T,st,abertoMes){
  const CS=(T||[]).filter(t=>t.curso_id===CASA).sort((a,b)=>(a.ordem||0)-(b.ordem||0)),CV=CS.filter(t=>!(t.etiquetas||[]).includes('ENEM')),CE=CS.filter(t=>(t.etiquetas||[]).includes('ENEM')),posE=[4,8,11,15,19,23,27,30,34,38];
  const DIST=[];{let v=0,e=0,sl=0;MES.forEach((nm,k)=>semanas(k+1).forEach(()=>{if(k===5){DIST.push('ferias');return}sl++;DIST.push(posE.includes(sl)?CE[e++]:CV[v++])}))}
  let nW=0,SW=0;
- return MES.map((nm,k)=>{const m=k+1,ws=semanas(m);const rows=[],ls=[];ws.forEach((w,i)=>{const f=new Date(w);f.setDate(f.getDate()+7);const ts=temasP.filter(t=>t.liberado_em&&new Date(t.liberado_em)>=w&&new Date(t.liberado_em)<f);const c=DIST[nW];const sw=c==='ferias'?null:SALA[SW++];nW++;ls.push(sw,c);rows.push(wk2(w,i,ts,sw,c,st,x=>'data-aula="'+x.id+'"'))});
-  return '<details class="mes"'+(m===abertoMes?' open':'')+'><summary><b>'+nm+(k===5?' · férias':'')+'</b>'+mesDots(ls)+'<span class="hint">'+ws.length+' semanas</span></summary><div class="wkL">'+rows.join('')+'</div></details>'}).join('')}
+ return mesTabs(MES,MES.map((nm,k)=>{const m=k+1,ws=semanas(m);const rows=[],ls=[];ws.forEach((w,i)=>{const f=new Date(w);f.setDate(f.getDate()+7);const ts=temasP.filter(t=>t.liberado_em&&new Date(t.liberado_em)>=w&&new Date(t.liberado_em)<f);const c=DIST[nW];const sw=c==='ferias'?null:SALA[SW++];nW++;ls.push(sw,c);rows.push(wk2(w,i,ts,sw,c,st,x=>'data-aula="'+x.id+'"'))});
+  return mesPan(nm,k,ws.length,rows.join(''),MES)}),(abertoMes||1)-1)}
 async function paginaCurso(id,sub){
  const c=CURSOS.find(x=>x.id===id)||{nome:id,grupo:'online'};scrollTo(0,0);
  const [{data:A},{data:PG},{data:T},{data:R}]=await Promise.all([sb.from('aulas').select('*').eq('curso_id',id).order('ordem'),sb.from('progresso').select('aula_id').eq('aluno_id',me.id),sb.from('temas').select('*').eq('curso_id',id).eq('publicado',true).order('ordem',{nullsFirst:false}),sb.from('redacoes').select('id,tema_id,status,tema:temas(titulo),correcao:correcoes(nota_total)').eq('aluno_id',me.id).eq('curso_id',id).order('enviada_em')]);
@@ -1114,14 +1126,14 @@ async function paginaCurso(id,sub){
   tocar(cur);
  }else{
   $('cuAluno').innerHTML=topo+'<div class="ban" id="cuBan" hidden></div>'+
-   (AU.length?'<button type="button" class="cont" id="cuCont">'+(prox.youtube_id?'<img src="https://i.ytimg.com/vi/'+prox.youtube_id+'/mqdefault.jpg" alt="">':'')+'<div><small>'+(feitas?'Continuar de onde parei':'Começar o curso')+'</small><b>'+esc(prox.titulo)+'</b></div><span class="pl" aria-hidden="true">▶</span></button>':'')+
+   (AU.length?'<button type="button" class="cont" id="cuCont">'+(prox.youtube_id?'<img src="'+(prox.youtube_id.startsWith('drive:')?'https://drive.google.com/thumbnail?sz=w320&id='+encodeURIComponent(prox.youtube_id.slice(6)):'https://i.ytimg.com/vi/'+prox.youtube_id+'/mqdefault.jpg')+'" alt="">':'')+'<div><small>'+(feitas?'Continuar de onde parei':'Começar o curso')+'</small><b>'+esc(prox.titulo)+'</b></div><span class="pl" aria-hidden="true">▶</span></button>':'')+
    '<div class="go2">'+(AU.length?'<button type="button" class="tile" id="cuTA"><span aria-hidden="true" style="font-size:24px">▶</span><b>Aulas</b><span>'+AU.length+' aulas em '+blocos+' bloco'+(blocos>1?'s':'')+'</span></button>':'')+'<button type="button" class="tile or" data-go2="ltemas"><span aria-hidden="true" style="font-size:24px">✎</span><b>Temas de redação</b><span>'+((T||[]).length?pend+' tema'+(pend===1?'':'s')+' para fazer':'Temas em breve')+'</span></button></div><div id="cuTC"></div>'+
    '<h2 style="font-size:28px;margin:22px 0 10px">Meu desempenho em '+esc(nm)+'</h2><div class="cstats"><div><b>'+CR.length+'</b><span>redações corrigidas</span></div><div><b>'+pend+'</b><span>temas para fazer</span></div><div><b>'+(media??'–')+'</b><span>nota média</span></div><div><b>'+pc+'%</b><span>das aulas assistidas</span><div class="barra" style="margin:8px 0 0;height:8px"><i style="width:'+pc+'%"></i></div></div></div>'+
    '<div class="card"><h2 style="font-size:22px">Minhas notas por tema</h2><p class="hint" style="margin-top:-6px">Nota de 0 a 1000</p>'+(CR.length?CR.map(r=>'<div class="cbar" style="grid-template-columns:minmax(120px,1fr) 2fr 48px"><span>'+esc(r.tema?r.tema.titulo:'Tema livre')+'</span><span class="t"><i style="width:'+cor(r).nota_total/10+'%;background:var(--or)"></i></span><b>'+cor(r).nota_total+'</b></div>').join(''):'<p class="hint">Suas notas aparecem aqui depois da primeira correção.</p>')+'</div>';
   banners('cuBan');
   if(c.grupo==='presencial'){(async()=>{await carregaSala();const [{data:TA},{data:RA}]=await Promise.all([sb.from('temas').select('*').eq('publicado',true).in('curso_id',[id,CASA]).order('ordem',{nullsFirst:false}),sb.from('redacoes').select('tema_id,status').eq('aluno_id',me.id)]);
    const st2={};(RA||[]).forEach(r=>{if(r.tema_id)st2[r.tema_id]=r.status});const ag=new Date(),mA=ag.getFullYear()<2027?1:ag.getFullYear()>2027?10:Math.min(10,Math.max(1,ag.getMonth()));
-   if(!$('cuTC'))return;$('cuTC').innerHTML='<h2 style="font-size:26px;margin:22px 0 4px">2027 · mês a mês</h2><p class="hint" style="margin:0 0 10px">Toda semana: o tema da sala, um tema para casa e a explicação do professor.</p><div class="meses">'+mesAMesHTML((TA||[]).filter(t=>t.curso_id===id),TA||[],st2,mA)+'</div>';
+   if(!$('cuTC'))return;$('cuTC').innerHTML='<div class="mhd"><h2>2027</h2><span>mês a mês</span></div><div class="meses">'+mesAMesHTML((TA||[]).filter(t=>t.curso_id===id),TA||[],st2,mA)+'</div>';
    $('cuTC').onclick=e=>{const b=e.target.closest('[data-aula]');if(b){AULA=+b.dataset.aula;AULA_VOLTA='cursos';view='aula';nav();scrollTo(0,0)}}})()}
   else (async()=>{const [{data:TC},{data:LB}]=await Promise.all([sb.from('tema_cursos').select('nivel,libera_em,tema:temas(id,titulo,ordem,etiquetas,area,curto)').eq('curso_id',id),sb.from('liberacoes').select('plano').eq('aluno_id',me.id).eq('curso_id',id)]);
    const L=(TC||[]).filter(x=>x.tema).sort((a,b)=>(a.tema.ordem||0)-(b.tema.ordem||0));if(!L.length||!$('cuTC'))return;
@@ -1380,7 +1392,7 @@ let svg='';
  const DIST=[];{let v=0,e=0,sl=0;MES.forEach((nm,k)=>semanas(k+1).forEach(()=>{if(k===5){DIST.push('ferias');return}sl++;DIST.push(posE.includes(sl)?CE[e++]:CV[v++])}))}
  let nW=0,SW=0;
  const mesHTML=(nm,k)=>{const m=k+1,ws=semanas(m);const rows=[],ls=[];ws.forEach((w,i)=>{const f=new Date(w);f.setDate(f.getDate()+7);const ts=temasP.filter(t=>t.liberado_em&&new Date(t.liberado_em)>=w&&new Date(t.liberado_em)<f);const c=DIST[nW];const sw=c==='ferias'?null:SALA[SW++];nW++;ls.push(sw,c);rows.push(wk2(w,i,ts,sw,c,st,x=>x.proposta_path?'data-prop="'+esc(x.proposta_path)+'"':''))});
-  return '<details class="mes"'+(m===mAt?' open':'')+'><summary><b>'+nm+(k===5?' · férias':'')+'</b>'+mesDots(ls)+'<span class="hint">'+ws.length+' semanas</span></summary><div class="wkL">'+rows.join('')+'</div></details>'};
+  return mesPan(nm,k,ws.length,rows.join(''),MES)};
  const onl=CURSOS.filter(c=>c.grupo==='online');
  let onMes='';
  if(!pres){const libO=[...lib].filter(id=>(CURSOS.find(c=>c.id===id)||{}).grupo==='online');
@@ -1392,7 +1404,7 @@ let svg='';
     return '<h2 style="margin:26px 0 6px">'+esc(cn)+' · semana a semana</h2><p class="hint" style="margin:0 0 12px">Um tema comentado por semana, a partir da sua matrícula: proposta, mapa mental e a explicação do professor.</p><div class="card" style="padding:6px 16px">'+
      (meus.length?meus.map((x,i)=>{const d=new Date(ini);d.setDate(d.getDate()+7*i);return '<div class="wk"><div class="wk-h">Semana '+(i+1)+' <span class="hint">· '+d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+'</span></div>'+wr('✎','Tema da semana',esc(x.tema.titulo)+(stT(x.tema)?' <span class="hint">· '+stT(x.tema)+'</span>':''),['Proposta'],'data-aula="'+x.tema.id+'"',1)+wr('🎧','Explicação do professor','Em breve',[],'',0)+'</div>'}).join(''):'<div class="wk">'+wr('🔒','Temas comentados',all.length+' temas nos planos Premium e Master',[],'',0)+'</div>')+
      (fora&&meus.length?'<div class="wk">'+wr('🔒','Plano Master','+'+fora+' temas comentados',[],'',0)+'</div>':'')+'</div>'}).join('')}}
- $('inCursos').innerHTML=onMes+(pres?'<h2 style="margin:26px 0 6px">Presencial 2027 · mês a mês</h2><p class="hint" style="margin:0 0 12px">🏫 tema da sala · 🏠 tema para casa · a cor é a área do tema. Toque para abrir.</p><div class="meses">'+MES.map(mesHTML).join('')+'</div>'+
+ $('inCursos').innerHTML=onMes+(pres?'<div class="mhd"><h2>Presencial 2027</h2><span>mês a mês</span></div><div class="meses">'+mesTabs(MES,MES.map(mesHTML),mAt-1)+'</div>'+
   (nCasa?'<button type="button" class="casaBt" data-casa="1"><span class="cbI">🏠</span><span><small>Temas para casa · opcional</small><b>'+nCasa+' temas extras para treinar</b></span><em>'+(feitasCasa?feitasCasa+' feitos ›':'Ver lista ›')+'</em></button>':''):'')+
   '<h2 style="margin:26px 0 6px">Cursos online</h2><p class="hint" style="margin:0 0 12px">Os cursos com cadeado o professor libera na mentoria.</p><div class="sq">'+onl.map(c=>lib.has(c.id)?'<button type="button" class="q" data-abrecur="'+c.id+'"><small>Curso online</small><div><b>'+esc(c.nome)+'</b><em>Assistir aulas</em></div></button>':'<div class="q lk"><small>🔒 Bloqueado</small><div><b>'+esc(c.nome)+'</b></div><a class="ask" href="https://wa.me/5567999043284?text='+encodeURIComponent('Olá, professor! Quero liberar o curso '+c.nome+'.')+'" target="_blank" rel="noopener">Pedir ao professor</a></div>').join('')+'</div>';
  const H=[...RD].reverse().slice(0,8);
