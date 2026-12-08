@@ -188,13 +188,13 @@ html.escuro .nivel{background:#1f1f1f}html.escuro .nvB{background:#333}
 .evForca{display:block;margin-top:10px;background:none;border:0;color:#777;text-decoration:underline;font-size:12px;cursor:pointer;padding:0}
 .evSpin{width:16px;height:16px;border-radius:50%;border:3px solid #ddd;border-top-color:#FF4103;animation:evg .8s linear infinite;display:inline-block}@keyframes evg{to{transform:rotate(360deg)}}
 html.escuro .evChk{background:#262626}html.escuro .evChk.bom{background:#163322;color:#7be09f}html.escuro .evChk.ruim{background:#2a1a12}
-.tutG{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.tutG{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
 .tutI{position:relative;border:0;padding:0;background:none;cursor:pointer;text-align:left;font:inherit;color:inherit}
 .tutI img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;display:block}
 .tutI span{position:absolute;left:50%;top:62%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#FF4103;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
-.tutI b{display:block;font-size:12px;line-height:1.25;margin-top:6px}
+.tutI b{display:block;font-size:12px;font-weight:500;line-height:1.25;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
 .tutPlay{background:#111;border-radius:18px;padding:12px;max-width:380px;width:92vw;text-align:center}.tutPlay video{width:100%;max-height:75vh;border-radius:12px;background:#000;display:block;margin-bottom:10px}
-@media(max-width:700px){.tutG{grid-template-columns:repeat(5,42%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.tutI{scroll-snap-align:start}}
+@media(max-width:700px){.tutG{grid-template-columns:repeat(6,38%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.tutI{scroll-snap-align:start}}
 .adot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:1px;flex:none}
 .atag{display:inline-flex;align-items:center;font:600 12px Poppins,sans-serif;color:var(--mute,#666)}
 .achips{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}.achips button{display:inline-flex;align-items:center;border:1.5px solid #ddd;background:#fff;border-radius:30px;padding:7px 13px;font:600 13px Poppins,sans-serif;cursor:pointer;color:#1a1a1a}
@@ -1254,15 +1254,15 @@ const MEDALHAS=[
  ['t10','⏱️','10 horas de estudo','horas de estudo',10],['t25','⏱️','25 horas de estudo','horas de estudo',25],['t50','⏱️','50 horas de estudo','horas de estudo',50]];
 function vidBV(RD){const c=$('inVid');if(!c)return;const vis=!!me.boas_vindas_em;
  if(c.dataset.ok===String(vis))return;c.dataset.ok=String(vis);
- c.innerHTML=vis?'<button type="button" class="bvMini" id="bvAbre">▶ Rever o vídeo de boas-vindas</button><div id="bvBox" hidden></div>'
-  :'<div class="bvCard"><div class="bvTx"><span class="bvTag">COMECE POR AQUI</span><h3>Assista ao vídeo de boas-vindas</h3><p>O Professor Cadu mostra como tudo funciona. Assistindo até o fim, você ganha a medalha <b>👟 Começou com o pé direito</b>.</p></div><div id="bvBox"></div></div>';
- const box=$('bvBox');const mk=()=>{box.innerHTML='<video id="bvV" src="/boas-vindas.mp4" poster="/boas-vindas.jpg" controls playsinline preload="none"></video>';const v=$('bvV');let ok=false;
-  v.addEventListener('timeupdate',async()=>{if(ok||me.boas_vindas_em||!v.duration||v.currentTime<v.duration*0.9)return;ok=true;if(SIM)return;await sb.rpc('boas_vindas_vista');me.boas_vindas_em=new Date().toISOString();gami(RD)})};
- if(vis){$('bvAbre').onclick=()=>{box.hidden=!box.hidden;if(!box.innerHTML)mk()}}else mk();
+ if(vis){c.innerHTML='';return}
+ c.innerHTML='<div class="bvCard"><div class="bvTx"><span class="bvTag">COMECE POR AQUI</span><h3>Assista ao vídeo de boas-vindas</h3><p>O Professor Cadu mostra como tudo funciona. Assistindo até o fim, você ganha a medalha <b>👟 Começou com o pé direito</b>.</p></div><div id="bvBox"><video id="bvV" src="/boas-vindas.mp4" poster="/boas-vindas.jpg" controls playsinline preload="none"></video></div></div>';
+ const v=$('bvV');let ok=false;
+ v.addEventListener('timeupdate',async()=>{if(ok||me.boas_vindas_em||!v.duration||v.currentTime<v.duration*0.9)return;ok=true;
+  if(!SIM)await sb.rpc('boas_vindas_vista');me.boas_vindas_em=new Date().toISOString();c.dataset.ok='true';gami(RD)});
 }
-const TUT=[['t1','Como enviar a redação'],['t2','Como ler a correção'],['t3','Ouça o áudio'],['t4','Níveis e missões'],['t5','Agenda e mentoria']];
-function tutRender(){const g=$('tutG');if(!g||g.dataset.ok)return;g.dataset.ok=1;g.innerHTML=TUT.map(t=>'<button type="button" class="tutI" data-tut="'+t[0]+'"><img src="/tut/'+t[0]+'.jpg" alt="" loading="lazy"><span>▶</span><b>'+t[1]+'</b></button>').join('');
- g.onclick=e=>{const b=e.target.closest('[data-tut]');if(!b)return;const d=document.createElement('div');d.className='capaPick';d.innerHTML='<div class="tutPlay"><video src="/tut/'+b.dataset.tut+'.mp4" controls autoplay playsinline></video><button type="button" class="btn" id="tutX">Fechar</button></div>';document.body.appendChild(d);const fe=()=>d.remove();d.querySelector('#tutX').onclick=fe;d.onclick=ev=>{if(ev.target===d)fe()}}}
+const TUT=[['bv','Boas-vindas'],['t1','Enviar redação'],['t2','Ler a correção'],['t3','Ouvir o áudio'],['t4','Níveis e missões'],['t5','Agenda e mentoria']];
+function tutRender(){const g=$('tutG');if(!g||g.dataset.ok)return;g.dataset.ok=1;g.innerHTML=TUT.map(t=>'<button type="button" class="tutI" data-tut="'+t[0]+'"><img src="'+(t[0]==='bv'?'/boas-vindas':'/tut/'+t[0])+'.jpg" alt="" loading="lazy"><span>▶</span><b>'+t[1]+'</b></button>').join('');
+ g.onclick=e=>{const b=e.target.closest('[data-tut]');if(!b)return;const d=document.createElement('div');d.className='capaPick';d.innerHTML='<div class="tutPlay"><video src="'+(b.dataset.tut==='bv'?'/boas-vindas':'/tut/'+b.dataset.tut)+'.mp4" controls autoplay playsinline></video><button type="button" class="btn" id="tutX">Fechar</button></div>';document.body.appendChild(d);const fe=()=>d.remove();d.querySelector('#tutX').onclick=fe;d.onclick=ev=>{if(ev.target===d)fe()}}}
 const hmE=sec=>{const m=Math.round(sec/60);return m<60?m+' min':Math.floor(m/60)+'h'+String(m%60).padStart(2,'0')};
 let EST_ACC=0,EST_ACT=Date.now(),EST_ON=false;
 function estudoTracker(){if(EST_ON||me.papel!=='aluno')return;EST_ON=true;
