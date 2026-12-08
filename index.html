@@ -81,7 +81,7 @@ tr.row{cursor:pointer}tr.row:hover{background:#fafafa}
 .tg.on{background:var(--or)}.tg.on::after{left:23px}
 .view[hidden]{display:none}
 .vid{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000}
-.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.vid .vidBlk{position:absolute;top:0;right:0;width:72px;height:72px;z-index:2;background:transparent;cursor:default}
 .les{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 6px;border-bottom:1px solid var(--line);cursor:pointer;font-size:14px}
 .les.on{background:#f1f1f1;box-shadow:inset 3px 0 0 #1A1A1A}
 .mod{font-size:12px;font-weight:700;color:var(--mute);margin:12px 0 4px;text-transform:uppercase}
@@ -1123,7 +1123,7 @@ async function abrirCurso(id){
  tocar(A[0]);$('cuAulas').querySelector('.les').classList.add('on');
 }
 
-const midiaAula=a=>!a.youtube_id&&a.pdf_drive_id?'<iframe src="https://drive.google.com/file/d/'+encodeURIComponent(a.pdf_drive_id)+'/preview" title="'+esc(a.titulo)+'" style="width:100%;height:720px;border:0;display:block"></iframe><a class="hint" style="display:block;padding:8px 14px;font-weight:600;color:#1A1A1A" href="https://drive.google.com/file/d/'+encodeURIComponent(a.pdf_drive_id)+'/view" target="_blank" rel="noopener">Abrir o PDF em outra aba</a>':(a.youtube_id||'').startsWith('drive:')?'<div class="vid"><iframe src="https://drive.google.com/file/d/'+encodeURIComponent(a.youtube_id.slice(6))+'/preview" title="'+esc(a.titulo)+'" allow="autoplay; fullscreen" allowfullscreen></iframe></div>':'<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/'+a.youtube_id+'?rel=0" title="'+esc(a.titulo)+'" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
+const midiaAula=a=>!a.youtube_id&&a.pdf_drive_id?'<iframe src="https://drive.google.com/file/d/'+encodeURIComponent(a.pdf_drive_id)+'/preview" title="'+esc(a.titulo)+'" style="width:100%;height:720px;border:0;display:block"></iframe><a class="hint" style="display:block;padding:8px 14px;font-weight:600;color:#1A1A1A" href="https://drive.google.com/file/d/'+encodeURIComponent(a.pdf_drive_id)+'/view" target="_blank" rel="noopener">Abrir o PDF em outra aba</a>':(a.youtube_id||'').startsWith('drive:')?'<div class="vid"><iframe src="https://drive.google.com/file/d/'+encodeURIComponent(a.youtube_id.slice(6))+'/preview" title="'+esc(a.titulo)+'" allow="autoplay; fullscreen" allowfullscreen></iframe><i class="vidBlk" aria-hidden="true"></i></div>':'<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/'+a.youtube_id+'?rel=0" title="'+esc(a.titulo)+'" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
 let SALA=[],SALA_OK=false;async function carregaSala(){if(SALA_OK)return;const {data}=await sb.rpc('cronograma_sala');SALA=data||[];SALA_OK=true}
 /* ---------- aluno: cursos (estante e página do curso) ---------- */
 let CUR_ABRIR=null;
