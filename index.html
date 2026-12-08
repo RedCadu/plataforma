@@ -262,6 +262,11 @@ html.escuro .casaBt{background:#1c1c1c;color:#eee}html.escuro .casaBt .cbI{backg
 @media(max-width:560px){.avGrid{grid-template-columns:repeat(4,1fr)}}
 
 .capa{position:relative;border-radius:18px;overflow:hidden;margin:0 0 14px;min-height:140px;background:#141414}.capaVazia{border:2px solid #FF4103}.capaVazia .capaTx{padding:18px 22px;max-width:66%}.capaVazia .capaTx b{font-size:clamp(24px,3.4vw,34px)}
+.capa.leve{background:var(--bg);min-height:150px;display:flex;align-items:center}.capa.leve .capaIc{position:absolute;right:28px;top:50%;transform:translateY(-50%);width:130px;height:130px;stroke:var(--tx);opacity:.22}
+.capa.leve .capaTx{color:#1a1a1a;padding:22px 26px}.capa.leve .capaTx small{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--tx);font-weight:600;opacity:1}
+.capa.leve .capaTx b{font:600 clamp(28px,4vw,40px)/1.1 Poppins,sans-serif;letter-spacing:-.5px}.capa.leve .capaTx span{color:#555;opacity:1}
+.capa.leve .capaTroca{background:none;color:#777;padding:0;margin-top:6px;font:400 12.5px Poppins,sans-serif;text-decoration:underline;text-underline-offset:3px}
+html.escuro .capa.leve{background:#1b1b1b;border:1px solid #2a2a2a}html.escuro .capa.leve .capaTx{color:#eee}
 .capa .capaArt{position:absolute;inset:0;width:100%;height:100%}
 .capaTx{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 22px;color:#fff;max-width:62%}
 .capaTx small{font-size:13px;opacity:.75}.capaTx b{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:.3px}
@@ -1239,9 +1244,10 @@ function capaArte(k,pequena){const i=ICO[k]||ICO.decidindo,id='cg'+k+(pequena?'p
  '<g transform="translate(196 78) scale(.42) rotate(-12)" fill="none" stroke="#FF4103" stroke-opacity=".35" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">'+i+'</g>'+
  '<g transform="translate(352 96) scale(.3) rotate(14)" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">'+i+'</g></svg>'}
 function semanaIni(d){const x=new Date(d);x.setHours(0,0,0,0);const w=(x.getDay()+6)%7;x.setDate(x.getDate()-w);return x.getTime()}
-function capaHTML(){const k=me.capa,nome=(CAPAS.find(c=>c[0]===k)||[])[1];
- if(!k)return '<div class="capa capaVazia">'+capaArte('decidindo')+'<div class="capaTx"><b>Qual curso você quer?</b><span>Escolha a capa da sua área. Ela vai te lembrar todo dia do seu objetivo.</span><button class="btn sm" type="button" id="capaEsc">Escolher minha capa</button></div></div>';
- return '<div class="capa">'+capaArte(k)+'<div class="capaTx"><small>Rumo à</small><b>'+(k==='decidindo'?'sua aprovação':esc(nome))+'</b><button type="button" class="capaTroca" id="capaEsc">trocar capa</button></div></div>'}
+const CAPA_COR={medicina:['#fde9e1','#c2410c'],direito:['#e6eefb','#1e4fa8'],engenharia:['#fdf1d6','#a16207'],psicologia:['#e8f3ec','#2f7a4b'],odontologia:['#e3f4f6','#0e7490'],veterinaria:['#eef5e3','#4d7c0f'],arquitetura:['#f1ebfa','#6d28d9'],administracao:['#eef0f3','#334155'],computacao:['#e6f0fb','#1d4ed8'],comunicacao:['#fdebf3','#be185d'],enfermagem:['#fde8ea','#be123c'],decidindo:['#f3f1ee','#57534e']};
+function capaHTML(){const k=me.capa,nome=(CAPAS.find(c=>c[0]===k)||[])[1],c=CAPA_COR[k]||CAPA_COR.decidindo,ic='<svg class="capaIc" viewBox="0 0 100 100" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICO[k]||ICO.decidindo)+'</svg>';
+ if(!k)return '<div class="capa leve" style="--bg:'+c[0]+';--tx:'+c[1]+'">'+ic+'<div class="capaTx"><small>Seu objetivo</small><b>Qual curso você quer?</b><span>Escolha a sua área. Ela vai te lembrar todo dia do seu objetivo.</span><button type="button" class="capaTroca" id="capaEsc">escolher</button></div></div>';
+ return '<div class="capa leve" style="--bg:'+c[0]+';--tx:'+c[1]+'">'+ic+'<div class="capaTx"><small>Rumo à</small><b>'+(k==='decidindo'?'sua aprovação':esc(nome))+'</b><button type="button" class="capaTroca" id="capaEsc">trocar capa</button></div></div>'}
 function capaPicker(){const d=document.createElement('div');d.className='capaPick';d.innerHTML='<div class="capaPickBox"><h3 style="margin:0 0 4px">Escolha a sua capa</h3><p class="hint" style="margin:0 0 12px">Pelo curso que você quer fazer.</p><div class="capaGrid">'+CAPAS.map(c=>'<button type="button" data-capa="'+c[0]+'">'+capaArte(c[0],1)+'<span>'+c[1]+'</span></button>').join('')+'</div><button class="btn ghost sm" type="button" data-capa="" style="margin-top:12px">Fechar</button></div>';
  document.body.appendChild(d);d.onclick=async e=>{const b=e.target.closest('[data-capa]');if(!b&&e.target!==d)return;const k=b?b.dataset.capa:'';if(k){await sb.rpc('definir_capa',{p_capa:k});me.capa=k;$('inCapa').innerHTML=capaHTML();$('capaEsc').onclick=capaPicker}d.remove()}}
 const MED_DESC={t10:'10 horas de estudo ativo na plataforma: aulas, áudios e correções.',t25:'25 horas de estudo ativo na plataforma.',t50:'50 horas de estudo ativo. Dedicação de aprovado!',b1:'Prêmio pelo seu primeiro acesso à plataforma. Seja bem-vindo!',v1:'Você assistiu ao vídeo de boas-vindas do Professor Cadu.',r1:'Você entregou a sua primeira redação.',r5:'5 redações entregues. O hábito está nascendo!',r10:'10 redações entregues.',r20:'20 redações entregues. Isso é constância!',r30:'30 redações entregues. Nível de aprovado!',a1:'Você concluiu a sua primeira aula.',a5:'5 aulas concluídas.',a10:'10 aulas concluídas.',a25:'25 aulas concluídas.',a50:'50 aulas concluídas. Maratonista!',o1:'Você ouviu o áudio do professor na sua correção.',o5:'Ouviu 5 áudios de correção. Quem ouve, melhora!',n1:'Sua nota subiu em relação à redação anterior.',s4:'Entregou redação 4 semanas seguidas.'};
@@ -1255,11 +1261,11 @@ const MEDALHAS=[
  ['t10','⏱️','10 horas de estudo','horas de estudo',10],['t25','⏱️','25 horas de estudo','horas de estudo',25],['t50','⏱️','50 horas de estudo','horas de estudo',50]];
 function vidBV(RD){const c=$('inVid');if(!c)return;let sv=false;try{sv=SIM&&localStorage.getItem('simBV')==='1'}catch(_){}if(sv&&!me.boas_vindas_em)me.boas_vindas_em=new Date().toISOString();const vis=!!me.boas_vindas_em;
  if(c.dataset.ok===String(vis))return;c.dataset.ok=String(vis);
- if(vis){c.innerHTML='';return}
+ if(vis){if(c.dataset.keep==='1'){c.dataset.keep='';return}c.innerHTML='';return}
  c.innerHTML='<div class="bvCard"><div class="bvTx"><span class="bvTag">COMECE POR AQUI</span><h3>Assista ao vídeo de boas-vindas</h3><p>O Professor Cadu mostra como tudo funciona. Assistindo até o fim, você ganha a medalha <b>👟 Começou com o pé direito</b>.</p></div><div id="bvBox"><video id="bvV" src="/boas-vindas.mp4" poster="/boas-vindas.jpg" controls playsinline preload="none"></video></div></div>';
  const v=$('bvV');let ok=false;
  v.addEventListener('timeupdate',async()=>{if(ok||me.boas_vindas_em||!v.duration||v.currentTime<v.duration*0.9)return;ok=true;
-  if(!SIM)await sb.rpc('boas_vindas_vista');else try{localStorage.setItem('simBV','1')}catch(_){}me.boas_vindas_em=new Date().toISOString();c.dataset.ok='true';gami(RD)});
+  if(!SIM)await sb.rpc('boas_vindas_vista');else try{localStorage.setItem('simBV','1')}catch(_){}me.boas_vindas_em=new Date().toISOString();c.dataset.ok='false';c.dataset.keep='1';gami(RD)});
 }
 const TUT=[['bv','Boas-vindas'],['t1','Enviar redação'],['t2','Ler a correção'],['t3','Ouvir o áudio'],['t4','Níveis e missões'],['t5','Agenda e mentoria']];
 function tutRender(){const g=$('tutG');if(!g||g.dataset.ok)return;g.dataset.ok=1;g.innerHTML=TUT.map(t=>'<button type="button" class="tutI" data-tut="'+t[0]+'"><img src="'+(t[0]==='bv'?'/boas-vindas':'/tut/'+t[0])+'.jpg" alt="" loading="lazy"><span>▶</span><b>'+t[1]+'</b></button>').join('');
