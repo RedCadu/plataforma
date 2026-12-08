@@ -108,8 +108,6 @@ tr.row{cursor:pointer}tr.row:hover{background:#fafafa}
 .prev{max-width:100%;max-height:340px;border-radius:10px;margin-top:10px;display:block}
 @media (max-width:860px){#corr .body{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,32vh)}#corr .lado{border-left:0;border-top:1px solid var(--line)}}
 
-.ban{position:relative;background:#1A1A1A;transition:background .4s;color:#fff;border-radius:16px;padding:20px 22px 30px;max-width:620px;margin-bottom:12px;min-height:128px;overflow:hidden}
-.ban .sl{display:none}.ban .sl.on{display:block;animation:bin .5s}
 @keyframes bin{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
 .ban .rot{display:inline-block;background:#FF4103;color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;text-transform:uppercase;letter-spacing:.04em}
 .ban h3{font-family:Anton,sans-serif;font-weight:400;font-size:26px;margin:8px 0 4px;line-height:1.1}
@@ -181,13 +179,9 @@ html.escuro #corr .pg img,html.escuro #corr img.folha{filter:none}
 .nv-ouro{border-color:#f0c64a}.nv-ouro .nvB i{background:linear-gradient(90deg,#ffd75e,#e0a800)}
 .nv-mestre{border-color:#FF4103;background:linear-gradient(90deg,#fff1ea,#fff)}.nv-mestre .nvB i{background:#FF4103}
 html.escuro .nivel{background:#1f1f1f}html.escuro .nvB{background:#333}
-.bvCard{display:grid;grid-template-columns:1fr 240px;gap:18px;align-items:center;background:#1A1A1A;color:#fff;border-radius:20px;padding:18px 18px 18px 22px;margin-bottom:14px;border:2px solid #FF4103}
-.bvCard h3{margin:4px 0 6px;font-family:Anton,sans-serif;font-weight:400;font-size:26px;letter-spacing:.3px}.bvCard p{margin:0;font-size:14px;line-height:1.45;color:#ddd}
-.bvTag{font:700 11px Poppins,sans-serif;letter-spacing:3px;color:#FF4103}
 #bvV{width:100%;aspect-ratio:9/16;max-height:430px;border-radius:14px;background:#000;display:block;object-fit:cover}
 .bvMini{background:none;border:1.5px solid var(--line,#ddd);border-radius:30px;padding:7px 14px;font:600 13px Poppins,sans-serif;cursor:pointer;margin-bottom:10px;color:inherit}
 #inVid #bvBox:not(:empty){max-width:260px;margin-bottom:14px}
-@media(max-width:640px){.bvCard{grid-template-columns:1fr}.bvCard #bvBox{max-width:260px;margin:0 auto}}
 .evChk{margin-top:10px;border-radius:14px;padding:12px 14px;background:#f4f4f4;font-size:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .evChk.bom{background:#e9f8ee;color:#16733a;font-weight:600}
 .evChk.ruim{display:block;background:#fff1ea;border:2px solid #FF4103}.evChk.ruim p{margin:4px 0 10px}.evChk.ruim .btn{width:auto;padding:8px 16px}
@@ -208,6 +202,28 @@ html.escuro .evChk{background:#262626}html.escuro .evChk.bom{background:#163322;
 html.escuro .achips button{background:#222;border-color:#444;color:#eee}html.escuro .achips button.on{background:#FF4103;border-color:#FF4103}
 .wkL{padding:0}
 .mhd{display:flex;align-items:baseline;gap:12px;margin:28px 0 14px}.mhd h2{margin:0;font:600 24px Poppins,sans-serif;letter-spacing:-.3px}.mhd span{font-size:14px;color:#8a8580}
+.ban{background:#fff;color:#1a1a1a;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 24px rgba(0,0,0,.04);padding:14px 20px 6px;max-width:620px;margin-bottom:14px}
+.ban .rch{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}.ban .rch b{font:600 15px Poppins,sans-serif}
+.ban .rcm{display:grid;grid-template-columns:8px 1fr;gap:10px;padding:10px 0;border-top:1px solid #efedea}.ban .rch+.rcm{border-top:0}
+.ban .rcm .d{width:8px;height:8px;border-radius:50%;margin-top:7px}.ban .rcm.nv .d{background:#FF4103}
+.ban .rcm small{display:block;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#FF4103}
+.ban .rcm b{font:500 14px/1.35 Poppins,sans-serif;display:block}.ban .rcm p{margin:2px 0 0;font-size:13px;color:#8a8580;line-height:1.45}.ban .rcm a{font-size:13px;font-weight:500;color:#FF4103}
+html.escuro .ban{background:#1b1b1b;box-shadow:none;border:1px solid #2a2a2a;color:#eee}html.escuro .ban .rcm{border-color:#2a2a2a}
+.ctabs{display:flex;flex-wrap:wrap;gap:2px;background:#ebe8e4;padding:4px;border-radius:12px;margin:0 0 14px}
+.ctabs button{border:0;background:none;font:500 13.5px Poppins,sans-serif;color:#8a8580;padding:7px 12px;border-radius:9px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.ctabs button svg{width:11px;height:11px;color:#b8b2ab}.ctabs button.lib{color:#FF4103;font-weight:600}.ctabs button.lib:before{content:"";width:6px;height:6px;border-radius:50%;background:#FF4103}
+.ctabs button.on{background:#fff;color:#1a1a1a;box-shadow:0 1px 3px rgba(0,0,0,.08)}.ctabs button.lib.on{color:#FF4103}
+.cpan{background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05);padding:4px 24px 18px}
+.cpan .mph{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 12px;border-bottom:1px solid #efedea}.cpan .mph b{font:600 18px Poppins,sans-serif}.cpan .mph span{font-size:13px;color:#a29d97}
+.cpan .pb{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:14px}.cpan .pb p{margin:0;font-size:14px;color:#6f6a64}
+.cpan .cgo{font:500 14px Poppins,sans-serif;border:0;border-radius:10px;padding:9px 16px;background:#FF4103;color:#fff;white-space:nowrap;cursor:pointer;text-decoration:none}.cpan .cgo.g{background:#f3f1ee;color:#1a1a1a}
+html.escuro .ctabs{background:#222}html.escuro .ctabs button.on{background:#333;color:#eee}html.escuro .cpan{background:#1b1b1b;box-shadow:none;border:1px solid #2a2a2a}html.escuro .cpan .mph{border-color:#2a2a2a}html.escuro .cpan .cgo.g{background:#2a2a2a;color:#eee}
+@media(max-width:600px){.cpan{padding:4px 16px 16px}.cpan .pb{flex-direction:column;align-items:flex-start}.ctabs button{font-size:13px;padding:6px 10px}}
+.bvCard{display:flex;gap:16px;align-items:center;background:#fff;color:#1a1a1a;border-radius:18px;padding:14px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 24px rgba(0,0,0,.04);max-width:620px}
+.bvCard .bvTx{flex:1}.bvCard h3{margin:4px 0 4px;font:600 17px/1.3 Poppins,sans-serif}.bvCard p{margin:0;font-size:13px;line-height:1.5;color:#8a8580}
+.bvTag{font:500 11px Poppins,sans-serif;letter-spacing:.06em;color:#FF4103}.bvCard #bvBox{width:150px;flex:none;order:-1}.bvCard video{width:100%;border-radius:12px;display:block}
+html.escuro .bvCard{background:#1b1b1b;box-shadow:none;border:1px solid #2a2a2a;color:#eee}
+@media(max-width:640px){.bvCard #bvBox{width:110px}}
 .mtabs{display:flex;gap:2px;background:#ebe8e4;padding:4px;border-radius:12px;width:max-content;max-width:100%;overflow-x:auto;margin:0 0 14px;scrollbar-width:none}.mtabs::-webkit-scrollbar{display:none}
 .mtabs button{flex:none;border:0;background:none;font:500 14px Poppins,sans-serif;color:#8a8580;padding:8px 15px;border-radius:9px;cursor:pointer;white-space:nowrap}
 .mtabs button.on{background:#fff;color:#1a1a1a;box-shadow:0 1px 3px rgba(0,0,0,.08)}
@@ -490,7 +506,7 @@ html.escuro .conqBox{background:linear-gradient(180deg,#2a1810 0,#1b1b1b 120px);
 
 <section class="view" id="v-inicio" hidden>
 <div id="instApp" class="card" hidden style="display:flex;gap:14px;align-items:center;margin-bottom:14px;border-color:var(--or)"><img src="/app-192.png" alt="" style="width:56px;height:56px;border-radius:14px;flex:none"><div style="flex:1"><b>Baixe o app RedCadu no seu celular</b><p class="hint" id="instTxt" style="margin:4px 0 0"></p></div><button class="btn" type="button" id="instBtn" hidden>Instalar</button><button type="button" id="instX" aria-label="Fechar" style="background:none;border:0;font-size:20px;cursor:pointer;color:#999">×</button></div>
-<div class="selo-sis" role="note"><img src="logo.png" alt=""><p class="selo-txt">Você está no <b>sistema de redação mais completo do Brasil</b>, criado pelo próprio <b>Professor Cadu</b>.</p><span class="selo-face" aria-hidden="true"></span><span class="selo-dots"></span></div>
+
 <div class="inGrid"><div class="inMain">
 <div id="inVid"></div><div id="inCapa"></div>
 <div class="heroAl"><div class="heroTx"><button type="button" class="avatar" id="avBt" title="Trocar foto" aria-label="Trocar foto de perfil"><span id="avIn">📷</span></button><input type="file" id="avFile" accept="image/*" hidden><div id="inNivel"></div><p class="hint" style="margin:0 0 4px;font-size:16px" id="inOla">Olá 👋</p><h1>Minha área</h1><p class="hint" id="inDados" style="margin:4px 0 12px;font-size:13px"></p><button class="btn" type="button" data-go2="enviar">+ Enviar redação</button></div><div class="heroFt" aria-hidden="true"><img src="/cadu-p.jpg" alt=""><svg class="fumo" viewBox="0 0 300 600" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="fumA" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="4" seed="7"/><feDisplacementMap in="SourceGraphic" scale="90"/><feGaussianBlur stdDeviation="6"/></filter><linearGradient id="fumAg" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#ffffff" stop-opacity=".85"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><rect x="-40" y="-40" width="300" height="680" fill="url(#fumAg)" filter="url(#fumA)"/><rect x="-40" y="-40" width="180" height="680" fill="#ffffff" opacity=".55" filter="url(#fumA)"/></svg></div></div>
@@ -1078,7 +1094,7 @@ async function cursosAluno(){
  const {data:L}=await sb.from('liberacoes').select('curso_id').eq('aluno_id',me.id);const lib=LIBS(L);
  const card=c=>lib.has(c.id)?'<button type="button" class="q'+(c.grupo==='presencial'?' p':'')+'" data-cur="'+c.id+'"><small>'+(c.grupo==='presencial'?'Presencial':'Curso online')+'</small><div><b>'+esc(c.nome.replace('Presencial · ',''))+'</b><em>Entrar</em></div></button>':'<div class="q lk"><small>🔒 Bloqueado</small><div><b>'+esc(c.nome)+'</b></div><a class="ask" href="https://wa.me/5567999043284?text='+encodeURIComponent('Olá, professor! Quero liberar o curso '+c.nome+'.')+'" target="_blank" rel="noopener">Pedir ao professor</a></div>';
  const P=[],O=CURSOS.filter(c=>c.grupo==='online');
- $('cuAluno').innerHTML='<h1 style="margin-bottom:12px">Meus cursos</h1>'+(P.length?'<h2 style="margin:10px 0 10px">Presencial</h2><div class="sq">'+P.map(card).join('')+'</div>':'')+'<h2 style="margin:24px 0 6px">Cursos online</h2><p class="hint" style="margin:0 0 12px">Os cursos com cadeado o professor libera na mentoria.</p><div class="sq">'+O.map(card).join('')+'</div>'+(lib.size?'':'<div class="empty" style="margin-top:14px"><b>Tem um código de turma?</b><div style="display:flex;gap:8px;margin-top:10px"><input id="cuCod" placeholder="ex.: CG2027" autocapitalize="characters"><button class="btn sm" type="button" id="cuCodOk">Usar</button></div><p class="msg" id="cuCodMsg"></p></div>');
+ $('cuAluno').innerHTML='<h1 style="margin-bottom:12px">Meus cursos</h1>'+(P.length?'<h2 style="margin:10px 0 10px">Presencial</h2><div class="sq">'+P.map(card).join('')+'</div>':'')+curTabs(O,lib,'data-cur')+(lib.size?'':'<div class="empty" style="margin-top:14px"><b>Tem um código de turma?</b><div style="display:flex;gap:8px;margin-top:10px"><input id="cuCod" placeholder="ex.: CG2027" autocapitalize="characters"><button class="btn sm" type="button" id="cuCodOk">Usar</button></div><p class="msg" id="cuCodMsg"></p></div>');
  $('cuAluno').onclick=e=>{const b=e.target.closest('[data-cur]');if(b)paginaCurso(b.dataset.cur)};
  if(CUR_ABRIR){const x=CUR_ABRIR;CUR_ABRIR=null;return paginaCurso(x)}
  if($('cuCodOk'))$('cuCodOk').onclick=async()=>{const m=$('cuCodMsg');const {error}=await sb.rpc('usar_codigo',{p_codigo:$('cuCod').value});if(error){m.className='msg err';m.textContent=error.message;return}const {data:p}=await sb.from('perfis').select('*').eq('id',me.id).single();if(p)me=p;cursos()};
@@ -1091,6 +1107,10 @@ function wk2(w,i,ts,sw,c,st,casaAttr){
  const sala=ts.length?ts.map(t=>tl('🏫','Sala',t,'data-aula="'+t.id+'"')).join(''):sw?(sw.publicado?tl('🏫','Sala',sw,'data-aula="'+sw.id+'"'):tl('🏫','Sala',sw,'',1)):vz('🏫','Sala','Revisão');
  const casa=c&&c!=='ferias'?tl('🏠','Casa',c,casaAttr(c)):vz('🏠','Casa','Livre');
  return '<div class="wk2'+(now?' now':'')+'"><div class="wkD"><b>S'+(i+1)+'</b><small>'+ds+'</small>'+(now?'<em>agora</em>':'')+'</div>'+(c==='ferias'?'<div class="wkT"><div class="tl off vz"><small>Pausa</small><b>Férias</b></div></div>':'<div class="wkT">'+sala+casa+'</div>')+'</div>'}
+function curTabs(L,lib,attr){if(!L.length)return '';const ord=[...L.filter(c=>lib.has(c.id)),...L.filter(c=>!lib.has(c.id))],nl=ord.filter(c=>lib.has(c.id)).length;
+ const pan=c=>'<div class="cpan" data-cp="'+c.id+'"'+(c===ord[0]?'':' hidden')+'><div class="mph"><b>'+esc(c.nome)+'</b><span>'+(lib.has(c.id)?'liberado':'com cadeado')+'</span></div><div class="pb">'+(lib.has(c.id)?'<p>Aulas gravadas do curso, com os materiais de cada uma.</p><button type="button" class="cgo" '+attr+'="'+c.id+'">Assistir aulas →</button>':'<p>O professor libera este curso na mentoria.</p><a class="cgo g" href="https://wa.me/5567999043284?text='+encodeURIComponent('Olá, professor! Quero liberar o curso '+c.nome+'.')+'" target="_blank" rel="noopener">Pedir liberação no WhatsApp</a>')+'</div></div>';
+ return '<div class="mhd"><h2>Cursos online</h2><span>'+(nl?nl+' liberado'+(nl>1?'s':'')+' · ':'')+L.length+' cursos</span></div><div class="cursosT"><div class="ctabs">'+ord.map((c,k)=>'<button type="button" data-ct="'+c.id+'" class="'+(lib.has(c.id)?'lib':'')+(k?'':' on')+'">'+(lib.has(c.id)?'':'<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="5.5" width="8" height="5.5" rx="1.2"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5"/></svg>')+esc(c.nome)+'</button>').join('')+'</div>'+ord.map(pan).join('')+'</div>'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ct]');if(!b)return;const box=b.closest('.cursosT');box.querySelectorAll('[data-ct]').forEach(x=>x.classList.toggle('on',x===b));box.querySelectorAll('[data-cp]').forEach(p=>p.hidden=p.dataset.cp!==b.dataset.ct)});
 function mesTabs(nomes,paineis,ab){return '<div class="mtabs">'+nomes.map((n,k)=>'<button type="button" data-mt="'+k+'"'+(k===ab?' class="on"':'')+'>'+n.slice(0,3)+'</button>').join('')+'</div>'+paineis.map((p,k)=>'<div class="mpw" data-mp="'+k+'"'+(k===ab?'':' hidden')+'>'+p+'</div>').join('')}
 function mesPan(nm,k,n,rows,nomes){return '<div class="mpan"><div class="mph"><b>'+nm+(k===5?' · férias':'')+'</b>'+(k<nomes.length-1?'<button type="button" data-mt="'+(k+1)+'">'+n+' semanas · próximo: '+nomes[k+1].toLowerCase()+' →</button>':'<span class="hint">'+n+' semanas</span>')+'</div><div class="wkL">'+rows+'</div></div>'}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mt]');if(!b)return;const box=b.closest('.meses');if(!box)return;const k=b.dataset.mt;box.querySelectorAll('.mtabs button').forEach(x=>x.classList.toggle('on',x.dataset.mt===k));box.querySelectorAll('[data-mp]').forEach(x=>x.hidden=x.dataset.mp!==k);const t=box.querySelector('.mtabs');if(b.closest('.mph'))t.scrollIntoView({block:'nearest',behavior:'smooth'})});
@@ -1171,16 +1191,14 @@ function fechaCorr(){$('corr').hidden=true;$('corr').innerHTML='';document.body.
 
 /* ---------- banners ---------- */
 let banTimer=null;
-async function banners(alvo){const BAN=$(alvo||'ban');
+async function banners(alvo){const BAN=$(alvo||'ban');if(!BAN)return;
  const hoje=new Date().toISOString().slice(0,10);
- const {data:B}=await sb.from('banners').select('*').eq('ativo',true).order('fixo',{ascending:false}).order('id');
+ const {data:B}=await sb.from('banners').select('*').eq('ativo',true).order('fixo',{ascending:false}).order('id',{ascending:false});
  const L=(B||[]).filter(b=>(!b.inicio||b.inicio<=hoje)&&(!b.valido_ate||b.valido_ate>=hoje)&&(!b.turma_id||b.turma_id===me.turma_id));
- clearInterval(banTimer);if(!L.length){BAN.hidden=true;return}
- BAN.innerHTML=L.map((b,i)=>'<div class="sl'+(i?'':' on')+'">'+(b.rotulo?'<span class="rot">'+esc(b.rotulo)+'</span>':'')+'<h3>'+esc(b.titulo||'')+'</h3>'+(b.texto?'<p>'+esc(b.texto)+'</p>':'')+(b.link?'<a href="'+esc(b.link)+'" target="_blank" rel="noopener">Saiba mais →</a>':'')+'</div>').join('')+(L.length>1?'<div class="dots">'+L.map((_,i)=>'<button type="button" aria-label="Banner '+(i+1)+'" data-b="'+i+'"'+(i?'':' class="on"')+'></button>').join('')+'</div>':'');
- BAN.hidden=false;let k=0;BAN.classList.remove('c1','c2');
- const ir=n=>{k=(n+L.length)%L.length;BAN.classList.remove('c0','c1','c2');BAN.classList.add('c'+(k%3));BAN.querySelectorAll('.sl').forEach((e,i)=>e.classList.toggle('on',i===k));BAN.querySelectorAll('.dots button').forEach((e,i)=>e.classList.toggle('on',i===k))};
- BAN.onclick=e=>{const d=e.target.closest('[data-b]');if(d){ir(+d.dataset.b);clearInterval(banTimer);banTimer=setInterval(()=>ir(k+1),3500)}};
- if(L.length>1)banTimer=setInterval(()=>ir(k+1),3500);
+ if(!L.length){BAN.hidden=true;return}
+ const nv=b=>b.inicio&&(Date.now()-new Date(b.inicio+'T12:00').getTime())<7*864e5;
+ BAN.innerHTML='<div class="rch"><b>Recados do professor</b></div>'+L.slice(0,4).map(b=>'<div class="rcm'+(nv(b)?' nv':'')+'"><i class="d"></i><div>'+(b.rotulo?'<small>'+esc(b.rotulo)+'</small>':'')+'<b>'+esc(b.titulo||'')+'</b>'+(b.texto?'<p>'+esc(b.texto)+'</p>':'')+(b.link?'<a href="'+esc(b.link)+'" target="_blank" rel="noopener">Saiba mais →</a>':'')+'</div></div>').join('');
+ BAN.hidden=false;
 }
 
 /* ---------- aluno: minha área ---------- */
@@ -1406,7 +1424,7 @@ let svg='';
      (fora&&meus.length?'<div class="wk">'+wr('🔒','Plano Master','+'+fora+' temas comentados',[],'',0)+'</div>':'')+'</div>'}).join('')}}
  $('inCursos').innerHTML=onMes+(pres?'<div class="mhd"><h2>Presencial 2027</h2><span>mês a mês</span></div><div class="meses">'+mesTabs(MES,MES.map(mesHTML),mAt-1)+'</div>'+
   (nCasa?'<button type="button" class="casaBt" data-casa="1"><span class="cbI">🏠</span><span><small>Temas para casa · opcional</small><b>'+nCasa+' temas extras para treinar</b></span><em>'+(feitasCasa?feitasCasa+' feitos ›':'Ver lista ›')+'</em></button>':''):'')+
-  '<h2 style="margin:26px 0 6px">Cursos online</h2><p class="hint" style="margin:0 0 12px">Os cursos com cadeado o professor libera na mentoria.</p><div class="sq">'+onl.map(c=>lib.has(c.id)?'<button type="button" class="q" data-abrecur="'+c.id+'"><small>Curso online</small><div><b>'+esc(c.nome)+'</b><em>Assistir aulas</em></div></button>':'<div class="q lk"><small>🔒 Bloqueado</small><div><b>'+esc(c.nome)+'</b></div><a class="ask" href="https://wa.me/5567999043284?text='+encodeURIComponent('Olá, professor! Quero liberar o curso '+c.nome+'.')+'" target="_blank" rel="noopener">Pedir ao professor</a></div>').join('')+'</div>';
+  '<div style="margin-top:26px">'+curTabs(onl,lib,'data-abrecur')+'</div>';
  const H=[...RD].reverse().slice(0,8);
  $('inHist').innerHTML=H.length?H.map(r=>'<tr class="row" data-rid="'+r.id+'"><td><b>'+esc(r.tema?r.tema.titulo:(r.genero||'Tema livre'))+'</b><br><span class="hint">'+dt(r.enviada_em)+'</span></td><td>'+esc(banca(r))+'</td><td>'+(SIT[r.status]||'')+'</td><td style="text-align:right;font:20px Anton,sans-serif">'+(r.status==='corrigida'&&cor(r)?cor(r).nota_total:'—')+'</td></tr>').join(''):'<tr><td colspan="4"><div class="empty">Você ainda não enviou redação.</div></td></tr>';
  $('inCursos').onclick=async e=>{const a=e.target.closest('[data-aula]');if(a){AULA=+a.dataset.aula;AULA_VOLTA='inicio';view='aula';nav();scrollTo(0,0);return}const c=e.target.closest('[data-casa]');if(c){LT_SUB='casa';view='ltemas';nav();scrollTo(0,0);return}const p=e.target.closest('[data-prop]');if(p){abrirProp(p.dataset.prop)}};
