@@ -677,12 +677,12 @@ async function painel(){
  const sum=(AL||[]).filter(a=>a.tipo==='presencial').map(a=>({a,d:DIAS_ALUNO(ult[a.id])})).filter(x=>x.d===null||x.d>=14);
  const prox=(TM||[]).find(t=>!t.publicado&&t.curso_id!=='p-casa');
  const cnt=id=>(CO||[]).filter(c=>c.corretor_id===id).length;
- const ap=(TM||[]).filter(t=>t.curso_id!=='p-casa');const {data:MA}=ap.length?await sb.from('materiais').select('tema_id,tipo').in('tema_id',ap.map(t=>t.id)):{data:[]};
+ const ap=(TM||[]).filter(t=>t.curso_id==='p-2027');const {data:MA}=ap.length?await sb.from('materiais').select('tema_id,tipo').in('tema_id',ap.map(t=>t.id)):{data:[]};
  const has=(id,...k)=>(MA||[]).some(m=>m.tema_id===id&&k.includes(m.tipo));
  const falt=ap.map(t=>({t,f:[!has(t.id,'bruto_intro','video_intro')&&'introdução',!has(t.id,'bruto_repertorio','video_repertorio')&&'repertórios',!has(t.id,'audio')&&'explicação'].filter(Boolean)})).filter(x=>x.f.length).slice(0,4);
  $('pnl2').innerHTML='<div class="card" style="grid-column:1/-1"><div class="fx">Para gravar<span>do mais urgente ao menos</span></div><div class="list">'+(falt.length?falt.map(x=>'<div><span><b>Tema '+(x.t.ordem??'')+' · '+esc(x.t.curto||x.t.titulo)+'</b><br><span class="hint">falta: '+x.f.join(', ')+'</span></span><button class="btn sm" type="button" data-mat="'+x.t.id+'">🎙 Gravar</button></div>').join(''):'<div><span class="hint">Tudo gravado. Nada pendente.</span></div>')+'</div></div>'+'<div class="card" style="grid-column:1/-1"><div class="fx">Acompanhamento</div><div class="igG" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">'+'<div class="sqA" data-go="temas" style="cursor:pointer;min-height:110px"><small>Próximo tema</small><b class="t" style="font-size:17px">'+(prox?'Tema '+(prox.ordem??''):'—')+'</b><i>'+(prox?'para liberar':'nenhum cadastrado')+'</i></div>'+'<div class="sqA" data-go="equipe" style="cursor:pointer;min-height:110px"><small>Acerto da equipe</small><div class="eqMini">'+((EQ||[]).length?(EQ||[]).map(q=>'<span><b>'+cnt(q.id)+'</b>'+esc((q.nome||q.email||'').split(' ')[0])+'</span>').join(''):'<span>ninguém na equipe</span>')+'</div><i style="color:#FF4103;font-weight:500">Fazer acerto →</i></div>'+'<div class="sqA" data-go="relatorios" style="cursor:pointer;min-height:0;align-self:start;gap:4px"><small>PDF dos erros</small><i>Dourados ter · CG qua</i></div></div></div>';
 }
-document.addEventListener('click',e=>{const mt=e.target.closest('#v-painel [data-mat]');if(mt){MAT_T=+mt.dataset.mat;TM_SUB='apostila';view='temas';nav();setTimeout(()=>{const x=$('tmMat');if(x)x.scrollIntoView({behavior:'smooth'})},700);return}const g=e.target.closest('#v-painel [data-go]');if(g){view=g.dataset.go;nav();scrollTo(0,0)}});
+document.addEventListener('click',e=>{const mt=e.target.closest('#v-painel [data-mat]');if(mt){MAT_T=+mt.dataset.mat;ABRE_ROT=1;TM_SUB='apostila';view='temas';nav();setTimeout(()=>{const x=$('tmMat');if(x)x.scrollIntoView({behavior:'smooth'})},700);return}const g=e.target.closest('#v-painel [data-go]');if(g){view=g.dataset.go;nav();scrollTo(0,0)}});
 
 /* ---------- matrículas ---------- */
 async function mat(){
@@ -1503,7 +1503,7 @@ function ltClick(){
  $('ltL').onclick=async e=>{const sb2=e.target.closest('[data-sub]');if(sb2){LT_SUB=sb2.dataset.sub;LT_A='';ltemas();return}const ar=e.target.closest('[data-ar]');if(ar){LT_A=ar.dataset.ar;ltemas();return}const fb=e.target.closest('[data-f]');if(fb){LT_F=fb.dataset.f;ltemas();return}const au=e.target.closest('[data-aula]');if(au){AULA=+au.dataset.aula;AULA_VOLTA='ltemas';view='aula';nav();scrollTo(0,0);return}const p=e.target.closest('[data-prop]');if(p){abrirProp(p.dataset.prop);return}
   const b=e.target.closest('[data-env]');if(b){TEMA_ESCOLHIDO={curso:b.dataset.c,tema:b.dataset.env};view='enviar';nav()}};
 }
-let MAT_T=null,TM_SUB='apostila';
+let MAT_T=null,TM_SUB='apostila',ABRE_ROT=0;
 async function matProf(TT){
  const box=$('tmMat');if(!box)return;
  const opts=TT.slice().sort((a,b)=>(a.curso_id===CASA)-(b.curso_id===CASA)||(a.ordem||0)-(b.ordem||0));
@@ -1534,13 +1534,14 @@ async function matProf(TT){
  const salvar=async(k,blob,ext)=>{msg(1,'Enviando…');const path=t.id+'/'+k+'-'+Date.now()+'.'+ext;const up=await sb.storage.from('materiais').upload(path,blob,{contentType:blob.type||undefined});if(up.error)return msg(0,up.error.message);
   if(M[k])await sb.from('materiais').delete().eq('id',M[k].id);const {error}=await sb.from('materiais').insert({tema_id:t.id,tipo:k,path});if(error)return msg(0,error.message);matProf(TT)};
  $('mtSel').onchange=e=>{MAT_T=+e.target.value;matProf(TT)};
- $('mtRot').onclick=async()=>{const bx=$('mtRotBox');if(bx.style.display==='block'){bx.style.display='none';return}bx.style.display='block';bx.textContent='Carregando…';const {data:r}=await sb.from('tema_roteiros').select('roteiro').eq('tema_id',t.id).maybeSingle();bx.textContent=r&&r.roteiro?r.roteiro:'Roteiro deste tema ainda não preparado.'};
+ $('mtRot').onclick=async()=>{const bx=$('mtRotBox');if(bx.style.display==='block'){bx.style.display='none';return}bx.style.display='block';bx.textContent='Carregando…';const {data:r}=await sb.from('tema_roteiros').select('roteiro').eq('tema_id',t.id).maybeSingle();bx.textContent=r&&r.roteiro?r.roteiro:'Roteiro deste tema ainda não preparado. Me peça no chat que eu preparo.'};
+ if(ABRE_ROT){ABRE_ROT=0;$('mtRot').click()}
  box.querySelectorAll('[data-ver]').forEach(b=>b.onclick=()=>abrirProp(b.dataset.ver));
  if($('mtMapa'))$('mtMapa').onclick=async()=>{const p=M.mapa.path;const u=p.startsWith('drive:')?'https://drive.google.com/file/d/'+encodeURIComponent(p.slice(6))+'/view':await fotoUrlB('materiais',p);if(u)window.open(u,'_blank')};
  $('mtVer').onclick=()=>{AULA=t.id;AULA_VOLTA='temas';view='aula';nav();scrollTo(0,0)};
  box.querySelectorAll('[data-ouv]').forEach(b=>b.onclick=async()=>{const u=await fotoUrlB('materiais',M[b.dataset.ouv].path);if(u)window.open(u,'_blank')});
  let rc=null,parts=[];
- box.querySelectorAll('[data-rec]').forEach(rb=>rb.onclick=async()=>{if(rc){rc.stop();return}try{const st=await navigator.mediaDevices.getUserMedia({audio:true});rc=new MediaRecorder(st);parts=[];rc.ondataavailable=e=>parts.push(e.data);rc.onstop=()=>{st.getTracks().forEach(x=>x.stop());const bl=new Blob(parts,{type:rc.mimeType||'audio/webm'});rc=null;salvar(rb.dataset.rec,bl,/mp4/.test(bl.type)?'m4a':'webm')};rc.start();rb.textContent='■ Parar e salvar';msg(1,'Gravando…')}catch(err){msg(0,'Não consegui acessar o microfone.')}});
+ box.querySelectorAll('[data-rec]').forEach(rb=>rb.onclick=async()=>{if(rc){rc.stop();return}if($('mtRotBox').style.display!=='block')$('mtRot').click();try{const st=await navigator.mediaDevices.getUserMedia({audio:true});rc=new MediaRecorder(st);parts=[];rc.ondataavailable=e=>parts.push(e.data);rc.onstop=()=>{st.getTracks().forEach(x=>x.stop());const bl=new Blob(parts,{type:rc.mimeType||'audio/webm'});rc=null;salvar(rb.dataset.rec,bl,/mp4/.test(bl.type)?'m4a':'webm')};rc.start();rb.textContent='■ Parar e salvar';msg(1,'Gravando…')}catch(err){msg(0,'Não consegui acessar o microfone.')}});
  box.querySelectorAll('[data-tc]').forEach(b=>b.onclick=async()=>{const id=b.dataset.tc,c=C[id];let error;
   if(!c)({error}=await sb.from('tema_cursos').insert({tema_id:t.id,curso_id:id,nivel:'premium'}));
   else if(c.nivel==='premium')({error}=await sb.from('tema_cursos').update({nivel:'master'}).eq('tema_id',t.id).eq('curso_id',id));
