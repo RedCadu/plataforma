@@ -277,7 +277,7 @@ html.escuro .capa.leve{background:#1b1b1b;border:1px solid #2a2a2a}html.escuro .
 html.escuro #auL .st{background:#1b1b1b;border:1px solid #2a2a2a}
 #v-painel h1{font:600 clamp(26px,3.4vw,32px)/1.2 Poppins,sans-serif}#v-painel .card{border:0;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.04);border-radius:18px;overflow:hidden}
 #v-painel .kpi b{font:600 34px/1.1 Poppins,sans-serif}#v-painel .kpi.dest b{color:#FF4103}#v-painel .kpi[data-go]:hover{box-shadow:0 0 0 1.5px #ffd2bf}
-#v-painel .atalhos button{border:0;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.04);font:500 13px Poppins,sans-serif;color:#555}#v-painel .atalhos button span{font-size:22px}#v-painel .atalhos button:hover{box-shadow:0 0 0 1.5px #ffd2bf}
+#v-painel .atalhos{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:0 0 14px}#v-painel .atalhos button{padding:11px 6px 9px;border-radius:14px;border:0;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.04);font:500 13px Poppins,sans-serif;color:#555}#v-painel .atalhos button span{font-size:19px}#v-painel .atalhos button:hover{box-shadow:0 0 0 1.5px #ffd2bf}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin:0 0 4px}.duo .ban{max-width:none;margin:0 0 16px}.duo .ban[hidden]+#inMiss{grid-column:1/-1}@media(max-width:760px){.duo{grid-template-columns:1fr}}
 .tpAt{display:flex;gap:8px;margin:0 0 14px;overflow-x:auto;scrollbar-width:none}.tpAt button{flex:1 0 auto;min-width:86px;display:flex;flex-direction:column;align-items:center;gap:5px;background:#fff;border:0;border-radius:14px;padding:11px 10px 9px;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.04);font:500 12px Poppins,sans-serif;color:#555}.tpAt svg{width:20px;height:20px;color:#FF4103}.tpAt button:hover{color:#1A1A1A;box-shadow:0 0 0 1.5px #ffd2bf}html.escuro .tpAt button{background:#1b1b1b;color:#ccc}
 .topoA{display:grid;grid-template-columns:210px minmax(170px,1fr) repeat(4,minmax(118px,150px));gap:12px;margin:0 0 14px;--bg:#f3f1ee;--tx:#57534e}
@@ -398,8 +398,7 @@ html.escuro .conqBox{background:linear-gradient(180deg,#2a1810 0,#1b1b1b 120px);
 
 <section class="view" id="v-painel">
 
-<div class="row2" style="margin-bottom:16px"><h1 id="ola">Olá</h1><button class="btn" data-go="fila" type="button">Abrir a fila</button></div>
-<div class="grid g3" id="kpis"></div>
+<div class="topoA pfTopo" style="--bg:#fff3ec;--tx:#FF4103"><div class="capa leve tpCv"><svg class="capaIc" viewBox="0 0 100 100" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 74l6-18 34-34a6 6 0 0 1 9 0l3 3a6 6 0 0 1 0 9L48 68z"/><path d="M62 30l12 12M30 74l18-6M24 84h52"/></svg><span class="capaTroca">Professor Cadu</span></div><div class="tpPf"><span class="avatar tem" style="background-image:url(/cadu-rosto.jpg);cursor:default"></span><p class="tpOla" id="ola">Olá</p><p class="tpDd" id="olaDt"></p></div><div class="tpSq" id="kpis"></div></div><div class="tpCont" id="pnlCont" style="--bg:#fff3ec;--tx:#FF4103" hidden></div>
 <div class="atalhos"><button type="button" data-go="fila"><span>✍️</span>Correções</button><button type="button" data-go="mat"><span>📝</span>Matrículas</button><button type="button" data-go="fin"><span>💳</span>Financeiro</button><button type="button" data-go="agenda"><span>📅</span>Calendário</button><button type="button" data-go="ment"><span>🤝</span>Mentorias</button><button type="button" data-go="sim"><span>📄</span>Simulados</button><button type="button" data-go="alunos"><span>👥</span>Alunos</button><button type="button" data-go="temas"><span>📚</span>Temas</button></div>
 <div class="grid g2" style="margin-top:14px" id="pnl2"></div>
 <div class="card" id="igSite" style="margin-top:14px" hidden></div>
@@ -651,11 +650,11 @@ async function igSite(){const c=$('igSite');if(!c)return;c.hidden=false;
   await sb.from('site_insta').delete().gte('ordem',1);const {error}=await sb.from('site_insta').insert(rows);m.className=error?'msg err':'msg ok';m.textContent=error?'Não deu certo: '+error.message:'Pronto! O site já mostra esses posts.'}}
 async function painel(){
  const prof=me.papel==='professor',h=new Date().getHours();if(prof)igSite();
- $('ola').textContent=(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+', '+(prof?'Cadu':(me.nome||'').split(' ')[0]);
+ $('ola').textContent=(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+', '+(prof?'Cadu':(me.nome||'').split(' ')[0]);if($('olaDt'))$('olaDt').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
  const semana=new Date(Date.now()-7*864e5).toISOString();
  if(!prof){
   const [{count:fl},{count:mi},{count:co}]=await Promise.all([sb.from('redacoes').select('id',{count:'exact',head:true}).eq('status','fila').neq('criterio','generos'),sb.from('correcoes').select('redacao_id',{count:'exact',head:true}).eq('corretor_id',me.id).is('acerto_id',null),sb.from('redacoes').select('id',{count:'exact',head:true}).eq('status','corrigindo').eq('corretor_id',me.id)]);
-  $('kpis').innerHTML='<div class="card kpi dest" data-go="fila" style="cursor:pointer"><b>'+(fl||0)+'</b><span>redações na fila (sem gêneros)</span></div><div class="card kpi"><b>'+(mi||0)+'</b><span>suas correções desde o último acerto</span></div><div class="card kpi"><b>'+(co||0)+'</b><span>redação com você agora</span></div>';
+  $('kpis').innerHTML='<div class="sqA" data-go="fila" style="cursor:pointer"><small>Na fila</small><b style="color:#FF4103">'+(fl||0)+'</b><i>sem gêneros</i></div><div class="sqA"><small>Suas correções</small><b>'+(mi||0)+'</b><i>desde o último acerto</i></div><div class="sqA"><small>Com você</small><b>'+(co||0)+'</b><i>redação agora</i></div>';
   $('pnl2').innerHTML='<div class="card"><div class="fx">Como funciona</div><p class="hint" style="margin:0">Você vê só a fila sem os gêneros textuais e as suas correções. Pegue uma redação, corrija e envie: ela vai direto para o aluno.</p></div>';return}
  const [{data:FL},{count:mat},{count:sem},{data:AL},{data:RD},{data:EQ},{data:CO},{data:TM}]=await Promise.all([
   sb.from('redacoes').select('id,criterio').eq('status','fila'),
@@ -668,7 +667,8 @@ async function painel(){
   sb.from('temas').select('id,titulo,ordem,publicado,area,curto').order('ordem',{nullsFirst:false})]);
  const ult={};(RD||[]).forEach(r=>{if(!ult[r.aluno_id]||r.enviada_em>ult[r.aluno_id])ult[r.aluno_id]=r.enviada_em});
  const gen=(FL||[]).filter(r=>r.criterio==='generos').length;
- $('kpis').innerHTML='<div class="card kpi dest" data-go="fila" style="cursor:pointer"><b>'+(FL||[]).length+'</b><span>na fila · '+gen+' de gêneros (só suas)</span></div><div class="card kpi" data-go="mat" style="cursor:pointer"><b>'+(mat||0)+'</b><span>matrículas para aprovar</span></div><div class="card kpi"><b>'+(sem||0)+'</b><span>correções nesta semana</span></div>';
+ $('kpis').innerHTML='<div class="sqA" data-go="fila" style="cursor:pointer"><small>Na fila</small><b style="color:#FF4103">'+(FL||[]).length+'</b><i>'+gen+' de gêneros (só suas)</i></div><div class="sqA" data-go="mat" style="cursor:pointer"><small>Matrículas</small><b>'+(mat||0)+'</b><i>para aprovar</i></div><div class="sqA"><small>Correções</small><b>'+(sem||0)+'</b><i>nesta semana</i></div><div class="sqA" data-go="alunos" style="cursor:pointer"><small>Alunos</small><b>'+(AL||[]).length+'</b><i>'+(AL||[]).filter(a=>a.tipo==='presencial').length+' no presencial</i></div>';
+ {const n=(FL||[]).length,c=$('pnlCont');c.hidden=false;c.innerHTML='<div><small>'+(n?'Fila de correções':'Fila em dia')+'</small><h3>'+(n?'Tem '+n+' redaç'+(n===1?'ão esperando':'ões esperando')+' correção.':'Nenhuma redação esperando. Bom trabalho!')+'</h3><p>'+(sem||0)+' correções feitas nos últimos 7 dias</p></div><button type="button" data-go="fila">Abrir a fila →</button>'}
  const nm=a=>esc(a.nome||a.email||'');
  const bol=(AL||[]).filter(a=>a.bolsista);
  const sum=(AL||[]).filter(a=>a.tipo==='presencial').map(a=>({a,d:DIAS_ALUNO(ult[a.id])})).filter(x=>x.d===null||x.d>=14);
