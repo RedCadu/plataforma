@@ -1337,7 +1337,7 @@ async function gami(RD){
  {const MED=MEDALHAS,gan=MED.filter(m=>val[m[0][0]]>=m[4]),cyc=s?((s-1)%4)+1:0;
   if($('tpSq'))$('tpSq').innerHTML=
    '<div class="sqA"><small>Nível</small><b class="t">'+NV[1]+' '+NV[2]+'</b><div><i>'+(PX?'próximo: '+PX[2]:'nível máximo')+'</i><div class="sqBar"><u style="width:'+pct+'%"></u></div></div></div>'+
-   '<div class="sqA"><small>Redações</small><b>'+nr+'</b><i>'+(med?'média '+Math.round(med):'enviadas')+'</i></div>'+
+   '<div class="sqA"><small>Redações</small><b>'+nr+((SIM?SIM==='pres':me.tipo==='presencial')?'<span style="font-size:15px;color:#8a8580;font-weight:500"> de 140</span>':'')+'</b><i>'+(med?'média '+Math.round(med):'enviadas')+'</i></div>'+
    '<div class="sqA"><small>Conquistas</small><b class="t">'+(gan.length?gan.slice(-3).map(m=>m[1]).join(' '):'—')+'</b><i>'+gan.length+' de '+MED.length+' medalhas</i></div>'+
    '<div class="sqA"><small>Semanas seguidas</small><b>'+s+'</b><div><i>com redação enviada</i><div class="sqDots">'+[0,1,2,3].map(x=>'<u'+(x<cyc?' class="on"':'')+'></u>').join('')+'</div></div></div>';
   if($('tpCont'))$('tpCont').innerHTML='<div><small>'+(rSem?'Semana em dia':'Redação da semana')+'</small><h3>'+(rSem?'Boa! Você já enviou a redação desta semana.':'Você ainda não enviou a redação desta semana.')+'</h3><p>Missões: '+feitas+' de '+M.length+' concluídas</p><div class="tpPg"><u style="width:'+Math.round(feitas/M.length*100)+'%"></u></div></div><button type="button" data-go2="enviar">'+(rSem?'Enviar outra →':'Enviar redação →')+'</button>';
@@ -1400,11 +1400,7 @@ async function inicio(){
  const tot=pres?140:null,env=RD.length,rest=tot!=null?Math.max(0,tot-env):null;
  const meses=env?Math.max(1,(Date.now()-new Date(RD[0].enviada_em))/(30*864e5)):1;const ritmo=(env/meses).toFixed(1).replace('.',',');
  const tu=(TURMAS.find(t=>t.id===me.turma_id)||{}).nome;
- $('inTopo').innerHTML='<div class="card count"><div class="row2"><span style="font-weight:600">Minhas correções</span><span class="pill or">'+(pres?'Presencial 2027':'Online')+'</span></div>'+
-  (tot!=null?'<div class="big" style="margin-top:12px">'+rest+' <small>restantes</small></div><div class="barra"><i style="width:'+Math.min(100,env*100/tot)+'%"></i></div>':'<div class="big" style="margin-top:12px">'+env+' <small>enviadas</small></div>')+
-  '<div class="trio"><div><b>'+(tot??'—')+'</b><span>liberadas</span></div><div><b>'+env+'</b><span>enviadas</span></div><div><b>'+ritmo+'</b><span>por mês</span></div></div>'+
-  '<p style="margin:14px 0 0;font-size:14px;color:var(--mute)">'+(env/meses>=3.5?'Você está no ritmo certo. Meta: 1 redação por semana.':'Meta: 1 redação por semana. Bora escrever!')+'</p></div>';
- $('inTopo').style.gridTemplateColumns='1fr';
+ $('inTopo').innerHTML='';$('inTopo').hidden=true;
  $('inDados').innerHTML=(pres&&tu?esc(tu.replace(' (',' · ').replace(')','')):pres?'Presencial':'Online')+(me.acesso_ate?' · acesso até '+new Date(me.acesso_ate+'T12:00').toLocaleDateString('pt-BR'):'')+' · <button type="button" class="lnk" id="inEdit">editar meus dados</button>';
  $('inEdit').onclick=()=>{const d=document.createElement('div');d.className='capaPick';d.innerHTML='<div class="capaPickBox" style="max-width:420px"><h3 style="margin:0 0 10px">Meus dados</h3><p class="hint" style="margin:0 0 10px">E-mail: '+esc(me.email||'')+'</p><label for="inNome">Nome</label><input id="inNome" value="'+esc(me.nome||'')+'"><label for="inWa">WhatsApp</label><input id="inWa" value="'+esc(me.whatsapp||'')+'"><div style="display:flex;gap:8px;margin-top:12px"><button class="btn sm" type="button" id="inSalva">Salvar</button><button class="btn ghost sm" type="button" id="inFecha">Fechar</button></div><p class="msg" id="inMsg"></p></div>';document.body.appendChild(d);
   $('inFecha').onclick=()=>d.remove();d.onclick=e=>{if(e.target===d)d.remove()};
