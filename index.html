@@ -188,6 +188,7 @@ html.escuro .nivel{background:#1f1f1f}html.escuro .nvB{background:#333}
 .evForca{display:block;margin-top:10px;background:none;border:0;color:#777;text-decoration:underline;font-size:12px;cursor:pointer;padding:0}
 .evSpin{width:16px;height:16px;border-radius:50%;border:3px solid #ddd;border-top-color:#FF4103;animation:evg .8s linear infinite;display:inline-block}@keyframes evg{to{transform:rotate(360deg)}}
 html.escuro .evChk{background:#262626}html.escuro .evChk.bom{background:#163322;color:#7be09f}html.escuro .evChk.ruim{background:#2a1a12}
+.tutHd{display:flex;align-items:baseline;gap:8px;margin:0 0 12px;white-space:nowrap;overflow:hidden}.tutHd b{font:600 16px Poppins,sans-serif}.tutHd span{font-size:13px;color:#a29d97;overflow:hidden;text-overflow:ellipsis}
 .tutG{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
 .tutI{position:relative;border:0;padding:0;background:none;cursor:pointer;text-align:left;font:inherit;color:inherit}
 .tutI img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;display:block}
@@ -513,7 +514,7 @@ html.escuro .conqBox{background:linear-gradient(180deg,#2a1810 0,#1b1b1b 120px);
 </div><aside class="inAside"><div id="inMiss"></div>
 <div id="inConq"></div></aside><div class="inMain">
 <div class="ban" id="banIni" hidden></div>
-<div class="card tutBox"><h3 style="margin:0 0 2px">🎬 Como usar a plataforma</h3><p class="hint" style="margin:0 0 12px">Vídeos curtos do Professor Cadu.</p><div class="tutG" id="tutG"></div></div>
+<div class="card tutBox"><div class="tutHd"><b>Como usar a plataforma</b><span>vídeos curtos</span></div><div class="tutG" id="tutG"></div></div>
 <div class="grid" style="grid-template-columns:1.3fr .7fr" id="inTopo"></div>
 <h2 style="margin:26px 0 12px">Meu desempenho</h2><div id="inPerf" class="perf"></div>
 <div class="grid" style="grid-template-columns:1.3fr .7fr;margin-top:16px" id="inGraf"></div>
