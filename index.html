@@ -209,8 +209,8 @@ html.escuro .achips button{background:#222;border-color:#444;color:#eee}html.esc
 .ban .rcm small{display:block;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#FF4103}
 .ban .rcm b{font:500 14px/1.35 Poppins,sans-serif;display:block}.ban .rcm p{margin:2px 0 0;font-size:13px;color:#8a8580;line-height:1.45}.ban .rcm a{font-size:13px;font-weight:500;color:#FF4103}
 html.escuro .ban{background:#1b1b1b;box-shadow:none;border:1px solid #2a2a2a;color:#eee}html.escuro .ban .rcm{border-color:#2a2a2a}
-.ctabs{display:flex;flex-wrap:wrap;gap:2px;background:#ebe8e4;padding:4px;border-radius:12px;margin:0 0 14px}
-.ctabs button{border:0;background:none;font:500 13.5px Poppins,sans-serif;color:#8a8580;padding:7px 12px;border-radius:9px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.ctabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:2px;background:#ebe8e4;padding:4px;border-radius:12px;margin:0 0 14px}
+.ctabs button{border:0;background:none;font:500 13.5px/1.25 Poppins,sans-serif;color:#8a8580;padding:8px 10px;min-height:52px;border-radius:9px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center}
 .ctabs button svg{width:11px;height:11px;color:#b8b2ab}.ctabs button.lib{color:#FF4103;font-weight:600}.ctabs button.lib:before{content:"";width:6px;height:6px;border-radius:50%;background:#FF4103}
 .ctabs button.on{background:#fff;color:#1a1a1a;box-shadow:0 1px 3px rgba(0,0,0,.08)}.ctabs button.lib.on{color:#FF4103}
 .cpan{background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05);padding:4px 24px 18px}
@@ -218,7 +218,7 @@ html.escuro .ban{background:#1b1b1b;box-shadow:none;border:1px solid #2a2a2a;col
 .cpan .pb{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:14px}.cpan .pb p{margin:0;font-size:14px;color:#6f6a64}
 .cpan .cgo{font:500 14px Poppins,sans-serif;border:0;border-radius:10px;padding:9px 16px;background:#FF4103;color:#fff;white-space:nowrap;cursor:pointer;text-decoration:none}.cpan .cgo.g{background:#f3f1ee;color:#1a1a1a}
 html.escuro .ctabs{background:#222}html.escuro .ctabs button.on{background:#333;color:#eee}html.escuro .cpan{background:#1b1b1b;box-shadow:none;border:1px solid #2a2a2a}html.escuro .cpan .mph{border-color:#2a2a2a}html.escuro .cpan .cgo.g{background:#2a2a2a;color:#eee}
-@media(max-width:600px){.cpan{padding:4px 16px 16px}.cpan .pb{flex-direction:column;align-items:flex-start}.ctabs button{font-size:13px;padding:6px 10px}}
+@media(max-width:600px){.cpan{padding:4px 16px 16px}.cpan .pb{flex-direction:column;align-items:flex-start}.ctabs{grid-template-columns:repeat(3,1fr)}.ctabs button{font-size:12.5px;padding:6px 6px}}
 .bvCard{display:flex;gap:16px;align-items:center;background:#fff;color:#1a1a1a;border-radius:18px;padding:14px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 24px rgba(0,0,0,.04);max-width:620px}
 .bvCard .bvTx{flex:1}.bvCard h3{margin:4px 0 4px;font:600 17px/1.3 Poppins,sans-serif}.bvCard p{margin:0;font-size:13px;line-height:1.5;color:#8a8580}
 .bvTag{font:500 11px Poppins,sans-serif;letter-spacing:.06em;color:#FF4103}.bvCard #bvBox{width:150px;flex:none;order:-1}.bvCard video{width:100%;border-radius:12px;display:block}
