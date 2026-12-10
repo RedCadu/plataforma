@@ -485,6 +485,7 @@ $('ficha').addEventListener('submit',async e=>{
    nome:v('a_nome'),email:v('a_email'),whatsapp:v('a_whats'),instagram:v('a_insta'),nascimento:$('a_nasc').value,escola:v('a_escola'),turma:v('a_turma'),tipo_matricula:v('a_tipo'),prova:plano?v('a_prova'):null,
    responsavel:v('r_nome'),cpf:v('r_cpf'),telefone_responsavel:v('r_tel'),email_responsavel:v('r_email'),pagamento:v('r_forma'),vezes:v('r_vezes'),vencimento:v('r_venc'),desconto:v('r_desc')||'Não',
    imagem:$('c5').checked,trechos:$('c6').checked,relatorio:$('c7').checked};
+  const btE=$('ficha').querySelector('[type=submit]');if(btE.dataset.env)return;btE.dataset.env=1;btE.disabled=true;btE.textContent='Enviando…';
   let salvo=false,erro='';
   for(let t=0;t<2&&!salvo;t++){try{const r=await fetch('https://bdccqqxdxtnlisranqpn.supabase.co/rest/v1/rpc/matricula_enviar',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:'sb_publishable_b2xnEQAgIxQCyKGUThmE_w_EYLo8jpV'},body:JSON.stringify({p_dados:dados,p_provas:plano?[]:pv,p_extras:plano?[]:ex})});salvo=r.ok;if(!r.ok)erro=(await r.text()).slice(0,200)}catch(er){erro=String(er)}}
   if(!salvo){texto+='\n\n⚠️ Esta ficha NÃO foi registrada na plataforma ('+erro+'). Lançar manualmente.';$('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(texto)}
