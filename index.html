@@ -533,7 +533,7 @@ html.escuro .conqBox{background:linear-gradient(180deg,#2a1810 0,#1b1b1b 120px);
 <li>O feedback aparece em "Minhas redações" quando a correção ficar pronta.</li>
 </ol></div></div>
 <form class="card" id="evForm" style="max-width:620px">
-<div id="evTeste" hidden><span style="font-weight:600">Qual texto você vai enviar?</span><div class="cb" id="evProva"><button type="button" data-v="p-ufms|">Texto UFMS</button></div></div>
+<div id="evTeste" hidden><span style="font-weight:600">Qual texto você vai enviar?</span><div class="cb" id="evProva"><button type="button" data-v="p-ufms|">Texto UFMS</button><button type="button" data-v="unirv|">Texto Uni-RV</button><button type="button" data-v="unesp|">Texto UNESP</button><button type="button" data-v="usp|">Texto USP</button><button type="button" data-v="gen|">Gêneros textuais</button></div><div id="evGenBox" hidden style="margin-top:10px"><span style="font-weight:600">Qual gênero?</span><select id="evGen" style="display:block;width:100%;margin-top:6px"><option value="">Escolha o gênero</option><option value="artigo">Artigo de opinião</option><option value="carta">Carta (UEM)</option><option value="carta-aberta">Carta aberta</option><option value="carta-solicitacao">Carta de solicitação</option><option value="comentario">Comentário crítico</option><option value="comentario-rede">Comentário de rede social</option><option value="narracao">Narração</option><option value="resposta">Resposta argumentativa</option><option value="resposta-interpretativa">Resposta interpretativa</option></select></div></div>
 <div id="evNormal"><label for="evCurso">Curso</label><select id="evCurso"></select>
 <label for="evTema">Tema</label><select id="evTema"></select></div>
 <label for="evFoto">Foto da redação</label><input id="evFoto" type="file" accept="image/*" required>
@@ -1592,7 +1592,7 @@ let TEMAS_AL=[];
 async function enviar(){
  banners();
  $('evTesteAviso').hidden=!TESTE;$('evTeste').hidden=!TESTE;$('evNormal').hidden=TESTE;$('evMsg').textContent='';
- if(TESTE){PROVA='p-ufms|';[...$('evProva').children].forEach(b=>{b.style.cssText='border-color:#FF4103;background:#FF4103;color:#fff'});return}
+ if(TESTE){PROVA=null;$('evGenBox').hidden=true;$('evGen').value='';[...$('evProva').children].forEach(b=>{b.style.cssText='border-color:#1A1A1A;color:#1A1A1A'});return}
  const {data:L}=await sb.from('liberacoes').select('curso_id').eq('aluno_id',me.id);const s=LIBS(L);
  const lista=CURSOS.filter(c=>s.has(c.id));
  const {data:T}=await sb.from('temas').select('id,titulo,curso_id,ordem,area,curto').eq('publicado',true).order('ordem',{nullsFirst:false});TEMAS_AL=T||[];{const {data:TC}=await sb.from('tema_cursos').select('curso_id,tema:temas(id,titulo,ordem,area,curto)');(TC||[]).forEach(x=>{if(x.tema)TEMAS_AL.push({id:x.tema.id,titulo:x.tema.titulo,ordem:x.tema.ordem,curso_id:x.curso_id})})}
@@ -1606,7 +1606,7 @@ async function comprimir(f){
  const k=Math.min(1,1800/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);
  c.getContext('2d').drawImage(img,0,0,c.width,c.height);return await new Promise(ok=>c.toBlob(ok,'image/jpeg',.74));
 }
-$('evProva').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;PROVA=b.dataset.v;[...$('evProva').children].forEach(x=>{const on=x===b;x.style.cssText=on?'border-color:#FF4103;background:#FF4103;color:#fff':'border-color:#1A1A1A;color:#1A1A1A'})};
+$('evProva').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;PROVA=b.dataset.v;$('evGenBox').hidden=PROVA!=='gen|';[...$('evProva').children].forEach(x=>{const on=x===b;x.style.cssText=on?'border-color:#FF4103;background:#FF4103;color:#fff':'border-color:#1A1A1A;color:#1A1A1A'})};
 let FOTO_OK=null,FOTO_FALHAS=0,FOTO_FORCA=false;
 async function checaFoto(f){const box=$('evChk');FOTO_OK=null;FOTO_FORCA=false;box.hidden=false;box.className='evChk';box.innerHTML='<span class="evSpin"></span> Conferindo a sua foto…';
  const ruim=(t)=>{FOTO_OK=false;FOTO_FALHAS++;box.className='evChk ruim';box.innerHTML='<b>📷 Tire a foto de novo</b><p>'+esc(t)+'</p><button type="button" class="btn" id="evNova">Tirar outra foto</button>'+(FOTO_FALHAS>=2?'<button type="button" class="evForca" id="evForca">Minha foto está boa, enviar assim mesmo</button>':'');
@@ -1623,8 +1623,8 @@ async function checaFoto(f){const box=$('evChk');FOTO_OK=null;FOTO_FORCA=false;b
  }catch(_){FOTO_OK=true;box.hidden=true}}
 $('evFoto').onchange=e=>{const f=e.target.files[0];if(f){$('evPrev').src=URL.createObjectURL(f);$('evPrev').hidden=false;checaFoto(f)}else{$('evChk').hidden=true;FOTO_OK=null}};
 $('evForm').onsubmit=async e=>{e.preventDefault();const m=$('evMsg'),b=$('evBtn');const f=$('evFoto').files[0];let cid=$('evCurso').value,gen=null;
- let crit=null;if(TESTE){if(!PROVA){m.className='msg err';m.textContent='Escolha a prova: UFMS.';return}[cid,gen]=PROVA.split('|');gen=gen||null;if(cid==='p-ufms'){cid='fapec';crit='ufms'}}
- if(!cid){m.className='msg err';m.textContent='Você ainda não tem curso liberado. Fale com o professor.';return}
+ let crit=null;if(TESTE){if(!PROVA){m.className='msg err';m.textContent='Escolha qual texto você vai enviar.';return}[cid,gen]=PROVA.split('|');gen=gen||null;if(cid==='p-ufms'){cid='fapec';crit='ufms'}else if(cid==='usp'){cid=null;crit='usp'}else if(cid==='gen'){cid=$('evGen').value;if(!cid){m.className='msg err';m.textContent='Escolha o gênero textual.';return}crit='generos'}}
+ if(!cid&&!crit){m.className='msg err';m.textContent='Você ainda não tem curso liberado. Fale com o professor.';return}
  if(!f){m.className='msg err';m.textContent='Escolha a foto da redação.';return}
  if(FOTO_OK===null&&!FOTO_FORCA){m.className='msg';m.textContent='Espere só um instante: estamos conferindo a foto.';return}
  if(FOTO_OK===false&&!FOTO_FORCA){m.className='msg err';m.textContent='Tire a foto de novo antes de enviar.';return}
