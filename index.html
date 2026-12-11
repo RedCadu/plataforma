@@ -525,7 +525,7 @@ html.escuro .conqBox{background:linear-gradient(180deg,#2a1810 0,#1b1b1b 120px);
 <div class="ban" id="ban" hidden></div>
 <div id="evTesteAviso" style="max-width:620px;margin-bottom:12px" hidden><div style="background:#FF4103;color:#fff;border-radius:16px;padding:18px 20px;margin-bottom:12px"><div style="font-family:Anton,sans-serif;font-size:24px;line-height:1.1">Período de testes</div><p style="margin:6px 0 0;font-size:15px;font-weight:500">O Professor Cadu agradece: você está fazendo parte do período de aperfeiçoamento da nossa plataforma.</p></div><div class="card"><h3 style="margin:0 0 6px;font-size:17px">Regras exclusivas para o período de testes</h3>
 <ol style="margin:0;padding-left:20px;font-size:14px;line-height:1.55">
-<li>Escreva no alto da folha a prova e o tema.</li>
+<li>Escreva no alto da folha a prova e o tema, e <b>envie junto a proposta</b>: a frase-tema e uma foto do comando com os textos motivadores.</li>
 <li><b>Tire uma foto da folha inteira</b>, de cima, ou envie um PDF. Uma redação por envio.</li>
 <li>A plataforma digitaliza a foto para você: recorta a folha, endireita e deixa o fundo branco. Se precisar, ajuste os cantos.</li>
 <li>Apoie a folha numa mesa, sem dobras, com boa luz e sem sombra.</li>
@@ -536,6 +536,9 @@ html.escuro .conqBox{background:linear-gradient(180deg,#2a1810 0,#1b1b1b 120px);
 <div id="evTeste" hidden><span style="font-weight:600">Qual texto você vai enviar?</span><div class="cb" id="evProva"><button type="button" data-v="p-ufms|">Texto UFMS</button><button type="button" data-v="unirv|">Texto Uni-RV</button><button type="button" data-v="unesp|">Texto UNESP</button><button type="button" data-v="usp|">Texto USP</button><button type="button" data-v="gen|">Gêneros textuais</button></div><div id="evGenBox" hidden style="margin-top:10px"><span style="font-weight:600">Qual gênero?</span><select id="evGen" style="display:block;width:100%;margin-top:6px"><option value="">Escolha o gênero</option><option value="artigo">Artigo de opinião</option><option value="carta">Carta (UEM)</option><option value="carta-aberta">Carta aberta</option><option value="carta-solicitacao">Carta de solicitação</option><option value="comentario">Comentário crítico</option><option value="comentario-rede">Comentário de rede social</option><option value="narracao">Narração</option><option value="resposta">Resposta argumentativa</option><option value="resposta-interpretativa">Resposta interpretativa</option></select></div></div>
 <div id="evNormal"><label for="evCurso">Curso</label><select id="evCurso"></select>
 <label for="evTema">Tema</label><select id="evTema"></select></div>
+<div id="evPropBox" style="border:2px solid #FF4103;border-radius:14px;padding:14px 14px 10px;margin:14px 0 4px"><span style="font-weight:600">Proposta da redação</span><p class="hint" style="margin:4px 0 8px">Para corrigir bem, o professor precisa ler a proposta inteira: o tema, o comando e os textos motivadores.</p>
+<label for="evPropTema">Frase-tema</label><textarea id="evPropTema" rows="2" placeholder="Copie o tema exatamente como está escrito na proposta" style="width:100%;box-sizing:border-box"></textarea>
+<label for="evPropFoto">Foto ou PDF da proposta (comando e textos motivadores)</label><input id="evPropFoto" type="file" accept="image/*,application/pdf,.pdf" multiple><p class="hint" id="evPropQt" style="margin:4px 0 0">Pode mandar até 4 fotos.</p></div>
 <label for="evFoto">Redação (foto ou PDF)</label><input id="evFoto" type="file" accept="image/*,application/pdf,.pdf" required>
 <img id="evPrev" class="prev" alt="" hidden><div id="evChk" class="evChk" hidden></div>
 <button class="btn" id="evBtn" style="margin-top:14px;width:100%">Enviar para correção</button><p class="msg" id="evMsg"></p></form>
@@ -1592,7 +1595,7 @@ const TESTE=true;let PROVA=null;
 let TEMAS_AL=[];
 async function enviar(){
  banners();
- $('evTesteAviso').hidden=!TESTE;$('evTeste').hidden=!TESTE;$('evNormal').hidden=TESTE;$('evMsg').textContent='';
+ $('evTesteAviso').hidden=!TESTE;$('evTeste').hidden=!TESTE;$('evNormal').hidden=TESTE;$('evMsg').textContent='';$('evPropBox').hidden=!TESTE;$('evPropQt').textContent='Pode mandar até 4 fotos.';
  if(TESTE){PROVA=null;$('evGenBox').hidden=true;$('evGen').value='';[...$('evProva').children].forEach(b=>{b.style.cssText='border-color:#1A1A1A;color:#1A1A1A'});return}
  const {data:L}=await sb.from('liberacoes').select('curso_id').eq('aluno_id',me.id);const s=LIBS(L);
  const lista=CURSOS.filter(c=>s.has(c.id));
@@ -1600,12 +1603,16 @@ async function enviar(){
  $('evCurso').innerHTML=lista.length?lista.map(c=>'<option value="'+c.id+'">'+esc(c.nome)+'</option>').join(''):'<option value="">Nenhum curso liberado</option>';
  const fillT=()=>{const t=TEMAS_AL.filter(x=>x.curso_id===$('evCurso').value);$('evTema').innerHTML=t.map(x=>'<option value="'+x.id+'">'+esc(x.titulo)+'</option>').join('')+'<option value="">Tema livre / outro</option>'};
  if(TEMA_ESCOLHIDO&&lista.some(c=>c.id===TEMA_ESCOLHIDO.curso))$('evCurso').value=TEMA_ESCOLHIDO.curso;
- $('evCurso').onchange=fillT;fillT();if(TEMA_ESCOLHIDO){$('evTema').value=TEMA_ESCOLHIDO.tema;TEMA_ESCOLHIDO=null}$('evMsg').textContent='';
+ $('evCurso').onchange=()=>{fillT();propVis()};fillT();if(TEMA_ESCOLHIDO){$('evTema').value=TEMA_ESCOLHIDO.tema;TEMA_ESCOLHIDO=null}$('evTema').onchange=propVis;propVis();$('evMsg').textContent='';
 }
-async function comprimir(f){
+/* a proposta é obrigatória quando o tema não é um dos temas da plataforma (lá a proposta já está cadastrada) */
+const propNecessaria=()=>TESTE||!$('evTema').value;
+function propVis(){$('evPropBox').hidden=!propNecessaria()}
+$('evPropFoto').onchange=e=>{const n=e.target.files.length;$('evPropQt').textContent=n>4?'Você escolheu '+n+' arquivos: mande no máximo 4.':n?n+(n>1?' arquivos escolhidos.':' arquivo escolhido.'):'Pode mandar até 4 fotos.'};
+async function comprimir(f,lado=1800,q=.74){
  const img=await new Promise((ok,er)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=er;i.src=URL.createObjectURL(f)});
- const k=Math.min(1,1800/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);
- c.getContext('2d').drawImage(img,0,0,c.width,c.height);return await new Promise(ok=>c.toBlob(ok,'image/jpeg',.74));
+ const k=Math.min(1,lado/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);
+ c.getContext('2d').drawImage(img,0,0,c.width,c.height);return await new Promise(ok=>c.toBlob(ok,'image/jpeg',q));
 }
 $('evProva').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;PROVA=b.dataset.v;$('evGenBox').hidden=PROVA!=='gen|';[...$('evProva').children].forEach(x=>{const on=x===b;x.style.cssText=on?'border-color:#FF4103;background:#FF4103;color:#fff':'border-color:#1A1A1A;color:#1A1A1A'})};
 let FOTO_OK=null,FOTO_FALHAS=0,FOTO_FORCA=false;
@@ -1683,23 +1690,31 @@ $('evFoto').onchange=async e=>{let f=e.target.files[0];ARQ=null;const m=$('evMsg
 $('evForm').onsubmit=async e=>{e.preventDefault();const m=$('evMsg'),b=$('evBtn');const f=ARQ||$('evFoto').files[0];let cid=$('evCurso').value,gen=null;
  let crit=null;if(TESTE){if(!PROVA){m.className='msg err';m.textContent='Escolha qual texto você vai enviar.';return}[cid,gen]=PROVA.split('|');gen=gen||null;if(cid==='p-ufms'){cid='fapec';crit='ufms'}else if(cid==='usp'){cid=null;crit='usp'}else if(cid==='gen'){cid=$('evGen').value;if(!cid){m.className='msg err';m.textContent='Escolha o gênero textual.';return}crit='generos'}}
  if(!cid&&!crit){m.className='msg err';m.textContent='Você ainda não tem curso liberado. Fale com o professor.';return}
+ const precisaProp=propNecessaria(),propTema=$('evPropTema').value.trim(),propArqs=[...$('evPropFoto').files];
+ if(precisaProp&&propTema.length<8){m.className='msg err';m.textContent='Escreva a frase-tema da proposta.';$('evPropTema').focus();return}
+ if(precisaProp&&!propArqs.length){m.className='msg err';m.textContent='Envie a foto ou o PDF da proposta, com o comando e os textos motivadores.';return}
+ if(propArqs.length>4){m.className='msg err';m.textContent='Mande no máximo 4 arquivos da proposta.';return}
  if(!f){m.className='msg err';m.textContent='Escolha a foto ou o PDF da redação.';return}
  if(FOTO_OK===null&&!FOTO_FORCA){m.className='msg';m.textContent='Espere só um instante: estamos conferindo a redação.';return}
  if(FOTO_OK===false&&!FOTO_FORCA){m.className='msg err';m.textContent='Tire a foto de novo antes de enviar.';return}
  b.disabled=true;m.className='msg';m.textContent='Enviando…';
  try{const blob=await comprimir(f);const path=me.id+'/'+Date.now()+'.jpg';
   const up=await sb.storage.from('redacoes').upload(path,blob,{contentType:'image/jpeg'});if(up.error)throw up.error;
+  const propFotos=[];if(precisaProp)for(let i=0;i<propArqs.length;i++){m.textContent='Enviando a proposta ('+(i+1)+' de '+propArqs.length+')…';let pf=propArqs[i];
+   if(pf.type==='application/pdf'||/\.pdf$/i.test(pf.name||''))pf=(await pdfParaImagem(pf)).arq;
+   const pb=await comprimir(pf,2200,.82);const pp=me.id+'/prop-'+Date.now()+'-'+i+'.jpg';const u2=await sb.storage.from('redacoes').upload(pp,pb,{contentType:'image/jpeg'});if(u2.error)throw u2.error;propFotos.push(pp)}
+  m.textContent='Enviando…';
   const c=CURSOS.find(x=>x.id===cid);
-  const {data:nova,error}=await sb.from('redacoes').insert({aluno_id:me.id,curso_id:cid,tema_id:TESTE?null:(+$('evTema').value||null),genero:gen,criterio:crit||(c&&c.criterio)||'enem',foto_path:path,status:'fila'}).select('id').single();if(error)throw error;
+  const {data:nova,error}=await sb.from('redacoes').insert({aluno_id:me.id,curso_id:cid,tema_id:TESTE?null:(+$('evTema').value||null),genero:gen,criterio:crit||(c&&c.criterio)||'enem',foto_path:path,status:'fila',proposta_tema:precisaProp?propTema:null,proposta_fotos:propFotos}).select('id').single();if(error)throw error;
   /* a pré-correção agora começa sozinha no servidor, assim que a redação entra na fila */
-  m.className='msg ok';m.textContent='Redação enviada! Você acompanha em "Minhas redações".';e.target.reset();$('evPrev').hidden=true;$('evChk').hidden=true;FOTO_OK=null;FOTO_FALHAS=0;FOTO_FORCA=false;const ok=m.textContent;await enviar();m.className='msg ok';m.textContent=ok;
+  m.className='msg ok';m.textContent='Redação enviada! Você acompanha em "Minhas redações".';e.target.reset();$('evPropQt').textContent='Pode mandar até 4 fotos.';$('evPrev').hidden=true;$('evChk').hidden=true;FOTO_OK=null;FOTO_FALHAS=0;FOTO_FORCA=false;const ok=m.textContent;await enviar();m.className='msg ok';m.textContent=ok;
  }catch(err){m.className='msg err';m.textContent=(typeof Event!=='undefined'&&err instanceof Event)?'Não consegui abrir esse arquivo. Envie uma foto ou um PDF da redação.':'Não deu certo: '+(err.message||err)}
  b.disabled=false};
 
 /* ---------- aluno: minhas ---------- */
 async function minhas(){
  const {data:R}=await sb.from('redacoes').select('*,tema:temas(titulo),correcao:correcoes(nota_total)').eq('aluno_id',me.id).order('enviada_em',{ascending:false});
- const nome=r=>r.tema?r.tema.titulo:(r.curso_id==='p-ufms'?'UFMS':r.curso_id==='fapec'?'UFMS':r.curso_id==='unioeste'?'Unioeste':((CURSOS.find(c=>c.id===r.curso_id)||{}).nome||'Tema livre'))+(r.genero?' · '+r.genero:'');
+ const nome=r=>r.tema?r.tema.titulo:(r.proposta_tema?(r.proposta_tema.length>70?r.proposta_tema.slice(0,70)+'…':r.proposta_tema)+' · ':'')+(r.curso_id==='p-ufms'?'UFMS':r.curso_id==='fapec'?'UFMS':r.curso_id==='unioeste'?'Unioeste':((CURSOS.find(c=>c.id===r.curso_id)||{}).nome||'Tema livre'))+(r.genero?' · '+r.genero:'');
  $('miT').innerHTML=(R||[]).length?(R||[]).map(r=>'<tr class="row" data-id="'+r.id+'"><td><b>'+esc(nome(r))+'</b></td><td>'+dt(r.enviada_em)+'</td><td>'+(SIT[r.status]||'')+'</td><td>'+(r.status==='corrigida'&&r.correcao?'<b>'+(Array.isArray(r.correcao)?r.correcao[0]?.nota_total:r.correcao.nota_total)+'</b>':'—')+'</td></tr>').join(''):'<tr><td colspan="4"><div class="empty">Você ainda não enviou redação.</div></td></tr>';
  $('miT').onclick=e=>{const t=e.target.closest('[data-id]');if(!t)return;const r=R.find(x=>x.id==t.dataset.id);if(r.status==='corrigida')verCorrecao(r,nome(r));};
 }
@@ -1735,7 +1750,7 @@ async function fila(){
   if(prof&&quemFila==='equipe')R=R.filter(r=>r.corretor_id&&r.corretor_id!==me.id);else R=R.filter(r=>!r.corretor_id||r.corretor_id===me.id);
   R.sort((a,b)=>(b.criterio==='generos')-(a.criterio==='generos')||(a.enviada_em<b.enviada_em?-1:1));
  }
- const nome=r=>r.tema?r.tema.titulo:(r.curso_id==='p-ufms'?'UFMS':r.curso_id==='fapec'?'UFMS':r.curso_id==='unioeste'?'Unioeste':((CURSOS.find(c=>c.id===r.curso_id)||{}).nome||'Tema livre'))+(r.genero?' · '+r.genero:'');
+ const nome=r=>r.tema?r.tema.titulo:(r.proposta_tema?(r.proposta_tema.length>70?r.proposta_tema.slice(0,70)+'…':r.proposta_tema)+' · ':'')+(r.curso_id==='p-ufms'?'UFMS':r.curso_id==='fapec'?'UFMS':r.curso_id==='unioeste'?'Unioeste':((CURSOS.find(c=>c.id===r.curso_id)||{}).nome||'Tema livre'))+(r.genero?' · '+r.genero:'');
  $('fiCount').textContent=(R||[]).length+(filtroFila==='corrigida'?' corrigidas':' para corrigir');
  $('fiT').innerHTML=error?'<tr><td colspan="6" class="msg err">'+esc(error.message)+'</td></tr>':(R||[]).length?(R||[]).map(r=>{const c=Array.isArray(r.correcao)?r.correcao[0]:r.correcao;const tu=r.aluno?.tipo==='presencial'?'Presencial'+(r.aluno.turma_id?' · '+r.aluno.turma_id.replace(/(^|-)(\w)/g,(m,a,b)=>(a?' ':'')+b.toUpperCase()):''):'Online';return '<tr class="row" data-id="'+r.id+'"><td><b>'+esc(r.aluno?.nome||r.aluno?.email||'')+'</b></td><td class="nw">'+esc(tu)+'</td><td>'+esc(nome(r))+'</td><td class="nw">'+dt(r.enviada_em)+'</td><td class="nw">'+(r.status==='corrigindo'&&r.corretor_id&&r.corretor_id!==me.id?'<span class="pill">'+esc(EQN[r.corretor_id]||'Equipe')+' corrigindo</span>':r.criterio==='generos'&&r.status!=='corrigida'?'<span class="pill dk">Gêneros</span> '+(SIT[r.status]||''):(SIT[r.status]||''))+(r.status!=='corrigida'&&r.pre_status==='pronta'?' <span class="hint">pré pronta</span>':r.status!=='corrigida'&&r.pre_status==='rodando'?' <span class="hint">Claude lendo…</span>':'')+'</td><td class="nw"><b>'+(r.status==='corrigida'&&c&&c.nota_total!=null?c.nota_total:'—')+'</b></td></tr>'}).join(''):'<tr><td colspan="6"><div class="empty">'+(filtroFila==='corrigida'?'Nenhuma redação corrigida ainda.':'Nenhuma redação esperando correção.')+'</div></td></tr>';
  $('fiT').onclick=e=>{const t=e.target.closest('[data-id]');if(!t)return;const r=R.find(x=>x.id==t.dataset.id);corrigir(r,nome(r))};
@@ -1760,6 +1775,13 @@ async function jpgPdf(jpg){const bmp=await createImageBitmap(jpg);const W=bmp.wi
  return new Blob(parts,{type:'application/pdf'})}
 async function baixaPdf(url,nome){const b=await (await fetch(url)).blob();let j=b;if(b.type!=='image/jpeg'){const bm=await createImageBitmap(b);const c=document.createElement('canvas');c.width=bm.width;c.height=bm.height;c.getContext('2d').drawImage(bm,0,0);j=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.9))}
  const pdf=await jpgPdf(j);const a=document.createElement('a');a.href=URL.createObjectURL(pdf);a.download=(nome||'redacao').replace(/[\\/:*?"<>|]/g,'-')+'.pdf';document.body.appendChild(a);a.click();a.remove()}
+/* proposta que o próprio aluno enviou junto com a redação (frase-tema + fotos do comando e dos textos motivadores) */
+async function verPropostaAluno(r){const d=document.createElement('div');d.className='capaPick';d.style.zIndex=120;
+ d.innerHTML='<div class="capaPickBox" style="max-width:860px;width:100%;max-height:92vh;overflow:auto;text-align:left"><div style="display:flex;align-items:center;gap:8px"><h3 style="margin:0;flex:1">Proposta enviada pelo aluno</h3><button class="btn ghost sm" type="button" data-fx>Fechar</button></div>'+
+ (r.proposta_tema?'<p class="hint" style="margin:12px 0 2px">Frase-tema</p><p style="margin:0;font-size:17px;font-weight:600">'+esc(r.proposta_tema)+'</p>':'')+
+ '<div id="ppImgs" style="margin-top:12px">'+((r.proposta_fotos||[]).length?'<p class="hint">Carregando as fotos…</p>':'<p class="hint">O aluno não mandou foto da proposta.</p>')+'</div></div>';
+ document.body.appendChild(d);d.onclick=e=>{if(e.target===d||e.target.closest('[data-fx]'))d.remove()};
+ if((r.proposta_fotos||[]).length){const us=await Promise.all(r.proposta_fotos.map(p=>fotoUrl(p)));const b=d.querySelector('#ppImgs');if(b)b.innerHTML=us.map((u,i)=>u?'<a href="'+u+'" target="_blank" rel="noopener"><img src="'+u+'" alt="Proposta '+(i+1)+'" style="width:100%;border-radius:10px;border:1px solid #ddd;margin-bottom:10px"></a>':'<p class="hint">Não consegui abrir a foto '+(i+1)+'.</p>').join('')}}
 async function corrigir(r,titulo){
  setGrade(r);
  if(!PRESETS){const {data}=await sb.from('presets').select('*').eq('positivo',false).order('categoria').order('titulo');PRESETS=data||[]}
@@ -1769,9 +1791,10 @@ async function corrigir(r,titulo){
  let mAud=null,mRec=null,dit=null,modo='marcar',RO={};
  let PAUT=(r.pre_correcao&&r.pre_correcao.pautas)||[],drag=null;
  let M=M0||[],novo=null,grupo=[],sugAtual=null,comp=COMP[0][0],presetSel=null;const PRE=(r.pre_correcao&&!r.pre_correcao.erro)?r.pre_correcao:null;const notas=Object.assign(Object.fromEntries(COMP.map(c=>[c[0],null])),(!C0&&PRE&&PRE.notas)?Object.fromEntries(Object.entries(PRE.notas).filter(([k])=>COMP.some(c=>c[0]===k))):{},(C0&&C0.notas)||{});
- $('corr').innerHTML='<div class="top"><button class="sair" type="button" id="cX">← Fila</button><div><b>'+esc(r.aluno?.nome||'')+'</b><br><span class="hint">'+esc(titulo)+' · '+dt(r.enviada_em)+'</span></div><span style="flex:1"></span><button class="sair" type="button" id="cPdf" title="Baixar a redação em PDF">📄 PDF</button></div><div class="body"><div class="folha"><div class="pg" id="pg"><img src="'+url+'" alt="Redação" id="pgImg"><div id="mks"></div></div></div><div class="lado" id="lado"></div></div>';
+ $('corr').innerHTML='<div class="top"><button class="sair" type="button" id="cX">← Fila</button><div><b>'+esc(r.aluno?.nome||'')+'</b><br><span class="hint">'+esc(titulo)+' · '+dt(r.enviada_em)+'</span></div><span style="flex:1"></span>'+((r.proposta_tema||(r.proposta_fotos&&r.proposta_fotos.length))?'<button class="sair" type="button" id="cProp" title="Proposta enviada pelo aluno">📋 Proposta</button>':(!r.tema_id?'<span class="hint" style="margin-right:8px;color:#e0201b">Sem proposta</span>':''))+'<button class="sair" type="button" id="cPdf" title="Baixar a redação em PDF">📄 PDF</button></div><div class="body"><div class="folha"><div class="pg" id="pg"><img src="'+url+'" alt="Redação" id="pgImg"><div id="mks"></div></div></div><div class="lado" id="lado"></div></div>';
  $('corr').hidden=false;$('corr').dataset.rid=r.id;try{history.replaceState(null,'','#fila/c'+r.id)}catch(_){}if(r.pre_status==='rodando')esperaPre(r,titulo);document.body.style.overflow='hidden';
  $('cX').onclick=()=>{fechaCorr();fila()};
+ if($('cProp'))$('cProp').onclick=()=>verPropostaAluno(r);
  $('cPdf').onclick=async()=>{const b=$('cPdf');b.disabled=true;b.textContent='Gerando…';try{await baixaPdf(url,(r.aluno?.nome||'Aluno')+' - '+titulo)}catch(e){alert('Não deu para gerar o PDF.')}b.disabled=false;b.textContent='📄 PDF'};
  const caixaNova=b=>'<div class="mk novo" style="left:'+b.x*100+'%;top:'+b.y*100+'%;width:'+b.w*100+'%;height:'+b.h*100+'%;border-color:'+cor(comp)+';background:'+cor(comp)+'1f"></div>';
  const desenha=()=>{$('mks').innerHTML=marcasHtml(M.filter(m=>m.status==='aprovada'||m.status==='auto'),sel&&sel.id)+grupo.map(caixaNova).join('')+(novo?caixaNova(novo):'')};
