@@ -434,7 +434,7 @@ function fillVezes(){
  const f=$('r_forma').value, sel=$('r_vezes');
  const pm=plano?((plano.p.pay.match(/até (\d+)x/)||[])[1]|0)||1:12;
  const max=plano?(f==='Cartão de crédito'?pm:1):f==='Cartão de crédito'?12:maxBoleto;
- if(plano){$('w_venc').style.display='none';$('w_desc').style.display='none';$('w_vezes').style.display=f==='Cartão de crédito'&&pm>1?'':'none';sel.innerHTML='<option value="">Escolha</option>'+Array.from({length:max},(_,i)=>i+1).map(n=>'<option>'+(n===1?'1 vez':n+' vezes')+'</option>').join('');$('h_vezes').textContent=f==='Pix'&&/Pix/.test(plano.p.pay)?'No Pix: '+plano.p.pay.split('·')[0].trim()+'.':f==='Cartão de crédito'&&pm>1?'No cartão: até '+pm+'x sem juros.':'';return}
+ if(plano){$('w_venc').style.display='none';$('w_desc').style.display='none';$('w_vezes').style.display=f==='Cartão de crédito'&&pm>1?'':'none';sel.innerHTML='<option value="">Escolha</option>'+Array.from({length:max},(_,i)=>i+1).map(n=>'<option>'+(n===1?'1 vez':n+' vezes')+'</option>').join('');$('h_vezes').textContent=f==='Pix'&&/^Pix R\$/.test(plano.p.pay)?'No Pix: '+plano.p.pay.split('·')[0].trim()+'.':f==='Cartão de crédito'&&pm>1?'No cartão: até '+pm+'x sem juros.':'';return}
  const av=f==='À vista';
  $('w_vezes').style.display=av||!f?'none':'';
  $('w_venc').style.display=f==='Boleto'?'':'none';
