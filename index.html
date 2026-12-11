@@ -455,7 +455,7 @@ html.escuro .conqBox{background:linear-gradient(180deg,#2a1810 0,#1b1b1b 120px);
 <div class="row2" style="margin-bottom:12px"><h1>Alunos</h1><span class="hint" id="alCount"></span></div>
 <p class="hint" style="margin-top:0">Quem cria a senha na plataforma aparece aqui. Toque no aluno para liberar cursos, marcar bolsista e definir a turma.</p>
 <div id="alF" style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px"></div>
-<div class="card" style="padding:6px 12px"><table><thead><tr><th>Aluno</th><th>Tipo</th><th>Turma</th><th>Correções</th><th>Estudo (7 dias)</th><th>Última redação</th></tr></thead><tbody id="alT"></tbody></table></div>
+<div id="alGr"></div><div class="card" style="padding:6px 12px" id="alTab"><table><thead><tr><th>Aluno</th><th>Tipo</th><th>Turma</th><th>Correções</th><th>Estudo (7 dias)</th><th>Última redação</th></tr></thead><tbody id="alT"></tbody></table></div>
 </section>
 
 <section class="view" id="v-temas" hidden>
@@ -1020,7 +1020,27 @@ async function recortes(top,turma,nz){
 const carregaImg=u=>new Promise(ok=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=u});
 
 /* ---------- alunos ---------- */
-let alFiltro='todos';
+let alFiltro='turmas';
+async function alGrupos(A){
+ const [{data:M},{data:LB},{data:CU}]=await Promise.all([sb.from('matriculas').select('id,dados,aluno_id').eq('status','aprovada'),sb.from('liberacoes').select('aluno_id,curso_id'),sb.from('cursos').select('id,nome')]);
+ const nomeC=id=>((CU||[]).find(c=>c.id===id)||{}).nome||id;
+ const G={},add=(g,x)=>{(G[g]=G[g]||[]).push(x)};const visto=new Set();
+ const turma=t=>/dourados/i.test(t||'')?'Presencial · Dourados':/campo/i.test(t||'')?'Presencial · Campo Grande':null;
+ for(const a of A.filter(a=>!a.teste)){visto.add(a.id);const ms=(M||[]).filter(m=>m.aluno_id===a.id);const x={nome:a.nome||a.email,conta:true,id:a.id};
+  if(a.tipo==='presencial'){add(a.turma_id==='dourados'?'Presencial · Dourados':a.turma_id==='campo-grande'?'Presencial · Campo Grande':(turma(ms[0]&&ms[0].dados.turma)||'Presencial · sem turma'),x);continue}
+  const on=ms.filter(m=>(m.dados.tipo||'presencial')!=='presencial');
+  if(on.length){new Set(on.map(m=>'Online · '+(m.dados.curso_nome||m.dados.curso)+(m.dados.plano&&m.dados.curso!=='correcoes'?' ('+m.dados.plano+')':''))).forEach(g=>add(g,x));continue}
+  const ls=(LB||[]).filter(l=>l.aluno_id===a.id&&!/^p-/.test(l.curso_id));
+  if(ls.length){ls.forEach(l=>add('Online · '+nomeC(l.curso_id),x));continue}
+  add('Sem curso definido',x)}
+ for(const m of M||[]){if(m.aluno_id&&visto.has(m.aluno_id))continue;if(m.aluno_id)continue;const d=m.dados||{};const x={nome:d.nome,conta:false};
+  if((d.tipo||'presencial')==='presencial')add(turma(d.turma)||'Presencial · sem turma',x);else add('Online · '+(d.curso_nome||d.curso)+(d.plano&&d.curso!=='correcoes'?' ('+d.plano+')':''),x)}
+ const ordem=k=>k.startsWith('Presencial · Campo')?0:k.startsWith('Presencial · Dour')?1:k.startsWith('Presencial')?2:k.startsWith('Online')?3:4;
+ const ks=Object.keys(G).sort((a,b)=>ordem(a)-ordem(b)||a.localeCompare(b));
+ const tot=new Set();ks.forEach(k=>G[k].forEach(x=>tot.add(x.id||x.nome)));$('alCount').textContent=tot.size+' aluno'+(tot.size===1?'':'s');
+ $('alGr').innerHTML=ks.length?ks.map(k=>{const L=G[k].sort((a,b)=>String(a.nome).localeCompare(String(b.nome)));return '<div class="card" style="margin-bottom:12px"><div class="row2" style="margin-bottom:6px"><b>'+esc(k)+'</b><span class="pill">'+L.length+'</span></div><div class="list">'+L.map(x=>'<div'+(x.id?' class="row" data-gid="'+x.id+'" style="cursor:pointer"':'')+'><span>'+esc(x.nome||'')+'</span><span class="hint">'+(x.conta?'':'ainda não criou a senha')+'</span></div>').join('')+'</div></div>'}).join(''):'<div class="card"><div class="empty">Nenhum aluno matriculado ainda.</div></div>';
+ $('alGr').onclick=e=>{const r=e.target.closest('[data-gid]');if(r)ficha(A.find(a=>a.id===r.dataset.gid))};
+}
 async function alunos(){
  const [{data:A},{data:RD},{data:ET}]=await Promise.all([sb.from('perfis').select('*').eq('papel','aluno').order('nome'),sb.from('redacoes').select('aluno_id,status,enviada_em'),sb.from('estudo_tempo').select('aluno_id,segundos').gte('dia',new Date(Date.now()-6*864e5).toISOString().slice(0,10))]);
  const ES={};(ET||[]).forEach(x=>ES[x.aluno_id]=(ES[x.aluno_id]||0)+x.segundos);
@@ -1028,9 +1048,10 @@ async function alunos(){
  const dias=d=>d?Math.floor((Date.now()-new Date(d))/864e5):null;
  const ha=d=>{if(!d)return '—';const m=(Date.now()-new Date(d))/6e4;return m<60?'há '+Math.max(1,Math.round(m))+' min':m<1440?'há '+Math.round(m/60)+' hora'+(Math.round(m/60)>1?'s':''):'há '+Math.floor(m/1440)+' dia'+(Math.floor(m/1440)>1?'s':'')};
  const TU={'campo-grande':'Campo Grande','dourados':'Dourados'};
- const F=[['todos','Todos'],['parados','Sem enviar há 14+ dias'],['bolsa','Bolsistas e com desconto'],['teste','Cadastros de teste']];
+ const F=[['turmas','Por turma e curso'],['todos','Todos'],['parados','Sem enviar há 14+ dias'],['bolsa','Bolsistas e com desconto'],['teste','Cadastros de teste']];
  $('alF').innerHTML=F.map(f=>'<button type="button" class="btn sm '+(f[0]===alFiltro?'dark':'ghost')+'" data-f="'+f[0]+'">'+f[1]+'</button>').join('');
  $('alF').onclick=e=>{const b=e.target.closest('[data-f]');if(b){alFiltro=b.dataset.f;alunos()}};
+ $('alGr').hidden=alFiltro!=='turmas';$('alTab').hidden=alFiltro==='turmas';if(alFiltro==='turmas'){await alGrupos(A||[]);return}
  const L=(A||[]).filter(a=>alFiltro==='teste'?a.teste:a.teste?false:alFiltro==='bolsa'?a.bolsista:alFiltro==='parados'?(()=>{const d=dias((st[a.id]||{}).ult);return d===null||d>=14})():true);
  $('alCount').textContent=L.length+' aluno'+(L.length===1?'':'s');
  $('alT').innerHTML=L.length?L.map(a=>{const o=st[a.id]||{c:0,ult:null},d=dias(o.ult),pres=a.tipo==='presencial';return '<tr class="row" data-id="'+a.id+'"><td><b>'+esc(a.nome||a.email)+'</b>'+(a.bolsista?' <span class="pill or">Bolsista / desconto</span>':'')+'</td><td class="nw">'+(pres?'Presencial':a.tipo==='online'?'Online':'—')+'</td><td class="nw">'+(TU[a.turma_id]||'—')+'</td><td class="nw">'+o.c+(pres?' de 140':'')+'</td><td class="nw">'+hmE(ES[a.id]||0)+'</td><td class="nw">'+(d!==null&&d>=14?'<span class="pill or">'+ha(o.ult)+'</span>':ha(o.ult))+'</td></tr>'}).join(''):'<tr><td colspan="6"><div class="empty">'+(alFiltro==='todos'?'Nenhum aluno ainda. Quando um aluno criar a senha na plataforma, ele aparece aqui.':'Nenhum aluno neste filtro.')+'</div></td></tr>';
