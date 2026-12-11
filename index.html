@@ -536,7 +536,7 @@ html.escuro .conqBox{background:linear-gradient(180deg,#2a1810 0,#1b1b1b 120px);
 <div id="evTeste" hidden><span style="font-weight:600">Qual texto você vai enviar?</span><div class="cb" id="evProva"><button type="button" data-v="p-ufms|">Texto UFMS</button><button type="button" data-v="unirv|">Texto Uni-RV</button><button type="button" data-v="unesp|">Texto UNESP</button><button type="button" data-v="usp|">Texto USP</button><button type="button" data-v="gen|">Gêneros textuais</button></div><div id="evGenBox" hidden style="margin-top:10px"><span style="font-weight:600">Qual gênero?</span><select id="evGen" style="display:block;width:100%;margin-top:6px"><option value="">Escolha o gênero</option><option value="artigo">Artigo de opinião</option><option value="carta">Carta (UEM)</option><option value="carta-aberta">Carta aberta</option><option value="carta-solicitacao">Carta de solicitação</option><option value="comentario">Comentário crítico</option><option value="comentario-rede">Comentário de rede social</option><option value="narracao">Narração</option><option value="resposta">Resposta argumentativa</option><option value="resposta-interpretativa">Resposta interpretativa</option></select></div></div>
 <div id="evNormal"><label for="evCurso">Curso</label><select id="evCurso"></select>
 <label for="evTema">Tema</label><select id="evTema"></select></div>
-<label for="evFoto">Foto da redação</label><input id="evFoto" type="file" accept="image/*" required>
+<label for="evFoto">Foto da redação</label><input id="evFoto" type="file" accept="image/*,application/pdf" required>
 <img id="evPrev" class="prev" alt="" hidden><div id="evChk" class="evChk" hidden></div>
 <button class="btn" id="evBtn" style="margin-top:14px;width:100%">Enviar para correção</button><p class="msg" id="evMsg"></p></form>
 </section>
@@ -1621,8 +1621,20 @@ async function checaFoto(f){const box=$('evChk');FOTO_OK=null;FOTO_FORCA=false;b
   if(r&&r.ok===false)return ruim(r.dica||'A foto não ficou boa para a correção. Tire de novo, bem de cima, com boa luz e a folha inteira.');
   FOTO_OK=true;box.className='evChk bom';box.innerHTML='✅ Foto boa! Pode enviar.';
  }catch(_){FOTO_OK=true;box.hidden=true}}
-$('evFoto').onchange=e=>{const f=e.target.files[0];if(f){$('evPrev').src=URL.createObjectURL(f);$('evPrev').hidden=false;checaFoto(f)}else{$('evChk').hidden=true;FOTO_OK=null}};
-$('evForm').onsubmit=async e=>{e.preventDefault();const m=$('evMsg'),b=$('evBtn');const f=$('evFoto').files[0];let cid=$('evCurso').value,gen=null;
+let ARQ=null;
+async function pdfParaImagem(f){const pdfjs=await import('/vendor/pdfjs/pdf.min.mjs');pdfjs.GlobalWorkerOptions.workerSrc='/vendor/pdfjs/pdf.worker.min.mjs';
+ const doc=await pdfjs.getDocument({data:await f.arrayBuffer()}).promise;const n=Math.min(doc.numPages,3),pgs=[];
+ for(let i=1;i<=n;i++){const pg=await doc.getPage(i);const v0=pg.getViewport({scale:1});const v=pg.getViewport({scale:1800/Math.max(v0.width,v0.height)});const c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:x,viewport:v}).promise;pgs.push(c)}
+ const W=Math.max(...pgs.map(c=>c.width)),H=pgs.reduce((a,c)=>a+c.height,0),out=document.createElement('canvas');out.width=W;out.height=H;const o=out.getContext('2d');o.fillStyle='#fff';o.fillRect(0,0,W,H);let y=0;for(const c of pgs){o.drawImage(c,0,y);y+=c.height}
+ const blob=await new Promise(ok=>out.toBlob(ok,'image/jpeg',.85));return {arq:new File([blob],(f.name||'redacao').replace(/\.pdf$/i,'')+'.jpg',{type:'image/jpeg'}),paginas:doc.numPages}}
+$('evFoto').onchange=async e=>{let f=e.target.files[0];ARQ=null;const m=$('evMsg');m.textContent='';
+ if(!f){$('evChk').hidden=true;FOTO_OK=null;return}
+ const pdf=f.type==='application/pdf'||/\.pdf$/i.test(f.name||'');
+ if(!pdf&&!(f.type||'').startsWith('image/')&&!/\.(jpe?g|png|heic|heif|webp)$/i.test(f.name||'')){FOTO_OK=false;$('evChk').hidden=false;$('evChk').className='evChk ruim';$('evChk').innerHTML='<b>Esse arquivo não serve</b><p>Envie uma foto da redação (JPG ou PNG) ou um PDF.</p>';return}
+ if(pdf){const box=$('evChk');box.hidden=false;box.className='evChk';box.innerHTML='<span class="evSpin"></span> Abrindo o PDF…';
+  try{const r=await pdfParaImagem(f);ARQ=r.arq;f=ARQ;if(r.paginas>3){box.innerHTML='O PDF tem '+r.paginas+' páginas: vamos enviar só as 3 primeiras.'}}catch(_){FOTO_OK=false;box.className='evChk ruim';box.innerHTML='<b>Não consegui abrir esse PDF</b><p>Tire uma foto da folha com o celular e envie a foto.</p>';return}}
+ $('evPrev').src=URL.createObjectURL(f);$('evPrev').hidden=false;checaFoto(f)};
+$('evForm').onsubmit=async e=>{e.preventDefault();const m=$('evMsg'),b=$('evBtn');const f=ARQ||$('evFoto').files[0];let cid=$('evCurso').value,gen=null;
  let crit=null;if(TESTE){if(!PROVA){m.className='msg err';m.textContent='Escolha qual texto você vai enviar.';return}[cid,gen]=PROVA.split('|');gen=gen||null;if(cid==='p-ufms'){cid='fapec';crit='ufms'}else if(cid==='usp'){cid=null;crit='usp'}else if(cid==='gen'){cid=$('evGen').value;if(!cid){m.className='msg err';m.textContent='Escolha o gênero textual.';return}crit='generos'}}
  if(!cid&&!crit){m.className='msg err';m.textContent='Você ainda não tem curso liberado. Fale com o professor.';return}
  if(!f){m.className='msg err';m.textContent='Escolha a foto da redação.';return}
@@ -1635,7 +1647,7 @@ $('evForm').onsubmit=async e=>{e.preventDefault();const m=$('evMsg'),b=$('evBtn'
   const {data:nova,error}=await sb.from('redacoes').insert({aluno_id:me.id,curso_id:cid,tema_id:TESTE?null:(+$('evTema').value||null),genero:gen,criterio:crit||(c&&c.criterio)||'enem',foto_path:path,status:'fila'}).select('id').single();if(error)throw error;
   /* a pré-correção agora começa sozinha no servidor, assim que a redação entra na fila */
   m.className='msg ok';m.textContent='Redação enviada! Você acompanha em "Minhas redações".';e.target.reset();$('evPrev').hidden=true;$('evChk').hidden=true;FOTO_OK=null;FOTO_FALHAS=0;FOTO_FORCA=false;const ok=m.textContent;await enviar();m.className='msg ok';m.textContent=ok;
- }catch(err){m.className='msg err';m.textContent='Não deu certo: '+(err.message||err)}
+ }catch(err){m.className='msg err';m.textContent=(typeof Event!=='undefined'&&err instanceof Event)?'Não consegui abrir esse arquivo. Envie uma foto da redação (JPG ou PNG) ou um PDF.':'Não deu certo: '+(err.message||err)}
  b.disabled=false};
 
 /* ---------- aluno: minhas ---------- */
