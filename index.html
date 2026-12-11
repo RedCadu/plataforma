@@ -184,6 +184,7 @@ html.escuro .nivel{background:#1f1f1f}html.escuro .nvB{background:#333}
 #inVid #bvBox:not(:empty){max-width:260px;margin-bottom:14px}
 .evChk{margin-top:10px;border-radius:14px;padding:12px 14px;background:#f4f4f4;font-size:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .evChk.bom{background:#e9f8ee;color:#16733a;font-weight:600}
+#scan{position:fixed;inset:0;z-index:999;background:rgba(10,10,10,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;gap:12px}#scan[hidden]{display:none}#scan h3{color:#fff;margin:0;font-size:17px;text-align:center}#scan p{color:#ccc;margin:0;font-size:13px;text-align:center}#scanArea{position:relative;touch-action:none;max-width:100%}#scanArea canvas{display:block;max-width:92vw;max-height:66vh;border-radius:6px}#scanArea svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.scH{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:3px solid #FF4103;background:rgba(255,65,3,.25);touch-action:none;cursor:grab}#scan .bts{display:flex;gap:10px}#scan .btn{width:auto;padding:10px 18px}#scan .sec{background:#333;color:#fff}
 .evChk.ruim{display:block;background:#fff1ea;border:2px solid #FF4103}.evChk.ruim p{margin:4px 0 10px}.evChk.ruim .btn{width:auto;padding:8px 16px}
 .evForca{display:block;margin-top:10px;background:none;border:0;color:#777;text-decoration:underline;font-size:12px;cursor:pointer;padding:0}
 .evSpin{width:16px;height:16px;border-radius:50%;border:3px solid #ddd;border-top-color:#FF4103;animation:evg .8s linear infinite;display:inline-block}@keyframes evg{to{transform:rotate(360deg)}}
@@ -520,24 +521,25 @@ html.escuro .conqBox{background:linear-gradient(180deg,#2a1810 0,#1b1b1b 120px);
 
 <section class="view" id="v-enviar" hidden>
 <h1 style="margin-bottom:6px">Envie seu texto</h1>
-<p class="hint" style="margin-top:0">Escreva na folha, digitalize em PDF com o celular (Notas no iPhone, Google Drive no Android) e envie aqui.</p>
+<p class="hint" style="margin-top:0">Escreva na folha, tire uma foto (ou envie um PDF) e a plataforma digitaliza para você.</p>
 <div class="ban" id="ban" hidden></div>
 <div id="evTesteAviso" style="max-width:620px;margin-bottom:12px" hidden><div style="background:#FF4103;color:#fff;border-radius:16px;padding:18px 20px;margin-bottom:12px"><div style="font-family:Anton,sans-serif;font-size:24px;line-height:1.1">Período de testes</div><p style="margin:6px 0 0;font-size:15px;font-weight:500">O Professor Cadu agradece: você está fazendo parte do período de aperfeiçoamento da nossa plataforma.</p></div><div class="card"><h3 style="margin:0 0 6px;font-size:17px">Regras exclusivas para o período de testes</h3>
 <ol style="margin:0;padding-left:20px;font-size:14px;line-height:1.55">
 <li>Escreva no alto da folha a prova e o tema.</li>
-<li><b>Envie a redação em PDF</b>, uma redação por arquivo, com a folha inteira.</li>
-<li>Para gerar o PDF no celular: <b>iPhone</b> → app Notas → toque na câmera → "Digitalizar documentos". <b>Android</b> → app Google Drive → botão + → "Digitalizar". Aponte para a folha, salve e escolha o arquivo aqui.</li>
+<li><b>Tire uma foto da folha inteira</b>, de cima, ou envie um PDF. Uma redação por envio.</li>
+<li>A plataforma digitaliza a foto para você: recorta a folha, endireita e deixa o fundo branco. Se precisar, ajuste os cantos.</li>
 <li>Apoie a folha numa mesa, sem dobras, com boa luz e sem sombra.</li>
-<li>Confira se a letra está legível na pré-visualização. Se não estiver, digitalize de novo.</li>
+<li>Confira se a letra está legível na pré-visualização. Se não estiver, tire a foto de novo.</li>
 <li>O feedback aparece em "Minhas redações" quando a correção ficar pronta.</li>
 </ol></div></div>
 <form class="card" id="evForm" style="max-width:620px">
 <div id="evTeste" hidden><span style="font-weight:600">Qual texto você vai enviar?</span><div class="cb" id="evProva"><button type="button" data-v="p-ufms|">Texto UFMS</button><button type="button" data-v="unirv|">Texto Uni-RV</button><button type="button" data-v="unesp|">Texto UNESP</button><button type="button" data-v="usp|">Texto USP</button><button type="button" data-v="gen|">Gêneros textuais</button></div><div id="evGenBox" hidden style="margin-top:10px"><span style="font-weight:600">Qual gênero?</span><select id="evGen" style="display:block;width:100%;margin-top:6px"><option value="">Escolha o gênero</option><option value="artigo">Artigo de opinião</option><option value="carta">Carta (UEM)</option><option value="carta-aberta">Carta aberta</option><option value="carta-solicitacao">Carta de solicitação</option><option value="comentario">Comentário crítico</option><option value="comentario-rede">Comentário de rede social</option><option value="narracao">Narração</option><option value="resposta">Resposta argumentativa</option><option value="resposta-interpretativa">Resposta interpretativa</option></select></div></div>
 <div id="evNormal"><label for="evCurso">Curso</label><select id="evCurso"></select>
 <label for="evTema">Tema</label><select id="evTema"></select></div>
-<label for="evFoto">Redação em PDF</label><input id="evFoto" type="file" accept="application/pdf,.pdf" required>
+<label for="evFoto">Redação (foto ou PDF)</label><input id="evFoto" type="file" accept="image/*,application/pdf,.pdf" required>
 <img id="evPrev" class="prev" alt="" hidden><div id="evChk" class="evChk" hidden></div>
 <button class="btn" id="evBtn" style="margin-top:14px;width:100%">Enviar para correção</button><p class="msg" id="evMsg"></p></form>
+<div id="scan" hidden><h3>Ajuste os cantos da folha</h3><p>Arraste as bolinhas laranja até os 4 cantos da folha.</p><div id="scanArea"><canvas id="scanCv"></canvas><svg id="scanSvg"><polygon id="scanPol" fill="rgba(255,65,3,.12)" stroke="#FF4103" stroke-width="2"/></svg></div><div class="bts"><button type="button" class="btn sec" id="scanX">Outra foto</button><button type="button" class="btn" id="scanOk">Digitalizar</button></div></div>
 </section>
 
 <section class="view" id="v-inicio" hidden>
@@ -1607,18 +1609,18 @@ async function comprimir(f){
 }
 $('evProva').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;PROVA=b.dataset.v;$('evGenBox').hidden=PROVA!=='gen|';[...$('evProva').children].forEach(x=>{const on=x===b;x.style.cssText=on?'border-color:#FF4103;background:#FF4103;color:#fff':'border-color:#1A1A1A;color:#1A1A1A'})};
 let FOTO_OK=null,FOTO_FALHAS=0,FOTO_FORCA=false;
-async function checaFoto(f){const box=$('evChk');FOTO_OK=null;FOTO_FORCA=false;box.hidden=false;box.className='evChk';box.innerHTML='<span class="evSpin"></span> Conferindo o seu PDF…';
- const ruim=(t)=>{FOTO_OK=false;FOTO_FALHAS++;box.className='evChk ruim';box.innerHTML='<b>📄 Digitalize de novo</b><p>'+esc(t)+'</p><button type="button" class="btn" id="evNova">Escolher outro PDF</button>'+(FOTO_FALHAS>=2?'<button type="button" class="evForca" id="evForca">Meu PDF está bom, enviar assim mesmo</button>':'');
+async function checaFoto(f){const box=$('evChk');FOTO_OK=null;FOTO_FORCA=false;box.hidden=false;box.className='evChk';box.innerHTML='<span class="evSpin"></span> Conferindo a sua redação…';
+ const ruim=(t)=>{FOTO_OK=false;FOTO_FALHAS++;box.className='evChk ruim';box.innerHTML='<b>📄 Tire a foto de novo</b><p>'+esc(t)+'</p><button type="button" class="btn" id="evNova">Escolher outra foto</button>'+(FOTO_FALHAS>=2?'<button type="button" class="evForca" id="evForca">Está legível, enviar assim mesmo</button>':'');
   $('evNova').onclick=()=>$('evFoto').click();if($('evForca'))$('evForca').onclick=()=>{FOTO_FORCA=true;box.className='evChk';box.innerHTML='Ok, vamos enviar assim. O professor confere na correção.'}};
  try{const img=await new Promise((ok,er)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=er;i.src=URL.createObjectURL(f)});
-  const W=img.naturalWidth,H=img.naturalHeight;if(Math.min(W,H)<600)return ruim('O PDF está com resolução muito baixa. Digitalize de novo, com a folha ocupando a tela toda.');
+  const W=img.naturalWidth,H=img.naturalHeight;if(Math.min(W,H)<600)return ruim('A imagem está com resolução muito baixa. Tire a foto de novo, com a folha ocupando a tela toda.');
   const k=Math.min(1,1100/Math.max(W,H)),c=document.createElement('canvas');c.width=Math.round(W*k);c.height=Math.round(H*k);const x=c.getContext('2d');x.drawImage(img,0,0,c.width,c.height);
   const d=x.getImageData(0,0,c.width,c.height).data;let sm=0,n=0;for(let i=0;i<d.length;i+=16){sm+=.299*d[i]+.587*d[i+1]+.114*d[i+2];n++}
-  if(sm/n<65)return ruim('O PDF ficou escuro. Digitalize de novo perto de uma janela ou com a luz acesa, sem sombra em cima da folha.');
+  if(sm/n<65)return ruim('A imagem ficou escura. Tire a foto de novo perto de uma janela ou com a luz acesa, sem sombra em cima da folha.');
   const b64=c.toDataURL('image/jpeg',.8).split(',')[1];
   const {data:r}=await sb.functions.invoke('checar-foto',{body:{img:b64}});
-  if(r&&r.ok===false)return ruim(r.dica||'O PDF não ficou bom para a correção. Digitalize de novo, com boa luz e a folha inteira.');
-  FOTO_OK=true;box.className='evChk bom';box.innerHTML='✅ PDF bom! Pode enviar.';
+  if(r&&r.ok===false)return ruim(r.dica||'A imagem não ficou boa para a correção. Tire a foto de novo, com boa luz e a folha inteira.');
+  FOTO_OK=true;box.className='evChk bom';box.innerHTML='✅ Ficou boa! Pode enviar.';
  }catch(_){FOTO_OK=true;box.hidden=true}}
 let ARQ=null;
 async function pdfParaImagem(f){const pdfjs=await import('/vendor/pdfjs/pdf.min.mjs');pdfjs.GlobalWorkerOptions.workerSrc='/vendor/pdfjs/pdf.worker.min.mjs';
@@ -1626,19 +1628,64 @@ async function pdfParaImagem(f){const pdfjs=await import('/vendor/pdfjs/pdf.min.
  for(let i=1;i<=n;i++){const pg=await doc.getPage(i);const v0=pg.getViewport({scale:1});const v=pg.getViewport({scale:1800/Math.max(v0.width,v0.height)});const c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:x,viewport:v}).promise;pgs.push(c)}
  const W=Math.max(...pgs.map(c=>c.width)),H=pgs.reduce((a,c)=>a+c.height,0),out=document.createElement('canvas');out.width=W;out.height=H;const o=out.getContext('2d');o.fillStyle='#fff';o.fillRect(0,0,W,H);let y=0;for(const c of pgs){o.drawImage(c,0,y);y+=c.height}
  const blob=await new Promise(ok=>out.toBlob(ok,'image/jpeg',.85));return {arq:new File([blob],(f.name||'redacao').replace(/\.pdf$/i,'')+'.jpg',{type:'image/jpeg'}),paginas:doc.numPages}}
-$('evFoto').onchange=async e=>{let f=e.target.files[0];ARQ=null;const m=$('evMsg');m.textContent='';
- if(!f){$('evChk').hidden=true;FOTO_OK=null;return}
+/* ---------- digitalizador: foto -> folha recortada, reta e com fundo branco ---------- */
+function abreImg(f){return new Promise((ok,er)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>er(new Error('imagem'));i.src=URL.createObjectURL(f)})}
+function achaCantos(img){const W=img.naturalWidth,H=img.naturalHeight,k=Math.min(1,360/Math.max(W,H)),w=Math.round(W*k),h=Math.round(H*k);
+ const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(img,0,0,w,h);const d=x.getImageData(0,0,w,h).data,g=new Uint8Array(w*h),hist=new Array(256).fill(0);
+ for(let i=0;i<w*h;i++){const v=(d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114)|0;g[i]=v;hist[v]++}
+ let tot=w*h,sum=0;for(let i=0;i<256;i++)sum+=i*hist[i];let sb0=0,wb=0,mx=0,t=128;for(let i=0;i<256;i++){wb+=hist[i];if(!wb)continue;const wf=tot-wb;if(!wf)break;sb0+=i*hist[i];const mb=sb0/wb,mf=(sum-sb0)/wf,v=wb*wf*(mb-mf)*(mb-mf);if(v>mx){mx=v;t=i}}
+ const lab=new Int32Array(w*h).fill(-1),st=new Int32Array(w*h);let best=-1,bestN=0,id=0;
+ for(let p=0;p<w*h;p++){if(g[p]<=t||lab[p]>=0)continue;let n=0,top=0;st[top++]=p;lab[p]=id;while(top){const q=st[--top];n++;const qx=q%w,qy=(q/w)|0;
+  if(qx>0){const r=q-1;if(g[r]>t&&lab[r]<0){lab[r]=id;st[top++]=r}}if(qx<w-1){const r=q+1;if(g[r]>t&&lab[r]<0){lab[r]=id;st[top++]=r}}
+  if(qy>0){const r=q-w;if(g[r]>t&&lab[r]<0){lab[r]=id;st[top++]=r}}if(qy<h-1){const r=q+w;if(g[r]>t&&lab[r]<0){lab[r]=id;st[top++]=r}}}
+  if(n>bestN){bestN=n;best=id}id++}
+ const m=.06,pad=[[W*m,H*m],[W*(1-m),H*m],[W*(1-m),H*(1-m)],[W*m,H*(1-m)]];
+ if(bestN<w*h*.12)return pad;
+ let tl=[0,0,1e9],tr=[0,0,-1e9],br=[0,0,-1e9],bl=[0,0,1e9];
+ for(let p=0;p<w*h;p++){if(lab[p]!==best)continue;const px=p%w,py=(p/w)|0,s1=px+py,s2=px-py;if(s1<tl[2])tl=[px,py,s1];if(s1>br[2])br=[px,py,s1];if(s2>tr[2])tr=[px,py,s2];if(s2<bl[2])bl=[px,py,s2]}
+ const q=[tl,tr,br,bl].map(a=>[a[0]/k,a[1]/k]);
+ if(q[1][0]-q[0][0]<W*.25||q[3][1]-q[0][1]<H*.25)return pad;return q}
+function homografia(src,dst){const A=[],b=[];for(let i=0;i<4;i++){const[x,y]=src[i],[u,v]=dst[i];A.push([x,y,1,0,0,0,-u*x,-u*y]);b.push(u);A.push([0,0,0,x,y,1,-v*x,-v*y]);b.push(v)}
+ for(let i=0;i<8;i++){let p=i;for(let r=i+1;r<8;r++)if(Math.abs(A[r][i])>Math.abs(A[p][i]))p=r;[A[i],A[p]]=[A[p],A[i]];[b[i],b[p]]=[b[p],b[i]];for(let r=0;r<8;r++){if(r===i)continue;const f=A[r][i]/A[i][i];for(let c=i;c<8;c++)A[r][c]-=f*A[i][c];b[r]-=f*b[i]}}
+ return b.map((v,i)=>v/A[i][i]).concat(1)}
+function digitaliza(img,q){const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);const lw=(dist(q[0],q[1])+dist(q[3],q[2]))/2,lh=(dist(q[0],q[3])+dist(q[1],q[2]))/2;
+ const H=1800,W=Math.round(H*lw/lh);const S=document.createElement('canvas');S.width=img.naturalWidth;S.height=img.naturalHeight;const sx=S.getContext('2d');sx.drawImage(img,0,0);const sd=sx.getImageData(0,0,S.width,S.height).data,SW=S.width,SH=S.height;
+ const M=homografia([[0,0],[W,0],[W,H],[0,H]],q);const O=document.createElement('canvas');O.width=W;O.height=H;const ox=O.getContext('2d'),od=ox.createImageData(W,H),o=od.data;
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const z=M[6]*x+M[7]*y+1,u=(M[0]*x+M[1]*y+M[2])/z,v=(M[3]*x+M[4]*y+M[5])/z;const i=(y*W+x)*4;
+  const x0=Math.floor(u),y0=Math.floor(v);if(x0<0||y0<0||x0>=SW-1||y0>=SH-1){o[i]=o[i+1]=o[i+2]=255;o[i+3]=255;continue}
+  const fx=u-x0,fy=v-y0,a=(y0*SW+x0)*4,b2=a+4,c=a+SW*4,e=c+4;for(let k=0;k<3;k++)o[i+k]=(sd[a+k]*(1-fx)+sd[b2+k]*fx)*(1-fy)+(sd[c+k]*(1-fx)+sd[e+k]*fx)*fy;o[i+3]=255}
+ /* fundo (iluminação) estimado em baixa resolução, sem a tinta */
+ const sw=Math.max(8,Math.round(W/24)),sh=Math.max(8,Math.round(H/24));let L=new Float32Array(sw*sh),cnt=new Float32Array(sw*sh);
+ for(let y=0;y<H;y+=2)for(let x=0;x<W;x+=2){const i=(y*W+x)*4,l=o[i]*.299+o[i+1]*.587+o[i+2]*.114,j=((y*sh/H)|0)*sw+((x*sw/W)|0);if(l>L[j])L[j]=l}
+ for(let r=0;r<2;r++){const n=new Float32Array(L);for(let y=0;y<sh;y++)for(let x=0;x<sw;x++){let m=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const yy=y+dy,xx=x+dx;if(yy>=0&&xx>=0&&yy<sh&&xx<sw&&L[yy*sw+xx]>m)m=L[yy*sw+xx]}n[y*sw+x]=m}L=n}
+ for(let r=0;r<2;r++){const n=new Float32Array(sw*sh);for(let y=0;y<sh;y++)for(let x=0;x<sw;x++){let s0=0,c0=0;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){const yy=y+dy,xx=x+dx;if(yy>=0&&xx>=0&&yy<sh&&xx<sw){s0+=L[yy*sw+xx];c0++}}n[y*sw+x]=s0/c0}L=n}
+ for(let y=0;y<H;y++){const gy=Math.min(sh-1.001,Math.max(0,y*sh/H-.5)),y0=gy|0,fy=gy-y0;for(let x=0;x<W;x++){const gx=Math.min(sw-1.001,Math.max(0,x*sw/W-.5)),x0=gx|0,fx=gx-x0;
+  const bg=Math.max(40,(L[y0*sw+x0]*(1-fx)+L[y0*sw+x0+1]*fx)*(1-fy)+(L[(y0+1)*sw+x0]*(1-fx)+L[(y0+1)*sw+x0+1]*fx)*fy),i=(y*W+x)*4;
+  for(let k=0;k<3;k++){let v=o[i+k]/bg*255;v=(v-70)/(232-70);v=v<0?0:v>1?1:v;o[i+k]=255*Math.pow(v,1.6)}}}
+ ox.putImageData(od,0,0);return O}
+let SCAN=null;
+function abreScan(img){return new Promise(fim=>{const cv=$('scanCv'),ar=$('scanArea');const k=Math.min(1,1200/Math.max(img.naturalWidth,img.naturalHeight));cv.width=Math.round(img.naturalWidth*k);cv.height=Math.round(img.naturalHeight*k);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+ ar.querySelectorAll('.scH').forEach(h=>h.remove());const q=achaCantos(img);$('scan').hidden=false;document.body.style.overflow='hidden';
+ const pos=()=>{const r=cv.getBoundingClientRect(),f=r.width/img.naturalWidth;hs.forEach((h,i)=>{h.style.left=q[i][0]*f+'px';h.style.top=q[i][1]*f+'px'});$('scanSvg').setAttribute('viewBox','0 0 '+r.width+' '+r.height);$('scanPol').setAttribute('points',q.map(p=>p[0]*f+','+p[1]*f).join(' '))};
+ const hs=q.map((_,i)=>{const h=document.createElement('div');h.className='scH';ar.appendChild(h);h.onpointerdown=e=>{e.preventDefault();h.setPointerCapture(e.pointerId);h.onpointermove=ev=>{const r=cv.getBoundingClientRect(),f=r.width/img.naturalWidth;q[i]=[Math.max(0,Math.min(img.naturalWidth,(ev.clientX-r.left)/f)),Math.max(0,Math.min(img.naturalHeight,(ev.clientY-r.top)/f))];pos()};h.onpointerup=()=>{h.onpointermove=null}};return h});
+ requestAnimationFrame(pos);window.onresize=pos;
+ const sai=v=>{$('scan').hidden=true;document.body.style.overflow='';window.onresize=null;fim(v)};
+ $('scanX').onclick=()=>sai(null);$('scanOk').onclick=()=>{$('scanOk').disabled=true;$('scanOk').textContent='Digitalizando…';setTimeout(()=>{try{sai(digitaliza(img,q))}finally{$('scanOk').disabled=false;$('scanOk').textContent='Digitalizar'}},30)}})}
+$('evFoto').onchange=async e=>{let f=e.target.files[0];ARQ=null;const m=$('evMsg');m.textContent='';const box=$('evChk');
+ if(!f){box.hidden=true;FOTO_OK=null;return}
  const pdf=f.type==='application/pdf'||/\.pdf$/i.test(f.name||'');
- if(!pdf){FOTO_OK=false;$('evPrev').hidden=true;$('evChk').hidden=false;$('evChk').className='evChk ruim';$('evChk').innerHTML='<b>Envie a redação em PDF</b><p>Foto não é aceita. No iPhone: app Notas → câmera → Digitalizar documentos. No Android: app Google Drive → + → Digitalizar.</p>';return}
- if(pdf){const box=$('evChk');box.hidden=false;box.className='evChk';box.innerHTML='<span class="evSpin"></span> Abrindo o PDF…';
-  try{const r=await pdfParaImagem(f);ARQ=r.arq;f=ARQ;if(r.paginas>3){box.innerHTML='O PDF tem '+r.paginas+' páginas: vamos enviar só as 3 primeiras.'}}catch(_){FOTO_OK=false;box.className='evChk ruim';box.innerHTML='<b>Não consegui abrir esse PDF</b><p>Gere o PDF de novo (Notas → Digitalizar documentos, ou Google Drive → Digitalizar) e envie outra vez.</p>';return}}
+ if(pdf){box.hidden=false;box.className='evChk';box.innerHTML='<span class="evSpin"></span> Abrindo o PDF…';
+  try{const r=await pdfParaImagem(f);ARQ=r.arq;f=ARQ;if(r.paginas>3){box.innerHTML='O PDF tem '+r.paginas+' páginas: vamos enviar só as 3 primeiras.'}}catch(_){FOTO_OK=false;box.className='evChk ruim';box.innerHTML='<b>Não consegui abrir esse PDF</b><p>Tire uma foto da folha e envie a foto, que a plataforma digitaliza.</p>';return}}
+ else{let img;try{img=await abreImg(f)}catch(_){FOTO_OK=false;$('evPrev').hidden=true;box.hidden=false;box.className='evChk ruim';box.innerHTML='<b>Não consegui abrir esse arquivo</b><p>Envie uma foto (JPG ou PNG) ou um PDF da redação.</p>';return}
+  const c=await abreScan(img);if(!c){e.target.value='';$('evPrev').hidden=true;box.hidden=true;FOTO_OK=null;e.target.click();return}
+  const blob=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.85));ARQ=new File([blob],'redacao-digitalizada.jpg',{type:'image/jpeg'});f=ARQ}
  $('evPrev').src=URL.createObjectURL(f);$('evPrev').hidden=false;checaFoto(f)};
 $('evForm').onsubmit=async e=>{e.preventDefault();const m=$('evMsg'),b=$('evBtn');const f=ARQ||$('evFoto').files[0];let cid=$('evCurso').value,gen=null;
  let crit=null;if(TESTE){if(!PROVA){m.className='msg err';m.textContent='Escolha qual texto você vai enviar.';return}[cid,gen]=PROVA.split('|');gen=gen||null;if(cid==='p-ufms'){cid='fapec';crit='ufms'}else if(cid==='usp'){cid=null;crit='usp'}else if(cid==='gen'){cid=$('evGen').value;if(!cid){m.className='msg err';m.textContent='Escolha o gênero textual.';return}crit='generos'}}
  if(!cid&&!crit){m.className='msg err';m.textContent='Você ainda não tem curso liberado. Fale com o professor.';return}
- if(!f){m.className='msg err';m.textContent='Escolha o PDF da redação.';return}
- if(FOTO_OK===null&&!FOTO_FORCA){m.className='msg';m.textContent='Espere só um instante: estamos conferindo o PDF.';return}
- if(FOTO_OK===false&&!FOTO_FORCA){m.className='msg err';m.textContent='Digitalize de novo antes de enviar.';return}
+ if(!f){m.className='msg err';m.textContent='Escolha a foto ou o PDF da redação.';return}
+ if(FOTO_OK===null&&!FOTO_FORCA){m.className='msg';m.textContent='Espere só um instante: estamos conferindo a redação.';return}
+ if(FOTO_OK===false&&!FOTO_FORCA){m.className='msg err';m.textContent='Tire a foto de novo antes de enviar.';return}
  b.disabled=true;m.className='msg';m.textContent='Enviando…';
  try{const blob=await comprimir(f);const path=me.id+'/'+Date.now()+'.jpg';
   const up=await sb.storage.from('redacoes').upload(path,blob,{contentType:'image/jpeg'});if(up.error)throw up.error;
@@ -1646,7 +1693,7 @@ $('evForm').onsubmit=async e=>{e.preventDefault();const m=$('evMsg'),b=$('evBtn'
   const {data:nova,error}=await sb.from('redacoes').insert({aluno_id:me.id,curso_id:cid,tema_id:TESTE?null:(+$('evTema').value||null),genero:gen,criterio:crit||(c&&c.criterio)||'enem',foto_path:path,status:'fila'}).select('id').single();if(error)throw error;
   /* a pré-correção agora começa sozinha no servidor, assim que a redação entra na fila */
   m.className='msg ok';m.textContent='Redação enviada! Você acompanha em "Minhas redações".';e.target.reset();$('evPrev').hidden=true;$('evChk').hidden=true;FOTO_OK=null;FOTO_FALHAS=0;FOTO_FORCA=false;const ok=m.textContent;await enviar();m.className='msg ok';m.textContent=ok;
- }catch(err){m.className='msg err';m.textContent=(typeof Event!=='undefined'&&err instanceof Event)?'Não consegui abrir esse arquivo. Envie a redação em PDF.':'Não deu certo: '+(err.message||err)}
+ }catch(err){m.className='msg err';m.textContent=(typeof Event!=='undefined'&&err instanceof Event)?'Não consegui abrir esse arquivo. Envie uma foto ou um PDF da redação.':'Não deu certo: '+(err.message||err)}
  b.disabled=false};
 
 /* ---------- aluno: minhas ---------- */
