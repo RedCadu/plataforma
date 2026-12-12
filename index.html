@@ -451,6 +451,51 @@ html.escuro .conqBox{background:linear-gradient(180deg,#2a1810 0,#1b1b1b 120px);
 <div class="card" style="margin-top:14px"><div class="fx">Acertos anteriores</div><div class="list" id="eqH"></div></div>
 </section>
 
+<section class="view" id="v-empresa" hidden>
+<style>
+#v-empresa .eTop{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:18px}
+#v-empresa .eHero{flex:2 1 380px;background:#1A1A1A;color:#fff;border-radius:18px;padding:22px 24px}
+#v-empresa .eHero small{color:#FF4103;font-weight:600;letter-spacing:1px;font-size:12px}
+#v-empresa .eHero h2{font-family:Anton,sans-serif;font-weight:400;font-size:34px;margin:4px 0 6px}
+#v-empresa .eHero p{margin:0;color:#cfcfcf;font-size:14px}
+#v-empresa .eNum{flex:1 1 150px;background:#fff;border-radius:18px;padding:18px 20px;border:1px solid #eee}
+#v-empresa .eNum b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:40px;line-height:1}
+#v-empresa .eNum span{font-size:13px;color:#555}
+#v-empresa .eCard{background:#fff;border-radius:18px;padding:22px;border:1px solid #eee;margin-bottom:18px}
+#v-empresa h3.eT{font-family:Anton,sans-serif;font-weight:400;font-size:24px;margin:0 0 14px}
+#v-empresa .eOrg{display:flex;flex-direction:column;align-items:center}
+#v-empresa .eBox{border-radius:14px;padding:10px 20px;text-align:center;min-width:200px;color:#fff}
+#v-empresa .eBox small{display:block;font-size:11px;font-weight:600;letter-spacing:1px}
+#v-empresa .eLn{width:2px;height:18px;background:#1A1A1A}
+#v-empresa .eDeps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:12px;border-top:2px solid #1A1A1A;padding-top:14px}
+#v-empresa .eDep{text-align:left;font:inherit;color:#1A1A1A;padding:14px;border-radius:14px;background:#F7F5F2;border:2px solid transparent;min-height:44px}
+#v-empresa .eDep.on{background:#FFF3EE;border-color:#FF4103}
+#v-empresa .eDep i{font-style:normal;font-size:12px;font-weight:600;color:#FF4103}
+#v-empresa .eDep b{display:block;font-size:16px;margin:2px 0 10px}
+#v-empresa .eBar{height:8px;background:#EAE6E1;border-radius:99px;overflow:hidden}
+#v-empresa .eBar div{height:100%;background:#FF4103;border-radius:99px}
+#v-empresa .eDep small{display:block;font-size:12px;color:#555;margin-top:6px}
+#v-empresa .eDep em{display:block;font-style:normal;font-size:12px;color:#B42318;font-weight:600;margin-top:4px}
+#v-empresa .eGrid{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+#v-empresa .eTask{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:#F7F5F2;margin-bottom:8px}
+#v-empresa .eIc{flex:none;width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;border:0;cursor:pointer}
+#v-empresa .eIc.ok{background:#1F9D55;color:#fff}#v-empresa .eIc.and{background:#FFB020;color:#1A1A1A}#v-empresa .eIc.esp{background:#E6E1DA}#v-empresa .eIc.nao{background:#fff;border:2px solid #C9C2B8}
+#v-empresa .eTask b{display:block;font-size:14px}#v-empresa .eTask b.ok{color:#666}
+#v-empresa .eTask span{font-size:12px;color:#666}
+#v-empresa .eDec{background:#FFF3EE;border-radius:12px;padding:14px;margin-bottom:12px}
+#v-empresa .eDec small{font-size:11px;font-weight:600;color:#C93300;letter-spacing:.5px}
+#v-empresa .eDec b{display:block;font-size:14px;margin:4px 0 10px}
+#v-empresa .eDec .bts{display:flex;flex-wrap:wrap;gap:8px}
+#v-empresa .eDec button{border:1.5px solid #1A1A1A;background:#fff;color:#1A1A1A;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:600;min-height:44px}
+#v-empresa .eDec button:first-child{background:#1A1A1A;color:#fff}
+#v-empresa .eFeito{background:#1A1A1A;color:#fff;border-radius:18px;padding:22px}
+#v-empresa .eFeito div{display:flex;gap:10px;font-size:13px;line-height:1.4;margin-bottom:9px}
+#v-empresa .eFeito div i{color:#3DDC84;font-style:normal;font-weight:700}
+#v-empresa .eFeito span.d{color:#999}
+</style>
+<div id="empC"><p class="hint">Carregando…</p></div>
+</section>
+
 <section class="view" id="v-alunos" hidden>
 <div class="row2" style="margin-bottom:12px"><h1>Alunos</h1><span class="hint" id="alCount"></span></div>
 <p class="hint" style="margin-top:0">Quem cria a senha na plataforma aparece aqui. Toque no aluno para liberar cursos, marcar bolsista e definir a turma.</p>
@@ -624,14 +669,14 @@ function nav(){
  const prof=me.papel==='professor'&&!SIM;
  document.getElementById('simBar')&&document.getElementById('simBar').remove();
  if(SIM){document.body.insertAdjacentHTML('beforeend','<div id="simBar"><span>👁 Vendo como aluno</span><button type="button" id="simP" class="'+(SIM==='pres'?'on':'')+'">Presencial</button><button type="button" id="simO" class="'+(SIM==='online'?'on':'')+'">Online</button><button type="button" id="simSai" class="sai">Sair</button></div>');$('simSai').onclick=()=>{SIM=null;view='painel';nav()};$('simP').onclick=()=>{if(SIM!=='pres'){SIM='pres';view='inicio';nav()}};$('simO').onclick=()=>{if(SIM!=='online'){SIM='online';view='inicio';nav()}}}
- const it=(me.papel==='aluno'||SIM)?(false?[['enviar','Enviar texto'],['minhas','Minhas redações']]:[['inicio','Minha área'],['cursos','Cursos'],['ltemas','Temas'],['enviar','Enviar'],['minhas','Redações'],['mentoria','Agenda']]):prof?[['painel','Painel'],['__sim','👁 Como o aluno vê'],['fila','Correções',BADGE.fila],['alunos','Alunos'],['mat','Matrículas',BADGE.mat],['fin','Financeiro'],['sim','Simulados'],['ment','Mentorias'],['agenda','Calendário'],['temas','Temas'],['relatorios','Relatórios'],['cursos','Cursos'],['equipe','Equipe']]:[['painel','Painel'],['fila','Minha fila',BADGE.fila],['cursos','Cursos']];
+ const it=(me.papel==='aluno'||SIM)?(false?[['enviar','Enviar texto'],['minhas','Minhas redações']]:[['inicio','Minha área'],['cursos','Cursos'],['ltemas','Temas'],['enviar','Enviar'],['minhas','Redações'],['mentoria','Agenda']]):prof?[['painel','Painel'],['__sim','👁 Como o aluno vê'],['fila','Correções',BADGE.fila],['alunos','Alunos'],['mat','Matrículas',BADGE.mat],['fin','Financeiro'],['sim','Simulados'],['ment','Mentorias'],['agenda','Calendário'],['temas','Temas'],['relatorios','Relatórios'],['cursos','Cursos'],['equipe','Equipe'],['empresa','Empresa']]:[['painel','Painel'],['fila','Minha fila',BADGE.fila],['cursos','Cursos']];
  if(prof)document.querySelectorAll('.segFP').forEach(d=>{d.innerHTML='<div class="seg" style="max-width:420px"><button type="button" class="'+(view==='fila'?'on':'')+'" data-go="fila">Fila de correções</button><button type="button" class="'+(view==='presets'?'on':'')+'" data-go="presets">Presets</button></div>';d.onclick=e=>{const b=e.target.closest('[data-go]');if(b){view=b.dataset.go;nav()}}});
- const IC={painel:'🏠',__sim:'👁',fila:'✍️',alunos:'👥',mat:'📝',fin:'💳',sim:'📄',ment:'🤝',agenda:'📅',temas:'📚',relatorios:'📊',cursos:'🎓',equipe:'🧑‍🏫',inicio:'🏠',ltemas:'📚',enviar:'📤',minhas:'🗂️',mentoria:'📅'};
+ const IC={painel:'🏠',__sim:'👁',fila:'✍️',alunos:'👥',mat:'📝',fin:'💳',sim:'📄',ment:'🤝',agenda:'📅',temas:'📚',relatorios:'📊',cursos:'🎓',equipe:'🧑‍🏫',empresa:'🏢',inicio:'🏠',ltemas:'📚',enviar:'📤',minhas:'🗂️',mentoria:'📅'};
  {const lan=true;document.body.classList.toggle('lanca',lan);$('appsBt').hidden=!lan;const cur=it.find(x=>x[0]===view||(x[0]==='fila'&&view==='presets'));$('pgTit').textContent=lan&&cur?String(cur[1]).replace('👁 ',''):''}
  $('nav').innerHTML=it.map(i=>'<button type="button" data-go="'+i[0]+'" class="'+(i[0]===view||(i[0]==='fila'&&view==='presets')?'on':'')+'"><i>'+(IC[i[0]]||'•')+'</i>'+String(i[1]).replace('👁 ','')+(i[2]?'<b class="bdg">'+i[2]+'</b>':'')+'</button>').join('');
  document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+view);
  try{if(view!=='aula')history.replaceState(null,'','#'+(SIM?'aluno-'+SIM+'/':'')+view)}catch(_){}
- ({painel,alunos,temas,presets,cursos,fila,enviar,minhas,ltemas,relatorios,mat,fin,sim,ment,mentoria,agenda,equipe,inicio,aula})[view]();
+ ({empresa,painel,alunos,temas,presets,cursos,fila,enviar,minhas,ltemas,relatorios,mat,fin,sim,ment,mentoria,agenda,equipe,inicio,aula})[view]();
  if(me.papel!=='aluno')contaBadges();
 }
 $('appsBt').onclick=e=>{e.stopPropagation();document.body.classList.toggle('menuAberto')};
@@ -1040,6 +1085,35 @@ async function alGrupos(A){
  const tot=new Set();ks.forEach(k=>G[k].forEach(x=>tot.add(x.id||x.nome)));$('alCount').textContent=tot.size+' aluno'+(tot.size===1?'':'s');
  $('alGr').innerHTML=ks.length?ks.map(k=>{const L=G[k].sort((a,b)=>String(a.nome).localeCompare(String(b.nome)));return '<div class="card" style="margin-bottom:12px"><div class="row2" style="margin-bottom:6px"><b>'+esc(k)+'</b><span class="pill">'+L.length+'</span></div><div class="list">'+L.map(x=>'<div'+(x.id?' class="row" data-gid="'+x.id+'" style="cursor:pointer"':'')+'><span>'+esc(x.nome||'')+'</span><span class="hint">'+(x.conta?'':'ainda não criou a senha')+'</span></div>').join('')+'</div></div>'}).join(''):'<div class="card"><div class="empty">Nenhum aluno matriculado ainda.</div></div>';
  $('alGr').onclick=e=>{const r=e.target.closest('[data-gid]');if(r)ficha(A.find(a=>a.id===r.dataset.gid))};
+}
+let empSel='ped',empTodas=false;
+async function empresa(){
+ const [{data:D},{data:T},{data:X}]=await Promise.all([sb.from('empresa_deptos').select('*').order('ordem'),sb.from('empresa_tarefas').select('*').order('ordem'),sb.from('empresa_decisoes').select('*').order('prioridade')]);
+ const deps=D||[],tar=T||[],dec=X||[];
+ const pend=dec.filter(d=>!d.decisao),decs=pend.slice(0,empTodas?99:2);
+ const feito=tar.filter(t=>t.status==='ok').length,esp=tar.filter(t=>t.status==='esp').length;
+ const ontem=Date.now()-36*3600e3,rec=tar.filter(t=>t.status==='ok'&&t.feito_em&&new Date(t.feito_em)>ontem).sort((a,b)=>new Date(b.feito_em)-new Date(a.feito_em));
+ const nomeD=id=>((deps.find(d=>d.id===id)||{}).nome)||'Diretoria';
+ const hj=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+ if(!deps.some(d=>d.id===empSel)&&deps[0])empSel=deps[0].id;
+ const sel=deps.find(d=>d.id===empSel)||{};
+ const IC={ok:'✓',and:'•••',esp:'⏳',nao:''},PROX={nao:'and',and:'ok',ok:'nao',esp:'ok'};
+ $('empC').innerHTML='<div class="eTop"><div class="eHero"><small>'+esc(hj.toUpperCase())+'</small><h2>Sua empresa hoje</h2><p>'+(pend.length?'<b style="color:#fff">'+pend.length+' decis'+(pend.length===1?'ão espera':'ões esperam')+'</b> você':'Nenhuma decisão esperando você')+' e <b style="color:#fff">'+rec.length+' tarefa'+(rec.length===1?'':'s')+'</b> '+(rec.length===1?'foi concluída':'foram concluídas')+' desde ontem.</p></div>'
+ +'<div class="eNum"><b style="color:#FF4103">'+pend.length+'</b><span>decisões pendentes</span></div><div class="eNum"><b>'+feito+'<span style="font-size:22px;color:#999">/'+tar.length+'</span></b><span>tarefas concluídas</span></div><div class="eNum"><b>'+esp+'</b><span>esperando terceiros</span></div></div>'
+ +'<div class="eCard"><h3 class="eT">Organograma</h3><div class="eOrg"><div class="eBox" style="background:#1A1A1A"><small style="color:#FF4103">DIRETOR</small><b>Professor Cadu</b><div style="font-size:12px;color:#bbb">decide e aprova</div></div><div class="eLn"></div><div class="eBox" style="background:#FF4103"><small>SUPERVISOR · CLAUDE</small><b>Distribui, cobra e confere</b><div style="font-size:12px">te chama seg a sex, 6h17</div></div><div class="eLn"></div></div>'
+ +'<div class="eDeps">'+deps.map((d,i)=>{const ts=tar.filter(t=>t.depto===d.id),f=ts.filter(t=>t.status==='ok').length,e=ts.find(t=>t.status==='esp');return '<button type="button" class="eDep'+(d.id===empSel?' on':'')+'" data-dep="'+d.id+'"><i>'+String(i+1).padStart(2,'0')+'</i><b>'+esc(d.nome)+'</b><div class="eBar"><div style="width:'+(ts.length?Math.round(f/ts.length*100):0)+'%"></div></div><small>'+f+' de '+ts.length+' feitas</small>'+(e?'<em>Esperando: '+esc(e.titulo)+'</em>':'')+'</button>'}).join('')+'</div></div>'
+ +'<div class="eGrid"><div class="eCard" style="flex:999 1 480px;min-width:0"><div class="row2" style="flex-wrap:wrap;gap:8px"><h3 class="eT" style="margin:0">'+esc(sel.nome||'')+'</h3><span class="hint">Objetivo: '+esc(sel.objetivo||'')+'</span></div><p class="hint" style="margin:6px 0 12px">Toque no quadradinho para mudar a situação da tarefa.</p>'
+ +tar.filter(t=>t.depto===empSel).map(t=>'<div class="eTask"><button type="button" class="eIc '+t.status+'" data-tar="'+t.id+'" data-st="'+PROX[t.status]+'" aria-label="Mudar situação de '+esc(t.titulo)+'">'+IC[t.status]+'</button><div style="flex:1;min-width:0"><b class="'+(t.status==='ok'?'ok':'')+'">'+esc(t.titulo)+'</b><span>'+esc(t.info||'')+(t.status==='ok'&&t.feito_em?' · feito em '+new Date(t.feito_em).toLocaleDateString('pt-BR'):'')+'</span></div>'+(t.link?'<a href="'+esc(t.link)+'" target="_blank" rel="noopener" style="font-size:13px;font-weight:600;white-space:nowrap">Abrir</a>':'')+'</div>').join('')+'</div>'
+ +'<div style="flex:1 1 320px;min-width:0"><div class="eCard" style="border:2px solid #FF4103"><h3 class="eT" style="margin-bottom:4px">Decida agora</h3><p class="hint" style="margin:0 0 12px">'+(pend.length?(empTodas?'Todas as decisões pendentes.':'As mais importantes de hoje.'):'Tudo decidido.')+'</p>'
+ +decs.map(d=>'<div class="eDec"><small>'+esc(nomeD(d.depto).toUpperCase())+'</small><b>'+esc(d.pergunta)+'</b><div class="bts">'+(d.opcoes||[]).map((o,i)=>'<button type="button" data-dec="'+d.id+'" data-op="'+i+'">'+esc(o)+'</button>').join('')+'</div></div>').join('')
+ +(pend.length>2?'<button type="button" class="btn sm ghost" id="empTod">'+(empTodas?'Mostrar só as de hoje':'Ver as outras '+(pend.length-2)+' decisões')+'</button>':'')+'</div>'
+ +'<div class="eFeito"><h3 class="eT" style="color:#fff">Feito desde ontem</h3>'+(rec.length?rec.map(t=>'<div><i>✓</i><span>'+esc(t.titulo)+' <span class="d">· '+esc(nomeD(t.depto))+'</span></span></div>').join(''):'<div><span class="d">Nada concluído desde ontem.</span></div>')+'</div></div></div>';
+ $('empC').onclick=async e=>{
+  const dp=e.target.closest('[data-dep]');if(dp){empSel=dp.dataset.dep;empresa();return}
+  if(e.target.id==='empTod'){empTodas=!empTodas;empresa();return}
+  const tk=e.target.closest('[data-tar]');if(tk){tk.disabled=true;const {error}=await sb.from('empresa_tarefas').update({status:tk.dataset.st}).eq('id',tk.dataset.tar);if(error)alert('Não consegui salvar: '+error.message);empresa();return}
+  const dc=e.target.closest('[data-dec]');if(dc){const d=dec.find(x=>String(x.id)===dc.dataset.dec);if(!d)return;const op=d.opcoes[+dc.dataset.op];if(!confirm('Decidir: '+op+'?'))return;const {error}=await sb.from('empresa_decisoes').update({decisao:op,decidido_em:new Date().toISOString()}).eq('id',d.id);if(error)alert('Não consegui salvar: '+error.message);empresa()}
+ };
 }
 async function alunos(){
  const [{data:A},{data:RD},{data:ET}]=await Promise.all([sb.from('perfis').select('*').eq('papel','aluno').order('nome'),sb.from('redacoes').select('aluno_id,status,enviada_em'),sb.from('estudo_tempo').select('aluno_id,segundos').gte('dia',new Date(Date.now()-6*864e5).toISOString().slice(0,10))]);
