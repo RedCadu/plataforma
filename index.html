@@ -405,6 +405,7 @@ html.escuro .conqBox{background:linear-gradient(180deg,#2a1810 0,#1b1b1b 120px);
 
 <div class="topoA pfTopo" style="--bg:#fff3ec;--tx:#FF4103"><div class="capa leve tpCv"><svg class="capaIc" viewBox="0 0 100 100" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 74l6-18 34-34a6 6 0 0 1 9 0l3 3a6 6 0 0 1 0 9L48 68z"/><path d="M62 30l12 12M30 74l18-6M24 84h52"/></svg><span class="capaTroca">Professor Cadu</span></div><div class="tpPf"><span class="avatar tem" style="background-image:url(/cadu-rosto.jpg);cursor:default"></span><p class="tpOla" id="ola">Olá</p><p class="tpDd" id="olaDt"></p></div><div class="tpSq" id="kpis"></div></div><div class="tpCont" id="pnlCont" style="--bg:#fff3ec;--tx:#FF4103" hidden></div>
 <div class="atalhos"><button type="button" data-go="fila"><span>✍️</span>Correções</button><button type="button" data-go="mat"><span>📝</span>Matrículas</button><button type="button" data-go="alunos"><span>👥</span>Alunos</button><button type="button" data-go="fin"><span>💳</span>Financeiro</button><button type="button" data-go="agenda"><span>📅</span>Calendário</button><button type="button" data-go="ment"><span>🤝</span>Mentorias</button><button type="button" data-go="sim"><span>📄</span>Simulados</button><button type="button" data-go="temas"><span>📚</span>Temas</button><button type="button" data-go="cursos"><span>🎓</span>Cursos</button><button type="button" data-go="relatorios"><span>📊</span>Relatórios</button><button type="button" data-go="equipe"><span>🧑‍🏫</span>Equipe</button></div>
+<div class="card" id="duvP" style="margin-top:14px" hidden></div>
 <div class="grid g2" style="margin-top:14px" id="pnl2"></div>
 <div class="card" id="igSite" style="margin-top:14px" hidden></div>
 </section>
@@ -701,7 +702,7 @@ async function igSite(){const c=$('igSite');if(!c)return;c.hidden=false;
  $('igOk').onclick=async()=>{const m=$('igMsg');const rows=[];for(const i of [1,2,3]){const v=$('igU'+i).value.trim();if(!v)continue;const mm=v.match(/instagram\.com\/(?:[^/]+\/)?(p|reel|tv)\/([A-Za-z0-9_-]+)/);if(!mm){m.className='msg err';m.textContent='O link '+i+' não parece ser de um post do Instagram.';return}rows.push({ordem:i,url:'https://www.instagram.com/'+(mm[1]==='tv'?'p':mm[1])+'/'+mm[2]+'/',atualizado_em:new Date().toISOString()})}
   await sb.from('site_insta').delete().gte('ordem',1);const {error}=await sb.from('site_insta').insert(rows);m.className=error?'msg err':'msg ok';m.textContent=error?'Não deu certo: '+error.message:'Pronto! O site já mostra esses posts.'}}
 async function painel(){
- const prof=me.papel==='professor',h=new Date().getHours();if(prof)igSite();
+ const prof=me.papel==='professor',h=new Date().getHours();if(prof){igSite();duvPainel()}
  $('ola').textContent=(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+', '+(prof?'Cadu':(me.nome||'').split(' ')[0]);if($('olaDt'))$('olaDt').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
  const semana=new Date(Date.now()-7*864e5).toISOString();
  if(!prof){
@@ -1823,10 +1824,58 @@ async function verCorrecao(r,titulo){
  $('corr').innerHTML='<div class="top"><button class="sair" type="button" id="cX">← Voltar</button><div><b>'+esc(titulo)+'</b><br><span class="hint">Enviada em '+dt(r.enviada_em)+'</span></div></div><div class="body"><div class="folha"><div class="pg">'+(url?'<img src="'+url+'" alt="Sua redação">':'<p class="hint" style="padding:16px">Não foi possível carregar a foto agora. As marcações e a nota estão ao lado; tente abrir de novo em instantes.</p>')+''+marcasHtml(M||[])+'</div></div><div class="lado">'+
  '<h2 style="margin:0 0 6px">Nota: '+(C&&C.nota_total!=null?'<span class="notaAni" data-n="'+C.nota_total+'">'+C.nota_total+'</span>':'—')+' <span class="hint" style="font-size:15px">de '+MAXN+'</span><span id="melhorTag"></span></h2><div class="notas">'+COMP.map(c=>'<span style="color:'+c[2]+';font-weight:700">'+c[0]+'</span><span>'+esc(c[1])+': <b>'+(n[c[0]]??'—')+'</b></span>').join('')+'</div>'+aud+
  (C&&C.comentario?'<h3 style="margin:16px 0 4px;font-size:17px">Comentário do professor</h3><p style="margin:0;white-space:pre-wrap">'+esc(C.comentario)+'</p>':'')+
- '<h3 style="margin:16px 0 4px;font-size:17px">Marcações</h3>'+((M||[]).map((m,i)=>'<div class="ml"><span class="n" style="background:'+cor(m.competencia)+'">'+(i+1)+'</span><div style="flex:1"><b>'+esc(m.competencia||'')+'</b> '+esc(m.comentario||'')+(MU[m.audio_path]?'<audio controls preload="none" src="'+MU[m.audio_path]+'" style="width:100%;margin-top:6px"></audio>':'')+'</div></div>').join('')||'<p class="hint">Sem marcações.</p>')+'</div></div>';
- $('corr').hidden=false;document.body.style.overflow='hidden';$('cX').onclick=fechaCorr;
+ '<h3 style="margin:16px 0 4px;font-size:17px">Marcações</h3>'+((M||[]).map((m,i)=>'<div class="ml"><span class="n" style="background:'+cor(m.competencia)+'">'+(i+1)+'</span><div style="flex:1"><b>'+esc(m.competencia||'')+'</b> '+esc(m.comentario||'')+(MU[m.audio_path]?'<audio controls preload="none" src="'+MU[m.audio_path]+'" style="width:100%;margin-top:6px"></audio>':'')+'</div></div>').join('')||'<p class="hint">Sem marcações.</p>')+'<div id="duv" style="margin-top:18px"></div></div></div>';
+ $('corr').hidden=false;chatDuvidas(r);document.body.style.overflow='hidden';$('cX').onclick=fechaCorr;
  if(me&&me.papel==='aluno')document.querySelectorAll('#corr audio').forEach(a=>a.addEventListener('play',()=>sb.rpc('audio_ouvido',{p_red:r.id}),{once:true}));
  {const na=document.querySelector('#corr .notaAni');if(na){contaNum(na);if(me&&me.papel==='aluno'){sb.from('redacoes').select('id,correcao:correcoes(nota_total)').eq('aluno_id',me.id).eq('status','corrigida').then(({data})=>{const ns=(data||[]).map(x=>{const c=Array.isArray(x.correcao)?x.correcao[0]:x.correcao;return c&&c.nota_total}).filter(v=>v!=null);if(ns.length>1&&+na.dataset.n>=Math.max(...ns)){rabisca(na);const t=$('melhorTag');if(t)t.innerHTML='<span class="melhor">🏆 Sua melhor nota!</span>'}})}}}
+}
+
+/* ---------- chat de dúvidas da redação (Caduzinho · fase 1: o professor responde por áudio) ---------- */
+const CZ='<div style="width:34px;height:34px;border-radius:50%;background:#FF4103;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:none">CZ</div>';
+const iniciais=t=>String(t||'?').trim().split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase();
+async function chatDuvidas(r){
+ const box=$('duv');if(!box)return;
+ const aluno=me&&me.papel==='aluno'&&!SIM;
+ const {data:D}=await sb.from('duvidas').select('*').eq('redacao_id',r.id).order('id');
+ const L=D||[];const U={};
+ {const ps=L.map(d=>d.resposta_audio).filter(Boolean);if(ps.length){const us=await Promise.all(ps.map(p=>sb.storage.from('audios').createSignedUrl(p,3600)));ps.forEach((p,k)=>{if(us[k].data)U[p]=us[k].data.signedUrl})}}
+ let nomeAl=aluno?me.nome:'';if(!aluno){const {data:pa}=await sb.from('perfis').select('nome').eq('id',r.aluno_id).maybeSingle();nomeAl=(pa&&pa.nome)||'Aluno'}
+ const bolha=(t,lado)=>'<div style="display:flex;gap:8px;align-items:flex-end;margin:8px 0;'+(lado?'justify-content:flex-end':'')+'">'+(lado?'':CZ)+'<div style="background:'+(lado?'#fff3ec':'#f3f3f3')+';border-radius:14px;padding:9px 12px;max-width:80%;white-space:pre-wrap;font-size:14.5px">'+t+'</div>'+(lado?'<div style="width:30px;height:30px;border-radius:50%;background:#e8eefc;color:#2a4a9a;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none">'+esc(iniciais(nomeAl))+'</div>':'')+'</div>';
+ const resp=d=>d.resposta_audio?'<div style="display:flex;gap:8px;align-items:center;margin:8px 0">'+CZ+'<div style="flex:1;min-width:0"><span class="hint">Professor Cadu respondeu</span><audio controls preload="metadata" src="'+(U[d.resposta_audio]||'')+'" style="width:100%;margin-top:4px" onerror="this.insertAdjacentHTML(\'afterend\',\'<p class=hint>Este aparelho não tocou o áudio. Tente pelo computador.</p>\')"></audio></div></div>':
+  (aluno?bolha('Recebi! O Professor Cadu vai te responder por áudio aqui.'):'<div style="margin:6px 0 10px 42px"><button class="btn sm" type="button" data-grv="'+d.id+'">🎙 Gravar resposta</button> <span class="hint">ou responda pelo WhatsApp, em cima da mensagem da dúvida</span></div>');
+ const falta=3-L.length;
+ box.innerHTML='<div class="card" style="padding:14px;border:2px solid #FF4103"><div style="display:flex;gap:10px;align-items:center">'+CZ+'<div><b>Travou? Chama o Caduzinho</b><br><span class="hint">Assistente de IA do Professor Cadu</span></div></div>'+
+  (L.length?'':'<p class="hint" style="margin:10px 0 0">'+(aluno?'Ficou alguma dúvida sobre a sua correção? Escreva aqui. O Professor Cadu responde por áudio.':'Nenhuma dúvida nesta redação.')+'</p>')+
+  L.map(d=>bolha(esc(d.texto),true)+resp(d)).join('')+
+  (aluno?(falta>0?'<div style="display:flex;gap:8px;margin-top:10px"><textarea id="duvTx" rows="2" maxlength="600" placeholder="Ex.: Por que perdi ponto na linha 12?" style="flex:1;resize:vertical"></textarea><button class="btn" type="button" id="duvEnv">Enviar</button></div><p class="hint" id="duvMsg" style="margin:6px 0 0">'+L.length+' de 3 perguntas nesta redação</p>':'<p class="hint" style="margin:10px 0 0">Você já fez as 3 perguntas desta redação.</p>'):'')+'</div>';
+ if(aluno){
+  if(L.some(d=>d.resposta_audio&&!d.vista_aluno_em))sb.rpc('duvidas_vistas',{p_red:r.id});
+  const bt=$('duvEnv');if(bt)bt.onclick=async()=>{const t=$('duvTx').value.trim();if(t.length<2){$('duvMsg').textContent='Escreva a sua dúvida primeiro.';return}
+   bt.disabled=true;bt.textContent='Enviando…';const {error}=await sb.rpc('duvida_enviar',{p_red:r.id,p_texto:t});
+   if(error){bt.disabled=false;bt.textContent='Enviar';$('duvMsg').textContent=error.message;return}chatDuvidas(r)};
+  return}
+ box.querySelectorAll('[data-grv]').forEach(b=>b.onclick=()=>gravaDuvida(b,r));
+}
+let duvRec=null;
+async function gravaDuvida(b,r){
+ if(duvRec){duvRec.stop();return}
+ let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(_){alert('Libere o microfone no navegador para gravar.');return}
+ const tipo=['audio/mp4;codecs=mp4a.40.2','audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||'';
+ const ch=[];duvRec=new MediaRecorder(st,tipo?{mimeType:tipo}:{});duvRec.ondataavailable=e=>e.data.size&&ch.push(e.data);
+ duvRec.onstop=async()=>{st.getTracks().forEach(t=>t.stop());const mt=(duvRec.mimeType||tipo||'audio/webm').split(';')[0];duvRec=null;b.textContent='Salvando…';
+  const p=r.id+'/duvida-'+b.dataset.grv+'-'+Date.now()+'.'+(mt.includes('mp4')?'m4a':'webm');
+  const {error}=await sb.storage.from('audios').upload(p,new Blob(ch,{type:mt}),{contentType:mt});
+  if(error){b.textContent='🎙 Gravar resposta';alert('Não consegui salvar o áudio: '+error.message);return}
+  await sb.from('duvidas').update({resposta_audio:p,respondida_em:new Date().toISOString(),vista_aluno_em:null}).eq('id',b.dataset.grv);chatDuvidas(r);if($('duvP'))duvPainel()};
+ duvRec.start();b.textContent='■ Parar e enviar';
+}
+async function duvPainel(){
+ const box=$('duvP');if(!box)return;
+ const {data:D}=await sb.from('duvidas').select('id,texto,criada_em,redacao_id,aluno_id').is('resposta_audio',null).order('id').limit(20);
+ if(!D||!D.length){box.hidden=true;return}
+ const ids=[...new Set(D.map(d=>d.aluno_id))];const {data:P}=await sb.from('perfis').select('id,nome').in('id',ids);const nm=Object.fromEntries((P||[]).map(p=>[p.id,p.nome]));
+ box.hidden=false;box.innerHTML='<div class="fx">💬 Dúvidas de alunos <span class="hint">('+D.length+' sem resposta)</span></div>'+D.map(d=>'<div class="ml" style="align-items:center"><div style="flex:1"><b>'+esc(nm[d.aluno_id]||'Aluno')+'</b> <span class="hint">'+dt(d.criada_em)+'</span><br>'+esc(d.texto)+'</div><button class="btn ghost sm" type="button" data-dred="'+d.redacao_id+'">Abrir</button></div>').join('');
+ box.querySelectorAll('[data-dred]').forEach(b=>b.onclick=async()=>{const {data:r}=await sb.from('redacoes').select('*,tema:temas(titulo)').eq('id',b.dataset.dred).single();if(r)verCorrecao(r,(r.tema&&r.tema.titulo)||r.proposta_tema||'Redação')});
 }
 
 /* ---------- equipe: fila ---------- */
