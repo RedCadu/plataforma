@@ -738,6 +738,7 @@ document.addEventListener('click',e=>{const mt=e.target.closest('#v-painel [data
 async function mat(){
  const [{data:M,error},P]=await Promise.all([sb.from('matriculas').select('*').neq('status','recusada').order('recebida_em',{ascending:false}).limit(60),precos()]);
  if(error){$('matL').innerHTML='<p class="msg err">'+esc(error.message)+'</p>';return}
+ (M||[]).sort((x,y)=>((x.status==='pendente'?0:1)-(y.status==='pendente'?0:1))||String((x.dados||{}).nome||'').localeCompare(String((y.dados||{}).nome||''),'pt',{sensitivity:'base'}));
  $('matL').innerHTML=(M||[]).length?(M||[]).map(m=>{const d=m.dados||{};const pres=(d.tipo||'presencial')==='presencial';
   return '<div class="card"><div class="row2"><h2 style="margin:0">'+esc(d.nome||'')+'</h2>'+(m.status==='pendente'?'<span class="pill or">aguardando</span>':'<span class="pill dk">aprovada</span>')+'</div>'+
   '<p class="hint" style="margin:6px 0">'+esc(pres?[d.turma,d.tipo_matricula].filter(Boolean).join(' · '):[d.curso_nome,'plano '+(d.plano||''),d.preco].filter(Boolean).join(' · '))+' · '+esc(d.email||'')+'</p>'+
