@@ -149,7 +149,7 @@ footer p{margin:2px 0}
 <a href="#p-curso" data-go="p-curso"><svg aria-hidden="true"><use href="#i-info"/></svg>O curso</a>
 <a href="#p-bonus" data-go="p-bonus"><svg aria-hidden="true"><use href="#i-gift"/></svg>Bônus</a>
 <a href="#p-fin" data-go="p-fin"><svg aria-hidden="true"><use href="#i-money"/></svg>Financeiro</a>
-<a href="#p-desc" data-go="p-desc"><svg aria-hidden="true"><use href="#i-pct"/></svg>Descontos</a>
+
 <a href="#p-regras" data-go="p-regras"><svg aria-hidden="true"><use href="#i-doc"/></svg>Regras</a>
 <a href="#matricula"><svg aria-hidden="true"><use href="#i-pen"/></svg>Matrícula</a>
 </nav>
@@ -203,32 +203,18 @@ footer p{margin:2px 0}
 <tr><td>Março de 2027</td><td>9 vezes</td><td class="n">R$ 400,00</td></tr>
 <tr><td>Abril de 2027</td><td>8 vezes</td><td class="n">R$ 450,00</td></tr>
 </tbody></table>
-<p class="hint">Valores sem desconto. O último boleto vence sempre em novembro de 2027.</p>
+<p class="hint">O último boleto vence sempre em novembro de 2027.</p>
 <h3 style="margin-top:16px">Como funcionam os boletos</h3>
 <p>Os boletos são emitidos pelo sistema <b>Asaas</b>.</p>
 <ul class="ok">
 <li>Cerca de <b>5 dias antes</b> de cada vencimento, o boleto e o link de pagamento chegam por e-mail e WhatsApp.</li>
 <li>No dia do vencimento, chega um lembrete.</li>
 <li>Se o boleto não for pago em dia, o próprio sistema envia avisos de cobrança automaticamente.</li>
-<li>Boleto pago com atraso tem <b>multa de 2%</b> e <b>juros de 1% ao mês</b>, e perde o desconto daquele boleto.</li>
+<li>Boleto pago com atraso tem <b>multa de 2%</b> e <b>juros de 1% ao mês</b>.</li>
 </ul>
 </section>
 
-<section class="blk" id="p-desc">
-<h2>Descontos</h2>
-<p>Os descontos valem <b>só no boleto</b> e são aplicados <b>em cada boleto pago até o vencimento</b>.</p>
-<table class="stack">
-<thead><tr><th>Situação</th><th>Desconto</th><th>Observação</th></tr></thead>
-<tbody>
-<tr><td>Rematrícula até 31/12/2026</td><td class="nw"><b>15%</b></td><td>Sobre o valor de 2026 (R$ 3.500). Pagando em dia, o curso sai por R$ 2.975.</td></tr>
-<tr><td>Rematrícula até a aula 1</td><td class="nw"><b>10%</b></td><td>Sobre o valor de 2026 (R$ 3.500). Pagando em dia, o curso sai por R$ 3.150.</td></tr>
-<tr><td>Aluno de escola pública</td><td class="nw"><b>15%</b></td><td>Pagando em dia, o curso sai por R$ 3.060.</td></tr>
-<tr><td>Filho de professor parceiro</td><td class="nw"><b>10%</b></td><td>Pagando em dia, o curso sai por R$ 3.240.</td></tr>
-</tbody></table>
-<div class="box">
-<b>Importante:</b> os descontos <b>não se somam</b>. Vale sempre o maior, com limite de 15%. Não há desconto no cartão de crédito.
-</div>
-</section>
+
 
 <section class="blk" id="p-regras">
 <h2>Regras e contrato</h2>
@@ -308,7 +294,7 @@ footer p{margin:2px 0}
 <div><label class="f" for="r_forma">Forma de pagamento <span class="req">*</span></label><select id="r_forma" required><option value="">Escolha</option><option>Boleto</option><option>Cartão de crédito</option><option>À vista</option></select></div>
 <div id="w_vezes"><label class="f" for="r_vezes">Dividir em <span class="req">*</span></label><select id="r_vezes"></select></div>
 <div id="w_venc"><label class="f" for="r_venc">Melhor dia de vencimento <span class="req">*</span></label><select id="r_venc"><option value="">Escolha</option><option>Dia 5</option><option>Dia 10</option><option>Dia 15</option><option>Dia 20</option></select></div>
-<div id="w_desc"><label class="f" for="r_desc">Tenho direito a desconto</label><select id="r_desc"><option>Não</option><option>Escola pública (15%)</option><option>Filho de professor parceiro (10%)</option></select></div>
+<div id="w_desc" hidden><select id="r_desc"><option>Não</option></select></div>
 </div>
 <p class="hint" id="h_vezes"></p>
 </fieldset>
@@ -317,7 +303,7 @@ footer p{margin:2px 0}
 <legend>Ciente e de acordo</legend>
 <label class="chk pres"><input type="checkbox" id="c1" required><span>Estou ciente de que o curso é <b>anual</b>, de que o <b>valor e a forma de pagamento</b> são os combinados nesta ficha e confirmados no contrato, e de que dividir o pagamento <b>não é mensalidade</b>. <span class="req">*</span></span></label>
 <label class="chk pres"><input type="checkbox" id="c2" required><span>Estou ciente de que os boletos são enviados pelo <b>Asaas</b>, e de que, se não forem pagos em dia, o sistema envia cobranças automáticas, com multa de 2% e juros de 1% ao mês. <span class="req">*</span></span></label>
-<label class="chk pres"><input type="checkbox" id="c3" required><span>Estou ciente de que o desconto vale só para o boleto pago até o vencimento e não vale no cartão de crédito. <span class="req">*</span></span></label>
+
 <label class="chk onl"><input type="checkbox" id="c8" required><span>Estou ciente de que a compra tem <b>7 dias de garantia</b> para desistência, conforme o Código de Defesa do Consumidor, e de que o acesso é liberado depois da confirmação do pagamento. <span class="req">*</span></span></label>
 <div class="box" style="margin-top:16px">
 <h3>Como usamos seus dados (LGPD)</h3>
@@ -440,7 +426,7 @@ function fillVezes(){
  $('w_venc').style.display=f==='Boleto'?'':'none';
  $('w_desc').style.display='none';
  sel.innerHTML='<option value="">Escolha</option>'+Array.from({length:max},(_,i)=>i+1).map(n=>'<option>'+(n===1?'1 vez':n+' vezes')+'</option>').join('');
- $('h_vezes').textContent=f==='Boleto'?'Matrícula feita agora: dá para dividir em até '+maxBoleto+' vezes no boleto, terminando em novembro de 2027.':f==='Cartão de crédito'?'No cartão: até 12 vezes, pelo valor integral, sem desconto.':'';
+ $('h_vezes').textContent=f==='Boleto'?'Matrícula feita agora: dá para dividir em até '+maxBoleto+' vezes no boleto, terminando em novembro de 2027.':f==='Cartão de crédito'?'No cartão: até 12 vezes, pelo valor integral.':'';
 }
 $('r_forma').addEventListener('change',fillVezes);
 function modoFicha(pl){
@@ -477,7 +463,7 @@ $('ficha').addEventListener('submit',async e=>{
  $('err').textContent='';
  const d=(id,v)=>{const el=$(id);return el.offsetParent===null?'':el.value.trim()};
  const nasc=$('a_nasc').value?$('a_nasc').value.split('-').reverse().join('/'):'';
- texto=(plano&&plano.k==='correcoes'?'*PEDIDO DE CORREÇÃO*\nPlano: ':'*FICHA DE MATRÍCULA – '+(plano?plano.c.title.toUpperCase()+'*\nPlano: ':''))+(plano?plano.p.n+' ('+plano.p.p+')':'PRESENCIAL 2027*')+'\n'+fields.map(([l,id])=>{let v=id==='a_nasc'?nasc:d(id);return v?l+': '+v:''}).filter(Boolean).join('\n')+(plano?($('a_prova').value.trim()?'\nProva: '+$('a_prova').value.trim():''):'\nProvas: '+pv.join(', '))+(ex.length?'\nTambém quer: '+ex.join(', '):'')+($('a_outras').value.trim()?'\nOutras provas: '+$('a_outras').value.trim():'')+'\n\nCiente: '+(plano?(plano.k==='correcoes'?'envio liberado quando o professor confirmar o pedido e gerar a cobrança.':'garantia de 7 dias; acesso liberado quando o professor confirmar a matrícula e gerar a cobrança.'):'curso anual, valor e forma de pagamento confirmados no contrato (não é mensalidade), cobranças pelo Asaas, desconto só no boleto em dia.')+'\nLGPD: autorizado.\nUso de imagem: '+($('c5').checked?'autorizado':'não autorizado')+'\nTrechos sem nome nas aulas: '+($('c6').checked?'autorizado':'não autorizado')+'\nRelatório mensal ao responsável: '+($('c7').checked?'sim':'não');
+ texto=(plano&&plano.k==='correcoes'?'*PEDIDO DE CORREÇÃO*\nPlano: ':'*FICHA DE MATRÍCULA – '+(plano?plano.c.title.toUpperCase()+'*\nPlano: ':''))+(plano?plano.p.n+' ('+plano.p.p+')':'PRESENCIAL 2027*')+'\n'+fields.map(([l,id])=>{let v=id==='a_nasc'?nasc:d(id);return v?l+': '+v:''}).filter(Boolean).join('\n')+(plano?($('a_prova').value.trim()?'\nProva: '+$('a_prova').value.trim():''):'\nProvas: '+pv.join(', '))+(ex.length?'\nTambém quer: '+ex.join(', '):'')+($('a_outras').value.trim()?'\nOutras provas: '+$('a_outras').value.trim():'')+'\n\nCiente: '+(plano?(plano.k==='correcoes'?'envio liberado quando o professor confirmar o pedido e gerar a cobrança.':'garantia de 7 dias; acesso liberado quando o professor confirmar a matrícula e gerar a cobrança.'):'curso anual, valor e forma de pagamento confirmados no contrato (não é mensalidade), cobranças pelo Asaas.')+'\nLGPD: autorizado.\nUso de imagem: '+($('c5').checked?'autorizado':'não autorizado')+'\nTrechos sem nome nas aulas: '+($('c6').checked?'autorizado':'não autorizado')+'\nRelatório mensal ao responsável: '+($('c7').checked?'sim':'não');
  $('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(texto);
  const lk=plano?(CHECKOUT[plano.k]||{})[plano.p.n]:'';$('pag').hidden=!lk;if(lk)$('pag').href=lk;
  try{const v=id=>{const el=$(id);return el&&el.offsetParent!==null?el.value.trim():''};
@@ -500,7 +486,7 @@ $('copy').addEventListener('click',async()=>{
 });
 
 /* navegação */
-const sub=['p-curso','p-bonus','p-fin','p-desc','p-regras'];
+const sub=['p-curso','p-bonus','p-fin','p-regras'];
 function route(){
  let h=(location.hash||'#inicio').slice(1);
  let view=h, scrollTo=null;
