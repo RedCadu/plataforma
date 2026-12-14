@@ -438,7 +438,7 @@ function fillVezes(){
  const av=f==='À vista';
  $('w_vezes').style.display=av||!f?'none':'';
  $('w_venc').style.display=f==='Boleto'?'':'none';
- $('w_desc').style.display=f==='Boleto'?'':'none';
+ $('w_desc').style.display='none';
  sel.innerHTML='<option value="">Escolha</option>'+Array.from({length:max},(_,i)=>i+1).map(n=>'<option>'+(n===1?'1 vez':n+' vezes')+'</option>').join('');
  $('h_vezes').textContent=f==='Boleto'?'Matrícula feita agora: dá para dividir em até '+maxBoleto+' vezes no boleto, terminando em novembro de 2027.':f==='Cartão de crédito'?'No cartão: até 12 vezes, pelo valor integral, sem desconto.':'';
 }
