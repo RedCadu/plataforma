@@ -1327,7 +1327,7 @@ const COMP_UFGD=[['CI','Norma padrão','#E0201B'],['CII','Consistência, plena a
 const COMP_FAP=[['T1','Adequação temática','#E8B100'],['T2','Organização e progressão','#7B3FD1'],['T3','Estrutura e desenvolvimento','#4FB3F0'],['T4','Coesão e coerência','#7A0F2A'],['T5','Norma padrão','#E0201B']];
 function setGrade(r){UNI=!!r&&(r.criterio==='unioeste'||r.curso_id==='unioeste');const UFG=!!r&&!UNI&&r.criterio==='ufgd';const FAP=!!r&&!UNI&&!UFG&&(['fapec','ufms'].includes(r.criterio)||['fapec','p-ufms'].includes(r.curso_id));
  const TG=!!r&&!UNI&&!UFG&&!FAP&&(['generos','espcex','geral'].includes(r.criterio)||r.curso_id==='espcex');
- COMP=UFG?COMP_UFGD:UNI||TG?COMP_UNI:FAP?COMP_FAP:COMP_ENEM;VALS=UFG?[0,.5,1,1.5,2,2.5]:UNI?[0,2,4,6,8,10,12,14,16,18,20]:FAP?[0,50,100,150,200]:[0,40,80,120,160,200];MULT=UFG?100:UNI?9:1;MAXN=UFG?1000:UNI?900:1000}
+ COMP=UFG?COMP_UFGD:UNI||TG?COMP_UNI:FAP?COMP_FAP:COMP_ENEM;VALS=UFG?[0,.5,1,1.5,2,2.5]:UNI?[0,2,4,6,8,10,12,14,16,18,20]:FAP||(r&&r.criterio==='enem50')?[0,50,100,150,200]:[0,40,80,120,160,200];MULT=UFG?100:UNI?9:1;MAXN=UFG?1000:UNI?900:1000}
 const EUF=r=>!!r&&r.criterio==='ufgd';const nUF=n=>(Math.round(n)/100).toLocaleString('pt-BR',{maximumFractionDigits:2});const nUF4=n=>(Math.round(n*4)/100).toLocaleString('pt-BR',{maximumFractionDigits:2});
 const notaTxt=(r,n)=>n==null?'—':EUF(r)?nUF(n)+' <span class="hint" style="font:12px Poppins,sans-serif">(×4: '+nUF4(n)+')</span>':n;
 const cor=c=>([...COMP_ENEM,...COMP_UNI,...COMP_FAP,...COMP_UFGD].find(x=>x[0]===c)||[0,0,'#1A1A1A'])[2];
