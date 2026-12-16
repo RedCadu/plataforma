@@ -1323,7 +1323,7 @@ async function paginaCurso(id,sub){
 const COMP_ENEM=[['C1','Norma culta','#E0201B'],['C2','Tema e repertório','#E8B100'],['C3','Organização','#7B3FD1'],['C4','Coesão','#7A0F2A'],['C5','Proposta de intervenção','#4FB3F0']];
 const COMP_UNI=[['NC','Norma culta','#E0201B'],['CC','Coerência e coesão','#7A0F2A'],['AG','Adequação ao gênero','#7B3FD1'],['AT','Adequação temática','#E8B100'],['CO','Conteúdo','#4FB3F0']];
 let COMP=COMP_ENEM,VALS=[0,40,80,120,160,200],MULT=1,MAXN=1000,UNI=false;
-const COMP_UFGD=[['CI','Norma culta','#E0201B'],['CII','Desenvolvimento do tema e autoria','#E8B100'],['CIII','Tipo textual, plano de texto e contra-argumento','#7B3FD1'],['CIV','Coesão referencial e sequencial','#7A0F2A']];
+const COMP_UFGD=[['CI','Norma padrão','#E0201B'],['CII','Consistência, plena autoria e extrapolação','#E8B100'],['CIII','Estrutura: contra-argumento e ponto de vista','#7B3FD1'],['CIV','Coesão referencial e sequencial','#7A0F2A']];
 const COMP_FAP=[['T1','Adequação temática','#E8B100'],['T2','Organização e progressão','#7B3FD1'],['T3','Estrutura e desenvolvimento','#4FB3F0'],['T4','Coesão e coerência','#7A0F2A'],['T5','Norma padrão','#E0201B']];
 function setGrade(r){UNI=!!r&&(r.criterio==='unioeste'||r.curso_id==='unioeste');const UFG=!!r&&!UNI&&r.criterio==='ufgd';const FAP=!!r&&!UNI&&!UFG&&(['fapec','ufms'].includes(r.criterio)||['fapec','p-ufms'].includes(r.curso_id));
  const TG=!!r&&!UNI&&!UFG&&!FAP&&(['generos','espcex','geral'].includes(r.criterio)||r.curso_id==='espcex');
