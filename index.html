@@ -366,6 +366,7 @@ html.escuro .conqBox{background:linear-gradient(180deg,#2a1810 0,#1b1b1b 120px);
 .selo-sis.c4{background:linear-gradient(110deg,#FF4103,#ff7a3d);border-left-color:#fff}.selo-sis.c4 b,.selo-sis.c4 b:first-of-type{color:#fff;text-decoration:underline;text-decoration-color:#1A1A1A;text-decoration-thickness:3px}.selo-sis.c4 .selo-dots i.on{background:#1A1A1A}
 .selo-sis.pulsa{animation:seloP .5s}@keyframes seloP{0%{transform:scale(.98)}60%{transform:scale(1.01)}100%{transform:scale(1)}}
 .selo-dots{display:flex;gap:5px;flex:none}.selo-dots i{width:7px;height:7px;border-radius:50%;background:#555;cursor:pointer}.selo-dots i.on{background:var(--or)}
+.atalhos button{position:relative}.atalhos button b.bdg{position:absolute;top:6px;right:8px;margin:0;min-width:24px;height:24px;padding:0 7px;border-radius:99px;background:#e5252a;color:#fff;font:700 13px/24px Poppins,sans-serif;display:inline-grid;place-items:center;box-shadow:0 0 0 2px #fff}
 .atalhos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:14px 0 0}.atalhos button{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border:1px solid #e8e8e8;border-radius:16px;padding:16px 8px;font:600 14px Poppins,sans-serif;cursor:pointer;color:#1A1A1A}.atalhos button span{font-size:26px}.atalhos button:hover{border-color:var(--or)}
 </style>
 </head>
@@ -678,7 +679,7 @@ function nav(){
  document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+view);
  try{if(view!=='aula')history.replaceState(null,'','#'+(SIM?'aluno-'+SIM+'/':'')+view)}catch(_){}
  ({empresa,painel,alunos,temas,presets,cursos,fila,enviar,minhas,ltemas,relatorios,mat,fin,sim,ment,mentoria,agenda,equipe,inicio,aula})[view]();
- if(me.papel!=='aluno')contaBadges();
+ if(me.papel!=='aluno'){contaBadges();if(!window._bdgT)window._bdgT=setInterval(()=>{if(document.visibilityState==='visible')contaBadges()},60000)}
 }
 $('appsBt').onclick=e=>{e.stopPropagation();document.body.classList.toggle('menuAberto')};
 document.addEventListener('click',e=>{if(document.body.classList.contains('menuAberto')&&!e.target.closest('.menuico'))document.body.classList.remove('menuAberto')});
@@ -690,11 +691,12 @@ let BADGE={};
 async function contaBadges(){
  const prof=me.papel==='professor';
  let q=sb.from('redacoes').select('id',{count:'exact',head:true}).eq('status','fila');if(!prof)q=q.neq('criterio','generos');
- const [a,b]=await Promise.all([q,prof?sb.from('matriculas').select('id',{count:'exact',head:true}).eq('status','pendente'):Promise.resolve({count:0})]);
- const n={fila:a.count||0,mat:b.count||0};
- if(n.fila!==BADGE.fila||n.mat!==BADGE.mat){BADGE=n;const v=view;nav2()}
+ const z=Promise.resolve({count:0});
+ const [a,b,c]=await Promise.all([q,prof?sb.from('matriculas').select('id',{count:'exact',head:true}).eq('status','pendente'):z,sb.from('duvidas').select('id',{count:'exact',head:true}).is('resposta_audio',null)]);
+ const n={fila:(a.count||0)+(c.count||0),mat:b.count||0};
+ if(n.fila!==BADGE.fila||n.mat!==BADGE.mat){BADGE=n;nav2()}
 }
-function nav2(){const prof=me.papel==='professor';document.querySelectorAll('#nav [data-go]').forEach(bt=>{const k=bt.dataset.go;const c=k==='fila'?BADGE.fila:k==='mat'&&prof?BADGE.mat:0;let b=bt.querySelector('b.bdg');if(c){if(!b){b=document.createElement('b');b.className='bdg';bt.appendChild(b)}b.textContent=c}else if(b)b.remove()})}
+function nav2(){const prof=me.papel==='professor';document.querySelectorAll('#nav [data-go],.atalhos [data-go]').forEach(bt=>{const k=bt.dataset.go;const c=k==='fila'?BADGE.fila:k==='mat'&&prof?BADGE.mat:0;let b=bt.querySelector('b.bdg');if(c){if(!b){b=document.createElement('b');b.className='bdg';bt.appendChild(b)}b.textContent=c}else if(b)b.remove()})}
 const DIAS_ALUNO=r=>r?Math.floor((Date.now()-new Date(r))/864e5):null;
 async function igSite(){const c=$('igSite');if(!c)return;c.hidden=false;
  const {data:L}=await sb.from('site_insta').select('ordem,url').order('ordem');const u=i=>((L||[]).find(x=>x.ordem===i)||{}).url||'';
