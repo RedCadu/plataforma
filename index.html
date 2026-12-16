@@ -1931,12 +1931,34 @@ async function jpgPdf(jpg){const bmp=await createImageBitmap(jpg);const W=bmp.wi
 async function baixaPdf(url,nome){const b=await (await fetch(url)).blob();let j=b;if(b.type!=='image/jpeg'){const bm=await createImageBitmap(b);const c=document.createElement('canvas');c.width=bm.width;c.height=bm.height;c.getContext('2d').drawImage(bm,0,0);j=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.9))}
  const pdf=await jpgPdf(j);const a=document.createElement('a');a.href=URL.createObjectURL(pdf);a.download=(nome||'redacao').replace(/[\\/:*?"<>|]/g,'-')+'.pdf';document.body.appendChild(a);a.click();a.remove()}
 /* proposta que o próprio aluno enviou junto com a redação (frase-tema + fotos do comando e dos textos motivadores) */
-async function verPropostaAluno(r){const d=document.createElement('div');d.className='capaPick';d.style.zIndex=120;
- d.innerHTML='<div class="capaPickBox" style="max-width:860px;width:100%;max-height:92vh;overflow:auto;text-align:left"><div style="display:flex;align-items:center;gap:8px"><h3 style="margin:0;flex:1">Proposta enviada pelo aluno</h3><button class="btn ghost sm" type="button" data-fx>Fechar</button></div>'+
- (r.proposta_tema?'<p class="hint" style="margin:12px 0 2px">Frase-tema</p><p style="margin:0;font-size:17px;font-weight:600">'+esc(r.proposta_tema)+'</p>':'')+
- '<div id="ppImgs" style="margin-top:12px">'+((r.proposta_fotos||[]).length?'<p class="hint">Carregando as fotos…</p>':'<p class="hint">O aluno não mandou foto da proposta.</p>')+'</div></div>';
- document.body.appendChild(d);d.onclick=e=>{if(e.target===d||e.target.closest('[data-fx]'))d.remove()};
- if((r.proposta_fotos||[]).length){const us=await Promise.all(r.proposta_fotos.map(p=>fotoUrl(p)));const b=d.querySelector('#ppImgs');if(b)b.innerHTML=us.map((u,i)=>u?'<a href="'+u+'" target="_blank" rel="noopener"><img src="'+u+'" alt="Proposta '+(i+1)+'" style="width:100%;border-radius:10px;border:1px solid #ddd;margin-bottom:10px"></a>':'<p class="hint">Não consegui abrir a foto '+(i+1)+'.</p>').join('')}}
+async function verPropostaAluno(r,onRe){const d=document.createElement('div');d.className='capaPick';d.style.zIndex=120;
+ const fotos=()=>(r.proposta_fotos||[]);
+ d.innerHTML='<div class="capaPickBox" style="max-width:860px;width:100%;max-height:92vh;overflow:auto;text-align:left"><div style="display:flex;align-items:center;gap:8px"><h3 style="margin:0;flex:1">Proposta da redação</h3><button class="btn ghost sm" type="button" data-fx>Fechar</button></div>'+
+ (onRe?'<div class="card" style="padding:12px;margin-top:12px;border:2px solid var(--or)"><b>Colocar a proposta</b><p class="hint" style="margin:2px 0 8px">Para avulsas sem tema: cole o tema e os textos motivadores ou anexe foto/PDF da proposta. Depois o Claude refaz a pré-correção com ela (as marcações que você já aprovou ficam).</p>'+
+  '<label class="hint">Frase-tema</label><input id="ppTema" type="text" style="width:100%;margin:2px 0 8px" value="'+esc(r.proposta_tema||'')+'" placeholder="Ex.: Desafios para ...">'+
+  '<label class="hint">Textos motivadores (copia e cola)</label><textarea id="ppTxt" rows="6" style="width:100%;margin:2px 0 8px" placeholder="Cole aqui a coletânea">'+esc(r.proposta_texto||'')+'</textarea>'+
+  '<label class="hint">Foto ou PDF da proposta (JPG, PNG ou PDF)</label><input id="ppArq" type="file" accept="image/*,application/pdf,.pdf" multiple style="display:block;margin:2px 0 10px">'+
+  '<button class="btn" type="button" data-sv style="width:100%">Salvar e reavaliar</button><p class="hint" id="ppMsg" style="margin:6px 0 0"></p></div>':'')+
+ (r.proposta_tema&&!onRe?'<p class="hint" style="margin:12px 0 2px">Frase-tema</p><p style="margin:0;font-size:17px;font-weight:600">'+esc(r.proposta_tema)+'</p>':'')+
+ (r.proposta_texto&&!onRe?'<p class="hint" style="margin:12px 0 2px">Textos motivadores</p><p style="margin:0;white-space:pre-wrap">'+esc(r.proposta_texto)+'</p>':'')+
+ '<div id="ppImgs" style="margin-top:12px">'+(fotos().length?'<p class="hint">Carregando as fotos…</p>':(onRe?'':'<p class="hint">O aluno não mandou foto da proposta.</p>'))+'</div></div>';
+ document.body.appendChild(d);
+ const mostraFotos=async()=>{const b=d.querySelector('#ppImgs');if(!b||!fotos().length)return;const us=await Promise.all(fotos().map(p=>fotoUrl(p)));b.innerHTML=us.map((u,i)=>u?'<a href="'+u+'" target="_blank" rel="noopener"><img src="'+u+'" alt="Proposta '+(i+1)+'" style="width:100%;border-radius:10px;border:1px solid #ddd;margin-bottom:10px"></a>':'<p class="hint">Não consegui abrir a foto '+(i+1)+'.</p>').join('')};
+ d.onclick=async e=>{if(e.target===d||e.target.closest('[data-fx]')){d.remove();return}
+  const sv=e.target.closest('[data-sv]');if(!sv||!onRe)return;const msg=d.querySelector('#ppMsg');
+  const tema=d.querySelector('#ppTema').value.trim(),txt=d.querySelector('#ppTxt').value.trim(),arqs=[...(d.querySelector('#ppArq').files||[])];
+  if(!tema&&!txt&&!arqs.length&&!fotos().length){msg.textContent='Cole o tema/textos ou anexe a proposta.';return}
+  sv.disabled=true;
+  try{const novas=[];for(let i=0;i<arqs.length;i++){msg.textContent='Enviando a proposta ('+(i+1)+' de '+arqs.length+')…';let pf=arqs[i];
+    if(pf.type==='application/pdf'||/\.pdf$/i.test(pf.name||''))pf=(await pdfParaImagem(pf)).arq;
+    const pb=await comprimir(pf,2200,.82);const pp=me.id+'/prop-'+r.id+'-'+Date.now()+'-'+i+'.jpg';const u2=await sb.storage.from('redacoes').upload(pp,pb,{contentType:'image/jpeg'});if(u2.error)throw u2.error;novas.push(pp)}
+   msg.textContent='Salvando…';const pf2=[...fotos(),...novas];
+   const {error}=await sb.from('redacoes').update({proposta_tema:tema||null,proposta_texto:txt||null,proposta_fotos:pf2}).eq('id',r.id);if(error)throw error;
+   r.proposta_tema=tema||null;r.proposta_texto=txt||null;r.proposta_fotos=pf2;
+   const hb=document.getElementById('cProp');if(hb){hb.textContent='📋 Proposta';hb.style.color=''}
+   msg.textContent='Salvo. O Claude está reavaliando com a proposta (cerca de 1 minuto)…';await onRe();setTimeout(()=>d.remove(),1200)
+  }catch(er){msg.textContent='Não deu: '+(er.message||er);sv.disabled=false}};
+ mostraFotos()}
 async function corrigir(r,titulo){
  setGrade(r);
  if(!PRESETS){const {data}=await sb.from('presets').select('*').eq('positivo',false).order('categoria').order('titulo');PRESETS=data||[]}
@@ -1946,10 +1968,10 @@ async function corrigir(r,titulo){
  let mAud=null,mRec=null,dit=null,modo='marcar',RO={};
  let PAUT=(r.pre_correcao&&r.pre_correcao.pautas)||[],drag=null;
  let M=M0||[],novo=null,grupo=[],sugAtual=null,comp=COMP[0][0],presetSel=null;const PRE=(r.pre_correcao&&!r.pre_correcao.erro)?r.pre_correcao:null;const notas=Object.assign(Object.fromEntries(COMP.map(c=>[c[0],null])),(!C0&&PRE&&PRE.notas)?Object.fromEntries(Object.entries(PRE.notas).filter(([k])=>COMP.some(c=>c[0]===k))):{},(C0&&C0.notas)||{});
- $('corr').innerHTML='<div class="top"><button class="sair" type="button" id="cX">← Fila</button><div><b>'+esc(r.aluno?.nome||'')+'</b><br><span class="hint">'+esc(titulo)+' · '+dt(r.enviada_em)+'</span></div><span style="flex:1"></span>'+((r.proposta_tema||(r.proposta_fotos&&r.proposta_fotos.length))?'<button class="sair" type="button" id="cProp" title="Proposta enviada pelo aluno">📋 Proposta</button>':(!r.tema_id?'<span class="hint" style="margin-right:8px;color:#e0201b">Sem proposta</span>':''))+'<button class="sair" type="button" id="cPdf" title="Baixar a redação em PDF">📄 PDF</button></div><div class="body"><div class="folha"><div class="pg" id="pg"><img src="'+url+'" alt="Redação" id="pgImg"><div id="mks"></div></div></div><div class="lado" id="lado"></div></div>';
+ $('corr').innerHTML='<div class="top"><button class="sair" type="button" id="cX">← Fila</button><div><b>'+esc(r.aluno?.nome||'')+'</b><br><span class="hint">'+esc(titulo)+' · '+dt(r.enviada_em)+'</span></div><span style="flex:1"></span>'+((r.proposta_tema||r.proposta_texto||(r.proposta_fotos&&r.proposta_fotos.length))?'<button class="sair" type="button" id="cProp" title="Ver ou editar a proposta">📋 Proposta</button>':'<button class="sair" type="button" id="cProp" title="Colocar a proposta e reavaliar"'+(!r.tema_id?' style="color:#e0201b"':'')+'>＋ Proposta</button>')+'<button class="sair" type="button" id="cPdf" title="Baixar a redação em PDF">📄 PDF</button></div><div class="body"><div class="folha"><div class="pg" id="pg"><img src="'+url+'" alt="Redação" id="pgImg"><div id="mks"></div></div></div><div class="lado" id="lado"></div></div>';
  $('corr').hidden=false;$('corr').dataset.rid=r.id;try{history.replaceState(null,'','#fila/c'+r.id)}catch(_){}if(r.pre_status==='rodando')esperaPre(r,titulo);document.body.style.overflow='hidden';
  $('cX').onclick=()=>{fechaCorr();fila()};
- if($('cProp'))$('cProp').onclick=()=>verPropostaAluno(r);
+ if($('cProp'))$('cProp').onclick=()=>verPropostaAluno(r,async()=>{r.pre_status='rodando';if(typeof window._painelCorr==='function')window._painelCorr();const {data,error}=await sb.functions.invoke('pre-correcao',{body:{redacao_id:r.id}});if(error||data&&data.erro){let m=data&&data.erro;try{m=m||(await error.context.json()).erro}catch(_){};r.pre_status='erro';r.pre_correcao={erro:m||error.message};if(window._painelCorr)window._painelCorr();return}esperaPre(r,titulo)});
  $('cPdf').onclick=async()=>{const b=$('cPdf');b.disabled=true;b.textContent='Gerando…';try{await baixaPdf(url,(r.aluno?.nome||'Aluno')+' - '+titulo)}catch(e){alert('Não deu para gerar o PDF.')}b.disabled=false;b.textContent='📄 PDF'};
  const caixaNova=b=>'<div class="mk novo" style="left:'+b.x*100+'%;top:'+b.y*100+'%;width:'+b.w*100+'%;height:'+b.h*100+'%;border-color:'+cor(comp)+';background:'+cor(comp)+'1f"></div>';
  const desenha=()=>{$('mks').innerHTML=marcasHtml(M.filter(m=>m.status==='aprovada'||m.status==='auto'),sel&&sel.id)+grupo.map(caixaNova).join('')+(novo?caixaNova(novo):'')};
@@ -2006,7 +2028,7 @@ async function corrigir(r,titulo){
   blocoNotas()+
   '<button class="btn" type="button" id="mAudio" style="width:100%;margin-top:12px;background:#1A1A1A">🎧 Terminei de marcar: ir para os áudios</button>'+'<button class="btn ghost" type="button" id="cEnv" style="width:100%;margin-top:12px">'+(r.status==='corrigida'?'Salvar alterações':'Enviar correção ao aluno')+'</button><p class="msg" id="cMsg"></p>'+(PRE?'<p style="text-align:center;margin:14px 0 0"><button type="button" id="cPre" style="background:none;border:0;color:#888;text-decoration:underline;font-size:12px;cursor:pointer">refazer a leitura do Claude</button></p>':'')+'<p style="text-align:center;margin:10px 0 0"><button type="button" id="cRecom" class="btn ghost sm" style="border-color:#e0201b;color:#e0201b">↺ Recomeçar a correção do zero</button></p>';
   const setSt=async(id,st)=>{const {error}=await sb.from('marcacoes').update({status:st,autor_id:me.id}).eq('id',id);if(!error){if(st==='descartada')M=M.filter(m=>m.id!=id);else M.find(m=>m.id==id).status=st}};
-  $('lado').onclick=async e=>{const t=e.target;
+  window._painelCorr=painelLista;$('lado').onclick=async e=>{const t=e.target;
    if(t.id==='dFala'){if(!dit){t.textContent='⏹ Parar';t.classList.add('on')}ditar(t,$('dTx'));return}
    if(t.id==='dMarc'){const nz=x=>x.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();const PS={queismo:/queism/,possessivos:/possessiv/,demonstrativos:/demonstrativ/,acentuacao:/acentua/,gerundio:/gerund/};const NOME={queismo:'queísmo',possessivos:'possessivo',demonstrativos:'demonstrativo',acentuacao:'acentuação',gerundio:'gerúndio'};
     const pedido={},livre=[];const KW=/(queis|possess|demonstr|acent|crase|gerund)[a-z]*/g;
