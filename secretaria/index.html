@@ -106,6 +106,31 @@ h2.sec{font-size:18px;margin:26px 0 10px}
 .cbody ul{margin:8px 0 12px;padding:0;list-style:none;font-size:13px;color:var(--mute)}.cbody li{padding-left:16px;position:relative;margin:3px 0}.cbody li::before{content:"✓";position:absolute;left:0;color:var(--c);font-weight:700}
 .cfoot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;font-size:12px;color:var(--mute)}.cfoot strong{font-size:18px;color:var(--ink)}.cfoot em{font-style:normal;font-weight:600;color:var(--c);font-size:13px}
 .soon{font-size:13px;color:var(--mute);margin:10px 0 0}
+.phero{background:#1A1A1A;color:#fff;border-radius:18px;padding:20px 22px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:6px 0 10px}.phero p{margin:8px 0 0;color:#cfcfcf;max-width:42ch}
+.pprice{text-align:right}.pprice small{display:block;color:#cfcfcf;font-size:12px}.pprice strong{display:block;font-size:34px;color:#FF4103;line-height:1.1}.pprice span{font-size:13px;color:#cfcfcf}
+@media(max-width:600px){.pprice{text-align:left}}
+.turmas{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.turma{border:1.5px solid var(--line);border-left:6px solid var(--or);border-radius:14px;padding:14px 16px;background:var(--card)}.turma b{font-size:18px}.turma .dia{color:var(--mute);font-size:14px;margin:2px 0 10px}
+.dts{display:flex;gap:10px}.dts div{flex:1;background:var(--soft);border-radius:10px;padding:8px 10px;font-weight:600;font-size:14px}.dts small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.inc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.ic{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card);display:flex;flex-direction:column;gap:2px}.ic svg{width:34px;height:34px;color:var(--or);margin-bottom:6px}.ic span{font-size:13px;color:var(--mute)}.ic strong{font-size:34px;line-height:1.1}
+.ic.or{background:#FF4103;border-color:#FF4103;color:#fff}.ic.or svg,.ic.or span{color:#fff}
+.bonus{display:flex;gap:16px;align-items:flex-start;background:var(--soft);border-radius:16px;padding:16px 18px}.bonus svg{width:46px;height:46px;flex:none;color:var(--or)}
+.pays{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.pay{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}.pay.hi{border-color:var(--or)}.pay strong{display:block;font-size:24px;margin:2px 0}.pay span{font-size:13px;color:var(--mute)}
+.parc{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}@media(max-width:600px){.parc{grid-template-columns:repeat(3,1fr)}}
+.pc{border:1.5px solid var(--line);border-radius:12px;padding:10px;text-align:center;background:var(--card)}.pc small{display:block;font-size:12px;color:var(--mute)}.pc strong{display:block;font-size:24px}.pc span{font-size:13px;font-weight:600}
+.pc.now{background:#FF4103;border-color:#FF4103;color:#fff}.pc.now small{color:#fff}
+ol.steps{list-style:none;padding:0;margin:10px 0;counter-reset:st}ol.steps li{counter-increment:st;position:relative;padding:4px 0 12px 44px}ol.steps li::before{content:counter(st);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--or);color:#fff;font-weight:700;display:grid;place-items:center}
+.hcadu{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}.hcadu .cadu{height:170px;flex:none;margin-bottom:-2px}
+.balao{position:relative;background:var(--soft);border-radius:16px;padding:12px 16px;font-size:14px;max-width:46ch;margin-bottom:12px}.balao::after{content:"";position:absolute;right:-10px;bottom:18px;border:10px solid transparent;border-left-color:var(--soft);border-right:0}
+@media(max-width:600px){.hcadu .cadu{height:110px}.balao::after{display:none}}
+.phero{position:relative;overflow:visible}.phero .cadu.sm{height:120px;margin:-30px 0 -22px 0}
+@media(max-width:600px){.phero .cadu.sm{display:none}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 6px}.chips span{background:var(--soft);border:1.5px solid var(--line);border-radius:99px;padding:5px 12px;font-weight:600;font-size:14px}
+.fotos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}.fotos img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:14px}
+@media(max-width:600px){.fotos{grid-template-columns:repeat(2,1fr)}}
+.bval{background:#1A1A1A;color:#fff;border-radius:12px;padding:10px 14px;margin:10px 0}.bval b{color:#FF4103}
+.ctab{display:flex;align-items:center;gap:14px;margin:8px 0}.ctab img{height:110px}
 </style>
 </head>
 <body>
@@ -135,12 +160,13 @@ h2.sec{font-size:18px;margin:26px 0 10px}
 
 <!-- INÍCIO -->
 <div class="view" id="v-inicio">
-<div class="hero">
+<div class="hero hcadu"><div>
 <h1>Como posso ajudar?</h1>
 <p class="lead">Informações, valores e matrícula 2027. Toque no curso que você quer conhecer.</p>
-</div>
+<div class="balao">Oi! Eu sou o Professor Cadu, 30 anos de sala de aula. Escolha o seu curso aqui embaixo. 👇</div></div>
+<img class="cadu" src="img/cadu_joinha_meio.png" alt="Caricatura do Professor Cadu fazendo joinha"></div>
 <nav aria-label="Cursos"><a class="tile main" href="#presencial"><svg aria-hidden="true"><use href="#i-sala"/></svg><div style="flex:1"><span class="tag">Matrícula aberta</span><br><b style="font-size:22px;display:inline-block;margin:6px 0 2px">Curso Presencial 2027</b><br><span>Campo Grande e Dourados · curso anual completo</span>
-<div class="nums"><div><strong>140</strong>correções</div><div><strong>2h30</strong>de aula por semana</div><div><strong>+</strong>mentorias individuais</div><div><strong>+</strong>plataforma online de bônus</div></div></div></a>
+<div class="nums"><div><strong>140</strong>correções</div><div><strong>2h30</strong>de aula por semana</div><div><strong>+</strong>mentorias individuais</div><div><strong>+</strong>todos os cursos online de bônus</div></div></div></a>
 <h2 class="sec">Cursos online · ENEM e vestibulares</h2>
 <div class="cgrid"><a class="ccard" href="#enem" style="--c:#FF4103"><div class="ctop"><span class="csig">ENEM</span><span class="cbadge">Mais procurado</span></div><div class="cbody"><b>ENEM Online</b><ul><li>57 aulas gravadas</li><li>12 correções no Premium</li></ul><div class="cfoot"><span>a partir de<br><strong>R$ 497</strong></span><em>Ver planos →</em></div></div></a><a class="ccard" href="#fapec" style="--c:#1565C0"><div class="ctop"><span class="csig">UFMS</span></div><div class="cbody"><b>Online UFMS</b><ul><li>Vestibular e PASSE · 48 aulas</li><li>28 temas comentados</li></ul><div class="cfoot"><span>a partir de<br><strong>R$ 497</strong></span><em>Ver planos →</em></div></div></a><a class="ccard" href="#ufgd" style="--c:#2E7D32"><div class="ctop"><span class="csig">UFGD</span></div><div class="cbody"><b>Online UFGD</b><ul><li>Banca UFGD/VUNESP · 24 aulas</li><li>30 temas no Master</li></ul><div class="cfoot"><span>a partir de<br><strong>R$ 497</strong></span><em>Ver planos →</em></div></div></a><a class="ccard" href="#unirv" style="--c:#6A1B9A"><div class="ctop"><span class="csig">Uni-RV</span></div><div class="cbody"><b>Online Uni-RV</b><ul><li>12 aulas de teoria</li><li>Correção em áudio do Cadu</li></ul><div class="cfoot"><span>a partir de<br><strong>R$ 497</strong></span><em>Ver planos →</em></div></div></a><a class="ccard" href="#unesp" style="--c:#00838F"><div class="ctop"><span class="csig">UNESP</span></div><div class="cbody"><b>Online UNESP</b><ul><li>16 temas no padrão Vunesp</li><li>10 correções com feedback</li></ul><div class="cfoot"><span>a partir de<br><strong>R$ 497</strong></span><em>Ver planos →</em></div></div></a><a class="ccard" href="#espcex" style="--c:#37474F"><div class="ctop"><span class="csig">EsPCEx</span></div><div class="cbody"><b>Online EsPCEx</b><ul><li>11 temas no padrão EsPCEx</li><li>8 correções com feedback</li></ul><div class="cfoot"><span>a partir de<br><strong>R$ 497</strong></span><em>Ver planos →</em></div></div></a></div>
 <p class="soon">Em breve: <b>Online UEMS</b>, liberação em julho de 2027.</p>
@@ -161,76 +187,81 @@ h2.sec{font-size:18px;margin:26px 0 10px}
 <a href="#matricula"><svg aria-hidden="true"><use href="#i-pen"/></svg>Matrícula</a>
 </nav>
 
+<div class="phero"><div><span class="tag">Matrícula aberta</span><p>Curso anual de redação para ENEM, vestibulares e seriados, com todos os serviços incluídos.</p></div>
+<div class="pprice"><small>Curso anual completo</small><strong>R$ 3.600</strong><span>12x de R$ 300 no boleto para matrícula até dezembro*</span></div><img class="cadu sm" src="img/cadu_explica_meio.png" alt="Caricatura do Professor Cadu explicando"></div>
+
 <section class="blk" id="p-curso">
 <h2>O curso</h2>
-<p>Curso anual de redação para ENEM, vestibulares e seriados, com todos os serviços incluídos.</p>
-<table class="stack">
-<thead><tr><th>Turma</th><th>Dia e horário</th><th>Aula zero</th><th>Início</th></tr></thead>
-<tbody>
-<tr><td>Dourados</td><td>Quartas · <span class="nw">18h às 20h30</span></td><td class="nw">10/02/2027</td><td class="nw">17/02/2027</td></tr>
-<tr><td>Campo Grande</td><td>Quintas · <span class="nw">18h às 20h30</span></td><td class="nw">11/02/2027</td><td class="nw">18/02/2027</td></tr>
-</tbody></table>
-<p class="hint">Os locais das aulas são os mesmos de 2026.</p>
-<h3 style="margin-top:14px">O que está incluído</h3>
-<div class="plans" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
-<div class="plan"><div class="price" style="font-size:40px">2h30</div><small>de aula presencial por semana</small></div>
-<div class="plan hi"><div class="price" style="font-size:40px">140</div><small>correções de redação</small></div>
+<p style="margin-top:0">Prepara para as provas:</p>
+<div class="chips"><span>ENEM</span><span>UFMS (PASSE e vestibular)</span><span>UEMS</span><span>UFGD</span></div>
+<p class="hint">Em 2027, o Professor Cadu completa <b>30 anos de sala de aula</b>.</p>
+<h3>Turmas</h3>
+<div class="turmas">
+<div class="turma"><b>Dourados</b><div class="dia">Quartas · <span class="nw">18h às 20h30</span></div><div class="dts"><div><small>Aula zero</small>10/02/2027</div><div><small>Início</small>17/02/2027</div></div></div>
+<div class="turma"><b>Campo Grande</b><div class="dia">Quintas · <span class="nw">18h às 20h30</span></div><div class="dts"><div><small>Aula zero</small>11/02/2027</div><div><small>Início</small>18/02/2027</div></div></div>
 </div>
-<ul class="ok">
-<li>Acesso ilimitado à plataforma de correção</li>
-<li>Mentorias individuais</li>
-<li>Material didático e uniforme do curso</li>
-</ul>
+<p class="hint">Os locais das aulas são os mesmos de 2026.</p>
+<h3 style="margin-top:18px">O que está incluído</h3>
+<div class="inc">
+<div class="ic big"><svg aria-hidden="true"><use href="#i-sala"/></svg><strong>2h30</strong><span>de aula presencial por semana</span></div>
+<div class="ic big or"><svg aria-hidden="true"><use href="#i-pen"/></svg><strong>140</strong><span>correções de redação</span></div>
+<div class="ic"><svg aria-hidden="true"><use href="#i-enem"/></svg><b>Plataforma de correção</b><span>acesso ilimitado</span></div>
+<div class="ic"><svg aria-hidden="true"><use href="#i-user"/></svg><b>Mentorias individuais</b><span>com o Professor Cadu</span></div>
+<div class="ic"><svg aria-hidden="true"><use href="#i-gen"/></svg><b>Material e uniforme</b><span>material didático e uniforme do curso</span></div>
+<div class="ic"><svg aria-hidden="true"><use href="#i-gift"/></svg><b>Bônus online</b><span>acesso a todos os cursos online</span></div>
+</div>
+<div class="fotos"><img src="img/aluna2.jpg" alt="Aluna com a camiseta do curso fazendo joinha"><img src="img/aluno1.jpg" alt="Aluno com a camiseta do curso"><img src="img/aluna1.jpg" alt="Aluna escrevendo no caderno"><img src="img/aluno2.jpg" alt="Aluno com caderno"></div>
 </section>
 
 <section class="blk" id="p-bonus">
 <h2>Bônus: plataforma online</h2>
-<p>Quem faz o presencial ganha acesso à <b>Área de Membros online</b>, com os cursos gravados do Professor Cadu, para estudar em casa.</p>
-<div class="box">A plataforma online tem um endereço próprio, separado da área do aluno do presencial. O acesso é liberado depois da confirmação da matrícula.</div>
+<div class="bonus"><svg aria-hidden="true"><use href="#i-gift"/></svg><div><p style="margin-top:0">Quem faz o presencial ganha acesso a <b>todos os cursos online</b> da Área de Membros, para estudar em casa: ENEM, UFMS, UFGD, Uni-RV, UNESP, EsPCEx e Gêneros Textuais. É só escolher o que quiser estudar.</p>
+<p class="bval">Somando os planos mais completos de cada curso, são <b>mais de R$ 8 mil</b> em cursos online, de bônus.</p>
+<div class="cgrid" style="margin-top:12px"><div class="ccard" style="--c:#FF4103"><div class="ctop"><span class="csig">ENEM</span><span class="cbadge">Incluso</span></div><div class="cbody"><b>ENEM Online</b><ul><li>57 aulas gravadas</li><li>Aulas de análise de texto</li></ul></div></div><div class="ccard" style="--c:#1565C0"><div class="ctop"><span class="csig">UFMS</span><span class="cbadge">Incluso</span></div><div class="cbody"><b>Online UFMS</b><ul><li>Vestibular e PASSE · 48 aulas</li><li>28 temas comentados</li></ul></div></div><div class="ccard" style="--c:#2E7D32"><div class="ctop"><span class="csig">UFGD</span><span class="cbadge">Incluso</span></div><div class="cbody"><b>Online UFGD</b><ul><li>Banca UFGD/VUNESP · 24 aulas</li><li>30 temas</li></ul></div></div><div class="ccard" style="--c:#6A1B9A"><div class="ctop"><span class="csig">Uni-RV</span><span class="cbadge">Incluso</span></div><div class="cbody"><b>Online Uni-RV</b><ul><li>12 aulas de teoria</li><li>30 temas</li></ul></div></div><div class="ccard" style="--c:#00838F"><div class="ctop"><span class="csig">UNESP</span><span class="cbadge">Incluso</span></div><div class="cbody"><b>Online UNESP</b><ul><li>16 temas no padrão Vunesp</li><li>Dissertação no formato da Vunesp</li></ul></div></div><div class="ccard" style="--c:#37474F"><div class="ctop"><span class="csig">EsPCEx</span><span class="cbadge">Incluso</span></div><div class="cbody"><b>Online EsPCEx</b><ul><li>11 temas no padrão EsPCEx</li><li>Dissertação de 25 a 30 linhas</li></ul></div></div><div class="ccard" style="--c:#C2185B"><div class="ctop"><span class="csig">9 gêneros</span><span class="cbadge">Incluso</span></div><div class="cbody"><b>Gêneros Textuais</b><ul><li>Carta, artigo, narração e mais</li><li>Mapas mentais e modelos comentados</li></ul></div></div></div>
+<p class="hint">Em breve: Online UEMS, liberação em julho de 2027.</p>
+<p class="hint" style="margin:0">A plataforma online tem um endereço próprio, separado da área do aluno do presencial. O acesso é liberado depois da confirmação da matrícula.</p></div></div>
 </section>
 
 <section class="blk" id="p-fin">
 <h2>Financeiro</h2>
-<p style="margin:0">Valor do curso anual completo</p>
-<div class="price">R$ 3.600</div>
 <div class="box or"><b>Não é mensalidade.</b> R$ 3.600 é o valor do curso inteiro. Você só escolhe como prefere pagar esse valor.</div>
+<div class="box"><b>Rematrícula:</b> quem foi aluno em 2026 paga o mesmo valor do ano passado.</div>
 <h3 style="margin-top:16px">Formas de pagamento</h3>
-<ul class="ok">
-<li><b>À vista:</b> R$ 3.600.</li>
-<li><b>Boleto:</b> dividido em até 12 vezes, conforme o mês da matrícula. O pagamento termina sempre em novembro de 2027.</li>
-<li><b>Cartão de crédito:</b> em até 12 vezes, pelo valor integral.</li>
-</ul>
-<h3 style="margin-top:12px">Boleto: em quantas vezes posso dividir?</h3>
-<table>
-<thead><tr><th>Matrícula feita até</th><th>Divide em até</th><th style="text-align:right">Valor de cada vez</th></tr></thead>
-<tbody>
-<tr><td>Dezembro de 2026</td><td>12 vezes</td><td class="n">R$ 300,00</td></tr>
-<tr><td>Janeiro de 2027</td><td>11 vezes</td><td class="n">R$ 327,27</td></tr>
-<tr><td>Fevereiro de 2027</td><td>10 vezes</td><td class="n">R$ 360,00</td></tr>
-<tr><td>Março de 2027</td><td>9 vezes</td><td class="n">R$ 400,00</td></tr>
-<tr><td>Abril de 2027</td><td>8 vezes</td><td class="n">R$ 450,00</td></tr>
-</tbody></table>
-<p class="hint">O último boleto vence sempre em novembro de 2027.</p>
+<div class="pays">
+<div class="pay"><b>À vista</b><strong>R$ 3.600</strong><span>pagamento único</span></div>
+<div class="pay hi"><b>Boleto</b><strong>até 12x</strong><span>conforme o mês da matrícula; termina sempre em novembro de 2027</span></div>
+<div class="pay"><b>Cartão de crédito</b><strong>até 12x</strong><span>pelo valor integral</span></div>
+</div>
+<h3 style="margin-top:16px">Boleto: em quantas vezes posso dividir?</h3>
+<p class="hint" style="margin-top:0">Quanto antes a matrícula, menor cada parcela.</p>
+<div class="parc">
+<div class="pc now"><small>Até dez/2026</small><strong>12x</strong><span>R$ 300,00</span></div>
+<div class="pc"><small>Até jan/2027</small><strong>11x</strong><span>R$ 327,27</span></div>
+<div class="pc"><small>Até fev/2027</small><strong>10x</strong><span>R$ 360,00</span></div>
+<div class="pc"><small>Até mar/2027</small><strong>9x</strong><span>R$ 400,00</span></div>
+<div class="pc"><small>Até abr/2027</small><strong>8x</strong><span>R$ 450,00</span></div>
+</div>
+<p class="hint">*O último boleto vence sempre em novembro de 2027.</p>
 <h3 style="margin-top:16px">Como funcionam os boletos</h3>
 <p>Os boletos são emitidos pelo sistema <b>Asaas</b>.</p>
-<ul class="ok">
+<ol class="steps">
 <li>Cerca de <b>5 dias antes</b> de cada vencimento, o boleto e o link de pagamento chegam por e-mail e WhatsApp.</li>
 <li>No dia do vencimento, chega um lembrete.</li>
 <li>Se o boleto não for pago em dia, o próprio sistema envia avisos de cobrança automaticamente.</li>
-<li>Boleto pago com atraso tem <b>multa de 2%</b> e <b>juros de 1% ao mês</b>.</li>
-</ul>
+</ol>
+<div class="box">Boleto pago com atraso tem <b>multa de 2%</b> e <b>juros de 1% ao mês</b>.</div>
 </section>
-
-
 
 <section class="blk" id="p-regras">
 <h2>Regras e contrato</h2>
-<ul class="ok">
-<li>A matrícula só é confirmada depois que o professor confere a ficha.</li>
+<h3>Como funciona a matrícula</h3>
+<ol class="steps">
+<li>Você preenche a ficha. A matrícula só é confirmada depois que o professor confere a ficha.</li>
 <li>Depois da confirmação, você recebe o contrato do curso.</li>
 <li>Matrícula feita pela internet tem <b>7 dias</b> para desistência, conforme o Código de Defesa do Consumidor.</li>
-<li>Os dados da ficha são usados apenas para a matrícula, as cobranças e o acesso à plataforma (veja o texto da LGPD na ficha).</li>
-</ul>
+</ol>
+<div class="ctab"><img src="img/cadu_nota1000_meio.png" alt="Caricatura do Professor Cadu com uma redação nota 1000"><div><b style="font-size:20px">Bora para a nota 1000 em 2027?</b><p class="hint" style="margin:4px 0 0">A ficha leva poucos minutos.</p></div></div>
+<p class="hint">Os dados da ficha são usados apenas para a matrícula, as cobranças e o acesso à plataforma (veja o texto da LGPD na ficha).</p>
 <div class="cta"><a class="btn or" href="#matricula">Quero me matricular</a></div>
 </section>
 </div>
