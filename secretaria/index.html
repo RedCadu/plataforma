@@ -93,6 +93,19 @@ footer p{margin:2px 0}
 .test{font-size:12px;color:var(--mute);text-align:center;padding:8px 0}
 @media(prefers-reduced-motion:reduce){.tile{transition:none}}
 #ficha.online .pres,#ficha:not(.online) .onl{display:none}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.nums div{background:#262626;border-radius:12px;padding:8px 10px;font-size:12px;color:#cfcfcf;line-height:1.3}.nums strong{display:block;font-size:20px;color:#FF4103}
+@media(max-width:600px){.nums{grid-template-columns:repeat(2,1fr)}}
+h2.sec{font-size:18px;margin:26px 0 10px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.ccard{display:flex;flex-direction:column;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink);background:var(--card);transition:transform .2s,border-color .2s}
+.ccard:hover{transform:translateY(-2px);border-color:var(--c)}
+.ctop{background:var(--c);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.csig{font-size:24px;font-weight:700;letter-spacing:.5px}
+.cbadge{background:#fff;color:var(--c);font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px}
+.cbody{padding:14px 16px;display:flex;flex-direction:column;flex:1}.cbody b{font-size:16px}
+.cbody ul{margin:8px 0 12px;padding:0;list-style:none;font-size:13px;color:var(--mute)}.cbody li{padding-left:16px;position:relative;margin:3px 0}.cbody li::before{content:"✓";position:absolute;left:0;color:var(--c);font-weight:700}
+.cfoot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;font-size:12px;color:var(--mute)}.cfoot strong{font-size:18px;color:var(--ink)}.cfoot em{font-style:normal;font-weight:600;color:var(--c);font-size:13px}
+.soon{font-size:13px;color:var(--mute);margin:10px 0 0}
 </style>
 </head>
 <body>
@@ -126,19 +139,13 @@ footer p{margin:2px 0}
 <h1>Como posso ajudar?</h1>
 <p class="lead">Informações, valores e matrícula 2027. Toque no curso que você quer conhecer.</p>
 </div>
-<nav class="grid" aria-label="Cursos">
-<a class="tile main" href="#presencial"><svg aria-hidden="true"><use href="#i-sala"/></svg><div><span class="tag">Matrícula aberta</span><br><b style="font-size:22px;display:inline-block;margin:6px 0 2px">Curso Presencial 2027</b><br><span>Campo Grande e Dourados · curso anual completo</span></div></a>
-<a class="tile" href="#enem"><svg aria-hidden="true"><use href="#i-enem"/></svg><b>ENEM Online</b><span>Redação do ENEM</span></a>
-<a class="tile" href="#ufgd"><svg aria-hidden="true"><use href="#i-uni"/></svg><b>Online UFGD</b><span>Banca UFGD/VUNESP</span></a>
-<a class="tile" href="#fapec"><svg aria-hidden="true"><use href="#i-uni"/></svg><b>Online UFMS</b><span>Vestibular e PASSE</span></a>
-<a class="tile" href="#uems"><svg aria-hidden="true"><use href="#i-uni"/></svg><b>Online UEMS</b><span>Em construção · liberação em julho</span></a>
-<a class="tile" href="#unirv"><svg aria-hidden="true"><use href="#i-uni"/></svg><b>Online Uni-RV</b><span>Vestibular Uni-RV</span></a>
-<a class="tile" href="#unesp"><svg aria-hidden="true"><use href="#i-uni"/></svg><b>Online UNESP</b><span>16 temas · 10 correções</span></a>
-<a class="tile" href="#espcex"><svg aria-hidden="true"><use href="#i-uni"/></svg><b>Online EsPCEx</b><span>11 temas · 8 correções</span></a>
-<a class="tile" href="#generos"><svg aria-hidden="true"><use href="#i-gen"/></svg><b>Gêneros Textuais</b><span>9 gêneros</span></a>
-<a class="tile" href="#correcoes"><svg aria-hidden="true"><use href="#i-pen"/></svg><b>Pacotes de correção</b><span>Avulsa ou 15 correções</span></a>
-<a class="tile" href="#mentoria"><svg aria-hidden="true"><use href="#i-user"/></svg><b>Mentoria individual</b><span>Atendimento individualizado · online</span></a>
-</nav>
+<nav aria-label="Cursos"><a class="tile main" href="#presencial"><svg aria-hidden="true"><use href="#i-sala"/></svg><div style="flex:1"><span class="tag">Matrícula aberta</span><br><b style="font-size:22px;display:inline-block;margin:6px 0 2px">Curso Presencial 2027</b><br><span>Campo Grande e Dourados · curso anual completo</span>
+<div class="nums"><div><strong>140</strong>correções</div><div><strong>2h30</strong>de aula por semana</div><div><strong>+</strong>mentorias individuais</div><div><strong>+</strong>plataforma online de bônus</div></div></div></a>
+<h2 class="sec">Cursos online · ENEM e vestibulares</h2>
+<div class="cgrid"><a class="ccard" href="#enem" style="--c:#FF4103"><div class="ctop"><span class="csig">ENEM</span><span class="cbadge">Mais procurado</span></div><div class="cbody"><b>ENEM Online</b><ul><li>57 aulas gravadas</li><li>12 correções no Premium</li></ul><div class="cfoot"><span>a partir de<br><strong>R$ 497</strong></span><em>Ver planos →</em></div></div></a><a class="ccard" href="#fapec" style="--c:#1565C0"><div class="ctop"><span class="csig">UFMS</span></div><div class="cbody"><b>Online UFMS</b><ul><li>Vestibular e PASSE · 48 aulas</li><li>28 temas comentados</li></ul><div class="cfoot"><span>a partir de<br><strong>R$ 497</strong></span><em>Ver planos →</em></div></div></a><a class="ccard" href="#ufgd" style="--c:#2E7D32"><div class="ctop"><span class="csig">UFGD</span></div><div class="cbody"><b>Online UFGD</b><ul><li>Banca UFGD/VUNESP · 24 aulas</li><li>30 temas no Master</li></ul><div class="cfoot"><span>a partir de<br><strong>R$ 497</strong></span><em>Ver planos →</em></div></div></a><a class="ccard" href="#unirv" style="--c:#6A1B9A"><div class="ctop"><span class="csig">Uni-RV</span></div><div class="cbody"><b>Online Uni-RV</b><ul><li>12 aulas de teoria</li><li>Correção em áudio do Cadu</li></ul><div class="cfoot"><span>a partir de<br><strong>R$ 497</strong></span><em>Ver planos →</em></div></div></a><a class="ccard" href="#unesp" style="--c:#00838F"><div class="ctop"><span class="csig">UNESP</span></div><div class="cbody"><b>Online UNESP</b><ul><li>16 temas no padrão Vunesp</li><li>10 correções com feedback</li></ul><div class="cfoot"><span>a partir de<br><strong>R$ 497</strong></span><em>Ver planos →</em></div></div></a><a class="ccard" href="#espcex" style="--c:#37474F"><div class="ctop"><span class="csig">EsPCEx</span></div><div class="cbody"><b>Online EsPCEx</b><ul><li>11 temas no padrão EsPCEx</li><li>8 correções com feedback</li></ul><div class="cfoot"><span>a partir de<br><strong>R$ 497</strong></span><em>Ver planos →</em></div></div></a></div>
+<p class="soon">Em breve: <b>Online UEMS</b>, liberação em julho de 2027.</p>
+<h2 class="sec">Mais opções</h2>
+<div class="cgrid"><a class="ccard" href="#generos" style="--c:#C2185B"><div class="ctop"><span class="csig">9 gêneros</span></div><div class="cbody"><b>Gêneros Textuais</b><ul><li>Carta, artigo, narração e mais</li><li>5 correções por gênero</li></ul><div class="cfoot"><span>a partir de<br><strong>R$ 397</strong></span><em>Ver planos →</em></div></div></a><a class="ccard" href="#correcoes" style="--c:#EF6C00"><div class="ctop"><span class="csig">Correção</span></div><div class="cbody"><b>Pacotes de correção</b><ul><li>Correção humana por competência</li><li>15 correções sai a R$ 23 cada</li></ul><div class="cfoot"><span>a partir de<br><strong>R$ 100</strong></span><em>Ver planos →</em></div></div></a><a class="ccard" href="#mentoria" style="--c:#1A1A1A"><div class="ctop"><span class="csig">1 a 1</span></div><div class="cbody"><b>Mentoria individual</b><ul><li>Online, com o Professor Cadu</li><li>Feita para a sua prova</li></ul><div class="cfoot"><span>a partir de<br><strong>R$ 497</strong></span><em>Ver planos →</em></div></div></a></div></nav>
 </div>
 
 <!-- PRESENCIAL -->
