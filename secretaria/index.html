@@ -131,6 +131,8 @@ ol.steps{list-style:none;padding:0;margin:10px 0;counter-reset:st}ol.steps li{co
 @media(max-width:600px){.fotos{grid-template-columns:repeat(2,1fr)}}
 .bval{background:#1A1A1A;color:#fff;border-radius:12px;padding:10px 14px;margin:10px 0}.bval b{color:#FF4103}
 .ctab{display:flex;align-items:center;gap:14px;margin:8px 0}.ctab img{height:110px}
+.box.ir{background:#E3F0FF;border-left:5px solid #1565C0;color:#0D2B52}.box.ir b{color:#1565C0}
+.chk.irc{background:#E3F0FF;border-radius:12px;padding:12px;border:1.5px solid #1565C0;color:#0D2B52}.chk.irc input{accent-color:#1565C0}
 </style>
 </head>
 <body>
@@ -243,6 +245,7 @@ ol.steps{list-style:none;padding:0;margin:10px 0;counter-reset:st}ol.steps li{co
 <div class="pc"><small>Até abr/2027</small><strong>8x</strong><span>R$ 450,00</span></div>
 </div>
 <p class="hint">*O último boleto vence sempre em novembro de 2027.</p>
+<div class="box ir"><b>Imposto de renda:</b> o curso de redação é um <b>curso livre</b> e não pode ser declarado como despesa com instrução no imposto de renda. Pela Lei nº 9.250/1995 (art. 8º, inciso II, alínea "b"), só podem ser deduzidos os pagamentos de educação infantil, ensino fundamental, ensino médio, educação superior (graduação e pós-graduação) e educação profissional (ensino técnico e tecnológico). Cursos livres e preparatórios para vestibular ficam de fora.</div>
 <h3 style="margin-top:16px">Como funcionam os boletos</h3>
 <p>Os boletos são emitidos pelo sistema <b>Asaas</b>.</p>
 <ol class="steps">
@@ -344,6 +347,7 @@ ol.steps{list-style:none;padding:0;margin:10px 0;counter-reset:st}ol.steps li{co
 <label class="chk pres"><input type="checkbox" id="c1" required><span>Estou ciente de que o curso é <b>anual</b>, de que o <b>valor e a forma de pagamento</b> são os combinados nesta ficha e confirmados no contrato, e de que dividir o pagamento <b>não é mensalidade</b>. <span class="req">*</span></span></label>
 <label class="chk pres"><input type="checkbox" id="c2" required><span>Estou ciente de que os boletos são enviados pelo <b>Asaas</b>, e de que, se não forem pagos em dia, o sistema envia cobranças automáticas, com multa de 2% e juros de 1% ao mês. <span class="req">*</span></span></label>
 
+<label class="chk pres irc"><input type="checkbox" id="c9" required><span>Estou ciente de que o curso é um <b>curso livre</b> e <b>não pode ser declarado como despesa com instrução no imposto de renda</b>, conforme a Lei nº 9.250/1995, art. 8º, inciso II, alínea "b". <span class="req">*</span></span></label>
 <label class="chk onl"><input type="checkbox" id="c8" required><span>Estou ciente de que a compra tem <b>7 dias de garantia</b> para desistência, conforme o Código de Defesa do Consumidor, e de que o acesso é liberado depois da confirmação do pagamento. <span class="req">*</span></span></label>
 <div class="box" style="margin-top:16px">
 <h3>Como usamos seus dados (LGPD)</h3>
@@ -509,7 +513,7 @@ $('ficha').addEventListener('submit',async e=>{
  try{const v=id=>{const el=$(id);return el&&el.offsetParent!==null?el.value.trim():''};
   const dados={tipo:plano?'online':'presencial',curso:plano?plano.k:'presencial',curso_nome:plano?plano.c.title:'Presencial 2027',plano:plano?plano.p.n:null,preco:plano?plano.p.p:null,
    nome:v('a_nome'),email:v('a_email'),whatsapp:v('a_whats'),instagram:v('a_insta'),nascimento:$('a_nasc').value,escola:v('a_escola'),turma:v('a_turma'),tipo_matricula:v('a_tipo'),prova:plano?v('a_prova'):null,
-   responsavel:v('r_nome'),cpf:v('r_cpf'),telefone_responsavel:v('r_tel'),email_responsavel:v('r_email'),pagamento:v('r_forma'),vezes:v('r_vezes'),vencimento:v('r_venc'),desconto:v('r_desc')||'Não',
+   responsavel:v('r_nome'),cpf:v('r_cpf'),telefone_responsavel:v('r_tel'),email_responsavel:v('r_email'),pagamento:v('r_forma'),vezes:v('r_vezes'),vencimento:v('r_venc'),ir_ciente:$('c9').checked,desconto:v('r_desc')||'Não',
    imagem:$('c5').checked,trechos:$('c6').checked,relatorio:$('c7').checked};
   const btE=$('ficha').querySelector('[type=submit]');if(btE.dataset.env)return;btE.dataset.env=1;btE.disabled=true;btE.textContent='Enviando…';
   let salvo=false,erro='',mid=null;const auto=!!plano&&plano.k!=='mentoria'&&dados.pagamento==='Cartão de crédito';
