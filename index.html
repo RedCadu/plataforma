@@ -368,6 +368,7 @@ html.escuro .conqBox{background:linear-gradient(180deg,#2a1810 0,#1b1b1b 120px);
 .selo-dots{display:flex;gap:5px;flex:none}.selo-dots i{width:7px;height:7px;border-radius:50%;background:#555;cursor:pointer}.selo-dots i.on{background:var(--or)}
 .atalhos button{position:relative}.atalhos button b.bdg{position:absolute;top:6px;right:8px;margin:0;min-width:24px;height:24px;padding:0 7px;border-radius:99px;background:#FF4103;color:#fff;font:700 13px/24px Poppins,sans-serif;display:inline-grid;place-items:center;box-shadow:0 0 0 2px #fff}
 .atalhos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:14px 0 0}.atalhos button{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border:1px solid #e8e8e8;border-radius:16px;padding:16px 8px;font:600 14px Poppins,sans-serif;cursor:pointer;color:#1A1A1A}.atalhos button span{font-size:26px}.atalhos button:hover{border-color:var(--or)}
+.bt{background:#fff;border-radius:22px;border:1px solid #e8e8e8;overflow:hidden;margin:18px 0}.bt .hd{background:#1A1A1A;color:#fff;padding:22px 24px;display:flex;align-items:center;gap:22px}.bt .big{font-family:Anton,sans-serif;font-size:84px;line-height:.9;color:#FF4103}.bt .hd h2{font-family:Anton,sans-serif;font-weight:400;font-size:28px;margin:0;color:#fff}.bt .hd p{margin:4px 0 0;color:#ccc;font-size:13.5px}.bt .nov{margin-left:auto;background:#FF4103;border-radius:14px;padding:10px 16px;font-weight:700;font-size:13px;text-align:center;flex:none}.bt .nov b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:28px;line-height:1}.bt .g{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:18px}.bt .c{border:1.5px solid #e8e8e8;border-radius:16px;padding:14px 14px 14px 18px;position:relative;cursor:pointer;background:#fff;text-align:left;font:inherit;color:inherit}.bt .c i{position:absolute;left:0;top:14px;bottom:14px;width:5px;border-radius:0 4px 4px 0;background:var(--k)}.bt .c b{font-family:Anton,sans-serif;font-weight:400;font-size:38px;line-height:1;color:var(--k);display:block}.bt .c span{display:block;font-weight:700;font-size:15px;margin-top:4px}.bt .c small{display:block;color:#6b6b6b;font-size:12.5px;margin-top:2px}.bt .c em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--k);display:block;margin-top:8px}.bt .tg{position:absolute;top:10px;right:10px;background:#FF4103;color:#fff;font:700 10px Poppins,sans-serif;border-radius:6px;padding:2px 7px}.bt .sub{padding:0 18px 18px}.bt .sub h3{font-family:Anton,sans-serif;font-weight:400;font-size:19px;margin:4px 0 10px}.bt .chs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.bt .chs button{border:1.5px solid #e8e8e8;background:#fff;border-radius:99px;padding:6px 12px;font:600 13px Poppins,sans-serif;cursor:pointer}.bt .chs button b{color:#FF4103}@media(max-width:700px){.bt .hd{flex-wrap:wrap}.bt .g{grid-template-columns:1fr 1fr}.bt .big{font-size:66px}}
 </style>
 </head>
 <body>
@@ -600,6 +601,7 @@ html.escuro .conqBox{background:linear-gradient(180deg,#2a1810 0,#1b1b1b 120px);
 <div id="inVid"></div>
 </div><aside class="inAside"><div id="inConq"></div></aside><div class="inMain">
 <div class="duo"><div class="ban" id="banIni" hidden></div><div id="inMiss"></div></div>
+<div id="inBanco"></div>
 <div class="card tutBox"><div class="fx">Como usar a plataforma<span>vídeos curtos</span></div><div class="tutG" id="tutG"></div></div>
 <div class="grid" style="grid-template-columns:1.3fr .7fr" id="inTopo"></div>
 <div class="card fxc" style="margin-top:22px"><div class="fx">Meu desempenho</div><div id="inPerf" class="perf"></div></div>
@@ -1170,7 +1172,7 @@ async function ficha(a){
 $('drawer').onclick=e=>{if(e.target.id==='drawer'){$('drawer').hidden=true;alunos()}};
 
 /* ---------- temas ---------- */
-const CASA='p-casa',LIBS=L=>{const s=new Set((L||[]).map(l=>l.curso_id));if(me&&(me.tipo==='presencial'||SIM==='pres'))s.add(CASA);if(SIM==='pres')['p-2027','enem','ufgd','fapec'].forEach(x=>s.add(x));if(SIM==='online')['enem','ufgd','fapec'].forEach(x=>s.add(x));return s};
+const CASA='p-casa',LIBS=L=>{const s=new Set((L||[]).map(l=>l.curso_id));if(me&&(me.tipo==='presencial'||SIM==='pres')){s.add(CASA);(CURSOS||[]).forEach(c=>{if(c.id!=='uems')s.add(c.id)})}if(SIM==='pres')['p-2027','enem','ufgd','fapec'].forEach(x=>s.add(x));if(SIM==='online')['enem','ufgd','fapec'].forEach(x=>s.add(x));return s};
 const prazoTurma=(lib,dia,dias)=>{const d=new Date(lib);d.setHours(0,0,0,0);d.setDate(d.getDate()+(dias||7));while(d.getDay()!==dia)d.setDate(d.getDate()+1);return d};
 async function temas(){
  $('tmCurso').innerHTML=CURSOS.map(c=>'<option value="'+c.id+'">'+esc(c.nome)+'</option>').join('');
@@ -1306,8 +1308,8 @@ async function paginaCurso(id,sub){
    $('cuTC').onclick=e=>{const b=e.target.closest('[data-aula]');if(b){AULA=+b.dataset.aula;AULA_VOLTA='cursos';view='aula';nav();scrollTo(0,0)}}})()}
   else (async()=>{const [{data:TC},{data:LB}]=await Promise.all([sb.from('tema_cursos').select('nivel,libera_em,tema:temas(id,titulo,ordem,etiquetas,area,curto)').eq('curso_id',id),sb.from('liberacoes').select('plano').eq('aluno_id',me.id).eq('curso_id',id)]);
    const L=(TC||[]).filter(x=>x.tema).sort((a,b)=>(a.tema.ordem||0)-(b.tema.ordem||0));if(!L.length||!$('cuTC'))return;
-   const pl=(me.papel!=='aluno'||SIM)?'master':((LB||[])[0]||{}).plano,hoje=new Date().toISOString().slice(0,10);
-   const pode=x=>(pl==='master'||(pl==='premium'&&x.nivel==='premium'))&&(!x.libera_em||x.libera_em<=hoje);
+   const pl=(me.papel!=='aluno'||SIM||me.tipo==='presencial')?'master':((LB||[])[0]||{}).plano,hoje=new Date().toISOString().slice(0,10);
+   const pode=x=>(pl==='master'||(pl==='premium'&&x.nivel==='premium'))&&(!x.libera_em||x.libera_em<=hoje||(me.tipo==='presencial'&&(x.tema.etiquetas||[]).includes('Prova anterior')));
    const TILE=(x,i)=>{const ok=pode(x),t=x.tema,cr=(AREAS[t.area]||[])[1]||'#bbb';return '<button type="button" class="tl'+(ok?'':' lock off')+'" '+(ok?'data-aula="'+t.id+'"':'')+' title="'+esc(t.titulo)+'"><small>Tema '+String(i+1).padStart(2,'0')+' · '+(x.nivel==='premium'?'Premium':'Master')+'</small><b>'+esc(t.curto||t.titulo)+'</b><i class="tst">'+(ok?aDot(t.area)+(AREAS[t.area]||[''])[0]:(x.libera_em&&x.libera_em>hoje?'🔒 libera '+x.libera_em.split('-').reverse().slice(0,2).join('/'):'🔒 plano '+(x.nivel==='premium'?'Premium':'Master')))+'</i></button>'};
    $('cuTC').innerHTML='<h2 style="font-size:26px;margin:22px 0 4px">'+(id==='ufpr'?'Gêneros da UFPR':id==='uepg'?'Etapas da UEPG':id==='unicentro'?'Etapas da Unicentro':'Temas comentados')+' <span class="selo" style="font:700 11px Poppins,sans-serif;background:var(--or);color:#fff;border-radius:6px;padding:2px 8px;vertical-align:middle">NOVO 2027</span></h2><p class="hint" style="margin:0 0 10px">'+(['ufpr','uepg','unicentro'].includes(id)?(id==='ufpr'?'Escolha o gênero':'Escolha a etapa')+' e veja os temas. Em cada tema: a proposta, a explicação do professor e o gabarito.':'Proposta, vídeos, mapa mental e a explicação do professor.')+'</p>'+
     (['ufpr','uepg','unicentro'].includes(id)?'<div id="ufG"></div>':PROVA_ANT(L,TILE))+(pl==='master'?'':'<div class="card" style="margin-top:12px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span>🔒 '+(pl==='premium'?'Os temas marcados como <b>Master</b> fazem parte do plano Master.':'Os temas comentados fazem parte dos planos <b>Premium</b> e <b>Master</b>.')+'</span><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/5567999043284?text='+encodeURIComponent('Olá, professor! Quero mudar meu plano do curso '+nm+' para '+(pl==='premium'?'o Master':'Premium ou Master')+'.')+'">Quero liberar</a></div>');
@@ -1522,8 +1524,18 @@ async function avatarSalva(path){const old=me.foto_path;await sb.rpc('definir_fo
 function avatarEscolhe(){const d=document.createElement('div');d.className='capaPick';d.innerHTML='<div class="capaPickBox"><h3 style="margin:0 0 4px">Sua imagem de perfil</h3><p class="hint" style="margin:0 0 12px">Use uma foto sua ou escolha um personagem.</p><button class="btn" type="button" data-av="foto" style="margin-bottom:14px">📷 Enviar uma foto</button><div class="avGrid">'+Object.keys(AVS).map(k=>'<button type="button" data-av="'+k+'">'+avSVG(k)+'<span>'+AVS[k][0]+'</span></button>').join('')+'</div><button class="btn ghost sm" type="button" data-av="" style="margin-top:12px">Fechar</button></div>';
  document.body.appendChild(d);d.onclick=async e=>{const b=e.target.closest('[data-av]');if(!b&&e.target!==d)return;const k=b?b.dataset.av:'';d.remove();if(k==='foto')$('avFile').click();else if(k)await avatarSalva('av:'+k)}}
 
+async function bancoTemas(){const el=$('inBanco');if(!el)return;if(!(SIM==='pres'||me.tipo==='presencial'||me.papel!=='aluno')){el.innerHTML='';return}
+ const {data:N}=await sb.rpc('contagem_temas');const n=N||{},q=k=>+n[k]||0;
+ const GEN=[['carta','Carta'],['carta-aberta','Carta aberta'],['carta-solicitacao','Carta de solicitação'],['artigo','Artigo de opinião'],['narracao','Narração'],['comentario','Comentário crítico'],['comentario-rede','Comentário de rede social'],['resposta','Resposta argumentativa'],['resposta-interpretativa','Resposta interpretativa']];
+ const VES=[['uepg','UEPG'],['ufpr','UFPR'],['unirv','Uni-RV'],['unicentro','Unicentro']];
+ const sg=L=>L.reduce((a,x)=>a+q(x[0]),0),ap=q('p-2027'),ca=q(CASA),ge=sg(GEN),ve=sg(VES),pv=q('unirv-provas'),tot=ap+ca+ge+ve+pv,nov=ca+pv;
+ const C=(k,cor,num,tit,txt,go,nv)=>'<button type="button" class="c" style="--k:'+cor+'" data-bt="'+go+'"><i></i>'+(nv?'<span class="tg">NOVO</span>':'')+'<b>'+num+'</b><span>'+tit+'</span><small>'+txt+'</small><em>Ver temas →</em></button>';
+ el.innerHTML='<div class="bt"><div class="hd"><div class="big">'+tot+'</div><div><h2>temas para você escrever</h2><p>Escolha um grupo e vá direto aos temas. Todos abrem aqui na plataforma.</p></div>'+(nov?'<div class="nov"><b>+'+nov+'</b>novos em 2027</div>':'')+'</div><div class="g">'+
+  C(0,'#FF4103',ap,'Apostila de sala','Os temas das aulas de 2027, liberados mês a mês','lt:apostila')+C(0,'#1565C0',ca,'Temas para casa','Para treinar entre uma aula e outra','lt:casa',1)+C(0,'#C2185B',ge,'Gêneros textuais',GEN.length+' gêneros com temas próprios','cur:carta')+C(0,'#2E7D32',ve,'Vestibulares','Uni-RV, UEPG, UFPR e Unicentro','cur:uepg')+C(0,'#6A1B9A',pv,'Provas anteriores Uni-RV','Temas que caíram de 2021 a 2026, com os textos originais','cur:unirv',1)+
+  '</div><div class="sub"><h3>Gêneros textuais</h3><div class="chs">'+GEN.map(x=>'<button type="button" data-bt="cur:'+x[0]+'">'+x[1]+' <b>'+q(x[0])+'</b></button>').join('')+'</div><h3>Vestibulares</h3><div class="chs">'+VES.map(x=>'<button type="button" data-bt="cur:'+x[0]+'">'+x[1]+' <b>'+q(x[0])+'</b></button>').join('')+'</div></div></div>';
+ el.onclick=e=>{const b=e.target.closest('[data-bt]');if(!b)return;const [t,v]=b.dataset.bt.split(':');if(t==='lt'){LT_SUB=v;LT_A='';view='ltemas'}else{CUR_ABRIR=v;view='cursos'}nav();scrollTo(0,0)}}
 async function inicio(){
- banners('banIni');instApp();
+ banners('banIni');instApp();bancoTemas();
  $('inOla').textContent='Olá, '+((me.nome||'').split(' ')[0]||'aluno')+' 👋';
  if(!TURMAS){const {data}=await sb.from('turmas').select('*');TURMAS=data||[]}
  const [{data:R},{data:L},{data:T}]=await Promise.all([
@@ -1580,7 +1592,7 @@ let svg='';
  let onMes='';
  if(!pres){const libO=[...lib].filter(id=>(CURSOS.find(c=>c.id===id)||{}).grupo==='online');
   if(libO.length){const [{data:TCo},{data:LBo}]=await Promise.all([sb.from('tema_cursos').select('curso_id,nivel,tema:temas(id,titulo,ordem,area,curto)').in('curso_id',libO),sb.from('liberacoes').select('curso_id,plano,liberado_em').eq('aluno_id',me.id)]);
-   const LB={};(LBo||[]).forEach(l=>LB[l.curso_id]=l);if(SIM)libO.forEach(c=>LB[c]={plano:'master',liberado_em:new Date().toISOString()});
+   const LB={};(LBo||[]).forEach(l=>LB[l.curso_id]=l);if(SIM||me.tipo==='presencial')libO.forEach(c=>{if(SIM||!LB[c])LB[c]={plano:'master',liberado_em:new Date().toISOString()};else LB[c].plano='master'});
    onMes=libO.map(cid=>{const l=LB[cid]||{},pl=l.plano;const all=(TCo||[]).filter(x=>x.curso_id===cid&&x.tema).sort((a,b)=>(a.tema.ordem||0)-(b.tema.ordem||0));if(!all.length)return '';
     const meus=all.filter(x=>pl==='master'||(pl==='premium'&&x.nivel==='premium')),fora=all.length-meus.length,ini=new Date(l.liberado_em||Date.now());ini.setHours(0,0,0,0);
     const cn=(CURSOS.find(c=>c.id===cid)||{}).nome||cid;
@@ -1606,7 +1618,7 @@ async function ltemas(){
  const [{data:L},{data:T},{data:R}]=await Promise.all([sb.from('liberacoes').select('curso_id').eq('aluno_id',me.id),sb.from('temas').select('*').eq('publicado',true).order('ordem',{nullsFirst:false}),sb.from('redacoes').select('tema_id,status').eq('aluno_id',me.id)]);
  const lib=LIBS(L);const st={};(R||[]).forEach(r=>{if(r.tema_id&&st[r.tema_id]!=='corrigida')st[r.tema_id]=r.status});
  const todos=(T||[]).filter(t=>lib.has(t.curso_id)),temCasa=todos.some(t=>t.curso_id===CASA);if(!temCasa)LT_SUB='apostila';
- const lista0=todos.filter(t=>LT_SUB==='casa'?t.curso_id===CASA&&(LT_F==='Todos'||(t.etiquetas||[]).includes(LT_F)):t.curso_id!==CASA);
+ const lista0=todos.filter(t=>LT_SUB==='casa'?t.curso_id===CASA&&(LT_F==='Todos'||(t.etiquetas||[]).includes(LT_F)):(me.tipo==='presencial'&&!SIM?t.curso_id==='p-2027':t.curso_id!==CASA));
  const lista=LT_A?lista0.filter(t=>t.area===LT_A):lista0;
  const cnt={};lista0.forEach(t=>{if(t.area)cnt[t.area]=(cnt[t.area]||0)+1});
  const EMO={ambiente:'🟢',saude:'🔴',tecnologia:'🔵',educacao:'🟡',trabalho:'🟠',direitos:'🟣',sociedade:'🩷',violencia:'⚫'};
@@ -1716,8 +1728,8 @@ const PROVA_ANT=(L,TILE)=>{const isP=x=>(x.tema.etiquetas||[]).includes('Prova a
  const E=x=>x.tema.etiquetas||[],G=[...new Set(P.map(x=>E(x)[1]))];
  const TP=x=>TILE(x,0).replace(/<small>[^<]*<\/small>/,'<small>'+esc((E(x)[2]||'')+' · '+(E(x)[3]||''))+'</small>');
  return (C.length?'<h3 style="font-size:19px;margin:6px 0 8px">Temas do curso</h3><div class="tlG">'+C.map((x,i)=>TILE(x,i)).join('')+'</div>':'')+
-  '<h3 style="font-size:19px;margin:22px 0 2px">Provas anteriores da Uni-RV</h3><p class="hint" style="margin:0 0 8px">Os temas que caíram de verdade, com os textos motivadores da prova. Plano Master.</p>'+
-  G.map(g=>'<details class="card" style="margin:0 0 8px;padding:12px 16px"'+(g===G[0]?' open':'')+'><summary style="cursor:pointer;font-weight:700">'+esc(g)+' <span class="hint" style="font-weight:400">· '+P.filter(x=>E(x)[1]===g).length+' temas</span></summary><div class="tlG" style="margin-top:10px">'+P.filter(x=>E(x)[1]===g).map(TP).join('')+'</div></details>').join('')};
+  '<h3 style="font-size:19px;margin:22px 0 2px">Provas anteriores da Uni-RV</h3><p class="hint" style="margin:0 0 8px">Os temas que caíram de verdade, com os textos motivadores da prova. Os de 2021 a 2023 viram o desafio da semana: um novo por semana.</p>'+
+  G.map(g=>'<details class="card" style="margin:0 0 8px;padding:12px 16px"'+(g===G[0]?' open':'')+'><summary style="cursor:pointer;font-weight:700">'+esc(g)+' <span class="hint" style="font-weight:400">· '+P.filter(x=>E(x)[1]===g).length+' temas'+(P.some(x=>E(x)[1]===g&&x.libera_em)?' · desafio da semana':'')+'</span></summary><div class="tlG" style="margin-top:10px">'+P.filter(x=>E(x)[1]===g).map(TP).join('')+'</div></details>').join('')};
 /* ---------- aluno: enviar ---------- */
 const TESTE=true;let PROVA=null;
 let TEMAS_AL=[];
