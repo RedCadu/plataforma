@@ -1172,7 +1172,7 @@ async function ficha(a){
 $('drawer').onclick=e=>{if(e.target.id==='drawer'){$('drawer').hidden=true;alunos()}};
 
 /* ---------- temas ---------- */
-const CASA='p-casa',LIBS=L=>{const s=new Set((L||[]).map(l=>l.curso_id));if(me&&(me.tipo==='presencial'||SIM==='pres')){s.add(CASA);(CURSOS||[]).forEach(c=>{if(c.id!=='uems')s.add(c.id)})}if(SIM==='pres')['p-2027','enem','ufgd','fapec'].forEach(x=>s.add(x));if(SIM==='online')['enem','ufgd','fapec'].forEach(x=>s.add(x));return s};
+const CASA='p-casa',LIBS=L=>{const s=new Set((L||[]).map(l=>l.curso_id));if(me&&(SIM?SIM==='pres':me.tipo==='presencial')){s.add(CASA);(CURSOS||[]).forEach(c=>{if(c.id!=='uems')s.add(c.id)})}if(SIM==='pres')['p-2027','enem','ufgd','fapec'].forEach(x=>s.add(x));if(SIM==='online')['enem','ufgd','fapec','unirv'].forEach(x=>s.add(x));return s};
 const prazoTurma=(lib,dia,dias)=>{const d=new Date(lib);d.setHours(0,0,0,0);d.setDate(d.getDate()+(dias||7));while(d.getDay()!==dia)d.setDate(d.getDate()+1);return d};
 async function temas(){
  $('tmCurso').innerHTML=CURSOS.map(c=>'<option value="'+c.id+'">'+esc(c.nome)+'</option>').join('');
@@ -1307,9 +1307,9 @@ async function paginaCurso(id,sub){
    if(!$('cuTC'))return;$('cuTC').innerHTML='<div class="mhd"><h2>2027</h2><span>mês a mês</span></div><div class="meses">'+mesAMesHTML((TA||[]).filter(t=>t.curso_id===id),TA||[],st2,mA)+'</div>';
    $('cuTC').onclick=e=>{const b=e.target.closest('[data-aula]');if(b){AULA=+b.dataset.aula;AULA_VOLTA='cursos';view='aula';nav();scrollTo(0,0)}}})()}
   else (async()=>{const [{data:TC},{data:LB}]=await Promise.all([sb.from('tema_cursos').select('nivel,libera_em,tema:temas(id,titulo,ordem,etiquetas,area,curto)').eq('curso_id',id),sb.from('liberacoes').select('plano').eq('aluno_id',me.id).eq('curso_id',id)]);
-   const L=(TC||[]).filter(x=>x.tema&&(x.nivel!=='presencial'||me.tipo==='presencial'||me.papel!=='aluno'||SIM)).sort((a,b)=>(a.tema.ordem||0)-(b.tema.ordem||0));if(!L.length||!$('cuTC'))return;
+   const L=(TC||[]).filter(x=>x.tema&&(x.nivel!=='presencial'||(SIM?SIM==='pres':(me.tipo==='presencial'||me.papel!=='aluno')))).sort((a,b)=>(a.tema.ordem||0)-(b.tema.ordem||0));if(!L.length||!$('cuTC'))return;
    const pl=(me.papel!=='aluno'||SIM||me.tipo==='presencial')?'master':((LB||[])[0]||{}).plano,hoje=new Date().toISOString().slice(0,10);
-   const pode=x=>(pl==='master'||(pl==='premium'&&x.nivel==='premium'))&&(!x.libera_em||x.libera_em<=hoje||(me.tipo==='presencial'&&(x.tema.etiquetas||[]).includes('Prova anterior')));
+   const pode=x=>(pl==='master'||(pl==='premium'&&x.nivel==='premium'))&&(!x.libera_em||x.libera_em<=hoje||((SIM?SIM==='pres':me.tipo==='presencial')&&(x.tema.etiquetas||[]).includes('Prova anterior')));
    const TILE=(x,i)=>{const ok=pode(x),t=x.tema,cr=(AREAS[t.area]||[])[1]||'#bbb';return '<button type="button" class="tl'+(ok?'':' lock off')+'" '+(ok?'data-aula="'+t.id+'"':'')+' title="'+esc(t.titulo)+'"><small>Tema '+String(i+1).padStart(2,'0')+' · '+(x.nivel==='premium'?'Premium':'Master')+'</small><b>'+esc(t.curto||t.titulo)+'</b><i class="tst">'+(ok?aDot(t.area)+(AREAS[t.area]||[''])[0]:(x.libera_em&&x.libera_em>hoje?'🔒 libera '+x.libera_em.split('-').reverse().slice(0,2).join('/'):'🔒 plano '+(x.nivel==='premium'?'Premium':'Master')))+'</i></button>'};
    $('cuTC').innerHTML='<h2 style="font-size:26px;margin:22px 0 4px">'+(id==='ufpr'?'Gêneros da UFPR':id==='uepg'?'Etapas da UEPG':id==='unicentro'?'Etapas da Unicentro':'Temas comentados')+' <span class="selo" style="font:700 11px Poppins,sans-serif;background:var(--or);color:#fff;border-radius:6px;padding:2px 8px;vertical-align:middle">NOVO 2027</span></h2><p class="hint" style="margin:0 0 10px">'+(['ufpr','uepg','unicentro'].includes(id)?(id==='ufpr'?'Escolha o gênero':'Escolha a etapa')+' e veja os temas. Em cada tema: a proposta, a explicação do professor e o gabarito.':'Proposta, vídeos, mapa mental e a explicação do professor.')+'</p>'+
     (['ufpr','uepg','unicentro'].includes(id)?'<div id="ufG"></div>':PROVA_ANT(L,TILE))+(pl==='master'?'':'<div class="card" style="margin-top:12px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span>🔒 '+(pl==='premium'?'Os temas marcados como <b>Master</b> fazem parte do plano Master.':'Os temas comentados fazem parte dos planos <b>Premium</b> e <b>Master</b>.')+'</span><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/5567999043284?text='+encodeURIComponent('Olá, professor! Quero mudar meu plano do curso '+nm+' para '+(pl==='premium'?'o Master':'Premium ou Master')+'.')+'">Quero liberar</a></div>');
@@ -1524,7 +1524,7 @@ async function avatarSalva(path){const old=me.foto_path;await sb.rpc('definir_fo
 function avatarEscolhe(){const d=document.createElement('div');d.className='capaPick';d.innerHTML='<div class="capaPickBox"><h3 style="margin:0 0 4px">Sua imagem de perfil</h3><p class="hint" style="margin:0 0 12px">Use uma foto sua ou escolha um personagem.</p><button class="btn" type="button" data-av="foto" style="margin-bottom:14px">📷 Enviar uma foto</button><div class="avGrid">'+Object.keys(AVS).map(k=>'<button type="button" data-av="'+k+'">'+avSVG(k)+'<span>'+AVS[k][0]+'</span></button>').join('')+'</div><button class="btn ghost sm" type="button" data-av="" style="margin-top:12px">Fechar</button></div>';
  document.body.appendChild(d);d.onclick=async e=>{const b=e.target.closest('[data-av]');if(!b&&e.target!==d)return;const k=b?b.dataset.av:'';d.remove();if(k==='foto')$('avFile').click();else if(k)await avatarSalva('av:'+k)}}
 
-async function bancoTemas(){const el=$('inBanco');if(!el)return;if(!(SIM==='pres'||me.tipo==='presencial'||me.papel!=='aluno')){el.innerHTML='';return}
+async function bancoTemas(){const el=$('inBanco');if(!el)return;if(!(SIM?SIM==='pres':(me.tipo==='presencial'||me.papel!=='aluno'))){el.innerHTML='';return}
  const {data:N}=await sb.rpc('contagem_temas');const n=N||{},q=k=>+n[k]||0;
  const GEN=[['carta','Carta'],['carta-aberta','Carta aberta'],['carta-solicitacao','Carta de solicitação'],['artigo','Artigo de opinião'],['narracao','Narração'],['comentario','Comentário crítico'],['comentario-rede','Comentário de rede social'],['resposta','Resposta argumentativa'],['resposta-interpretativa','Resposta interpretativa']];
  const VES=[['uepg','UEPG'],['ufpr','UFPR'],['unirv','Uni-RV'],['unicentro','Unicentro']];
@@ -1618,7 +1618,7 @@ async function ltemas(){
  const [{data:L},{data:T},{data:R}]=await Promise.all([sb.from('liberacoes').select('curso_id').eq('aluno_id',me.id),sb.from('temas').select('*').eq('publicado',true).order('ordem',{nullsFirst:false}),sb.from('redacoes').select('tema_id,status').eq('aluno_id',me.id)]);
  const lib=LIBS(L);const st={};(R||[]).forEach(r=>{if(r.tema_id&&st[r.tema_id]!=='corrigida')st[r.tema_id]=r.status});
  const todos=(T||[]).filter(t=>lib.has(t.curso_id)),temCasa=todos.some(t=>t.curso_id===CASA);if(!temCasa)LT_SUB='apostila';
- const lista0=todos.filter(t=>LT_SUB==='casa'?t.curso_id===CASA&&(LT_F==='Todos'||(t.etiquetas||[]).includes(LT_F)):(me.tipo==='presencial'&&!SIM?t.curso_id==='p-2027':t.curso_id!==CASA));
+ const lista0=todos.filter(t=>LT_SUB==='casa'?t.curso_id===CASA&&(LT_F==='Todos'||(t.etiquetas||[]).includes(LT_F)):((SIM?SIM==='pres':me.tipo==='presencial')?t.curso_id==='p-2027':t.curso_id!==CASA));
  const lista=LT_A?lista0.filter(t=>t.area===LT_A):lista0;
  const cnt={};lista0.forEach(t=>{if(t.area)cnt[t.area]=(cnt[t.area]||0)+1});
  const EMO={ambiente:'🟢',saude:'🔴',tecnologia:'🔵',educacao:'🟡',trabalho:'🟠',direitos:'🟣',sociedade:'🩷',violencia:'⚫'};
@@ -1728,7 +1728,7 @@ const PROVA_ANT=(L,TILE)=>{const isP=x=>(x.tema.etiquetas||[]).includes('Prova a
  const E=x=>x.tema.etiquetas||[],G=[...new Set(P.map(x=>E(x)[1]))];
  const TP=x=>TILE(x,0).replace(/<small>[^<]*<\/small>/,'<small>'+esc((E(x)[2]||'')+' · '+(E(x)[3]||''))+'</small>');
  return (C.length?'<h3 style="font-size:19px;margin:6px 0 8px">Temas do curso</h3><div class="tlG">'+C.map((x,i)=>TILE(x,i)).join('')+'</div>':'')+
-  '<h3 style="font-size:19px;margin:22px 0 2px">Provas anteriores da Uni-RV</h3><p class="hint" style="margin:0 0 8px">Os temas que caíram de verdade, com os textos motivadores da prova. '+(me.tipo==='presencial'||me.papel!=='aluno'||SIM?'Aluno do presencial: todas as provas de 2021 a 2026 liberadas.':'No Master: as provas de 2025 e 2026.')+'</p>'+
+  '<h3 style="font-size:19px;margin:22px 0 2px">Provas anteriores da Uni-RV</h3><p class="hint" style="margin:0 0 8px">Os temas que caíram de verdade, com os textos motivadores da prova. '+((SIM?SIM==='pres':(me.tipo==='presencial'||me.papel!=='aluno'))?'Aluno do presencial: todas as provas de 2021 a 2026 liberadas.':'No Master: as provas de 2025 e 2026.')+'</p>'+
   G.map(g=>'<details class="card" style="margin:0 0 8px;padding:12px 16px"'+(g===G[0]?' open':'')+'><summary style="cursor:pointer;font-weight:700">'+esc(g)+' <span class="hint" style="font-weight:400">· '+P.filter(x=>E(x)[1]===g).length+' temas'+'</span></summary><div class="tlG" style="margin-top:10px">'+P.filter(x=>E(x)[1]===g).map(TP).join('')+'</div></details>').join('')};
 /* ---------- aluno: enviar ---------- */
 const TESTE=true;let PROVA=null;
@@ -1739,7 +1739,7 @@ async function enviar(){
  if(TESTE){PROVA=null;$('evGenBox').hidden=true;$('evGen').value='';[...$('evProva').children].forEach(b=>{b.style.cssText='border-color:#1A1A1A;color:#1A1A1A'});return}
  const {data:L}=await sb.from('liberacoes').select('curso_id').eq('aluno_id',me.id);const s=LIBS(L);
  const lista=CURSOS.filter(c=>s.has(c.id));
- const {data:T}=await sb.from('temas').select('id,titulo,curso_id,ordem,area,curto').eq('publicado',true).order('ordem',{nullsFirst:false});TEMAS_AL=T||[];{const {data:TC}=await sb.from('tema_cursos').select('curso_id,nivel,tema:temas(id,titulo,ordem,area,curto)');(TC||[]).forEach(x=>{if(x.tema&&(x.nivel!=='presencial'||me.tipo==='presencial'||me.papel!=='aluno'||SIM))TEMAS_AL.push({id:x.tema.id,titulo:x.tema.titulo,ordem:x.tema.ordem,curso_id:x.curso_id})})}
+ const {data:T}=await sb.from('temas').select('id,titulo,curso_id,ordem,area,curto').eq('publicado',true).order('ordem',{nullsFirst:false});TEMAS_AL=T||[];{const {data:TC}=await sb.from('tema_cursos').select('curso_id,nivel,tema:temas(id,titulo,ordem,area,curto)');(TC||[]).forEach(x=>{if(x.tema&&(x.nivel!=='presencial'||(SIM?SIM==='pres':(me.tipo==='presencial'||me.papel!=='aluno'))))TEMAS_AL.push({id:x.tema.id,titulo:x.tema.titulo,ordem:x.tema.ordem,curso_id:x.curso_id})})}
  $('evCurso').innerHTML=lista.length?lista.map(c=>'<option value="'+c.id+'">'+esc(c.nome)+'</option>').join(''):'<option value="">Nenhum curso liberado</option>';
  const fillT=()=>{const t=TEMAS_AL.filter(x=>x.curso_id===$('evCurso').value);$('evTema').innerHTML=t.map(x=>'<option value="'+x.id+'">'+esc(x.titulo)+'</option>').join('')+'<option value="">Tema livre / outro</option>'};
  if(TEMA_ESCOLHIDO&&lista.some(c=>c.id===TEMA_ESCOLHIDO.curso))$('evCurso').value=TEMA_ESCOLHIDO.curso;
