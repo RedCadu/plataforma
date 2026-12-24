@@ -190,7 +190,7 @@ ol.steps{list-style:none;padding:0;margin:10px 0;counter-reset:st}ol.steps li{co
 </nav>
 
 <div class="phero"><div><span class="tag">Matrícula aberta</span><p>Curso anual de redação para ENEM, vestibulares e seriados, com todos os serviços incluídos.</p></div>
-<div class="pprice"><small>Curso anual completo</small><strong>R$ 3.600</strong><span>12x de R$ 300 no boleto para matrícula até dezembro*</span></div><img class="cadu sm" src="img/cadu_explica_meio.png" alt="Caricatura do Professor Cadu explicando"></div>
+<div class="pprice"><small>Curso anual completo</small><strong>R$ 3.600</strong><span>12x de R$ 300 no boleto para matrícula até 31 de janeiro*</span></div><img class="cadu sm" src="img/cadu_explica_meio.png" alt="Caricatura do Professor Cadu explicando"></div>
 
 <section class="blk" id="p-curso">
 <h2>O curso</h2>
@@ -232,19 +232,18 @@ ol.steps{list-style:none;padding:0;margin:10px 0;counter-reset:st}ol.steps li{co
 <h3 style="margin-top:16px">Formas de pagamento</h3>
 <div class="pays">
 <div class="pay"><b>À vista</b><strong>R$ 3.600</strong><span>pagamento único</span></div>
-<div class="pay hi"><b>Boleto</b><strong>até 12x</strong><span>conforme o mês da matrícula; termina sempre em novembro de 2027</span></div>
+<div class="pay hi"><b>Boleto</b><strong>até 12x</strong><span>conforme o mês da matrícula*</span></div>
 <div class="pay"><b>Cartão de crédito</b><strong>até 12x</strong><span>pelo valor integral</span></div>
 </div>
 <h3 style="margin-top:16px">Boleto: em quantas vezes posso dividir?</h3>
 <p class="hint" style="margin-top:0">Quanto antes a matrícula, menor cada parcela.</p>
 <div class="parc">
-<div class="pc now"><small>Até dez/2026</small><strong>12x</strong><span>R$ 300,00</span></div>
-<div class="pc"><small>Até jan/2027</small><strong>11x</strong><span>R$ 327,27</span></div>
+<div class="pc now"><small>Até jan/2027</small><strong>12x</strong><span>R$ 300,00</span></div>
 <div class="pc"><small>Até fev/2027</small><strong>10x</strong><span>R$ 360,00</span></div>
 <div class="pc"><small>Até mar/2027</small><strong>9x</strong><span>R$ 400,00</span></div>
 <div class="pc"><small>Até abr/2027</small><strong>8x</strong><span>R$ 450,00</span></div>
 </div>
-<p class="hint">*O último boleto vence sempre em novembro de 2027.</p>
+<p class="hint">*Matrícula até 31 de janeiro: 12 boletos, o último em dezembro de 2027. A partir de fevereiro, o último boleto vence em novembro de 2027.</p>
 <div class="box ir"><b>Imposto de renda:</b> o curso de redação é um <b>curso livre</b> e não pode ser declarado como despesa com instrução no imposto de renda. Pela Lei nº 9.250/1995 (art. 8º, inciso II, alínea "b"), só podem ser deduzidos os pagamentos de educação infantil, ensino fundamental, ensino médio, educação superior (graduação e pós-graduação) e educação profissional (ensino técnico e tecnológico). Cursos livres e preparatórios para vestibular ficam de fora.</div>
 <h3 style="margin-top:16px">Como funcionam os boletos</h3>
 <p>Os boletos são emitidos pelo sistema <b>Asaas</b>.</p>
@@ -457,6 +456,8 @@ function renderOnline(k){
 const now=new Date();
 let maxBoleto=(2027-now.getFullYear())*12+(10-now.getMonth())+1;
 if(now.getFullYear()<2027&&now.getMonth()>=10)maxBoleto=12;
+const janBoleto=now.getFullYear()===2027&&now.getMonth()===0;
+if(janBoleto)maxBoleto=12; /* matrícula em jan/2027: 12x, último boleto em dez/2027 */
 maxBoleto=Math.max(1,Math.min(12,maxBoleto));
 const $=id=>document.getElementById(id);
 let plano=null;
@@ -470,7 +471,7 @@ function fillVezes(){
  $('w_venc').style.display=f==='Boleto'?'':'none';
  $('w_desc').style.display='none';
  sel.innerHTML='<option value="">Escolha</option>'+Array.from({length:max},(_,i)=>i+1).map(n=>'<option>'+(n===1?'1 vez':n+' vezes')+'</option>').join('');
- $('h_vezes').textContent=f==='Boleto'?'Matrícula feita agora: dá para dividir em até '+maxBoleto+' vezes no boleto, terminando em novembro de 2027.':f==='Cartão de crédito'?'No cartão: até 12 vezes, pelo valor integral.':'';
+ $('h_vezes').textContent=f==='Boleto'?'Matrícula feita agora: dá para dividir em até '+maxBoleto+' vezes no boleto, terminando em '+(janBoleto?'dezembro':'novembro')+' de 2027.':f==='Cartão de crédito'?'No cartão: até 12 vezes, pelo valor integral.':'';
 }
 $('r_forma').addEventListener('change',fillVezes);
 function modoFicha(pl){
