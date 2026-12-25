@@ -580,6 +580,7 @@ html.escuro .conqBox{background:linear-gradient(180deg,#2a1810 0,#1b1b1b 120px);
 <li>Confira se a letra está legível na pré-visualização. Se não estiver, tire a foto de novo.</li>
 <li>O feedback aparece em "Minhas redações" quando a correção ficar pronta.</li>
 </ol></div></div>
+<div class="card" id="evFim" style="max-width:620px" hidden></div>
 <form class="card" id="evForm" style="max-width:620px">
 <div id="evTeste" hidden><span style="font-weight:600">Qual texto você vai enviar?</span><div class="cb" id="evProva"><button type="button" data-v="p-ufms|">Texto UFMS</button><button type="button" data-v="p-ufgd|">Texto UFGD</button><button type="button" data-v="uems|">Texto UEMS</button><button type="button" data-v="enem|">Texto ENEM</button><button type="button" data-v="unioeste|">Texto Unioeste</button><button type="button" data-v="unirv|">Texto Uni-RV</button><button type="button" data-v="unesp|">Texto UNESP</button><button type="button" data-v="usp|">Texto USP</button><button type="button" data-v="gen|">Gêneros textuais</button></div><div id="evGenBox" hidden style="margin-top:10px"><span style="font-weight:600">Qual gênero?</span><select id="evGen" style="display:block;width:100%;margin-top:6px"><option value="">Escolha o gênero</option><option value="artigo">Artigo de opinião</option><option value="carta">Carta (UEM)</option><option value="carta-aberta">Carta aberta</option><option value="carta-solicitacao">Carta de solicitação</option><option value="comentario">Comentário crítico</option><option value="comentario-rede">Comentário de rede social</option><option value="narracao">Narração</option><option value="resposta">Resposta argumentativa</option><option value="resposta-interpretativa">Resposta interpretativa</option></select></div></div>
 <div id="evNormal"><label for="evCurso">Curso</label><select id="evCurso"></select>
@@ -784,7 +785,11 @@ function linkAcesso(d){const w=String(d.whatsapp||'').replace(/\D/g,'');const tx
 let PRECOS=null;
 async function precos(){if(!PRECOS){const {data}=await sb.from('precos').select('*').order('ordem');PRECOS=data||[]}return PRECOS}
 function chavePreco(d){if((d.tipo||'presencial')==='presencial')return 'presencial';return (d.curso||'')+':'+(d.plano||'')}
-function proxVenc(d){const n=new Date();let dia=+String(d.vencimento||'').replace(/\D/g,'')||10;dia=Math.min(28,Math.max(1,dia));let a=n.getFullYear(),m=n.getMonth()+1;if(m>11){m=0;a++}return a+'-'+String(m+1).padStart(2,'0')+'-'+String(dia).padStart(2,'0')}
+function proxVenc(d,rec){
+ /* presencial com ficha até 31/01: 1ª em janeiro, no dia da ficha; se esse dia já chegou, 3 dias depois de hoje, no máximo 31/01 */
+ const cg=t=>new Date(t-4*36e5).toISOString().slice(0,10),D=+String(d.vencimento||'').replace(/\D/g,'')||0,F='2027-01-31';
+ if(d.tipo!=='online'&&D&&cg(rec?Date.parse(rec):Date.now())<=F){const h=cg(Date.now()),j='2027-01-'+String(Math.min(30,D)).padStart(2,'0'),t=cg(Date.now()+3*864e5);return j>h?j:h<=F&&t>F?F:t}
+ const n=new Date();let dia=+String(d.vencimento||'').replace(/\D/g,'')||10;dia=Math.min(28,Math.max(1,dia));let a=n.getFullYear(),m=n.getMonth()+1;if(m>11){m=0;a++}return a+'-'+String(m+1).padStart(2,'0')+'-'+String(dia).padStart(2,'0')}
 function formFin(m,P){const d=m.dados||{};const k=chavePreco(d);const pr=P.find(x=>x.id===k);
  const dpct=+String(d.desconto||'').replace(/[^\d]/g,'')||0;const vz=+String(d.vezes||'').replace(/\D/g,'')||1;const cart=/cart/i.test(d.pagamento||'');const corr=d.curso==='correcoes',maxN=corr?(/avulsa/i.test(d.plano||'')?1:2):12;
  return '<div class="fin" data-fm="'+m.id+'" style="border-top:1px solid #eee;margin-top:10px;padding-top:12px">'+
@@ -795,7 +800,8 @@ function formFin(m,P){const d=m.dados||{};const k=chavePreco(d);const pr=P.find(
  '<label class="hint" style="display:block;margin-top:8px">Valor a cobrar (R$) <span style="font-weight:400">· ou digite aqui o valor final</span></label><input data-f="final" type="number" step="0.01" min="0" value="'+(pr?(pr.valor*(1-dpct/100)).toFixed(2):'')+'">'+
  '<label style="display:flex;gap:8px;align-items:center;margin:8px 0;font-size:14px"><input data-f="cond" type="checkbox" checked style="width:auto"> Desconto só vale com pagamento em dia</label>'+
  '<div class="row2" style="gap:8px;align-items:flex-end"><div style="flex:1"><label class="hint">Forma</label><select data-f="forma">'+(corr?'<option value="PIX">Pix</option>':'<option value="BOLETO">Boleto + Pix</option>')+'<option value="CREDIT_CARD"'+(cart?' selected':'')+'>Cartão de crédito</option></select></div><div style="flex:1"><label class="hint">Parcelas</label><select data-f="n">'+Array.from({length:maxN},(_,i)=>'<option'+(i+1===Math.min(maxN,vz)?' selected':'')+'>'+(i+1)+'</option>').join('')+'</select></div></div>'+
- '<label class="hint" style="display:block;margin-top:8px">1º vencimento</label><input data-f="venc" type="date" value="'+proxVenc(d)+'">'+
+ '<label class="hint" style="display:block;margin-top:8px">1º vencimento</label><input data-f="venc" type="date" value="'+proxVenc(d,m.recebida_em)+'">'+
+ (d.tipo!=='online'&&d.vencimento?'<p class="hint" style="margin:4px 0 0">As outras parcelas do boleto saem no dia da ficha: '+esc(String(d.vencimento).toLowerCase())+'.</p>':'')+
  '<p data-f="res" style="margin:10px 0;font-weight:600"></p>'+
  '<button class="btn" type="button" data-fz="'+m.id+'" style="width:100%">Finalizar: gerar cobrança e liberar acesso</button>'+
  '<button class="btn ghost sm" type="button" data-ap="'+m.id+'" style="margin-top:8px">Liberar sem cobrança (bolsa/cortesia)</button></div>'}
@@ -1152,7 +1158,7 @@ async function alunos(){
  $('alT').onclick=e=>{const r=e.target.closest('[data-id]');if(r)ficha((A||[]).find(a=>a.id===r.dataset.id))};
 }
 async function ficha(a){
- const [{data:L},{data:RH}]=await Promise.all([sb.from('liberacoes').select('curso_id').eq('aluno_id',a.id),sb.from('redacoes').select('id,status,enviada_em,correcao:correcoes(nota_total)').eq('aluno_id',a.id).order('enviada_em',{ascending:false})]);const lib=new Set((L||[]).map(l=>l.curso_id));
+ const [{data:L},{data:PQ},{data:RH}]=await Promise.all([sb.from('liberacoes').select('curso_id').eq('aluno_id',a.id),sb.from('pacotes').select('id,total,inicio').eq('aluno_id',a.id).order('id').limit(1),sb.from('redacoes').select('id,status,enviada_em,correcao:correcoes(nota_total)').eq('aluno_id',a.id).order('enviada_em',{ascending:false})]);const lib=new Set((L||[]).map(l=>l.curso_id));
  const corr=(RH||[]).filter(r=>r.status==='corrigida');const notas=corr.map(r=>{const c=Array.isArray(r.correcao)?r.correcao[0]:r.correcao;return c&&c.nota_total}).filter(n=>n!=null);
  let hist='Ainda sem redação corrigida.';
  if(corr.length){const ult5=corr.slice(0,5).map(r=>r.id);const {data:MK}=await sb.from('marcacoes').select('redacao_id,preset_id,comentario').in('redacao_id',ult5).eq('status','aprovada');
@@ -1160,19 +1166,23 @@ async function ficha(a){
   const G={};(MK||[]).forEach(m=>{const pr=m.preset_id&&PRESETS.find(p=>p.id===m.preset_id);let n=pr?pr.titulo:((/^([^:]{3,32}):/.exec(m.comentario||'')||[])[1]);if(!n)return;n=n.replace(/!/g,'').trim();n=n===n.toUpperCase()?n.charAt(0)+n.slice(1).toLowerCase():n;(G[n]=G[n]||new Set()).add(m.redacao_id)});
   const top=Object.entries(G).sort((x,y)=>y[1].size-x[1].size).slice(0,3);
   hist='Média '+Math.round(notas.reduce((x,y)=>x+y,0)/(notas.length||1))+(top.length?' · '+top.map(([n,st])=>n.toLowerCase()+' em '+st.size+' das últimas '+ult5.length).join(' · '):'')}
+ let pq=(PQ||[])[0]||null;
+ const pacTx=()=>{const u=(RH||[]).filter(r=>new Date(r.enviada_em)>=new Date(pq.inicio)).length,q=pacRest(pq,u);return '<b>'+(q===1?'Resta 1':'Restam '+q)+'</b> de '+pq.total+(q?'':' · o envio está fechado')};
+ const pacCard=()=>pq?'<h3 style="margin:18px 0 6px;font-size:19px">Redações do pacote</h3><p style="margin:0 0 8px" id="fPacN">'+pacTx()+'</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn dark sm" type="button" data-mais="5">Liberar + 5</button><button class="btn dark sm" type="button" data-mais="10">Liberar + 10</button><button class="btn dark sm" type="button" data-mais="20">Liberar + 20</button></div><p class="msg" id="fPacM"></p>':'';
  $('drB').innerHTML='<div class="row2"><h2 style="margin:0">'+esc(a.nome||a.email)+'</h2><button class="btn ghost sm" type="button" data-x="1">Fechar</button></div><p class="hint">'+esc(a.email)+(a.tipo?' · '+(a.tipo==='presencial'?'Presencial':'Online'):'')+(a.turma_id?' · '+(a.turma_id==='dourados'?'Dourados':'Campo Grande'):'')+' · '+corr.length+(a.tipo==='presencial'?' de 140':'')+' correç'+(corr.length===1?'ão':'ões')+'</p>'+
  '<label for="fPapel">Função</label><select id="fPapel"><option value="aluno"'+(a.papel==='aluno'?' selected':'')+'>Aluno</option><option value="corretor"'+(a.papel==='corretor'?' selected':'')+'>Corretor da equipe</option></select>'+
  '<label for="fTipo">Tipo</label><select id="fTipo"><option value="">—</option><option value="presencial"'+(a.tipo==='presencial'?' selected':'')+'>Presencial</option><option value="online"'+(a.tipo==='online'?' selected':'')+'>Online</option></select>'+
  '<label for="fTurma">Turma</label><select id="fTurma"><option value="">—</option><option value="campo-grande"'+(a.turma_id==='campo-grande'?' selected':'')+'>Campo Grande (quintas)</option><option value="dourados"'+(a.turma_id==='dourados'?' selected':'')+'>Dourados (quartas)</option></select>'+
  '<div class="lock" style="margin-top:10px"><span><b>Bolsista / com desconto</b><br><span class="hint">Avisos mais rígidos; você é avisado já no 1º atraso</span></span><button type="button" class="tg '+(a.bolsista?'on':'')+'" id="fBol" aria-label="Bolsista"></button></div>'+
  '<button class="btn dark sm" type="button" id="fSalvar" style="margin-top:10px">Salvar dados</button> <button class="btn ghost sm" type="button" id="fPacote">Liberar pacote do presencial</button><p class="msg" id="fMsg"></p>'+
- '<h3 style="margin:18px 0 6px;font-size:19px">Histórico</h3><p class="hint" style="margin:0">'+esc(hist)+'</p>'+
+ pacCard()+'<h3 style="margin:18px 0 6px;font-size:19px">Histórico</h3><p class="hint" style="margin:0">'+esc(hist)+'</p>'+
  '<h3 style="margin:18px 0 6px;font-size:19px">Cursos</h3>'+CURSOS.map(c=>'<div class="lock"><span>'+esc(c.nome)+' <span class="hint">· '+c.grupo+'</span></span><button type="button" class="tg '+(lib.has(c.id)?'on':'')+'" data-c="'+c.id+'" aria-label="'+esc(c.nome)+'"></button></div>').join('');
  $('drawer').hidden=false;
  $('fBol').onclick=e=>e.currentTarget.classList.toggle('on');
  $('fSalvar').onclick=async()=>{const {error}=await sb.from('perfis').update({papel:$('fPapel').value,tipo:$('fTipo').value||null,turma_id:$('fTurma').value||null,bolsista:$('fBol').classList.contains('on')}).eq('id',a.id);$('fMsg').className='msg '+(error?'err':'ok');$('fMsg').textContent=error?error.message:'Salvo.'};
  $('fPacote').onclick=async()=>{const pac=['p-2027','enem','analise-enem','ufgd','fapec'];const {error}=await sb.from('liberacoes').upsert(pac.map(c=>({aluno_id:a.id,curso_id:c,origem:'matricula',plano:'master'})));$('fMsg').className='msg '+(error?'err':'ok');$('fMsg').textContent=error?error.message:'Pacote do presencial liberado.';if(!error)ficha(a)};
- $('drB').onclick=async e=>{if(e.target.dataset.x){$('drawer').hidden=true;alunos();return}const t=e.target.closest('[data-c]');if(!t)return;const on=!t.classList.contains('on');t.disabled=true;
+ $('drB').onclick=async e=>{if(e.target.dataset.x){$('drawer').hidden=true;alunos();return}const mb=e.target.closest('[data-mais]');if(mb&&pq){const n=+mb.dataset.mais,todos=[...$('drB').querySelectorAll('[data-mais]')];todos.forEach(b=>b.disabled=true);const {data:nv,error}=await sb.from('pacotes').update({total:pq.total+n}).eq('id',pq.id).eq('total',pq.total).select('id,total,inicio');todos.forEach(b=>b.disabled=false);const m=$('fPacM');if(error||!(nv||[]).length){m.className='msg err';m.textContent=error?error.message:'O pacote mudou enquanto a ficha estava aberta. Feche e abra de novo.';return}pq=nv[0];$('fPacN').innerHTML=pacTx();m.className='msg ok';m.innerHTML=n>0?'Mais '+n+' redações liberadas. <button type="button" class="btn ghost sm" data-mais="-'+n+'">Desfazer</button>':'Desfeito.';return}
+  const t=e.target.closest('[data-c]');if(!t)return;const on=!t.classList.contains('on');t.disabled=true;
   const r=on?await sb.from('liberacoes').insert({aluno_id:a.id,curso_id:t.dataset.c,origem:'professor'}):await sb.from('liberacoes').delete().eq('aluno_id',a.id).eq('curso_id',t.dataset.c);t.disabled=false;if(!r.error)t.classList.toggle('on',on)};
 }
 $('drawer').onclick=e=>{if(e.target.id==='drawer'){$('drawer').hidden=true;alunos()}};
@@ -1744,7 +1754,10 @@ const PROVA_ANT=(L,TILE)=>{const isP=x=>(x.tema.etiquetas||[]).includes('Prova a
 const TESTE=true;let PROVA=null;
 let TEMAS_AL=[];
 /* saldo do pacote na tela de envio */
-async function pacEnvio(){const p=pacDe(),el=$('evPac');el.hidden=true;if(!p)return;const {count,error}=await sb.from('redacoes').select('id',{count:'exact',head:true}).eq('aluno_id',me.id).gte('enviada_em',p.inicio);if(error)return;const q=pacRest(p,count||0);el.innerHTML='<b style="color:var(--or)">'+(q===1?'Resta 1':'Restam '+q)+' de '+p.total+'</b> redações no seu pacote do ano. Cada envio desconta uma.';el.hidden=false}
+async function pacEnvio(){const p=pacDe(),el=$('evPac');el.hidden=true;$('evFim').hidden=true;$('evForm').hidden=false;if(!p)return;const {count,error}=await sb.from('redacoes').select('id',{count:'exact',head:true}).eq('aluno_id',me.id).gte('enviada_em',p.inicio);if(error)return;const q=pacRest(p,count||0);
+ /* pacote usado por inteiro: o envio fecha aqui e também no servidor (gatilho tg_pacote_no_zero) */
+ if(!q){$('evForm').hidden=true;$('evFim').hidden=false;$('evTesteAviso').hidden=true;$('evFim').innerHTML='<h2 style="margin:0 0 6px">Você já usou as '+p.total+' redações do seu pacote</h2><p style="margin:0 0 14px">Parabéns por ter escrito tanto este ano! As que você já enviou continuam sendo corrigidas. Para enviar mais, fale com a secretaria.</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/5567999043284?text='+encodeURIComponent('Olá! Usei todas as redações do meu pacote e quero saber como enviar mais.')+'">Falar com a secretaria</a>';return}
+ el.innerHTML='<b style="color:var(--or)">'+(q===1?'Resta 1':'Restam '+q)+' de '+p.total+'</b> redações no seu pacote do ano. Cada envio desconta uma.';el.hidden=false}
 async function enviar(){
  banners();pacEnvio();
  $('evTesteAviso').hidden=!TESTE;$('evTeste').hidden=!TESTE;$('evNormal').hidden=TESTE;$('evMsg').textContent='';$('evPropBox').hidden=!TESTE;$('evPropQt').textContent='Pode mandar até 4 fotos.';
