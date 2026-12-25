@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<meta name="robots" content="noindex,nofollow">
+<title>Conversas do Caduzinho</title>
+<link rel="icon" href="/logo.png">
+<link rel="apple-touch-icon" href="/app-180.png">
+<meta name="theme-color" content="#1A1A1A">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+:root{color-scheme:light;--ink:#1A1A1A;--mute:#666;--line:#e4e4e7;--or:#FF4103}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.45 Poppins,system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+header{background:var(--ink);color:#fff;flex:none}
+.larg{width:100%;max-width:760px;margin:0 auto}
+header .larg{display:flex;align-items:center;gap:6px;min-height:60px;padding:6px 14px}
+header a,header button{color:#fff;background:none;border:0;min-width:44px;min-height:44px;display:grid;place-items:center;text-decoration:none;font-size:26px;line-height:1;margin-left:-8px}
+header h1{font-size:19px;font-weight:700;margin:0;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main{flex:1;overflow-y:auto;overscroll-behavior:contain}
+.filtros{display:flex;gap:8px;padding:14px;overflow-x:auto;scrollbar-width:none}
+.filtros button{border:0;background:#f2f2f2;border-radius:99px;min-height:44px;padding:0 18px;font-weight:600;font-size:15px;white-space:nowrap}
+.filtros button[aria-pressed=true]{background:var(--or);color:#fff}
+.item{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:14px}
+.item .l1{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.item b{font-size:17px;overflow-wrap:anywhere}
+.item small{color:var(--mute);font-size:14px;flex:none}
+.item .cid{color:var(--mute);font-size:14px}
+.item .ult{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:2px 0 8px;color:#333}
+.tag{display:inline-block;border-radius:99px;padding:3px 12px;font-size:13px;font-weight:600}
+.t-at{background:#E6F5EA;color:#1E7B3A}.t-es{background:#FFE8D9;color:#A33F00}.t-vo{background:var(--ink);color:#fff}.t-ma{background:#E4EDFB;color:#1F4E9E}.t-ur{background:#C81E1E;color:#fff}.t-pa{background:#eee;color:#555}
+.vazio{padding:40px 24px;text-align:center;color:var(--mute)}
+#msgs{background:#EFE9E1;min-height:100%;padding:16px 14px}
+#msgs .larg{display:flex;flex-direction:column;gap:8px}
+.dia{align-self:center;font-size:13px;color:#6b645c;margin:8px 0 2px}
+.bal{max-width:84%;border-radius:14px;padding:8px 14px 6px;background:#fff;align-self:flex-start;overflow-wrap:anywhere;white-space:pre-wrap}
+.bal .q{display:block;font-size:13px;font-weight:600;color:#6b645c}
+.bal time{display:block;text-align:right;font-size:12px;color:#6b645c;margin-top:2px}
+.bal.cz{align-self:flex-end;background:#FFF0E6}.bal.cz .q{color:#C03000}
+.bal.pr{align-self:flex-end;background:#E6F5EA}.bal.pr .q{color:#1E7B3A}
+.nota{align-self:center;max-width:90%;background:#FFF1CC;color:#5b4a13;border-radius:12px;padding:6px 14px;font-size:14px;text-align:center}
+footer{flex:none;border-top:1px solid var(--line);background:#fff;padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+footer p{margin:0 0 10px;text-align:center;color:var(--mute);font-size:15px}
+.btn{display:block;width:100%;min-height:50px;border-radius:99px;border:2px solid var(--or);background:var(--or);color:#fff;font-weight:600;padding:0 20px}
+.btn.b2{background:#fff;color:var(--ink);border-color:var(--ink)}
+.btn:disabled{opacity:.55;cursor:default}
+.esc{display:flex;gap:8px;align-items:flex-end;margin-bottom:10px}
+.esc textarea{flex:1;border:1.5px solid #999;border-radius:24px;padding:11px 18px;resize:none;max-height:150px;min-height:50px}
+.esc .btn{width:auto;flex:none}
+.erro{color:#B3261E!important;font-weight:500}
+#entrar{max-width:400px;margin:0 auto;padding:32px 20px}
+#entrar label{display:block;font-weight:500;margin:14px 0 4px}
+#entrar input{width:100%;min-height:50px;border:1.5px solid #999;border-radius:12px;padding:0 14px}
+#entrar .btn{margin-top:20px}
+</style>
+</head>
+<body>
+<header><div class="larg"><a id="volta" href="/aluno" aria-label="Voltar">‹</a><h1 id="tit">Conversas do Caduzinho</h1></div></header>
+<main id="main">
+<section id="aviso" class="vazio" role="status">Abrindo...</section>
+<section id="entrar" hidden>
+<p>Só o login do professor abre esta tela.</p>
+<form id="fEnt"><label for="em">E-mail</label><input id="em" type="email" autocomplete="email" required><label for="pw">Senha</label><input id="pw" type="password" autocomplete="current-password" required><button class="btn" id="bEnt">Entrar</button></form>
+<p class="erro" id="eEnt" role="alert"></p>
+</section>
+<section id="lista" class="larg" hidden><div class="filtros" id="filtros"></div><div id="itens"></div></section>
+<section id="msgs" hidden><div class="larg" id="bal"></div></section>
+</main>
+<footer id="pe" hidden><div class="larg">
+<p id="peTx"></p>
+<div class="esc" id="esc" hidden><textarea id="tx" rows="1" maxlength="3000" placeholder="Escreva a mensagem" aria-label="Escreva a mensagem"></textarea><button class="btn" id="bEnv" type="button">Enviar</button></div>
+<p class="erro" id="peEr" role="alert" hidden></p>
+<button class="btn" id="bAs" type="button">Assumir a conversa</button>
+</div></footer>
+
+<script type="module">
+import { createClient } from './falso.js';
+const URLB='https://bdccqqxdxtnlisranqpn.supabase.co',CH='sb_publishable_b2xnEQAgIxQCyKGUThmE_w_EYLo8jpV';
+const sb=createClient(URLB,CH);
+const $=id=>document.getElementById(id);
+const TZ='America/Campo_Grande';
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const dia=d=>new Date(d).toLocaleDateString('pt-BR',{timeZone:TZ,day:'2-digit',month:'2-digit'});
+const hora=d=>new Date(d).toLocaleTimeString('pt-BR',{timeZone:TZ,hour:'2-digit',minute:'2-digit'});
+const HJ=()=>dia(Date.now()),ON=()=>dia(Date.now()-864e5);
+const quando=d=>dia(d)===HJ()?hora(d):dia(d)===ON()?'ontem':dia(d);
+const nome=c=>c.nome||'Sem nome ainda';
+const TIPO={audio:'Mandou um áudio',image:'Mandou uma imagem',video:'Mandou um vídeo',document:'Mandou um arquivo',sticker:'Mandou uma figurinha',location:'Mandou uma localização',contacts:'Mandou um contato'};
+function corpo(m){
+ if(m.de==='professor'&&m.tipo==='audio')return 'Seu áudio foi entregue';
+ if(m.de==='pessoa'&&m.tipo!=='texto'){const l=/ Legenda: ([\s\S]*)$/.exec(m.texto);return (TIPO[m.tipo]||'Mandou algo que não é texto')+(l?': '+l[1]:'')}
+ return m.texto;
+}
+function selo(c){
+ if(c.modo==='risco'||c.pendente==='risco')return ['Urgente','t-ur'];
+ if(c.modo==='professor')return ['Com você','t-vo'];
+ if(c.pendente)return ['Espera sua resposta','t-es'];
+ if(c.parou)return ['Pediu para parar','t-pa'];
+ if(c.situacao==='vai_matricular')return ['Vai se matricular','t-ma'];
+ return ['Caduzinho atendendo','t-at'];
+}
+let CS=[],FIL='todas',CID=null,ULT='',ULTL='',VEZ=0,pronto=false,rasc={};
+const so=id=>['aviso','entrar','lista','msgs'].forEach(x=>$(x).hidden=x!==id);
+const diz=t=>{$('aviso').textContent=t;$('pe').hidden=true;so('aviso')};
+const FILT={todas:['Todas',()=>true],esperam:['Esperam você',c=>c.modo!=='professor'&&!!c.pendente],voce:['Com você',c=>c.modo==='professor']};
+
+async function lista(){
+ const v=++VEZ;
+ const {data,error}=await sb.from('contatos_wa').select('*,conversas_wa(id,de,tipo,texto,criado_em)').neq('conversas_wa.de','aviso').order('ultima_em',{ascending:false}).limit(300).order('id',{referencedTable:'conversas_wa',ascending:false}).limit(1,{referencedTable:'conversas_wa'});
+ if(v!==VEZ||CID)return;
+ if(error){if(!CS.length)diz('Não consegui abrir as conversas agora. Tente de novo em alguns minutos.');return}
+ CS=data||[];desenha();
+}
+function desenha(){
+ so('lista');$('pe').hidden=true;$('tit').textContent='Conversas do Caduzinho';
+ const chave=JSON.stringify([FIL,HJ(),CS]);if(chave===ULTL)return;ULTL=chave;
+ $('filtros').replaceChildren(...Object.entries(FILT).map(([k,[t,f]])=>{const n=k==='todas'?0:CS.filter(f).length,b=el('button','',t+(n?' '+n:''));b.type='button';b.setAttribute('aria-pressed',k===FIL);b.onclick=()=>{FIL=k;desenha()};return b}));
+ const L=CS.filter(FILT[FIL][1]);L.sort((a,b)=>(b.pendente==='risco')-(a.pendente==='risco'));
+ if(!L.length){$('itens').replaceChildren(el('p','vazio',FIL==='todas'?'Nenhuma conversa ainda. Quando alguém escrever para o número do curso, ela aparece aqui.':'Nenhuma conversa aqui agora.'));return}
+ $('itens').replaceChildren(...L.map(c=>{
+  const b=el('button','item');b.type='button';const u=(c.conversas_wa||[])[0];
+  const l=el('span','l1');l.append(el('b','',nome(c)),el('small','',quando(c.ultima_em)));
+  const [t,k]=selo(c);const cid=el('div','cid',[c.cidade,c.papel==='responsavel'?'responsável':c.papel].filter(Boolean).join(' · ')||'Cidade não informada');
+  b.append(l,cid,el('div','ult',u?(u.de==='pessoa'?'':u.de==='professor'?'Você: ':'Caduzinho: ')+corpo(u).replace(/\s+/g,' '):''),el('span','tag '+k,t));
+  b.onclick=()=>{location.hash='c'+c.id};return b}));
+}
+async function conversa(id){
+ const v=++VEZ;
+ const [a,b]=await Promise.all([sb.from('contatos_wa').select('*').eq('id',id).maybeSingle(),sb.from('conversas_wa').select('id,de,tipo,texto,criado_em').eq('contato_id',id).order('id',{ascending:false}).limit(1000)]);
+ if(v!==VEZ||CID!==id)return;
+ if(a.error||b.error){if(!ULT)diz('Não consegui abrir esta conversa agora. Volte e tente de novo.');return}
+ if(!a.data){diz('Esta conversa não existe mais.');return}
+ const c=a.data,M=(b.data||[]).reverse(),chave=JSON.stringify([c,M.length,M.at(-1)?.id,HJ()]);
+ so('msgs');$('pe').hidden=false;
+ if(chave===ULT)return;const abre=!ULT;ULT=chave;
+ $('tit').textContent=nome(c)+(c.cidade?' · '+c.cidade:'');
+ const m=$('main'),fim=abre||m.scrollHeight-m.scrollTop-m.clientHeight<120;let d='';const S=[];
+ for(const x of M){
+  if(x.tipo==='recebida')continue;
+  if(dia(x.criado_em)!==d){d=dia(x.criado_em);S.push(el('div','dia',d===HJ()?'Hoje':d===ON()?'Ontem':d))}
+  if(x.de==='aviso'){const p=x.texto.replace(/^\[Aviso[^\]]*\]\s*/,'').split('\n\n')[0];S.push(el('div','nota',(/\nMensagem: /.test(x.texto)?'Aviso para você: ':'')+p.split(/ Para responder,| Para devolver/)[0]));continue}
+  const k=el('div','bal'+(x.de==='caduzinho'?' cz':x.de==='professor'?' pr':''));
+  k.append(el('span','q',x.de==='caduzinho'?'Caduzinho':x.de==='professor'?'Você':nome(c)),document.createTextNode(corpo(x)),el('time','',hora(x.criado_em)));S.push(k);
+ }
+ $('bal').replaceChildren(...S);
+ const meu=c.modo==='professor',ult=M.filter(x=>x.de==='pessoa').at(-1),velha=!ult||Date.now()-Date.parse(ult.criado_em)>864e5;
+ $('peTx').textContent=meu?(velha?'Você está atendendo. Passaram 24 horas da última mensagem da pessoa, e o WhatsApp não deixa mais escrever por aqui.':'Você está atendendo. O Caduzinho parou aqui.'):c.pendente==='risco'?'Urgente: o Caduzinho está acolhendo. Se puder, ligue agora.'+(c.telefone?' Telefone: +'+c.telefone:''):'O Caduzinho está atendendo';
+ $('esc').hidden=!meu||velha;
+ $('bAs').textContent=meu?'Devolver ao Caduzinho':'Assumir a conversa';$('bAs').className='btn'+(meu?' b2':'');$('bAs').dataset.a=meu?'tela_devolver':'tela_assumir';
+ if(fim)m.scrollTop=m.scrollHeight;
+}
+async function chama(corpo){
+ const {data:{session}}=await sb.auth.getSession();if(!session)throw new Error('Entre de novo com o seu login.');
+ let r;try{r=await fetch(URLB+'/functions/v1/caduzinho',{method:'POST',headers:{'Content-Type':'application/json',apikey:CH,Authorization:'Bearer '+session.access_token},body:JSON.stringify(corpo)})}catch(_){throw new Error('Sem internet agora. Confira se a mensagem apareceu antes de mandar de novo.')}
+ const o=await r.json().catch(()=>({}));if(!r.ok)throw new Error(o.erro||'Não consegui agora. Tente de novo.');
+}
+const erro=t=>{$('peEr').hidden=!t;$('peEr').textContent=t||''};
+async function faz(b,fn){if(b.disabled)return;b.disabled=true;erro('');const id=CID;try{await fn(id)}catch(e){if(CID===id)erro(e.message)}finally{b.disabled=false;if(CID===id){ULT=ULT&&'x';await conversa(id)}}}
+$('bAs').onclick=()=>faz($('bAs'),id=>chama({acao:$('bAs').dataset.a,contato:id}));
+$('bEnv').onclick=()=>{const t=$('tx').value.trim();if(!t){$('tx').focus();return}faz($('bEnv'),async id=>{await chama({acao:'tela_enviar',contato:id,texto:t});delete rasc[id];if(CID===id){$('tx').value='';cresce()}$('main').scrollTop=$('main').scrollHeight})};
+const cresce=()=>{const t=$('tx');t.style.height='auto';t.style.height=Math.min(t.scrollHeight+3,150)+'px'};
+$('tx').oninput=()=>{if(CID)rasc[CID]=$('tx').value;cresce()};
+$('volta').onclick=e=>{if(CID){e.preventDefault();location.hash=''}};
+
+function rota(){
+ if(!pronto)return;
+ const m=/^#c(\d+)$/.exec(location.hash);CID=m?+m[1]:null;ULT='';erro('');$('main').scrollTop=0;
+ if(CID){$('tx').value=rasc[CID]||'';$('tit').textContent='Conversa';diz('Abrindo...');conversa(CID)}else{ULTL='';if(CS.length)desenha();lista()}
+}
+addEventListener('hashchange',rota);
+const atual=()=>{if(pronto&&document.visibilityState==='visible')CID?conversa(CID):lista()};
+setInterval(atual,8000);document.addEventListener('visibilitychange',atual);
+
+async function abre(){
+ const {data:{session}}=await sb.auth.getSession();
+ if(!session){pronto=false;CS=[];$('pe').hidden=true;$('tit').textContent='Conversas do Caduzinho';so('entrar');return}
+ const {data:p,error}=await sb.from('perfis').select('papel').eq('id',session.user.id).maybeSingle();
+ if(error){diz('Não consegui abrir agora. Confira a internet e tente de novo.');return}
+ if(!p||p.papel!=='professor'){pronto=false;CS=[];diz('Esta tela é só do professor.');return}
+ pronto=true;rota();
+}
+$('fEnt').onsubmit=async e=>{e.preventDefault();$('eEnt').textContent='';$('bEnt').disabled=true;const {error}=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});$('bEnt').disabled=false;$('pw').value='';if(error){$('eEnt').textContent=/invalid/i.test(error.message)?'E-mail ou senha não conferem.':'Não consegui entrar agora. Tente de novo.';return}abre()};
+sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')setTimeout(()=>{$('bal').replaceChildren();$('itens').replaceChildren();abre()},0)});
+abre();
+</script>
+</body>
+</html>
