@@ -662,6 +662,8 @@ async function iniciar2(){
  if(me.papel==='aluno'&&user.user_metadata&&user.user_metadata.codigo){const {count}=await sb.from('liberacoes').select('*',{count:'exact',head:true}).eq('aluno_id',me.id);if(!count){try{await sb.rpc('usar_codigo',{p_codigo:user.user_metadata.codigo})}catch(_){}}}
  await pacLe();
  const {data:c}=await sb.from('cursos').select('*').order('grupo').order('ordem');CURSOS=c||[];
+ /* o prazo de julho da UEMS é só do online: o presencial já usa o que está pronto */
+ if(me.tipo==='presencial')CURSOS.forEach(x=>{if(x.id==='uems')x.nome='UEMS (em construção)'});
  view=me.papel==='aluno'?'inicio':'painel';
  {const h=decodeURIComponent(location.hash.slice(1));const ok=me.papel==='aluno'?['inicio','cursos','ltemas','enviar','minhas','mentoria']:me.papel==='professor'?['painel','fila','presets','alunos','mat','fin','sim','ment','agenda','temas','relatorios','cursos','equipe']:['painel','fila','cursos'];if(ok.includes(h))view=h;{const ms=/^aluno-(pres|online)\/(\w+)$/.exec(h);if(ms&&me.papel==='professor'&&['inicio','cursos','ltemas','enviar','minhas','mentoria'].includes(ms[2])){SIM=ms[1];view=ms[2]}}
   const mc=/^fila\/c(\d+)$/.exec(h);if(mc&&me.papel!=='aluno'){view='fila';nav();const {data:R2}=await sb.from('redacoes').select('*,aluno:perfis!redacoes_aluno_id_fkey(nome,email),tema:temas(titulo)').eq('id',+mc[1]).maybeSingle();if(R2)corrigir(R2,R2.tema?R2.tema.titulo:'Redação');return}}
