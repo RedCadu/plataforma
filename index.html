@@ -589,7 +589,7 @@ html.escuro .conqBox{background:linear-gradient(180deg,#2a1810 0,#1b1b1b 120px);
 <label for="evPropFoto">Foto ou PDF da proposta (comando e textos motivadores)</label><input id="evPropFoto" type="file" accept="image/*,application/pdf,.pdf" multiple><p class="hint" id="evPropQt" style="margin:4px 0 0">Pode mandar até 4 fotos.</p></div>
 <label for="evFoto">Redação (foto ou PDF)</label><input id="evFoto" type="file" accept="image/*,application/pdf,.pdf" required>
 <img id="evPrev" class="prev" alt="" hidden><div id="evChk" class="evChk" hidden></div>
-<button class="btn" id="evBtn" style="margin-top:14px;width:100%">Enviar para correção</button><p class="msg" id="evMsg"></p></form>
+<p class="hint" id="evPac" style="margin:14px 0 0" hidden></p><button class="btn" id="evBtn" style="margin-top:14px;width:100%">Enviar para correção</button><p class="msg" id="evMsg"></p></form>
 <div id="scan" hidden><h3>Ajuste os cantos da folha</h3><p>Arraste as bolinhas laranja até os 4 cantos da folha.</p><div id="scanArea"><canvas id="scanCv"></canvas><svg id="scanSvg"><polygon id="scanPol" fill="rgba(255,65,3,.12)" stroke="#FF4103" stroke-width="2"/></svg></div><div class="bts"><button type="button" class="btn sec" id="scanX">Outra foto</button><button type="button" class="btn" id="scanOk">Digitalizar</button></div></div>
 </section>
 
@@ -660,6 +660,7 @@ async function iniciar2(){
  me=p;$('login').hidden=true;$('nova').hidden=true;$('app').hidden=false;
  try{await sb.from('acessos').insert({aluno_id:me.id})}catch(_){}
  if(me.papel==='aluno'&&user.user_metadata&&user.user_metadata.codigo){const {count}=await sb.from('liberacoes').select('*',{count:'exact',head:true}).eq('aluno_id',me.id);if(!count){try{await sb.rpc('usar_codigo',{p_codigo:user.user_metadata.codigo})}catch(_){}}}
+ await pacLe();
  const {data:c}=await sb.from('cursos').select('*').order('grupo').order('ordem');CURSOS=c||[];
  view=me.papel==='aluno'?'inicio':'painel';
  {const h=decodeURIComponent(location.hash.slice(1));const ok=me.papel==='aluno'?['inicio','cursos','ltemas','enviar','minhas','mentoria']:me.papel==='professor'?['painel','fila','presets','alunos','mat','fin','sim','ment','agenda','temas','relatorios','cursos','equipe']:['painel','fila','cursos'];if(ok.includes(h))view=h;{const ms=/^aluno-(pres|online)\/(\w+)$/.exec(h);if(ms&&me.papel==='professor'&&['inicio','cursos','ltemas','enviar','minhas','mentoria'].includes(ms[2])){SIM=ms[1];view=ms[2]}}
@@ -669,6 +670,11 @@ async function iniciar2(){
 
 /* ---------- navegação ---------- */
 let SIM=null;
+/* pacote de 140 redações: só quem se matriculou a partir de 25/12/2026 tem (PAC); os outros seguem como antes */
+let PAC=null;
+async function pacLe(){PAC=null;if(!me||me.papel!=='aluno')return;try{const {data}=await sb.from('pacotes').select('total,inicio').eq('aluno_id',me.id).order('id').limit(1);PAC=(data||[])[0]||null}catch(_){}}
+const pacDe=()=>SIM==='pres'?{total:140,inicio:'2026-12-25'}:SIM?null:PAC;
+const pacRest=(p,n)=>Math.max(0,p.total-n);
 function nav(){
  const prof=me.papel==='professor'&&!SIM;
  document.getElementById('simBar')&&document.getElementById('simBar').remove();
@@ -746,7 +752,7 @@ async function mat(){
  const card=m=>{const d=m.dados||{};const pres=(d.tipo||'presencial')==='presencial';
   return '<div class="card"><div class="row2"><h2 style="margin:0">'+esc(d.nome||'')+'</h2>'+(m.status==='pendente'?'<span class="pill or">aguardando</span>':'<span class="pill dk">aprovada</span>')+'</div>'+
   '<p class="hint" style="margin:6px 0">'+esc(pres?[d.turma,d.tipo_matricula].filter(Boolean).join(' · '):[d.curso_nome,'plano '+(d.plano||''),d.preco].filter(Boolean).join(' · '))+' · '+esc(d.email||'')+'</p>'+
-  (pres&&(m.provas||[]).length?'<p style="margin:4px 0"><b>Provas:</b> '+esc(m.provas.join(', '))+'</p>':'')+((m.extras||[]).length?'<p style="margin:4px 0"><b>Também quer:</b> '+esc(m.extras.join(', '))+'</p>':'')+
+  (pres&&(m.provas||[]).length?'<p style="margin:4px 0"><b>Provas:</b> '+esc(m.provas.join(', '))+'</p>':'')+((m.extras||[]).length?'<p style="margin:4px 0"><b>Cursos escolhidos:</b> '+esc(m.extras.join(', '))+'</p>':'')+
   '<p class="hint" style="margin:6px 0 12px">Pagamento: '+esc([d.pagamento,d.vezes].filter(Boolean).join(' · ')||'—')+(d.desconto&&d.desconto!=='Não'?' · desconto: '+esc(d.desconto):'')+'<br>Imagem: '+(d.imagem?'autoriza':'não')+' · Trechos sem nome: '+(d.trechos?'autoriza':'não')+' · Relatório ao responsável: '+(d.relatorio?'sim':'não')+'</p>'+
   (m.status==='pendente'?formFin(m,P)+'<button class="btn ghost sm" type="button" data-canc="'+m.id+'" style="margin-top:8px">Cancelar ficha (repetida ou desistência)</button>':'<p style="margin:0 0 8px;font-size:14px">✓ Aprovada. '+(m.aluno_id?'Cursos liberados na conta do aluno.':'Os cursos são liberados quando o aluno criar a senha com o e-mail '+esc(d.email||'')+'.')+'</p><a class="btn ghost sm" target="_blank" rel="noopener" href="'+linkAcesso(d)+'">Mandar link pelo WhatsApp</a>')+'<p class="msg" id="mm'+m.id+'"></p></div>'};
  const grp=m=>{const d=m.dados||{};if((d.tipo||'presencial')==='presencial')return /dourados/i.test(d.turma||'')?'Presencial · Dourados':/campo/i.test(d.turma||'')?'Presencial · Campo Grande':'Presencial · sem turma';if(d.curso==='correcoes')return 'Correções';if(d.curso==='mentoria')return 'Mentoria';return 'Online · '+(d.curso_nome||d.curso||'curso')};
@@ -1172,7 +1178,7 @@ async function ficha(a){
 $('drawer').onclick=e=>{if(e.target.id==='drawer'){$('drawer').hidden=true;alunos()}};
 
 /* ---------- temas ---------- */
-const CASA='p-casa',LIBS=L=>{const s=new Set((L||[]).map(l=>l.curso_id));if(me&&(SIM?SIM==='pres':me.tipo==='presencial')){s.add(CASA);(CURSOS||[]).forEach(c=>{if(c.id!=='uems')s.add(c.id)})}if(SIM==='pres')['p-2027','enem','ufgd','fapec'].forEach(x=>s.add(x));if(SIM==='online')['enem','ufgd','fapec','unirv'].forEach(x=>s.add(x));return s};
+const CASA='p-casa',LIBS=L=>{const s=new Set((L||[]).map(l=>l.curso_id));if(me&&(SIM?SIM==='pres':me.tipo==='presencial')){s.add(CASA);if(SIM||!PAC)(CURSOS||[]).forEach(c=>{if(c.id!=='uems')s.add(c.id)})}if(SIM==='pres')['p-2027','enem','ufgd','fapec'].forEach(x=>s.add(x));if(SIM==='online')['enem','ufgd','fapec','unirv'].forEach(x=>s.add(x));return s};
 const prazoTurma=(lib,dia,dias)=>{const d=new Date(lib);d.setHours(0,0,0,0);d.setDate(d.getDate()+(dias||7));while(d.getDay()!==dia)d.setDate(d.getDate()+1);return d};
 async function temas(){
  $('tmCurso').innerHTML=CURSOS.map(c=>'<option value="'+c.id+'">'+esc(c.nome)+'</option>').join('');
@@ -1246,7 +1252,7 @@ async function cursosAluno(){
  const P=[],O=CURSOS.filter(c=>c.grupo==='online');
  $('cuAluno').innerHTML='<h1 style="margin-bottom:12px">Meus cursos</h1>'+(P.length?'<h2 style="margin:10px 0 10px">Presencial</h2><div class="sq">'+P.map(card).join('')+'</div>':'')+curTabs(O,lib,'data-cur')+(lib.size?'':'<div class="empty" style="margin-top:14px"><b>Tem um código de turma?</b><div style="display:flex;gap:8px;margin-top:10px"><input id="cuCod" placeholder="ex.: CG2027" autocapitalize="characters"><button class="btn sm" type="button" id="cuCodOk">Usar</button></div><p class="msg" id="cuCodMsg"></p></div>');
  $('cuAluno').onclick=e=>{const b=e.target.closest('[data-cur]');if(b)paginaCurso(b.dataset.cur)};
- if(CUR_ABRIR){const x=CUR_ABRIR;CUR_ABRIR=null;return paginaCurso(x)}
+ if(CUR_ABRIR){const x=CUR_ABRIR;CUR_ABRIR=null;if(lib.has(x))return paginaCurso(x)}
  if($('cuCodOk'))$('cuCodOk').onclick=async()=>{const m=$('cuCodMsg');const {error}=await sb.rpc('usar_codigo',{p_codigo:$('cuCod').value});if(error){m.className='msg err';m.textContent=error.message;return}const {data:p}=await sb.from('perfis').select('*').eq('id',me.id).single();if(p)me=p;cursos()};
 }
 function wk2(w,i,ts,sw,c,st,casaAttr){
@@ -1476,7 +1482,7 @@ async function gami(RD){
  {const MED=MEDALHAS,gan=MED.filter(m=>val[m[0][0]]>=m[4]),cyc=s?((s-1)%4)+1:0;
   if($('tpSq'))$('tpSq').innerHTML=
    '<div class="sqA"><small>Nível</small><b class="t">'+NV[1]+' '+NV[2]+'</b><div><i>'+(PX?'próximo: '+PX[2]:'nível máximo')+'</i><div class="sqBar"><u style="width:'+pct+'%"></u></div></div></div>'+
-   '<div class="sqA"><small>Redações</small><b>'+nr+((SIM?SIM==='pres':me.tipo==='presencial')?'<span style="font-size:15px;color:#8a8580;font-weight:500"> de 140</span>':'')+'</b><i>'+(med?'média '+Math.round(med):'enviadas')+'</i></div>'+
+   (pacDe()?(()=>{const p=pacDe(),u=RD.filter(r=>new Date(r.enviada_em)>=new Date(p.inicio)).length,q=pacRest(p,u);return '<div class="sqA"><small>Suas redações do ano</small><b>'+q+'<span style="font-size:15px;color:#8a8580;font-weight:500"> de '+p.total+'</span></b><div><i>'+(q===1?'resta':'restam')+' · '+u+(u===1?' enviada':' enviadas')+'</i><div class="sqBar"><u style="width:'+Math.round(100*q/p.total)+'%"></u></div></div></div>'})():'<div class="sqA"><small>Redações</small><b>'+nr+((SIM?SIM==='pres':me.tipo==='presencial')?'<span style="font-size:15px;color:#8a8580;font-weight:500"> de 140</span>':'')+'</b><i>'+(med?'média '+Math.round(med):'enviadas')+'</i></div>')+
    '<div class="sqA"><small>Conquistas</small><b class="t">'+(gan.length?gan.slice(-3).map(m=>m[1]).join(' '):'—')+'</b><i>'+gan.length+' de '+MED.length+' medalhas</i></div>'+
    '<div class="sqA"><small>Semanas seguidas</small><b>'+s+'</b><div><i>com redação enviada</i><div class="sqDots">'+[0,1,2,3].map(x=>'<u'+(x<cyc?' class="on"':'')+'></u>').join('')+'</div></div></div>';
   if($('tpCont'))$('tpCont').innerHTML='<div><small>'+(rSem?'Semana em dia':'Redação da semana')+'</small><h3>'+(rSem?'Boa! Você já enviou a redação desta semana.':'Você ainda não enviou a redação desta semana.')+'</h3><p>Missões: '+feitas+' de '+M.length+' concluídas</p><div class="tpPg"><u style="width:'+Math.round(feitas/M.length*100)+'%"></u></div></div><button type="button" data-go2="enviar">'+(rSem?'Enviar outra →':'Enviar redação →')+'</button>';
@@ -1528,11 +1534,12 @@ async function bancoTemas(){const el=$('inBanco');if(!el)return;if(!(SIM?SIM==='
  const {data:N}=await sb.rpc('contagem_temas');const n=N||{},q=k=>+n[k]||0;
  const GEN=[['carta','Carta'],['carta-aberta','Carta aberta'],['carta-solicitacao','Carta de solicitação'],['artigo','Artigo de opinião'],['narracao','Narração'],['comentario','Comentário crítico'],['comentario-rede','Comentário de rede social'],['resposta','Resposta argumentativa'],['resposta-interpretativa','Resposta interpretativa']];
  const VES=[['uepg','UEPG'],['ufpr','UFPR'],['unirv','Uni-RV'],['unicentro','Unicentro']];
+ if(PAC&&!SIM){const {data:L}=await sb.from('liberacoes').select('curso_id').eq('aluno_id',me.id);const lb=LIBS(L);[GEN,VES].forEach(A=>{for(let i=A.length-1;i>=0;i--)if(!lb.has(A[i][0]))A.splice(i,1)});if(!lb.has('unirv'))delete n['unirv-provas']}
  const sg=L=>L.reduce((a,x)=>a+q(x[0]),0),ap=q('p-2027'),ca=q(CASA),ge=sg(GEN),ve=sg(VES),pv=q('unirv-provas'),tot=ap+ca+ge+ve+pv,nov=ca+pv;
  const C=(k,cor,num,tit,txt,go,nv)=>'<button type="button" class="c" style="--k:'+cor+'" data-bt="'+go+'"><i></i>'+(nv?'<span class="tg">NOVO</span>':'')+'<b>'+num+'</b><span>'+tit+'</span><small>'+txt+'</small><em>Ver temas →</em></button>';
  el.innerHTML='<div class="bt"><div class="hd"><div class="big">'+tot+'</div><div><h2>temas para você escrever</h2><p>Escolha um grupo e vá direto aos temas. Todos abrem aqui na plataforma.</p></div>'+(nov?'<div class="nov"><b>+'+nov+'</b>novos em 2027</div>':'')+'</div><div class="g">'+
-  C(0,'#FF4103',ap,'Apostila de sala','Os temas das aulas de 2027, liberados mês a mês','lt:apostila')+C(0,'#1565C0',ca,'Temas para casa','Para treinar entre uma aula e outra','lt:casa',1)+C(0,'#C2185B',ge,'Gêneros textuais',GEN.length+' gêneros com temas próprios','cur:carta')+C(0,'#2E7D32',ve,'Vestibulares','Uni-RV, UEPG, UFPR e Unicentro','cur:uepg')+C(0,'#6A1B9A',pv,'Provas anteriores Uni-RV','Temas que caíram de 2021 a 2026, com os textos originais','cur:unirv',1)+
-  '</div><div class="sub"><h3>Gêneros textuais</h3><div class="chs">'+GEN.map(x=>'<button type="button" data-bt="cur:'+x[0]+'">'+x[1]+' <b>'+q(x[0])+'</b></button>').join('')+'</div><h3>Vestibulares</h3><div class="chs">'+VES.map(x=>'<button type="button" data-bt="cur:'+x[0]+'">'+x[1]+' <b>'+q(x[0])+'</b></button>').join('')+'</div></div></div>';
+  C(0,'#FF4103',ap,'Apostila de sala','Os temas das aulas de 2027, liberados mês a mês','lt:apostila')+C(0,'#1565C0',ca,'Temas para casa','Para treinar entre uma aula e outra','lt:casa',1)+(GEN.length?C(0,'#C2185B',ge,'Gêneros textuais',GEN.length+' gêneros com temas próprios','cur:'+GEN[0][0]):'')+(VES.length?C(0,'#2E7D32',ve,'Vestibulares',VES.length===4?'Uni-RV, UEPG, UFPR e Unicentro':VES.map(x=>x[1]).join(', '),'cur:'+VES[0][0]):'')+(!pv?'':C(0,'#6A1B9A',pv,'Provas anteriores Uni-RV','Temas que caíram de 2021 a 2026, com os textos originais','cur:unirv',1))+
+  '</div>'+(GEN.length||VES.length?'<div class="sub">':'<div class="sub" hidden>')+(GEN.length?'<h3>Gêneros textuais</h3>':'')+'<div class="chs">'+GEN.map(x=>'<button type="button" data-bt="cur:'+x[0]+'">'+x[1]+' <b>'+q(x[0])+'</b></button>').join('')+'</div>'+(VES.length?'<h3>Vestibulares</h3>':'')+'<div class="chs">'+VES.map(x=>'<button type="button" data-bt="cur:'+x[0]+'">'+x[1]+' <b>'+q(x[0])+'</b></button>').join('')+'</div></div></div>';
  el.onclick=e=>{const b=e.target.closest('[data-bt]');if(!b)return;const [t,v]=b.dataset.bt.split(':');if(t==='lt'){LT_SUB=v;LT_A='';view='ltemas'}else{CUR_ABRIR=v;view='cursos'}nav();scrollTo(0,0)}}
 async function inicio(){
  banners('banIni');instApp();bancoTemas();
@@ -1733,8 +1740,10 @@ const PROVA_ANT=(L,TILE)=>{const isP=x=>(x.tema.etiquetas||[]).includes('Prova a
 /* ---------- aluno: enviar ---------- */
 const TESTE=true;let PROVA=null;
 let TEMAS_AL=[];
+/* saldo do pacote na tela de envio */
+async function pacEnvio(){const p=pacDe(),el=$('evPac');el.hidden=true;if(!p)return;const {count,error}=await sb.from('redacoes').select('id',{count:'exact',head:true}).eq('aluno_id',me.id).gte('enviada_em',p.inicio);if(error)return;const q=pacRest(p,count||0);el.innerHTML='<b style="color:var(--or)">'+(q===1?'Resta 1':'Restam '+q)+' de '+p.total+'</b> redações no seu pacote do ano. Cada envio desconta uma.';el.hidden=false}
 async function enviar(){
- banners();
+ banners();pacEnvio();
  $('evTesteAviso').hidden=!TESTE;$('evTeste').hidden=!TESTE;$('evNormal').hidden=TESTE;$('evMsg').textContent='';$('evPropBox').hidden=!TESTE;$('evPropQt').textContent='Pode mandar até 4 fotos.';
  if(TESTE){PROVA=null;$('evGenBox').hidden=true;$('evGen').value='';[...$('evProva').children].forEach(b=>{b.style.cssText='border-color:#1A1A1A;color:#1A1A1A'});return}
  const {data:L}=await sb.from('liberacoes').select('curso_id').eq('aluno_id',me.id);const s=LIBS(L);
