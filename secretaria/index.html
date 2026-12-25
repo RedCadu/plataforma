@@ -97,6 +97,7 @@ footer p{margin:2px 0}
 .test{font-size:12px;color:var(--mute);text-align:center;padding:8px 0}
 @media(prefers-reduced-motion:reduce){.tile{transition:none}}
 #ficha.online .pres,#ficha:not(.online) .onl{display:none}
+.ctmod{border:1.5px solid var(--ink);border-radius:14px;margin:0 0 14px;overflow:hidden}.ctmod summary{display:flex;gap:14px;align-items:center;padding:14px 16px;cursor:pointer;list-style:none}.ctmod summary::-webkit-details-marker{display:none}.ctmod summary::after{content:"";flex:none;margin-left:auto;width:10px;height:10px;border-right:2.5px solid var(--or);border-bottom:2.5px solid var(--or);transform:rotate(45deg) translate(-3px,-3px)}.ctmod[open] summary::after{transform:rotate(-135deg)}.ctmod summary svg{width:30px;height:30px;flex:none;color:var(--or)}.ctmod summary small{display:block;color:var(--mute);font-size:14px;line-height:1.4;font-weight:400}#ctTx{max-height:62vh;overflow:auto;padding:18px 16px;border-top:1px solid var(--line);color-scheme:light;background:#fff;color:#1A1A1A}
 .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.nums div{background:#262626;border-radius:12px;padding:8px 10px;font-size:12px;color:#cfcfcf;line-height:1.3}.nums strong{display:block;font-size:20px;color:#FF4103}
 @media(max-width:600px){.nums{grid-template-columns:repeat(2,1fr)}}
 h2.sec{font-size:18px;margin:26px 0 10px}
@@ -276,7 +277,7 @@ ol.steps{list-style:none;padding:0;margin:10px 0;counter-reset:st}ol.steps li{co
 <h3>Como funciona a matrícula</h3>
 <ol class="steps">
 <li>Você preenche a ficha. A matrícula só é confirmada depois que o professor confere a ficha.</li>
-<li>Depois da confirmação, você recebe o contrato do curso.</li>
+<li>Depois da confirmação, o responsável recebe o link do contrato já preenchido, para ler e aceitar pela internet. O modelo está na ficha.</li>
 <li>As aulas vão até a segunda semana de dezembro de 2027. A condução do curso define, a cada semana, se a aula é presencial, online ou híbrida.</li>
 <li>Matrícula feita pela internet tem <b>7 dias</b> para desistência, conforme o Código de Defesa do Consumidor.</li>
 </ol>
@@ -349,6 +350,7 @@ ol.steps{list-style:none;padding:0;margin:10px 0;counter-reset:st}ol.steps li{co
 <div><label class="f" for="r_cpf">CPF <span class="req">*</span></label><input type="text" id="r_cpf" required inputmode="numeric" placeholder="000.000.000-00"></div>
 <div><label class="f" for="r_tel">Telefone <span class="req">*</span></label><input type="tel" id="r_tel" required placeholder="(67) 9 0000-0000"></div>
 </div>
+<div class="pres"><label class="f" for="r_vinc">Vínculo com o aluno <span class="req">*</span></label><select id="r_vinc" required><option value="">Escolha</option><option>Mãe</option><option>Pai</option><option>Responsável legal</option><option>Avó ou avô</option><option>Outro familiar</option><option>O próprio aluno</option><option>Outro</option></select></div>
 <label class="f" for="r_email">E-mail <span class="req">*</span></label><input type="email" id="r_email" required>
 <p class="hint">É para este e-mail que o Asaas envia os boletos.</p>
 <div class="two">
@@ -363,6 +365,7 @@ ol.steps{list-style:none;padding:0;margin:10px 0;counter-reset:st}ol.steps li{co
 
 <fieldset>
 <legend>Ciente e de acordo</legend>
+<details class="ctmod pres" id="ctMod"><summary><svg aria-hidden="true"><use href="#i-doc"/></svg><span><b>Leia o contrato do curso</b><small>É o modelo, sem os seus dados. Depois da aprovação, o responsável recebe o link do contrato preenchido, para ler e aceitar.</small></span></summary><div id="ctTx" tabindex="0" role="region" aria-label="Modelo do contrato"><p class="hint">Abrindo…</p></div></details>
 <label class="chk pres"><input type="checkbox" id="c1" required><span>Estou ciente de que o curso é <b>anual</b>, de que o <b>valor e a forma de pagamento</b> são os combinados nesta ficha e confirmados no contrato, e de que dividir o pagamento <b>não é mensalidade</b>. <span class="req">*</span></span></label>
 <label class="chk pres"><input type="checkbox" id="c2" required><span>Estou ciente de que os boletos são enviados pelo <b>Asaas</b>, e de que, se não forem pagos em dia, o sistema envia cobranças automáticas, com multa de 2% e juros de 1% ao mês. <span class="req">*</span></span></label>
 
@@ -379,10 +382,11 @@ ol.steps{list-style:none;padding:0;margin:10px 0;counter-reset:st}ol.steps li{co
 <p style="margin:8px 0 0">Eles <b>não são vendidos nem passados</b> para ninguém além desses serviços. Ficam guardados durante o curso e pelo tempo exigido por lei, por motivos fiscais. Você pode, a qualquer momento, pedir para ver, corrigir ou apagar seus dados, pelo WhatsApp <span class="nw">(67) 9 9904-3284</span>.</p>
 </div>
 <label class="chk"><input type="checkbox" id="c4" required><span><b>Autorizo</b> o uso dos dados do aluno e do responsável para essas finalidades. <span class="req">*</span></span></label>
-<label class="chk"><input type="checkbox" id="c6"><span>Autorizo que <b>trechos curtos das minhas redações, sem nome</b>, sejam usados como exemplo nas aulas (sempre mostrados em outra turma). <i>(opcional)</i></span></label>
+<label class="chk onl"><input type="checkbox" id="c6"><span>Autorizo que <b>trechos curtos das minhas redações, sem nome</b>, sejam usados como exemplo nas aulas (sempre mostrados em outra turma). <i>(opcional)</i></span></label>
 <label class="chk"><input type="checkbox" id="c7"><span>O responsável quer receber por e-mail o <b>relatório mensal</b> do aluno (redações entregues e evolução da nota). <i>(opcional)</i></span></label>
-<label class="chk"><input type="checkbox" id="c5"><span>Autorizo o uso do <b>nome, da imagem e dos resultados</b> do aluno na divulgação do curso (Instagram, site e materiais). <i>(opcional)</i></span></label>
-<p class="hint">Se o aluno for menor de idade, quem marca estas opções é o responsável.</p>
+<label class="chk onl"><input type="checkbox" id="c5"><span>Autorizo o uso do <b>nome, da imagem e dos resultados</b> do aluno na divulgação do curso (Instagram, site e materiais). <i>(opcional)</i></span></label>
+<p class="hint onl">Se o aluno for menor de idade, quem marca estas opções é o responsável.</p>
+<p class="hint pres">As autorizações de imagem e de redações, que são opcionais, ficam no contrato.</p>
 </fieldset>
 <p class="hint" style="font-size:15px">Travou em algum campo? <a href="https://wa.me/5567999043284?text=Ol%C3%A1%2C%20professor%21%20Estou%20preenchendo%20a%20ficha%20de%20matr%C3%ADcula%20e%20tenho%20uma%20d%C3%BAvida." target="_blank" rel="noopener"><b>Pergunte no WhatsApp</b></a>.</p>
 <div class="err" id="err" role="alert"></div>
@@ -524,7 +528,7 @@ function modoFicha(pl){
 }
 modoFicha(null);
 
-const fields=[['Aluno','a_nome'],['E-mail do aluno','a_email'],['WhatsApp do aluno','a_whats'],['Instagram','a_insta'],['Nascimento','a_nasc'],['Escola e série 2027','a_escola'],['Turma','a_turma'],['Tipo','a_tipo'],['Responsável financeiro','r_nome'],['CPF','r_cpf'],['Telefone','r_tel'],['E-mail do responsável','r_email'],['Pagamento','r_forma'],['Dividir em','r_vezes'],['Vencimento','r_venc'],['Desconto','r_desc']];
+const fields=[['Aluno','a_nome'],['E-mail do aluno','a_email'],['WhatsApp do aluno','a_whats'],['Instagram','a_insta'],['Nascimento','a_nasc'],['Escola e série 2027','a_escola'],['Turma','a_turma'],['Tipo','a_tipo'],['Responsável financeiro','r_nome'],['CPF','r_cpf'],['Telefone','r_tel'],['Vínculo com o aluno','r_vinc'],['E-mail do responsável','r_email'],['Pagamento','r_forma'],['Dividir em','r_vezes'],['Vencimento','r_venc'],['Desconto','r_desc']];
 let texto='';
 /* contador do bônus */
 function contaBonus(){
@@ -560,8 +564,8 @@ $('ficha').addEventListener('submit',async e=>{
  try{const v=id=>{const el=$(id);return el&&el.offsetParent!==null?el.value.trim():''};
   const dados={tipo:plano?'online':'presencial',curso:plano?plano.k:'presencial',curso_nome:plano?plano.c.title:'Presencial 2027',plano:plano?plano.p.n:null,preco:plano?plano.p.p:null,
    nome:v('a_nome'),email:v('a_email'),whatsapp:v('a_whats'),instagram:v('a_insta'),nascimento:$('a_nasc').value,escola:v('a_escola'),turma:v('a_turma'),tipo_matricula:v('a_tipo'),prova:plano?v('a_prova'):null,
-   responsavel:v('r_nome'),cpf:v('r_cpf'),telefone_responsavel:v('r_tel'),email_responsavel:v('r_email'),pagamento:v('r_forma'),vezes:v('r_vezes'),vencimento:v('r_venc'),ir_ciente:$('c9').checked,desconto:v('r_desc')||'Não',
-   imagem:$('c5').checked,trechos:$('c6').checked,relatorio:$('c7').checked};
+   responsavel:v('r_nome'),cpf:v('r_cpf'),telefone_responsavel:v('r_tel'),vinculo:v('r_vinc'),outras:v('a_outras'),email_responsavel:v('r_email'),pagamento:v('r_forma'),vezes:v('r_vezes'),vencimento:v('r_venc'),ir_ciente:$('c9').checked,desconto:v('r_desc')||'Não',
+   imagem:!!plano&&$('c5').checked,trechos:!!plano&&$('c6').checked,relatorio:$('c7').checked};
   const btE=$('ficha').querySelector('[type=submit]');if(btE.dataset.env)return;btE.dataset.env=1;btE.disabled=true;btE.textContent='Enviando…';
   let salvo=false,erro='',mid=null;const auto=!!plano&&plano.k!=='mentoria'&&dados.pagamento==='Cartão de crédito';
   for(let t=0;t<2&&!salvo;t++){try{const r=await fetch('https://bdccqqxdxtnlisranqpn.supabase.co/rest/v1/rpc/matricula_enviar',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:'sb_publishable_b2xnEQAgIxQCyKGUThmE_w_EYLo8jpV'},body:JSON.stringify({p_dados:dados,p_provas:plano?[]:pv,p_extras:plano?[]:ex})});salvo=r.ok;if(r.ok)mid=await r.json().catch(()=>null);else erro=(await r.text()).slice(0,200)}catch(er){erro=String(er)}}
@@ -575,6 +579,9 @@ $('copy').addEventListener('click',async()=>{
  try{await navigator.clipboard.writeText(texto);$('copied').textContent='Ficha copiada. Cole no WhatsApp do professor.'}
  catch(_){$('copied').textContent='Não foi possível copiar aqui. Use o botão do WhatsApp.'}
 });
+
+/* modelo do contrato: só carrega quando a pessoa abre */
+$('ctMod').addEventListener('toggle',async()=>{const x=$('ctTx');if(!$('ctMod').open||x.dataset.ok)return;try{const [j]=await Promise.all([fetch('/contrato/modelo-2027.json').then(r=>{if(!r.ok)throw 0;return r.json()}),window.desenhaContrato||new Promise((ok,er)=>{const s=document.createElement('script');s.src='/contrato/ver.js';s.onload=ok;s.onerror=er;document.head.appendChild(s)})]);x.innerHTML=desenhaContrato(j.blocos);x.dataset.ok=1}catch(_){x.innerHTML='<p class="hint">Não abriu agora. Feche e toque de novo.</p>'}});
 
 /* navegação */
 const sub=['p-curso','p-bonus','p-fin','p-regras'];

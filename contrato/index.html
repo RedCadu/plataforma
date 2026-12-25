@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Contrato do curso presencial 2027 · Professor Cadu</title>
+<link rel="icon" href="/logo.png">
+<meta name="theme-color" content="#1A1A1A">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+:root{color-scheme:light;--ink:#1A1A1A;--mute:#5c5c63;--line:#e4e4e7;--or:#FF4103}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Poppins,system-ui,sans-serif}
+header{background:var(--ink);color:#fff}
+.larg{max-width:760px;margin:0 auto;padding:0 20px}
+header .larg{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px}
+header img{height:52px;width:auto;display:block}
+header span{border-left:1px solid #555;padding-left:14px;font-weight:600;line-height:1.25}
+header small{display:block;font-weight:400;font-size:13px;color:#d0d0d0}
+main.larg{padding-top:26px;padding-bottom:60px}
+h1{font:400 34px/1.12 Anton,Impact,sans-serif;margin:0 0 8px}
+.lead{margin:0 0 20px;color:var(--mute)}
+.res{background:#f4f4f5;border-radius:14px;padding:6px 18px;margin:0 0 22px}
+.res div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid #e0e0e3}
+.res div:last-child{border:0}
+.res span{color:var(--mute);flex:none}.res b{text-align:right;font-weight:600}
+.papel{border:1px solid var(--line);border-radius:14px;padding:22px 20px;margin:0 0 28px}
+h2{font:400 26px/1.15 Anton,Impact,sans-serif;margin:0 0 6px}
+fieldset{border:1px solid var(--line);border-radius:14px;margin:0 0 14px;padding:16px 18px}
+legend{float:left;width:100%;font-weight:600;padding:0;margin:0 0 10px}
+legend+*{clear:both}
+.op{display:flex;gap:10px;flex-wrap:wrap}
+.op label{flex:1 1 140px;display:flex;align-items:center;gap:9px;min-height:48px;border:1px solid #cfcfd4;border-radius:12px;padding:0 11px;cursor:pointer;font-weight:500;white-space:nowrap;font-size:15.5px}
+.op label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.op input{width:20px;height:20px;accent-color:var(--or);margin:0;flex:none}
+label.f{display:block;font-weight:600;margin:20px 0 6px}
+input[type=text]{width:100%;min-height:52px;border:1px solid #cfcfd4;border-radius:12px;padding:0 16px;font:inherit;font-size:17px}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;border-radius:99px;background:var(--or);color:#fff;font:600 18px Poppins,system-ui,sans-serif;cursor:pointer;margin-top:18px;text-decoration:none;padding:0 20px}
+.btn.sec{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.btn:disabled{opacity:.55;cursor:default}
+.hint{font-size:14px;color:var(--mute);margin:8px 0 0}
+.err{color:#b3140f;font-weight:600;margin:12px 0 0}
+.okb{border:2px solid var(--ink);border-radius:14px;padding:18px 20px;margin:0 0 22px}
+.okb b{display:block;font-size:19px;margin-bottom:4px}
+.ens{background:#fff1cc;border-radius:12px;padding:10px 16px;font-weight:600;margin:0 0 18px}
+</style>
+</head>
+<body>
+<header><div class="larg"><img src="/logo.png" alt="Professor Cadu"><span>Contrato<small>Curso presencial de redação 2027</small></span></div></header>
+<main class="larg" id="m" aria-live="polite"><p>Carregando o contrato…</p></main>
+<script src="/contrato/ver.js"></script>
+<script>
+const URLF='https://bdccqqxdxtnlisranqpn.supabase.co/functions/v1/contrato',WA='5567999043284';
+const m=document.getElementById('m'),T=(location.hash.match(/^#([0-9a-f]{32})\W*$/)||[])[1]||'';
+const e=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const zap=t=>'<a class="btn sec" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent(t)+'">Falar com a secretaria</a>';
+async function pede(c){const r=await fetch(URLF,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({t:T},c)),referrerPolicy:'no-referrer'});const o=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(o.erro||'Não consegui agora. Tente de novo em alguns minutos.'),{s:r.status});return o}
+function aviso(t,x){m.innerHTML='<h1>'+e(t)+'</h1><p class="lead">'+e(x)+'</p>'+zap('Olá! Preciso de ajuda com o contrato do curso presencial.')}
+const grupo=(n,t)=>'<fieldset><legend>'+t+'</legend><div class="op"><label><input type="radio" name="'+n+'" value="1">Autorizo</label><label><input type="radio" name="'+n+'" value="0">Não autorizo</label></div></fieldset>';
+const resumo=v=>'<div class="res"><div><span>Aluno</span><b>'+e(v.aluno)+'</b></div><div><span>Responsável</span><b>'+e(v.responsavel)+'</b></div><div><span>Turma</span><b>'+e(v.turma)+'</b></div><div><span>Pagamento</span><b>'+e(v.pagamento)+(v.primeiro?'<br>1º vencimento em '+e(v.primeiro):'')+'</b></div></div>';
+const TX=['Uso do nome, da imagem e dos resultados do aluno na divulgação do curso (Instagram, site e materiais), inclusive em anúncio pago','Uso de trechos curtos das redações, sem nome, como exemplo nas aulas de outra turma'];
+function mostra(v){
+ const ens=v.ensaio?'<p class="ens">Ensaio: dados fictícios, sem valor.</p>':'';
+ if(v.estado==='preparando')return aviso('Seu contrato está sendo preparado','Abra este mesmo link mais tarde.');
+ if(v.estado==='aceitar'){
+  m.innerHTML=ens+'<h1>Leia e aceite o contrato</h1><p class="lead">Leia com calma. O aceite é do responsável financeiro.</p>'+resumo(v)+
+  '<div class="papel">'+desenhaContrato(v.blocos,['assin'])+'</div>'+
+  '<form id="f" novalidate><h2>Autorizações opcionais</h2><p class="lead">A resposta não muda o valor, a matrícula nem o atendimento.'+(v.propria||!v.menor?'':' Só marque Autorizo se você for o responsável legal pelo aluno.')+(v.pede_aluno?' Depois do seu aceite, o aluno confirma as autorizações nesta mesma página.':'')+'</p>'+grupo('imagem',TX[0])+grupo('trechos',TX[1])+
+  '<h2 style="margin-top:28px">Aceite do responsável</h2><label class="f" for="nome">Digite o seu nome completo</label><input type="text" id="nome" autocomplete="name" required aria-describedby="hn"><p class="hint" id="hn">Como está no contrato: '+e(v.responsavel)+'.</p><p class="err" id="er" role="alert" hidden></p><button class="btn" type="submit">Li e aceito</button><p class="hint">Ficam registrados o seu nome, a data, a hora, a versão do contrato e o aparelho usado. Você pode desistir em até 7 dias, sem pagar nada.</p></form>';
+  liga('f',()=>{const q=n=>{const x=document.querySelector('input[name='+n+']:checked');return x?x.value==='1':null};return{acao:'aceitar',nome:document.getElementById('nome').value,imagem:q('imagem'),trechos:q('trechos'),h:v.h}});return}
+ const a=v.aceito;
+ m.innerHTML=ens+'<h1>Contrato aceito</h1><div class="okb"><b>Tudo certo, '+e(v.responsavel.split(' ')[0])+'!</b>Aceito em '+e(a.quando)+'.'+(v.email?' A cópia foi para '+e(v.email)+'.':'')+'</div>'+
+ (v.estado==='falta_aluno'?'<form id="f" novalidate class="papel"><h2>Falta a confirmação do aluno</h2><p>O responsável autorizou:</p><ul>'+(a.imagem?'<li>'+TX[0]+'</li>':'')+(a.trechos?'<li>'+TX[1]+'</li>':'')+'</ul><p>'+(v.menor?'Quem tem 16 ou 17 anos confirma junto com o responsável.':'Aluno maior de idade confirma a própria autorização.')+' Se preferir não autorizar, é só fechar a página: a autorização fica sem valor.</p><label class="f" for="nome">'+e(v.aluno.split(' ')[0])+', digite o seu nome completo</label><input type="text" id="nome" autocomplete="off" required><p class="err" id="er" role="alert" hidden></p><button class="btn" type="submit">Confirmo a autorização</button></form>':'')+
+ (a.aluno?'<p>O aluno confirmou as autorizações em '+e(a.aluno)+'.</p>':'')+
+ '<button class="btn'+(v.estado==='falta_aluno'?' sec':'')+'" type="button" id="pdf">Baixar o contrato em PDF</button><p class="err" id="ep" role="alert" hidden></p>'+zap('Olá! Aceitei o contrato do curso presencial e tenho uma dúvida.')+'<h2 style="margin-top:34px">Resumo</h2>'+resumo(v);
+ if(v.estado==='falta_aluno')liga('f',()=>({acao:'aluno',nome:document.getElementById('nome').value}));
+ document.getElementById('pdf').onclick=async ev=>{const b=ev.currentTarget,p=document.getElementById('ep');b.disabled=true;p.hidden=true;try{location.href=(await pede({acao:'pdf'})).url}catch(x){p.textContent=x.message;p.hidden=false}b.disabled=false};
+}
+function liga(id,corpo){const f=document.getElementById(id);f.onsubmit=async ev=>{ev.preventDefault();const er=document.getElementById('er'),n=document.getElementById('nome'),b=f.querySelector('[type=submit]'),tx=b.textContent;er.hidden=true;n.oninput=()=>{er.hidden=true};
+ if(n.value.trim().split(/\s+/).length<2){er.textContent='Digite o nome completo.';er.hidden=false;n.focus();return}
+ b.disabled=true;b.textContent='Registrando…';try{const v=await pede(corpo());mostra(v);scrollTo(0,0)}catch(x){er.textContent=x.message;er.hidden=false;b.disabled=false;b.textContent=tx;n.focus()}}}
+(async()=>{
+ if(!T)return aviso('Este link não abre um contrato','Confira se o endereço veio completo na mensagem, ou peça o link de novo.');
+ try{mostra(await pede({acao:'abrir'}))}catch(x){x.s===404?aviso('Este link não abre um contrato','Confira se o endereço veio completo na mensagem, ou peça o link de novo.'):aviso('Não consegui abrir agora','Tente de novo em alguns minutos.')}
+})();
+addEventListener('hashchange',()=>location.reload());
+</script>
+</body>
+</html>
