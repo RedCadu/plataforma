@@ -1,0 +1,122 @@
+{
+ "tag": "Tema para casa 3",
+ "titulo": [
+  "Geração Z e mercado de",
+  "trabalho"
+ ],
+ "cartoes": [
+  [
+   "O recorte do tema",
+   "A banca perguntou quem se adapta a quem. O mercado muda para receber a geração Z, e o jovem também precisa se ajustar.",
+   "O texto responde à pergunta com os dois lados."
+  ],
+  [
+   "Capitães da Areia",
+   "Os meninos do trapiche, de Jorge Amado, criam as próprias regras num mundo que não os escuta.",
+   "Alusão: jovens reagem a estruturas que os ignoram."
+  ],
+  [
+   "Admirável Mundo Novo",
+   "No romance de Aldous Huxley, cada um nasce destinado a uma função fixa.",
+   "Alusão: hoje, o jovem recusa a função sem sentido."
+  ],
+  [
+   "Constituição Federal, art. 7º",
+   "Limita a jornada a 8 horas por dia e 44 por semana.",
+   "D1: dá base à busca por qualidade de vida."
+  ],
+  [
+   "Estatuto da Juventude",
+   "Garante trabalho digno ao jovem de 15 a 29 anos.",
+   "D1: apoia a exigência de bons ambientes."
+  ],
+  [
+   "Ailton Krenak",
+   "Em Futuro Ancestral, defende que o futuro se constrói aprendendo com os mais velhos.",
+   "D2: a troca entre gerações, para quem tolera pouco a crítica."
+  ],
+  [
+   "Jessé Souza",
+   "Em A Ralé Brasileira, mostra que nem todo jovem tem condições de escolher onde trabalhar.",
+   "D2: a pressa na carreira."
+  ],
+  [
+   "Quem é mais afetado?",
+   "Jovens no primeiro emprego e gestores de gerações anteriores.",
+   "O olhar social do tema."
+  ],
+  [
+   "Cuidado!",
+   "Os dados do IBGE sobre desemprego jovem já estão nos textos da prova.",
+   "Não contam como repertório seu: traga outro de fora."
+  ],
+  [
+   "Proposta",
+   "As empresas, com apoio do Ministério do Trabalho, implantam mentoria em duplas de profissionais experientes e iniciantes.",
+   "Agente + ação + meio + finalidade + detalhe."
+  ]
+ ],
+ "palavras": [
+  "GERAÇÃO",
+  "MERCADO",
+  "ADAPTAÇÃO",
+  "PROPÓSITO",
+  "MENTORIA",
+  "EXPERIÊNCIA",
+  "DIÁLOGO",
+  "CARREIRA",
+  "RESPEITO"
+ ],
+ "quiz": [
+  [
+   "O que a pergunta do tema quer de você?",
+   [
+    "Escolher um culpado",
+    "Mostrar a adaptação dos dois lados",
+    "Contar a história da internet"
+   ],
+   1,
+   "Mercado e jovem precisam se ajustar."
+  ],
+  [
+   "Qual destes NÃO conta como repertório seu?",
+   [
+    "Capitães da Areia",
+    "Ailton Krenak",
+    "Os dados do IBGE sobre desemprego jovem"
+   ],
+   2,
+   "Eles já estão nos textos da prova."
+  ],
+  [
+   "Qual repertório combina com o D1, sobre qualidade de vida?",
+   [
+    "Constituição Federal, art. 7º",
+    "Ailton Krenak",
+    "Jessé Souza"
+   ],
+   0,
+   "Ela limita a jornada de trabalho."
+  ],
+  [
+   "Qual conectivo abre o D2?",
+   [
+    "De fato",
+    "Entretanto",
+    "Em primeiro lugar"
+   ],
+   1,
+   "O D2 é o contra-argumento do D1."
+  ],
+  [
+   "Qual proposta tem cara de nota alta?",
+   [
+    "Mentoria nas empresas, com apoio do Ministério do Trabalho",
+    "O jovem se esforçar mais",
+    "Acabar com a hierarquia"
+   ],
+   0,
+   "Tem agente e ação."
+  ]
+ ]
+}

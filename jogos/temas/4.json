@@ -1,0 +1,122 @@
+{
+ "tag": "Tema para casa 4",
+ "titulo": [
+  "Redes sociais e o hábito da",
+  "leitura"
+ ],
+ "cartoes": [
+  [
+   "O recorte do tema",
+   "A banca perguntou: favorecem ou prejudicam? As redes aproximam o jovem do livro, mas atrapalham a leitura profunda.",
+   "A sua tese precisa responder à pergunta."
+  ],
+  [
+   "Fahrenheit 451",
+   "No romance de Ray Bradbury, os livros são queimados numa sociedade que já tinha trocado a leitura pela distração.",
+   "Alusão: o perigo não é só proibir, é distrair."
+  ],
+  [
+   "A Hora da Estrela",
+   "Macabéa, de Clarice Lispector, ouve fragmentos de informação no rádio e não consegue entendê-los.",
+   "Alusão: informação solta não forma ninguém."
+  ],
+  [
+   "Antonio Candido",
+   "Em O Direito à Literatura, defende a literatura como necessidade universal.",
+   "D1: as redes ampliam o acesso a ela."
+  ],
+  [
+   "Constituição Federal, art. 215",
+   "Garante a todos o acesso às fontes da cultura.",
+   "D1: legitima novos caminhos até o livro."
+  ],
+  [
+   "Conceição Evaristo",
+   "Em Olhos d'Água, mostra o poder da leitura que nasce da identificação.",
+   "D1: como nos clubes de leitura on-line."
+  ],
+  [
+   "Nicholas Carr",
+   "Em A Geração Superficial, mostra que a internet troca a leitura profunda pela varredura rápida.",
+   "D2: a leitura em fragmentos."
+  ],
+  [
+   "Constituição Federal, art. 205",
+   "Diz que a educação visa ao pleno desenvolvimento da pessoa.",
+   "D2: a escola precisa garantir a leitura analítica."
+  ],
+  [
+   "Cuidado!",
+   "O BookTok e a pesquisa Retratos da Leitura já estão nos textos da prova.",
+   "Não contam como repertório seu: traga outro de fora."
+  ],
+  [
+   "Proposta",
+   "As escolas criam clubes de leitura que começam nas redes e terminam no livro, com rodas de conversa.",
+   "Agente + ação + meio + finalidade + detalhe."
+  ]
+ ],
+ "palavras": [
+  "LEITURA",
+  "LITERATURA",
+  "CONCENTRAÇÃO",
+  "ATENÇÃO",
+  "PROFUNDIDADE",
+  "CULTURA",
+  "CRÍTICA",
+  "FRAGMENTO",
+  "HÁBITO"
+ ],
+ "quiz": [
+  [
+   "A banca fez uma pergunta. O que não pode faltar?",
+   [
+    "Uma tese que responda a ela",
+    "Uma lista de redes sociais",
+    "O resumo de um livro"
+   ],
+   0,
+   "Se a banca perguntou, existe resposta."
+  ],
+  [
+   "Qual destes NÃO conta como repertório seu?",
+   [
+    "Fahrenheit 451",
+    "O BookTok",
+    "Antonio Candido"
+   ],
+   1,
+   "Ele já está nos textos da prova."
+  ],
+  [
+   "Qual repertório combina com o D2, sobre leitura em fragmentos?",
+   [
+    "Constituição Federal, art. 215",
+    "Conceição Evaristo",
+    "Nicholas Carr"
+   ],
+   2,
+   "Ele mostra a troca da leitura profunda pela rápida."
+  ],
+  [
+   "Qual lado o D1 mostra?",
+   [
+    "As redes aproximam o jovem do livro",
+    "As redes tiram a concentração",
+    "O celular precisa ser proibido"
+   ],
+   0,
+   "O D1 traz o avanço. A crítica fica para o D2."
+  ],
+  [
+   "Qual proposta tem cara de nota alta?",
+   [
+    "Proibir as redes sociais",
+    "Clubes de leitura nas escolas, do post ao livro",
+    "Cada um ler mais"
+   ],
+   1,
+   "Tem agente, ação e meio."
+  ]
+ ]
+}
