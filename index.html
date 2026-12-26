@@ -369,6 +369,14 @@ html.escuro .conqBox{background:linear-gradient(180deg,#2a1810 0,#1b1b1b 120px);
 .atalhos button{position:relative}.atalhos button b.bdg{position:absolute;top:6px;right:8px;margin:0;min-width:24px;height:24px;padding:0 7px;border-radius:99px;background:#FF4103;color:#fff;font:700 13px/24px Poppins,sans-serif;display:inline-grid;place-items:center;box-shadow:0 0 0 2px #fff}
 .atalhos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:14px 0 0}.atalhos button{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border:1px solid #e8e8e8;border-radius:16px;padding:16px 8px;font:600 14px Poppins,sans-serif;cursor:pointer;color:#1A1A1A}.atalhos button span{font-size:26px}.atalhos button:hover{border-color:var(--or)}
 .bt{background:#fff;border-radius:22px;border:1px solid #e8e8e8;overflow:hidden;margin:18px 0}.bt .hd{background:#1A1A1A;color:#fff;padding:22px 24px;display:flex;align-items:center;gap:22px}.bt .big{font-family:Anton,sans-serif;font-size:84px;line-height:.9;color:#FF4103}.bt .hd h2{font-family:Anton,sans-serif;font-weight:400;font-size:28px;margin:0;color:#fff}.bt .hd p{margin:4px 0 0;color:#ccc;font-size:13.5px}.bt .nov{margin-left:auto;background:#FF4103;border-radius:14px;padding:10px 16px;font-weight:700;font-size:13px;text-align:center;flex:none}.bt .nov b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:28px;line-height:1}.bt .g{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:18px}.bt .c{border:1.5px solid #e8e8e8;border-radius:16px;padding:14px 14px 14px 18px;position:relative;cursor:pointer;background:#fff;text-align:left;font:inherit;color:inherit}.bt .c i{position:absolute;left:0;top:14px;bottom:14px;width:5px;border-radius:0 4px 4px 0;background:var(--k)}.bt .c b{font-family:Anton,sans-serif;font-weight:400;font-size:38px;line-height:1;color:var(--k);display:block}.bt .c span{display:block;font-weight:700;font-size:15px;margin-top:4px}.bt .c small{display:block;color:#6b6b6b;font-size:12.5px;margin-top:2px}.bt .c em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--k);display:block;margin-top:8px}.bt .tg{position:absolute;top:10px;right:10px;background:#FF4103;color:#fff;font:700 10px Poppins,sans-serif;border-radius:6px;padding:2px 7px}.bt .sub{padding:0 18px 18px}.bt .sub h3{font-family:Anton,sans-serif;font-weight:400;font-size:19px;margin:4px 0 10px}.bt .chs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.bt .chs button{border:1.5px solid #e8e8e8;background:#fff;border-radius:99px;padding:6px 12px;font:600 13px Poppins,sans-serif;cursor:pointer}.bt .chs button b{color:#FF4103}@media(max-width:700px){.bt .hd{flex-wrap:wrap}.bt .g{grid-template-columns:1fr 1fr}.bt .big{font-size:66px}}
+/* Caduzinho: envio da redação, espera da correção, melhor nota e chat de dúvidas */
+.czC{overflow:hidden}.czF{display:flex;align-items:flex-end;gap:14px}.czF>img{flex:none;height:150px;width:auto;margin-bottom:-18px}.czF .czT{flex:1;align-self:center}.czF h3{font-size:24px;margin:0 0 6px}.czF p{margin:0}.czF .czBt{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.czF.peq>img{height:118px;margin-top:-6px}.czF.peq h3{font-size:20px}#corr .czF.peq>img{height:92px}
+.czFace{width:38px;height:38px;border-radius:50%;background:#FF4103;overflow:hidden;flex:none}.czFace img{display:block;width:100%;height:100%;object-fit:cover}
+#evCz{max-width:620px;border:2px solid var(--or);position:relative}#evCz .czF{position:relative;z-index:1}#evCz .czF>img{height:210px;animation:czPula .7s cubic-bezier(.2,.9,.3,1.3)}@keyframes czPula{0%{transform:translateY(60px)}100%{transform:none}}
+#evCz .cf{position:absolute;z-index:0;top:-14px;width:9px;height:15px;border-radius:2px;animation:czCai 2.6s ease-in forwards;pointer-events:none}@keyframes czCai{100%{transform:translateY(420px) rotate(540deg);opacity:0}}
+@media(max-width:520px){#evCz .czF{align-items:center;flex-direction:column-reverse;text-align:center}#evCz .czT{flex:none;width:100%}#evCz .czBt{justify-content:center}#evCz .czF>img{height:190px}.czF.peq>img{height:104px}#corr .czF.peq>img{height:76px}}
+@media(prefers-reduced-motion:reduce){#evCz .czF>img{animation:none}#evCz .cf{display:none}}
 </style>
 </head>
 <body>
@@ -581,6 +589,7 @@ html.escuro .conqBox{background:linear-gradient(180deg,#2a1810 0,#1b1b1b 120px);
 <li>O feedback aparece em "Minhas redações" quando a correção ficar pronta.</li>
 </ol></div></div>
 <div class="card" id="evFim" style="max-width:620px" hidden></div>
+<div class="card czC" id="evCz" hidden></div>
 <form class="card" id="evForm" style="max-width:620px">
 <div id="evTeste" hidden><span style="font-weight:600">Qual texto você vai enviar?</span><div class="cb" id="evProva"><button type="button" data-v="p-ufms|">Texto UFMS</button><button type="button" data-v="p-ufgd|">Texto UFGD</button><button type="button" data-v="uems|">Texto UEMS</button><button type="button" data-v="enem|">Texto ENEM</button><button type="button" data-v="unioeste|">Texto Unioeste</button><button type="button" data-v="unirv|">Texto Uni-RV</button><button type="button" data-v="unesp|">Texto UNESP</button><button type="button" data-v="usp|">Texto USP</button><button type="button" data-v="gen|">Gêneros textuais</button></div><div id="evGenBox" hidden style="margin-top:10px"><span style="font-weight:600">Qual gênero?</span><select id="evGen" style="display:block;width:100%;margin-top:6px"><option value="">Escolha o gênero</option><option value="artigo">Artigo de opinião</option><option value="carta">Carta (UEM)</option><option value="carta-aberta">Carta aberta</option><option value="carta-solicitacao">Carta de solicitação</option><option value="comentario">Comentário crítico</option><option value="comentario-rede">Comentário de rede social</option><option value="narracao">Narração</option><option value="resposta">Resposta argumentativa</option><option value="resposta-interpretativa">Resposta interpretativa</option></select></div></div>
 <div id="evNormal"><label for="evCurso">Curso</label><select id="evCurso"></select>
@@ -614,6 +623,7 @@ html.escuro .conqBox{background:linear-gradient(180deg,#2a1810 0,#1b1b1b 120px);
 
 <section class="view" id="v-minhas" hidden>
 <h1 style="margin-bottom:12px">Minhas redações</h1>
+<div class="card czC" id="miCz" style="margin-bottom:12px" hidden></div>
 <div class="card" style="padding:6px 12px"><table><thead><tr><th>Tema</th><th>Enviada</th><th>Situação</th><th>Nota</th></tr></thead><tbody id="miT"></tbody></table></div>
 </section>
 
@@ -1382,6 +1392,7 @@ const EUF=r=>!!r&&r.criterio==='ufgd';const ERV=r=>!!r&&(r.criterio==='unirv'||r
 const notaTxt=(r,n)=>n==null?'—':ERV(r)?nRV(n)+' <span class="hint" style="font:12px Poppins,sans-serif">de 8</span>':EUF(r)?nUF(n)+' <span class="hint" style="font:12px Poppins,sans-serif">(×4: '+nUF4(n)+')</span>':n;
 const cor=c=>([...COMP_ENEM,...COMP_UNI,...COMP_FAP,...COMP_UFGD,...COMP_RV].find(x=>x[0]===c)||[0,0,'#1A1A1A'])[2];
 const dt=d=>d?new Date(d).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}):'—';
+const czF=(pose,tit,tx,cls)=>'<div class="czF'+(cls?' '+cls:'')+'"><img src="/caduzinho/'+pose+'.webp" alt=""><div class="czT"><h3>'+tit+'</h3>'+tx+'</div></div>';
 const SIT={fila:'<span class="pill or">Na fila</span>',corrigindo:'<span class="pill">Corrigindo</span>',corrigida:'<span class="pill dk">Corrigida</span>'};
 const fotoUrl=async p=>{const T=ms=>new Promise(ok=>setTimeout(()=>ok({}),ms));for(let k=0;k<2;k++){try{const r=await Promise.race([sb.storage.from('redacoes').createSignedUrl(p,3600),T(8000)]);if(r&&r.data&&r.data.signedUrl)return r.data.signedUrl}catch(e){}}try{const r=await Promise.race([sb.storage.from('redacoes').download(p),T(15000)]);if(r&&r.data)return URL.createObjectURL(r.data)}catch(e){}return ''};
 const MOV=!matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1780,7 +1791,7 @@ async function pacEnvio(){const p=pacDe(),el=$('evPac');el.hidden=true;$('evFim'
  if(!q){$('evForm').hidden=true;$('evFim').hidden=false;$('evTesteAviso').hidden=true;$('evFim').innerHTML='<h2 style="margin:0 0 6px">Você já usou as '+p.total+' redações do seu pacote</h2><p style="margin:0 0 14px">Parabéns por ter escrito tanto este ano! As que você já enviou continuam sendo corrigidas. Para enviar mais, fale com a secretaria.</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/5567999043284?text='+encodeURIComponent('Olá! Usei todas as redações do meu pacote e quero saber como enviar mais.')+'">Falar com a secretaria</a>';return}
  el.innerHTML='<b style="color:var(--or)">'+(q===1?'Resta 1':'Restam '+q)+' de '+p.total+'</b> redações no seu pacote do ano. Cada envio desconta uma.';el.hidden=false}
 async function enviar(){
- banners();pacEnvio();
+ $('evCz').hidden=true;banners();pacEnvio();
  $('evTesteAviso').hidden=!TESTE;$('evTeste').hidden=!TESTE;$('evNormal').hidden=TESTE;$('evMsg').textContent='';$('evPropBox').hidden=!TESTE;$('evPropQt').textContent='Pode mandar até 4 fotos.';
  if(TESTE){PROVA=null;$('evGenBox').hidden=true;$('evGen').value='';[...$('evProva').children].forEach(b=>{b.style.cssText='border-color:#1A1A1A;color:#1A1A1A'});return}
  const {data:L}=await sb.from('liberacoes').select('curso_id').eq('aluno_id',me.id);const s=LIBS(L);
@@ -1893,14 +1904,21 @@ $('evForm').onsubmit=async e=>{e.preventDefault();const m=$('evMsg'),b=$('evBtn'
   const c=CURSOS.find(x=>x.id===cid);
   const {data:nova,error}=await sb.from('redacoes').insert({aluno_id:me.id,curso_id:cid,tema_id:TESTE?null:(+$('evTema').value||null),genero:gen,criterio:crit||(c&&c.criterio)||'enem',foto_path:path,status:'fila',proposta_tema:precisaProp?propTema:null,proposta_fotos:propFotos}).select('id').single();if(error)throw error;
   /* a pré-correção agora começa sozinha no servidor, assim que a redação entra na fila */
-  m.className='msg ok';m.textContent='Redação enviada! Você acompanha em "Minhas redações".';e.target.reset();$('evPropQt').textContent='Pode mandar até 4 fotos.';$('evPrev').hidden=true;$('evChk').hidden=true;FOTO_OK=null;FOTO_FALHAS=0;FOTO_FORCA=false;const ok=m.textContent;await enviar();m.className='msg ok';m.textContent=ok;
+  m.className='msg ok';m.textContent='Redação enviada! Você acompanha em "Minhas redações".';e.target.reset();$('evPropQt').textContent='Pode mandar até 4 fotos.';$('evPrev').hidden=true;$('evChk').hidden=true;FOTO_OK=null;FOTO_FALHAS=0;FOTO_FORCA=false;await enviar();m.textContent='';czEnviou();
  }catch(err){m.className='msg err';m.textContent=(typeof Event!=='undefined'&&err instanceof Event)?'Não consegui abrir esse arquivo. Envie uma foto ou um PDF da redação.':'Não deu certo: '+(err.message||err)}
  b.disabled=false};
+
+/* o Caduzinho comemora o envio; o formulário volta em "Enviar outra" */
+function czEnviou(){const c=$('evCz');
+ c.innerHTML=(MOV?[...Array(14)].map((_,i)=>'<i class="cf" style="left:'+(4+i*7)+'%;background:'+['#FF4103','#1A1A1A','#ffb199'][i%3]+';animation-delay:'+(i*7%5)/6+'s"></i>').join(''):'')+
+  czF('caneta','Redação enviada!','<p>Boa! Agora é com o professor. Você acompanha tudo em "Minhas redações".</p><div class="czBt"><button class="btn" type="button" data-go2="minhas">Ver minhas redações</button><button class="btn ghost" type="button" id="czOutra">Enviar outra</button></div>');
+ c.hidden=false;$('evForm').hidden=true;$('evTesteAviso').hidden=true;$('czOutra').onclick=()=>{enviar();scrollTo(0,0)};c.scrollIntoView({block:'center',behavior:MOV?'smooth':'auto'})}
 
 /* ---------- aluno: minhas ---------- */
 async function minhas(){
  const {data:R}=await sb.from('redacoes').select('*,tema:temas(titulo),correcao:correcoes(nota_total)').eq('aluno_id',me.id).order('enviada_em',{ascending:false});
  const nome=r=>r.tema?r.tema.titulo:(r.proposta_tema?(r.proposta_tema.length>70?r.proposta_tema.slice(0,70)+'…':r.proposta_tema)+' · ':'')+(r.criterio==='ufgd'?'UFGD':r.curso_id==='p-ufms'?'UFMS':r.curso_id==='fapec'?'UFMS':r.curso_id==='unioeste'?'Unioeste':((CURSOS.find(c=>c.id===r.curso_id)||{}).nome||'Tema livre'))+(r.genero?' · '+r.genero:'');
+ {const n=(R||[]).filter(r=>r.status!=='corrigida').length,c=$('miCz');c.hidden=!n;if(n)c.innerHTML=czF('pensa',n===1?'Sua redação está com o professor':'Suas '+n+' redações estão com o professor','<p>Quando a correção ficar pronta, ela aparece aqui.</p>','peq')}
  $('miT').innerHTML=(R||[]).length?(R||[]).map(r=>'<tr class="row" data-id="'+r.id+'"><td><b>'+esc(nome(r))+'</b></td><td>'+dt(r.enviada_em)+'</td><td>'+(SIT[r.status]||'')+'</td><td>'+(r.status==='corrigida'&&r.correcao?'<b>'+notaTxt(r,Array.isArray(r.correcao)?r.correcao[0]?.nota_total:r.correcao.nota_total)+'</b>':'—')+'</td></tr>').join(''):'<tr><td colspan="4"><div class="empty">Você ainda não enviou redação.</div></td></tr>';
  $('miT').onclick=e=>{const t=e.target.closest('[data-id]');if(!t)return;const r=R.find(x=>x.id==t.dataset.id);if(r.status==='corrigida')verCorrecao(r,nome(r));};
 }
@@ -1917,11 +1935,11 @@ async function verCorrecao(r,titulo){
  '<h3 style="margin:16px 0 4px;font-size:17px">Marcações</h3>'+((M||[]).map((m,i)=>'<div class="ml"><span class="n" style="background:'+cor(m.competencia)+'">'+(i+1)+'</span><div style="flex:1"><b>'+esc(m.competencia||'')+'</b> '+esc(m.comentario||'')+(MU[m.audio_path]?'<audio controls preload="none" src="'+MU[m.audio_path]+'" style="width:100%;margin-top:6px"></audio>':'')+'</div></div>').join('')||'<p class="hint">Sem marcações.</p>')+'<div id="duv" style="margin-top:18px"></div></div></div>';
  $('corr').hidden=false;chatDuvidas(r);document.body.style.overflow='hidden';$('cX').onclick=fechaCorr;
  if(me&&me.papel==='aluno')document.querySelectorAll('#corr audio').forEach(a=>a.addEventListener('play',()=>sb.rpc('audio_ouvido',{p_red:r.id}),{once:true}));
- {const na=document.querySelector('#corr .notaAni');if(na){contaNum(na);if(me&&me.papel==='aluno'){sb.from('redacoes').select('id,correcao:correcoes(nota_total)').eq('aluno_id',me.id).eq('status','corrigida').then(({data})=>{const ns=(data||[]).map(x=>{const c=Array.isArray(x.correcao)?x.correcao[0]:x.correcao;return c&&c.nota_total}).filter(v=>v!=null);if(ns.length>1&&+na.dataset.n>=Math.max(...ns)){rabisca(na);const t=$('melhorTag');if(t)t.innerHTML='<span class="melhor">🏆 Sua melhor nota!</span>'}})}}}
+ {const na=document.querySelector('#corr .notaAni');if(na){contaNum(na);if(me&&me.papel==='aluno'){sb.from('redacoes').select('id,correcao:correcoes(nota_total)').eq('aluno_id',me.id).eq('status','corrigida').then(({data})=>{const ns=(data||[]).map(x=>{const c=Array.isArray(x.correcao)?x.correcao[0]:x.correcao;return c&&c.nota_total}).filter(v=>v!=null);if(ns.length>1&&+na.dataset.n>=Math.max(...ns)){rabisca(na);const t=$('melhorTag');if(t){t.innerHTML='<span class="melhor">🏆 Sua melhor nota!</span>';t.closest('h2').insertAdjacentHTML('afterend','<div class="card czC" style="margin:10px 0 14px">'+czF(+na.dataset.n>=MAXN?'nota1000':'joinha','Você se superou!','<p>É a sua maior nota até agora.</p>','peq')+'</div>')}}})}}}
 }
 
 /* ---------- chat de dúvidas da redação (Caduzinho · fase 1: o professor responde por áudio) ---------- */
-const CZ='<div style="width:34px;height:34px;border-radius:50%;background:#FF4103;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:none">CZ</div>';
+const CZ='<div class="czFace"><img src="/caduzinho/rosto.webp" alt="Caduzinho"></div>';
 const iniciais=t=>String(t||'?').trim().split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase();
 async function chatDuvidas(r){
  const box=$('duv');if(!box)return;
