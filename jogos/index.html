@@ -108,14 +108,14 @@ button{font:inherit;cursor:pointer;color:inherit;border:0}
 .b-gr{background:var(--gr);box-shadow:0 6px 0 var(--grd)}.b-gr:active{box-shadow:0 2px 0 var(--grd)}
 .b-ye{background:var(--ye);color:#5a3b00;box-shadow:0 6px 0 var(--yed)}.b-ye:active{box-shadow:0 2px 0 var(--yed)}
 .b-or{background:var(--or);box-shadow:0 6px 0 var(--ord)}.b-or:active{box-shadow:0 2px 0 var(--ord)}
-#grid{display:grid;gap:4px;user-select:none;background:#fdeceb;padding:10px;border-radius:20px;border:3px solid var(--re)}
+#grid{display:grid;gap:4px;max-width:540px;margin:0 auto;user-select:none;background:#fdeceb;padding:10px;border-radius:20px;border:3px solid var(--re)}
 #grid button{padding:0;line-height:1;aspect-ratio:1;display:grid;place-items:center;font-family:Poppins;font-weight:800;font-size:clamp(12px,3.3vw,19px);border-radius:9px;background:#fff;box-shadow:0 2px 0 #f2c6c4;cursor:pointer;transition:transform .1s}
 #grid button.sel{background:var(--ye);transform:scale(1.12)}#grid button.got{background:var(--re);color:#fff;box-shadow:0 2px 0 var(--red)}
 #words{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 0;padding:0;list-style:none}
 #words li{background:#ece7e1;padding:5px 13px;border-radius:99px;font-size:14px}#words li.got{background:var(--gr);color:#fff;text-decoration:line-through}
 .q h3{font-family:Poppins;font-weight:800;font-size:clamp(20px,4.2vw,26px);line-height:1.25;margin:2px 0 16px}
 .opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:760px){.opts{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}}
 .opt{display:flex;align-items:center;gap:10px;text-align:left;min-height:72px;border-radius:18px;padding:12px 14px;color:#fff;font-size:17px;transition:transform .08s,opacity .2s}
 .opt svg{flex:none;width:28px;height:28px}
 .opt:nth-child(1){background:var(--pu);box-shadow:0 6px 0 var(--pud)}.opt:nth-child(2){background:var(--bo);box-shadow:0 6px 0 #5e0f25}.opt:nth-child(3){background:var(--ye);color:#5a3b00;box-shadow:0 6px 0 var(--yed)}
