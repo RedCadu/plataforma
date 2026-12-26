@@ -147,6 +147,7 @@ ol.steps{list-style:none;padding:0;margin:10px 0;counter-reset:st}ol.steps li{co
 .cont.fim{background:var(--or)}.cont.fim b{color:#fff}.cont.fim .pts i.off{background:rgba(255,255,255,.4)}
 .bficha .chk.sel{font-weight:600}.bficha .chk.trava{opacity:.4}
 @media(max-width:600px){.tabs{gap:0;justify-content:space-between}.tabs a{min-width:0;padding:8px 5px}}
+#w_cb[hidden],#w_provab[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -355,6 +356,7 @@ ol.steps{list-style:none;padding:0;margin:10px 0;counter-reset:st}ol.steps li{co
 <p class="hint">É para este e-mail que o Asaas envia os boletos.</p>
 <div class="two">
 <div><label class="f" for="r_forma">Forma de pagamento <span class="req">*</span></label><select id="r_forma" required><option value="">Escolha</option><option>Boleto</option><option>Cartão de crédito</option><option>À vista</option></select></div>
+<div id="w_provab" hidden><label class="f" for="r_provab">Qual prova você vai fazer? <span class="req">*</span></label><select id="r_provab" required></select></div>
 <div id="w_vezes"><label class="f" for="r_vezes">Dividir em <span class="req">*</span></label><select id="r_vezes"></select></div>
 <div id="w_venc"><label class="f" for="r_venc">Dia de vencimento <span class="req">*</span></label><select id="r_venc"></select></div>
 <div id="w_desc" hidden><select id="r_desc"><option>Não</option></select></div>
@@ -370,6 +372,7 @@ ol.steps{list-style:none;padding:0;margin:10px 0;counter-reset:st}ol.steps li{co
 <label class="chk pres"><input type="checkbox" id="c2" required><span>Estou ciente de que os boletos são enviados pelo <b>Asaas</b>, e de que, se não forem pagos em dia, o sistema envia cobranças automáticas, com multa de 2% e juros de 1% ao mês. <span class="req">*</span></span></label>
 
 <label class="chk pres irc"><input type="checkbox" id="c9" required><span>Estou ciente de que o curso é um <b>curso livre</b> e <b>não pode ser declarado como despesa com instrução no imposto de renda</b>, conforme a Lei nº 9.250/1995, art. 8º, inciso II, alínea "b". <span class="req">*</span></span></label>
+<div class="box or" id="w_cb" hidden style="margin-bottom:12px"><b>Como o curso abre no boleto</b><p id="avB" style="margin:6px 0 10px"></p><p id="av7" style="margin:0 0 12px;font-weight:600"></p><label class="chk" style="border:0;padding:0"><input type="checkbox" id="c10" required><span>Li e entendi como o curso abre no boleto. <span class="req">*</span></span></label></div>
 <label class="chk onl"><input type="checkbox" id="c8" required><span>Estou ciente de que a compra tem <b>7 dias de garantia</b> para desistência, conforme o Código de Defesa do Consumidor, e de que o acesso é liberado depois da confirmação do pagamento. <span class="req">*</span></span></label>
 <div class="box" style="margin-top:16px">
 <h3>Como usamos seus dados (LGPD)</h3>
@@ -470,6 +473,13 @@ const ON={
   {n:'EsPCEx',p:'R$ 497',pay:'Pix, boleto ou cartão · até 3x sem juros',hi:1,items:['11 temas no padrão EsPCEx, com textos motivadores','8 correções com feedback, com os critérios oficiais da EsPCEx','Dissertação de 25 a 30 linhas em 3ª pessoa']}]}
 };
 (()=>{const f=ON.fapec.plans;f[1].items=['Aulas de teoria','12 temas comentados, com mapa mental e áudio do professor (liberados ao longo de 2027)','12 correções com feedback','10 redações comentadas','Grupo no WhatsApp'];f[2].items=['Tudo do Premium','Os 28 temas comentados + os novos temas de 2027','28 correções, uma por tema','Banco completo de redações comentadas','3 simulados com correção','Aula de Véspera 2027']})();
+/* boleto nos cursos online: uma parte por semana, a partir da matrícula. O número de vezes, as partes e a data da prova vêm do banco (boleto_vezes). AVISO_BOLETO: texto aprovado pelo professor em 26/12/2026, não mudar sem o ok dele */
+const AVISO_BOLETO='No boleto, o curso abre uma parte por semana, a partir da sua matrícula. Se um boleto atrasar, as próximas partes esperam o pagamento. O que já abriu continua seu até o fim do curso. No Pix e no cartão, tudo abre na hora.',SETE='Você tem 7 dias para desistir da compra, com o dinheiro de volta.';
+const BOLETO=['enem','fapec','ufgd','uems','unirv'];
+BOLETO.forEach(k=>ON[k].plans.forEach(p=>{const v=+p.p.replace(/\D/g,''),m=k==='unirv'||v<=500?3:6,c=v<=500?3:v<=1000?5:6;p.pay='Pix, boleto ou cartão · '+(c===m?'até '+c+'x sem juros':'cartão até '+c+'x, boleto até '+m+'x, sem juros')}));
+const API='https://bdccqqxdxtnlisranqpn.supabase.co/rest/v1/rpc/',KEY='sb_publishable_b2xnEQAgIxQCyKGUThmE_w_EYLo8jpV';
+const temBoleto=()=>!!plano&&BOLETO.includes(plano.k);
+let provasB=[];
 function renderOnline(k){
  const c=ON[k];
  let h='<h1>'+c.title+'</h1><p class="lead">'+c.sub+'</p>';
@@ -509,6 +519,8 @@ function fillVezes(){
  const f=$('r_forma').value, sel=$('r_vezes');
  const pm=plano?((plano.p.pay.match(/até (\d+)x/i)||[])[1]|0)||1:12;
  const max=plano?(f==='Cartão de crédito'?pm:1):f==='Cartão de crédito'?12:maxBoleto;
+ $('w_provab').hidden=!(temBoleto()&&f==='Boleto'&&provasB.length>1);$('w_cb').hidden=!(plano&&f==='Boleto');$('avB').textContent=AVISO_BOLETO;$('av7').textContent=SETE;
+ if(plano&&f==='Boleto'){$('w_venc').style.display='none';$('w_desc').style.display='none';vezesBoleto();return}
  if(plano){$('w_venc').style.display='none';$('w_desc').style.display='none';$('w_vezes').style.display=f==='Cartão de crédito'&&pm>1?'':'none';sel.innerHTML='<option value="">Escolha</option>'+Array.from({length:max},(_,i)=>i+1).map(n=>'<option>'+(n===1?'1 vez':n+' vezes')+'</option>').join('');$('h_vezes').textContent=f==='Cartão de crédito'&&pm>1?'No cartão: até '+pm+'x sem juros.':'';return}
  const av=f==='À vista';
  $('w_vezes').style.display=av||!f?'none':'';
@@ -517,17 +529,28 @@ function fillVezes(){
  sel.innerHTML='<option value="">Escolha</option>'+Array.from({length:max},(_,i)=>i+1).map(n=>'<option>'+(n===1?'1 vez':n+' vezes')+'</option>').join('');
  $('h_vezes').textContent=f==='Boleto'?'Matrícula feita agora: dá para dividir em até '+maxBoleto+' vezes no boleto, terminando em '+(ateJan?'dezembro':'novembro')+' de 2027.':f==='Cartão de crédito'?'No cartão: até 12 vezes, pelo valor integral.':'';
 }
-$('r_forma').addEventListener('change',fillVezes);
+/* boleto online: quantas vezes cabem antes da prova e quando vence cada um */
+const somaMes=(iso,n)=>{const [a,m,d]=iso.split('-').map(Number),u=new Date(Date.UTC(a,m-1+n+1,0)).getUTCDate();return new Date(Date.UTC(a,m-1+n,Math.min(d,u))).toISOString().slice(0,10)},br=i=>i.split('-').reverse().slice(0,2).join('/');
+async function carregaProvas(){provasB=[];if(!temBoleto())return;const pl=plano;try{const r=await fetch(API+'boleto_vezes',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify({p_curso:pl.k,p_plano:pl.p.n})});const j=r.ok?await r.json():[];if(plano!==pl)return;provasB=j}catch(_){}
+ const o=[...$('r_forma').options].find(x=>x.text==='Boleto');if(!provasB.some(p=>p.max>1)){if(o)o.remove()}else if(!o){const n=document.createElement('option');n.text='Boleto';$('r_forma').add(n,2)}
+ $('r_provab').innerHTML='<option value="">Escolha</option>'+provasB.map(p=>'<option value="'+p.id+'"'+(p.max?'':' disabled')+'>'+p.nome+(p.max?'':' (sem tempo para o boleto)')+'</option>').join('');if(provasB.length===1)$('r_provab').value=provasB[0].id;fillVezes()}
+function vezesBoleto(){const p=provasB.find(x=>String(x.id)===$('r_provab').value),sel=$('r_vezes'),v=+plano.p.p.replace(/\D/g,''),ant=sel.value,rs=x=>x.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+ $('w_vezes').style.display=p?'':'none';
+ if(p&&sel.dataset.b!==p.id+':'+p.max+plano.p.n){sel.innerHTML='<option value="">Escolha</option>'+Array.from({length:p.max-1},(_,i)=>i+2).map(n=>'<option value="'+n+' vezes">'+n+'x de '+rs(v/n)+'</option>').join('');sel.dataset.b=p.id+':'+p.max+plano.p.n}
+ const n=parseInt(sel.value)||0,d1=new Date(Date.now()-4*36e5+3*864e5).toISOString().slice(0,10);
+ $('h_vezes').textContent=!p?'Escolha a prova: o último boleto vence antes dela.':!n?'O último boleto vence pelo menos 30 dias antes da prova.':'O 1º boleto vence em '+br(d1)+' e o último em '+br(somaMes(d1,n-1))+', um por mês. O curso fica dividido em cerca de '+p.opcoes[n]+' partes.'}
+['r_vezes','r_provab'].forEach(i=>$(i).addEventListener('change',()=>{if(plano&&$('r_forma').value==='Boleto')vezesBoleto()}));
+$('r_forma').addEventListener('change',()=>{$('r_vezes').dataset.b='';fillVezes()});
 function modoFicha(pl){
  plano=pl;const CR=!!(pl&&pl.k==='correcoes');$('mTit').textContent=CR?'Pedido de correção':'Ficha de matrícula';$('mSub').textContent=CR?'Enviar pedido':pl?'Finalizar matrícula':'Enviar ficha de matrícula';$('eLead').innerHTML=CR?'Seu pedido está preenchido, mas <b>ainda não está confirmado</b>.':'Sua ficha está preenchida, mas a matrícula <b>ainda não está confirmada</b>.';$('wa').textContent=CR?'Enviar pedido pelo WhatsApp':'Enviar ficha pelo WhatsApp';$('eBox').innerHTML=CR?'<b>Para finalizar,</b> envie o seu pedido para o Professor Cadu pelo WhatsApp. Ele confere os dados e manda o link de pagamento.':'<b>Para finalizar,</b> envie a sua ficha para o Professor Cadu pelo WhatsApp. Ele confere os dados e confirma a sua matrícula.';const F=$('ficha');F.classList.toggle('online',!!pl);
- $('r_forma').innerHTML='<option value="">Escolha</option>'+(pl?'<option>Pix</option><option>Cartão de crédito</option>':'<option>Boleto</option><option>Cartão de crédito</option><option>À vista</option>');
+ $('r_forma').innerHTML='<option value="">Escolha</option>'+(pl?'<option>Pix</option>'+(BOLETO.includes(pl.k)?'<option>Boleto</option>':'')+'<option>Cartão de crédito</option>':'<option>Boleto</option><option>Cartão de crédito</option><option>À vista</option>');
  $('mPlano').hidden=!pl;
  const lb=document.querySelector('label[for=a_prova]'),ip=$('a_prova');
  if(pl&&pl.k==='generos'&&pl.p.n==='Por gênero'){lb.textContent='Qual gênero você quer?';ip.placeholder='Ex.: Carta (UEM), Artigo de Opinião';ip.required=true}
  else{lb.textContent='Para qual prova você vai estudar?';ip.placeholder='Ex.: ENEM 2027, UFMS';ip.required=false}
  if(pl){$('mPlano').innerHTML='<b>'+pl.c.title+'</b> · plano <b>'+pl.p.n+'</b> · '+pl.p.p+'<br><small>'+pl.p.pay+'</small>';$('mLead').textContent='';$('mBack').href='#'+pl.k;$('mBack').textContent='← Voltar aos planos'}
  else{$('mLead').textContent='Curso Presencial 2027.';$('mBack').href='#presencial';$('mBack').textContent='← Voltar ao curso presencial'}
- fillVezes();dicaVenc();
+ fillVezes();dicaVenc();carregaProvas();
 }
 modoFicha(null);
 
@@ -567,12 +590,12 @@ $('ficha').addEventListener('submit',async e=>{
  try{const v=id=>{const el=$(id);return el&&el.offsetParent!==null?el.value.trim():''};
   const dados={tipo:plano?'online':'presencial',curso:plano?plano.k:'presencial',curso_nome:plano?plano.c.title:'Presencial 2027',plano:plano?plano.p.n:null,preco:plano?plano.p.p:null,
    nome:v('a_nome'),email:v('a_email'),whatsapp:v('a_whats'),instagram:v('a_insta'),nascimento:$('a_nasc').value,escola:v('a_escola'),turma:v('a_turma'),tipo_matricula:v('a_tipo'),prova:plano?v('a_prova'):null,
-   responsavel:v('r_nome'),cpf:v('r_cpf'),telefone_responsavel:v('r_tel'),vinculo:v('r_vinc'),outras:v('a_outras'),email_responsavel:v('r_email'),pagamento:v('r_forma'),vezes:v('r_vezes'),vencimento:v('r_venc'),ir_ciente:$('c9').checked,desconto:v('r_desc')||'Não',
+   responsavel:v('r_nome'),cpf:v('r_cpf'),telefone_responsavel:v('r_tel'),vinculo:v('r_vinc'),outras:v('a_outras'),email_responsavel:v('r_email'),pagamento:v('r_forma'),vezes:v('r_vezes'),prova_id:plano&&v('r_forma')==='Boleto'?+$('r_provab').value||null:null,vencimento:v('r_venc'),ir_ciente:$('c9').checked,desconto:v('r_desc')||'Não',
    imagem:!!plano&&$('c5').checked,trechos:!!plano&&$('c6').checked,relatorio:$('c7').checked};
   const btE=$('ficha').querySelector('[type=submit]');if(btE.dataset.env)return;btE.dataset.env=1;btE.disabled=true;btE.textContent='Enviando…';
-  let salvo=false,erro='',mid=null;const auto=!!plano&&plano.k!=='mentoria'&&dados.pagamento==='Cartão de crédito';
+  let salvo=false,erro='',mid=null;const auto=!!plano&&plano.k!=='mentoria'&&(dados.pagamento==='Cartão de crédito'||(temBoleto()&&dados.pagamento==='Boleto'));
   for(let t=0;t<2&&!salvo;t++){try{const r=await fetch('https://bdccqqxdxtnlisranqpn.supabase.co/rest/v1/rpc/matricula_enviar',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:'sb_publishable_b2xnEQAgIxQCyKGUThmE_w_EYLo8jpV'},body:JSON.stringify({p_dados:dados,p_provas:plano?[]:pv,p_extras:plano?[]:ex})});salvo=r.ok;if(r.ok)mid=await r.json().catch(()=>null);else erro=(await r.text()).slice(0,200)}catch(er){erro=String(er)}}
-  if(salvo&&mid&&auto){try{const c=await (await fetch('https://bdccqqxdxtnlisranqpn.supabase.co/functions/v1/pagamento-cartao',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({acao:'checkout',matricula_id:mid})})).json();if(c.link){$('pag').href=c.link;$('pag').hidden=false;$('pag').textContent='Pagar no cartão agora';$('wa').className='btn ghost';$('wa').textContent='Dúvida? Falar com o professor';$('eLead').innerHTML='Falta só o pagamento no cartão.';$('eBox').innerHTML='<b>Pague no cartão pelo botão abaixo.</b> Assim que o cartão for aprovado, '+(plano.k==="correcoes"?'o seu pedido é confirmado':'o seu acesso é liberado')+' na hora. Depois, entre em <b>professorcadu.com.br/aluno</b>, toque em <b>Criar senha</b> e use o e-mail <b>'+dados.email+'</b>.'}}catch(_){}}
+  if(salvo&&mid&&auto){try{const c=await (await fetch('https://bdccqqxdxtnlisranqpn.supabase.co/functions/v1/pagamento-cartao',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({acao:'checkout',matricula_id:mid})})).json();if(c.link){$('pag').href=c.link;$('pag').hidden=false;$('pag').textContent=dados.pagamento==='Boleto'?'Abrir o 1º boleto':'Pagar no cartão agora';$('wa').className='btn ghost';$('wa').textContent='Dúvida? Falar com o professor';$('eLead').innerHTML='Falta só o pagamento no cartão.';$('eBox').innerHTML='<b>Pague no cartão pelo botão abaixo.</b> Assim que o cartão for aprovado, '+(plano.k==="correcoes"?'o seu pedido é confirmado':'o seu acesso é liberado')+' na hora. Depois, entre em <b>professorcadu.com.br/aluno</b>, toque em <b>Criar senha</b> e use o e-mail <b>'+dados.email+'</b>.';if(dados.pagamento==='Boleto'){$('eLead').innerHTML='Falta só pagar o 1º boleto.';$('eBox').innerHTML='<b>Abra o 1º boleto pelo botão abaixo.</b> Quando o banco confirmar o pagamento, o que pode levar até 3 dias úteis, a 1ª parte do curso abre, e depois abre uma parte por semana. Os outros boletos chegam por e-mail, um por mês. Depois, entre em <b>professorcadu.com.br/aluno</b>, toque em <b>Criar senha</b> e use o e-mail <b>'+dados.email+'</b>.'}}}catch(_){}}
   if(salvo&&mid){texto+='\n\n✅ Ficha nº '+mid+' registrada na plataforma.';$('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(texto)}
   if(!salvo){texto+='\n\n⚠️ Esta ficha NÃO foi registrada na plataforma ('+erro+'). Lançar manualmente.';$('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(texto)}
  }catch(er){texto+='\n\n⚠️ Esta ficha NÃO foi registrada na plataforma ('+String(er)+'). Lançar manualmente.';$('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(texto)}
