@@ -369,6 +369,9 @@ html.escuro .conqBox{background:linear-gradient(180deg,#2a1810 0,#1b1b1b 120px);
 .atalhos button{position:relative}.atalhos button b.bdg{position:absolute;top:6px;right:8px;margin:0;min-width:24px;height:24px;padding:0 7px;border-radius:99px;background:#FF4103;color:#fff;font:700 13px/24px Poppins,sans-serif;display:inline-grid;place-items:center;box-shadow:0 0 0 2px #fff}
 .atalhos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:14px 0 0}.atalhos button{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border:1px solid #e8e8e8;border-radius:16px;padding:16px 8px;font:600 14px Poppins,sans-serif;cursor:pointer;color:#1A1A1A}.atalhos button span{font-size:26px}.atalhos button:hover{border-color:var(--or)}
 .bt{background:#fff;border-radius:22px;border:1px solid #e8e8e8;overflow:hidden;margin:18px 0}.bt .hd{background:#1A1A1A;color:#fff;padding:22px 24px;display:flex;align-items:center;gap:22px}.bt .big{font-family:Anton,sans-serif;font-size:84px;line-height:.9;color:#FF4103}.bt .hd h2{font-family:Anton,sans-serif;font-weight:400;font-size:28px;margin:0;color:#fff}.bt .hd p{margin:4px 0 0;color:#ccc;font-size:13.5px}.bt .nov{margin-left:auto;background:#FF4103;border-radius:14px;padding:10px 16px;font-weight:700;font-size:13px;text-align:center;flex:none}.bt .nov b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:28px;line-height:1}.bt .g{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:18px}.bt .c{border:1.5px solid #e8e8e8;border-radius:16px;padding:14px 14px 14px 18px;position:relative;cursor:pointer;background:#fff;text-align:left;font:inherit;color:inherit}.bt .c i{position:absolute;left:0;top:14px;bottom:14px;width:5px;border-radius:0 4px 4px 0;background:var(--k)}.bt .c b{font-family:Anton,sans-serif;font-weight:400;font-size:38px;line-height:1;color:var(--k);display:block}.bt .c span{display:block;font-weight:700;font-size:15px;margin-top:4px}.bt .c small{display:block;color:#6b6b6b;font-size:12.5px;margin-top:2px}.bt .c em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--k);display:block;margin-top:8px}.bt .tg{position:absolute;top:10px;right:10px;background:#FF4103;color:#fff;font:700 10px Poppins,sans-serif;border-radius:6px;padding:2px 7px}.bt .sub{padding:0 18px 18px}.bt .sub h3{font-family:Anton,sans-serif;font-weight:400;font-size:19px;margin:4px 0 10px}.bt .chs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.bt .chs button{border:1.5px solid #e8e8e8;background:#fff;border-radius:99px;padding:6px 12px;font:600 13px Poppins,sans-serif;cursor:pointer}.bt .chs button b{color:#FF4103}@media(max-width:700px){.bt .hd{flex-wrap:wrap}.bt .g{grid-template-columns:1fr 1fr}.bt .big{font-size:66px}}
+/* jogos do tema: passo dentro do tema e jogo em tela cheia */
+#auL .st.jg{border:2px solid var(--or);position:relative;overflow:hidden}#auL .st.jg .bd{padding-right:92px}#auL .st.jg>img{position:absolute;right:8px;bottom:0;height:112px;width:auto}
+#jogoTela{position:fixed;inset:0;z-index:200;background:#f3f1ee}#jogoTela iframe{display:block;width:100%;height:100%;border:0}
 /* Caduzinho: envio da redação, espera da correção, melhor nota e chat de dúvidas */
 .czC{overflow:hidden}.czF{display:flex;align-items:flex-end;gap:14px}.czF>img{flex:none;height:150px;width:auto;margin-bottom:-18px}.czF .czT{flex:1;align-self:center}.czF h3{font-size:24px;margin:0 0 6px}.czF p{margin:0}.czF .czBt{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .czF.peq>img{height:118px;margin-top:-6px}.czF.peq h3{font-size:20px}#corr .czF.peq>img{height:92px}
@@ -1734,6 +1737,15 @@ async function matProf(TT){
   else ({error}=await sb.from('tema_cursos').delete().eq('tema_id',t.id).eq('curso_id',id));
   if(error)return msg(0,error.message);matProf(TT)});
 }
+const JOGOS=new Set([1]);/* temas que já têm jogos em /jogos/temas/<id>.json */
+const jogoFeito=id=>{try{return (JSON.parse(localStorage.getItem('rc-jogos-'+me.id+'-'+id)||'{}').done||[]).length>=3}catch(_){return false}};
+function abreJogo(id,feita){if($('jogoTela'))return;const d=document.createElement('div');d.id='jogoTela';d.innerHTML='<iframe title="Jogos do tema" src="/jogos/?t='+id+'&a='+encodeURIComponent(me.id)+(feita?'&feita=1':'')+'"></iframe>';
+ const rola=document.body.style.overflow,url=location.href;document.body.append(d);document.body.style.overflow='hidden';history.pushState({jogo:id},'',url);d.firstChild.focus();
+ let depois=null;const some=()=>{removeEventListener('message',ouve);removeEventListener('popstate',some);d.remove();document.body.style.overflow=rola;
+  if(jogoFeito(id)&&$('stJogo')){$('stJogo').classList.add('ok');$('stJogo').querySelector('.nb').textContent='✓'}if(depois)depois()};
+ const ouve=e=>{if(e.origin!==location.origin||e.source!==d.firstChild.contentWindow||!e.data)return;const x=e.data.jogos;
+  if(x==='escrever')depois=()=>{const b=$('auL').querySelector('[data-env]');if(b)b.click()};else if(x==='minhas')depois=()=>{view='minhas';nav();scrollTo(0,0)};else if(x!=='fechar')return;history.back()};
+ addEventListener('message',ouve);addEventListener('popstate',some)}
 async function aula(){
  const {data:t}=await sb.from('temas').select('*').eq('id',AULA).single();
  if(!t){$('auL').innerHTML='<div class="empty">Tema não encontrado.</div>';return}
@@ -1741,7 +1753,7 @@ async function aula(){
  const tdia=me.turma_id==='dourados'?3:me.turma_id==='campo-grande'?4:null,prazo=t.liberado_em&&tdia!=null?prazoTurma(t.liberado_em,tdia,t.prazo_dias):null;
  let cEnv=t.curso_id;{const {data:L2}=await sb.from('liberacoes').select('curso_id').eq('aluno_id',me.id);const lb=LIBS(L2);if(!lb.has(cEnv)){const {data:TC2}=await sb.from('tema_cursos').select('curso_id').eq('tema_id',t.id);const k=(TC2||[]).find(x=>lb.has(x.curso_id));if(k)cEnv=k.curso_id}}
  const bc=((t.etiquetas||[])[0])||((CURSOS.find(c=>c.id===t.curso_id)||{}).nome||'').replace('Presencial · ','');
- const PA=(t.etiquetas||[]).includes('Prova anterior');
+ const PA=(t.etiquetas||[]).includes('Prova anterior'),JG=!PA&&JOGOS.has(+t.id);
  const st=(n,ok,tp,ti,d,x)=>'<div class="st'+(ok?' ok':'')+'"><span class="nb">'+(ok?'✓':n)+'</span><div class="bd"><span class="tp">'+tp+'</span><h3>'+ti+'</h3><p>'+d+'</p>'+(x||'')+'</div></div>';
  const breve='<p class="hint" style="margin:8px 0 0">Em breve</p>';
  const {data:MT}=await sb.from('materiais').select('*').eq('tema_id',t.id).order('criado_em');const M={};(MT||[]).forEach(m=>M[m.tipo]=m);
@@ -1758,8 +1770,9 @@ st(2,0,'Vídeo','Introdução ao tema','O professor apresenta o tema, o recorte 
   st(3,0,'Vídeo','Repertórios do tema','Repertórios e como ligar cada um ao tema.',midia('video_repertorio'))+
   st(4,0,'Mapa mental','Mapa mental do tema','Resumo em uma página do tema.',midia('mapa'))+
   st(5,0,'Áudio','Explicação do professor','Dicas do professor para escrever este tema.',midia('audio'))+
-  st(6,!!s,'Redação','Escreva e envie',s?'Você já enviou esta redação.':(me.papel==='aluno'&&me.tipo!=='presencial'?'Escreva à mão ou digite e envie para correção.':'Escreva à mão ou digite e envie até o prazo da sua turma.'),s?'':'<div class="sb"><button class="btn sm" type="button" data-env="'+t.id+'" data-c="'+cEnv+'">Enviar minha redação</button></div>')+(M.gabarito?st(7,0,'Gabarito','Gabarito do professor','Depois de escrever, compare o seu texto com o modelo do professor.',midia('gabarito')):''));
- $('auL').onclick=async e=>{const p=e.target.closest('[data-prop]');if(p){abrirProp(p.dataset.prop);return}const b=e.target.closest('[data-env]');if(b){TEMA_ESCOLHIDO={curso:b.dataset.c,tema:b.dataset.env};view='enviar';nav()}};
+  (JG?'<div class="st jg'+(jogoFeito(t.id)?' ok':'')+'" id="stJogo"><span class="nb">'+(jogoFeito(t.id)?'✓':6)+'</span><div class="bd"><span class="tp">Jogos do tema</span><h3>Aqueça antes de escrever</h3><p>Flashcards, caça-palavras e quiz deste tema. Leva poucos minutos.</p><div class="sb"><button class="btn sm" type="button" data-jogo="'+t.id+'">Jogar agora →</button></div></div><img src="/caduzinho/explica.webp" alt=""></div>':'')+
+  st(JG?7:6,!!s,'Redação','Escreva e envie',s?'Você já enviou esta redação.':(me.papel==='aluno'&&me.tipo!=='presencial'?'Escreva à mão ou digite e envie para correção.':'Escreva à mão ou digite e envie até o prazo da sua turma.'),s?'':'<div class="sb"><button class="btn sm" type="button" data-env="'+t.id+'" data-c="'+cEnv+'">Enviar minha redação</button></div>')+(M.gabarito?st(JG?8:7,0,'Gabarito','Gabarito do professor','Depois de escrever, compare o seu texto com o modelo do professor.',midia('gabarito')):''));
+ $('auL').onclick=async e=>{const p=e.target.closest('[data-prop]');if(p){abrirProp(p.dataset.prop);return}const j=e.target.closest('[data-jogo]');if(j){abreJogo(+j.dataset.jogo,!!s);return}const b=e.target.closest('[data-env]');if(b){TEMA_ESCOLHIDO={curso:b.dataset.c,tema:b.dataset.env};view='enviar';nav()}};
 }
 
 async function abrirProp(p){const w=window.open('','_blank');

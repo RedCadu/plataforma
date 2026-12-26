@@ -1,0 +1,122 @@
+{
+ "tag": "Tema para casa 1",
+ "titulo": [
+  "Inteligência artificial no",
+  "trabalho"
+ ],
+ "cartoes": [
+  [
+   "Goldman Sachs (2023)",
+   "A IA generativa pode expor à automação o equivalente a 300 milhões de empregos no mundo.",
+   "Use no D1: o tamanho do risco."
+  ],
+  [
+   "FMI (2024)",
+   "Quase 40% dos empregos do mundo estão expostos à IA; nas economias avançadas, cerca de 60%.",
+   "\"Exposto\" não é \"substituído\"."
+  ],
+  [
+   "Ganho de produtividade",
+   "A mesma estimativa prevê alta de cerca de 7% no PIB global em uma década.",
+   "O lado positivo: a banca quer as duas pontas."
+  ],
+  [
+   "Constituição Federal",
+   "O trabalho é direito social (art. 6º), e o art. 7º prevê proteção em face da automação.",
+   "Repertório legal para o D1."
+  ],
+  [
+   "Jessé Souza",
+   "Sociólogo que discute a desigualdade estrutural no Brasil.",
+   "D2: quem não tem qualificação fica para trás."
+  ],
+  [
+   "Letramento digital",
+   "Saber usar a tecnologia de forma crítica e produtiva no trabalho.",
+   "O centro do problema: acesso desigual."
+  ],
+  [
+   "Requalificação",
+   "Formar de novo os trabalhadores mais expostos para novas funções.",
+   "Base para a proposta de intervenção."
+  ],
+  [
+   "O recorte do tema",
+   "\"Entre a produtividade e a redução de empregos\": o texto precisa das duas pontas.",
+   "Nem só contra, nem só a favor."
+  ],
+  [
+   "Cuidado!",
+   "\"Os robôs vão dominar o mundo\" foge do tema.",
+   "O foco é trabalho e emprego."
+  ],
+  [
+   "Proposta",
+   "Governo e empresas oferecendo cursos de letramento em IA aos trabalhadores mais expostos.",
+   "Agente + ação + meio + finalidade + detalhe."
+  ]
+ ],
+ "palavras": [
+  "AUTOMAÇÃO",
+  "PRODUÇÃO",
+  "EMPREGO",
+  "QUALIFICAÇÃO",
+  "LETRAMENTO",
+  "DESIGUALDADE",
+  "ALGORITMO",
+  "TRABALHO",
+  "TECNOLOGIA"
+ ],
+ "quiz": [
+  [
+   "O tema pede que você discuta...",
+   [
+    "Só os perigos da IA",
+    "A IA entre a produtividade e a perda de empregos",
+    "Como os robôs vão dominar o mundo"
+   ],
+   1,
+   "O \"entre\" do tema pede as duas pontas."
+  ],
+  [
+   "Quase quantos % dos empregos do mundo estão expostos à IA, segundo o FMI?",
+   [
+    "10%",
+    "40%",
+    "90%"
+   ],
+   1,
+   "Quase 40%, e cerca de 60% nas economias avançadas."
+  ],
+  [
+   "Qual repertório combina com o D2, sobre desigualdade?",
+   [
+    "Jessé Souza",
+    "Goldman Sachs",
+    "Kristalina Georgieva"
+   ],
+   0,
+   "Jessé Souza discute a desigualdade estrutural no Brasil."
+  ],
+  [
+   "\"Estar exposto à IA\" significa...",
+   [
+    "Ser demitido com certeza",
+    "Ter tarefas que a IA pode afetar ou complementar",
+    "Trabalhar com computador"
+   ],
+   1,
+   "Exposto não é substituído."
+  ],
+  [
+   "Qual proposta tem cara de nota alta?",
+   [
+    "Proibir a IA nas empresas",
+    "Cursos de letramento em IA, do governo e das empresas, para os mais expostos",
+    "Cada um se virar sozinho"
+   ],
+   1,
+   "Agente, ação, meio e finalidade: completinha."
+  ]
+ ]
+}
