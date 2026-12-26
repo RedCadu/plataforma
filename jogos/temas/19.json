@@ -1,0 +1,122 @@
+{
+ "tag": "Tema para casa 19",
+ "titulo": [
+  "A cultura do",
+  "cancelamento"
+ ],
+ "cartoes": [
+  [
+   "O recorte do tema",
+   "Cobrar quem erra pode ser justiça, mas a multidão pune sem ouvir. A banca perguntou: justiça ou linchamento?",
+   "A sua tese precisa responder à pergunta."
+  ],
+  [
+   "Os Sertões",
+   "Euclides da Cunha mostra Canudos condenado pela opinião pública antes de ser conhecido.",
+   "Alusão: julgar sem conhecer leva à violência."
+  ],
+  [
+   "1984",
+   "No romance de George Orwell, os Dois Minutos de Ódio unem todos contra um inimigo.",
+   "Alusão: o ódio coletivo vira espetáculo."
+  ],
+  [
+   "Djamila Ribeiro",
+   "Em O que É Lugar de Fala?, mostra como vozes silenciadas passam a ser ouvidas.",
+   "D1: as redes deram espaço à denúncia."
+  ],
+  [
+   "Constituição Federal, art. 5º",
+   "Garante a livre manifestação do pensamento.",
+   "D1: protege a crítica pública."
+  ],
+  [
+   "Lei nº 14.532, de 2023",
+   "Equiparou a injúria racial ao crime de racismo.",
+   "D1: há condutas que exigem resposta firme."
+  ],
+  [
+   "Chimamanda Ngozi Adichie",
+   "Em O Perigo de uma História Única, mostra que uma só versão apaga a complexidade de alguém.",
+   "D2: um erro resume a pessoa inteira."
+  ],
+  [
+   "Direito de defesa",
+   "A Constituição garante defesa e contraditório a quem é acusado.",
+   "D2: na rede, a sentença sai antes dos fatos."
+  ],
+  [
+   "Cuidado!",
+   "Foucault, o livro Humilhado e a fala de Barack Obama já estão nos textos da prova.",
+   "Não contam como repertório seu: traga outro de fora."
+  ],
+  [
+   "Proposta",
+   "As escolas ensinam ética digital, com debates sobre crítica, defesa e responsabilização e estudo de casos reais.",
+   "Agente + ação + meio + finalidade + detalhe."
+  ]
+ ],
+ "palavras": [
+  "JUSTIÇA",
+  "DEFESA",
+  "CRÍTICA",
+  "DIÁLOGO",
+  "EMPATIA",
+  "JULGAMENTO",
+  "EXPOSIÇÃO",
+  "REPARAÇÃO",
+  "MULTIDÃO"
+ ],
+ "quiz": [
+  [
+   "A banca fez uma pergunta. O que não pode faltar?",
+   [
+    "O nome de um cancelado",
+    "Uma tese que responda a ela",
+    "Uma lista de redes sociais"
+   ],
+   1,
+   "Se a banca perguntou, existe resposta."
+  ],
+  [
+   "Qual destes NÃO conta como repertório seu?",
+   [
+    "Djamila Ribeiro",
+    "Os Sertões",
+    "Vigiar e Punir, de Foucault"
+   ],
+   2,
+   "Ele já está nos textos da prova."
+  ],
+  [
+   "Qual repertório combina com o D2, sobre a pessoa resumida a um erro?",
+   [
+    "Chimamanda Ngozi Adichie",
+    "Constituição Federal, art. 5º",
+    "Djamila Ribeiro"
+   ],
+   0,
+   "Ela mostra o perigo de uma versão só."
+  ],
+  [
+   "Qual lado o D1 mostra?",
+   [
+    "A punição sem medida",
+    "A denúncia que ganhou voz",
+    "O medo de falar"
+   ],
+   1,
+   "O D1 traz o avanço. A crítica fica para o D2."
+  ],
+  [
+   "Qual proposta tem cara de nota alta?",
+   [
+    "Bloquear quem erra",
+    "Ninguém mais opinar",
+    "Ética digital nas escolas, com debates e casos reais"
+   ],
+   2,
+   "Tem agente, ação e meio."
+  ]
+ ]
+}

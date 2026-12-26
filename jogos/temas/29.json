@@ -1,0 +1,122 @@
+{
+ "tag": "Tema para casa 29",
+ "titulo": [
+  "O destino do lixo",
+  "eletrônico"
+ ],
+ "cartoes": [
+  [
+   "O recorte do tema",
+   "O país descarta muito aparelho, tem lei para isso e recicla pouco.",
+   "\"Caminhos\" pede soluções possíveis."
+  ],
+  [
+   "O Cortiço",
+   "No romance de Aluísio Azevedo, a sujeira se acumula onde vivem os pobres.",
+   "Alusão: o descarte tem endereço."
+  ],
+  [
+   "Admirável Mundo Novo",
+   "No romance de Aldous Huxley, as pessoas aprendem que é melhor jogar fora do que consertar.",
+   "Alusão: o descarte como regra."
+  ],
+  [
+   "Constituição Federal, art. 225",
+   "Garante a todos o meio ambiente ecologicamente equilibrado.",
+   "D1: exige destino seguro para os resíduos."
+  ],
+  [
+   "Código de Defesa do Consumidor",
+   "Garante informação clara sobre os produtos.",
+   "D1: permite cobrar durabilidade."
+  ],
+  [
+   "Milton Santos",
+   "Em Por uma Outra Globalização, mostra um sistema que concentra riqueza e espalha pobreza.",
+   "D2: o lucro fica com poucos, e o lixo, com muitos."
+  ],
+  [
+   "Ideias para Adiar o Fim do Mundo",
+   "Ailton Krenak critica a sustentabilidade usada como propaganda pelas empresas.",
+   "D2: trocar a embalagem não resolve."
+  ],
+  [
+   "O Cidadão de Papel",
+   "Gilberto Dimenstein mostra leis avançadas que não chegam à vida.",
+   "D2: a lei sem fiscalização."
+  ],
+  [
+   "Cuidado!",
+   "O monitor da ONU e a Política Nacional de Resíduos Sólidos já estão nos textos da prova.",
+   "Não contam como repertório seu: traga outro de fora."
+  ],
+  [
+   "Proposta",
+   "O Congresso Nacional combate a obsolescência programada, com lei que exija durabilidade mínima e selo nos produtos.",
+   "Agente + ação + meio + finalidade + detalhe."
+  ]
+ ],
+ "palavras": [
+  "DESCARTE",
+  "RECICLAGEM",
+  "CONSUMO",
+  "COLETA",
+  "RESÍDUO",
+  "CATADOR",
+  "DURABILIDADE",
+  "POLUIÇÃO",
+  "CONSERTO"
+ ],
+ "quiz": [
+  [
+   "A palavra \"caminhos\" pede o quê?",
+   [
+    "Uma lista de aparelhos",
+    "Soluções possíveis para o problema",
+    "A história da eletrônica"
+   ],
+   1,
+   "O texto precisa apontar saídas."
+  ],
+  [
+   "Qual destes NÃO conta como repertório seu?",
+   [
+    "O Cortiço",
+    "Milton Santos",
+    "O monitor da ONU"
+   ],
+   2,
+   "Ele já está nos textos da prova."
+  ],
+  [
+   "Qual repertório combina com o D2, sobre a lei sem fiscalização?",
+   [
+    "O Cidadão de Papel",
+    "Constituição Federal, art. 225",
+    "Código de Defesa do Consumidor"
+   ],
+   0,
+   "Ele mostra leis que não chegam à vida."
+  ],
+  [
+   "Qual conectivo abre o D2?",
+   [
+    "De fato",
+    "Entretanto",
+    "Em primeiro lugar"
+   ],
+   1,
+   "O D2 é o contra-argumento do D1."
+  ],
+  [
+   "Qual proposta tem cara de nota alta?",
+   [
+    "Guardar o celular velho",
+    "Comprar menos",
+    "Lei que exija durabilidade mínima dos produtos"
+   ],
+   2,
+   "Tem agente, ação e meio."
+  ]
+ ]
+}

@@ -1,0 +1,122 @@
+{
+ "tag": "Tema para casa 30",
+ "titulo": [
+  "Permanência escolar e transformação",
+  "social"
+ ],
+ "cartoes": [
+  [
+   "O recorte do tema",
+   "Matricular não basta: o aluno precisa conseguir ficar.",
+   "Ligue a permanência à transformação social."
+  ],
+  [
+   "Capitães da Areia",
+   "Os meninos de Jorge Amado, fora da escola, vivem nas ruas de Salvador.",
+   "Alusão: sem escola, a infância se perde."
+  ],
+  [
+   "Quarto de Despejo",
+   "Com pouco estudo, Carolina Maria de Jesus escreveu um livro lido em vários países.",
+   "Alusão: a leitura e a escrita mudam vidas."
+  ],
+  [
+   "Constituição Federal, art. 205",
+   "Define a educação como direito de todos e dever do Estado e da família.",
+   "D1: garantir o direito é garantir a permanência."
+  ],
+  [
+   "Anísio Teixeira",
+   "Em Educação Não É Privilégio, defende a escola pública para todos.",
+   "D1: a escola como base da democracia."
+  ],
+  [
+   "Lei de Diretrizes e Bases",
+   "Prevê igualdade de condições para o acesso e a permanência na escola.",
+   "D1: ficar também é direito."
+  ],
+  [
+   "Jessé Souza",
+   "Em A Ralé Brasileira, mostra que o fracasso escolar nasce da falta de condições.",
+   "D2: não é falta de esforço."
+  ],
+  [
+   "Estatuto da Juventude",
+   "Garante ao jovem o direito à educação e ao trabalho.",
+   "D2: um não pode excluir o outro."
+  ],
+  [
+   "Cuidado!",
+   "A pesquisa do IBGE sobre abandono e o programa Pé-de-Meia já estão nos textos da prova.",
+   "Não contam como repertório seu: traga outro de fora."
+  ],
+  [
+   "Proposta",
+   "As redes de ensino ligam o currículo ao projeto de vida do aluno, com projetos práticos e orientação vocacional.",
+   "Agente + ação + meio + finalidade + detalhe."
+  ]
+ ],
+ "palavras": [
+  "ESCOLA",
+  "PERMANÊNCIA",
+  "EVASÃO",
+  "DIREITO",
+  "FUTURO",
+  "EDUCAÇÃO",
+  "FAMÍLIA",
+  "TRABALHO",
+  "IGUALDADE"
+ ],
+ "quiz": [
+  [
+   "Acesso e permanência são a mesma coisa?",
+   [
+    "Não: entrar é um passo, ficar é outro",
+    "Sim, basta a matrícula",
+    "Sim, basta a merenda"
+   ],
+   0,
+   "O recorte do tema é a permanência."
+  ],
+  [
+   "Qual destes NÃO conta como repertório seu?",
+   [
+    "Anísio Teixeira",
+    "O programa Pé-de-Meia",
+    "Jessé Souza"
+   ],
+   1,
+   "Ele já está nos textos da prova."
+  ],
+  [
+   "Qual repertório combina com o D2, sobre a falta de condições?",
+   [
+    "Constituição Federal, art. 205",
+    "Anísio Teixeira",
+    "Jessé Souza"
+   ],
+   2,
+   "Ele mostra que não é falta de esforço."
+  ],
+  [
+   "Qual lado o D1 mostra?",
+   [
+    "O trabalho precoce",
+    "A escola como direito que muda vidas",
+    "O prédio ruim"
+   ],
+   1,
+   "O D1 traz o avanço. A crítica fica para o D2."
+  ],
+  [
+   "Qual proposta tem cara de nota alta?",
+   [
+    "O aluno se esforçar",
+    "Redes de ensino ligam o currículo ao projeto de vida, com projetos práticos",
+    "Acabar com as provas"
+   ],
+   1,
+   "Tem agente, ação e meio."
+  ]
+ ]
+}

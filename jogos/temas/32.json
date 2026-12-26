@@ -1,0 +1,122 @@
+{
+ "tag": "Tema para casa 32",
+ "titulo": [
+  "Biotecnologia e princípios",
+  "éticos"
+ ],
+ "cartoes": [
+  [
+   "O recorte do tema",
+   "A ciência pode curar, mas também pode excluir e escolher vidas.",
+   "\"Alinhar\" pede avanço e ética juntos."
+  ],
+  [
+   "Frankenstein",
+   "No romance de Mary Shelley, Victor cria uma vida sem pensar nas consequências.",
+   "Alusão: ciência sem ética perde o controle."
+  ],
+  [
+   "Admirável Mundo Novo",
+   "No romance de Aldous Huxley, os bebês são produzidos em laboratório, já com o destino definido.",
+   "Alusão: a vida programada."
+  ],
+  [
+   "Constituição Federal, art. 196",
+   "Define a saúde como direito de todos.",
+   "D1: pede acesso às novas terapias."
+  ],
+  [
+   "Constituição Federal, art. 5º",
+   "Garante a livre atividade científica.",
+   "D1: protege a pesquisa."
+  ],
+  [
+   "Lei do SUS",
+   "A Lei nº 8.080, de 1990, organiza a saúde pública e universal.",
+   "D1: o avanço pode chegar a todos."
+  ],
+  [
+   "Lei de Biossegurança",
+   "A Lei nº 11.105, de 2005, proíbe a clonagem humana.",
+   "D2: mostra que a ciência precisa de limite."
+  ],
+  [
+   "Quem é mais afetado?",
+   "Pacientes, populações pobres e futuras gerações.",
+   "O olhar social do tema."
+  ],
+  [
+   "Cuidado!",
+   "A técnica CRISPR e a declaração da Unesco sobre o genoma já estão nos textos da prova.",
+   "Não contam como repertório seu: traga outro de fora."
+  ],
+  [
+   "Proposta",
+   "O Ministério da Saúde incorpora terapias genéticas ao SUS, com avaliação técnica e prioridade às doenças raras.",
+   "Agente + ação + meio + finalidade + detalhe."
+  ]
+ ],
+ "palavras": [
+  "CIÊNCIA",
+  "ÉTICA",
+  "GENÉTICA",
+  "LIMITE",
+  "VIDA",
+  "PESQUISA",
+  "ACESSO",
+  "DIGNIDADE",
+  "CURA"
+ ],
+ "quiz": [
+  [
+   "O verbo \"alinhar\" pede o quê?",
+   [
+    "Frear a ciência",
+    "Juntar o avanço e a ética",
+    "Listar descobertas"
+   ],
+   1,
+   "O texto precisa dos dois lados."
+  ],
+  [
+   "Qual destes NÃO conta como repertório seu?",
+   [
+    "Frankenstein",
+    "Constituição Federal, art. 196",
+    "A técnica CRISPR"
+   ],
+   2,
+   "Ela já está nos textos da prova."
+  ],
+  [
+   "Qual repertório combina com o D2, sobre o limite para a ciência?",
+   [
+    "Lei de Biossegurança",
+    "Constituição Federal, art. 5º",
+    "Lei do SUS"
+   ],
+   0,
+   "Ela proíbe a clonagem humana."
+  ],
+  [
+   "Qual lado o D1 mostra?",
+   [
+    "A cura que chega pelo SUS",
+    "A vida como mercadoria",
+    "A melhoria só para ricos"
+   ],
+   0,
+   "O D1 traz o avanço. A crítica fica para o D2."
+  ],
+  [
+   "Qual proposta tem cara de nota alta?",
+   [
+    "Parar as pesquisas",
+    "Confiar nos cientistas",
+    "Terapias no SUS, com avaliação técnica do Ministério"
+   ],
+   2,
+   "Tem agente, ação e meio."
+  ]
+ ]
+}

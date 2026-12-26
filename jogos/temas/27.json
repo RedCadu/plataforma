@@ -1,0 +1,122 @@
+{
+ "tag": "Tema para casa 27",
+ "titulo": [
+  "A busca pela perfeição",
+  "estética"
+ ],
+ "cartoes": [
+  [
+   "O recorte do tema",
+   "Decidir sobre o próprio corpo é um direito, mas a pressão por um padrão adoece.",
+   "O tema fala em limites: diga quais."
+  ],
+  [
+   "Admirável Mundo Novo",
+   "No romance de Aldous Huxley, todos se mantêm jovens e bonitos até perto da morte.",
+   "Alusão: a beleza padronizada."
+  ],
+  [
+   "Chimamanda Ngozi Adichie",
+   "Em O Perigo de uma História Única, mostra uma só imagem no lugar de todas.",
+   "Alusão: um padrão único apaga a diversidade."
+  ],
+  [
+   "Constituição Federal, art. 5º",
+   "Garante a liberdade a todos.",
+   "D1: protege a decisão sobre o próprio corpo."
+  ],
+  [
+   "Constituição Federal, art. 196",
+   "Define a saúde como direito de todos.",
+   "D1: exige procedimentos seguros."
+  ],
+  [
+   "Código de Defesa do Consumidor",
+   "Garante informação clara sobre produtos, serviços e seus riscos.",
+   "D1: protege quem contrata um procedimento."
+  ],
+  [
+   "O Conto da Aia",
+   "No romance de Margaret Atwood, o corpo da mulher é controlado pelos outros.",
+   "D2: a pressão pesa mais sobre elas."
+  ],
+  [
+   "Quem é mais afetado?",
+   "Jovens, sobretudo mulheres.",
+   "O olhar social do tema."
+  ],
+  [
+   "Cuidado!",
+   "Jean Baudrillard e a regra do CFM sobre antes e depois já estão nos textos da prova.",
+   "Não contam como repertório seu: traga outro de fora."
+  ],
+  [
+   "Proposta",
+   "Os conselhos de saúde fiscalizam quem faz procedimentos, com cadastro público de profissionais habilitados.",
+   "Agente + ação + meio + finalidade + detalhe."
+  ]
+ ],
+ "palavras": [
+  "BELEZA",
+  "PADRÃO",
+  "CORPO",
+  "SAÚDE",
+  "LIMITE",
+  "PRESSÃO",
+  "DIVERSIDADE",
+  "SEGURANÇA",
+  "ACEITAÇÃO"
+ ],
+ "quiz": [
+  [
+   "O tema fala em limites. O que fazer?",
+   [
+    "Dizer que toda estética é ruim",
+    "Ensinar um tratamento",
+    "Mostrar até onde o procedimento é seguro e livre"
+   ],
+   2,
+   "Sem os limites, o recorte se perde."
+  ],
+  [
+   "Qual destes NÃO conta como repertório seu?",
+   [
+    "O Conto da Aia",
+    "Jean Baudrillard",
+    "Chimamanda Ngozi Adichie"
+   ],
+   1,
+   "Ele já está nos textos da prova."
+  ],
+  [
+   "Qual repertório combina com o D2, sobre a pressão sobre as mulheres?",
+   [
+    "O Conto da Aia",
+    "Constituição Federal, art. 196",
+    "Código de Defesa do Consumidor"
+   ],
+   0,
+   "O romance mostra o corpo feminino controlado."
+  ],
+  [
+   "Qual lado o D1 mostra?",
+   [
+    "O profissional sem preparo",
+    "A liberdade sobre o próprio corpo",
+    "A insatisfação sem fim"
+   ],
+   1,
+   "O D1 traz o avanço. A crítica fica para o D2."
+  ],
+  [
+   "Qual proposta tem cara de nota alta?",
+   [
+    "Se aceitar mais",
+    "Proibir cirurgias",
+    "Conselhos de saúde com cadastro público de habilitados"
+   ],
+   2,
+   "Tem agente, ação e meio."
+  ]
+ ]
+}

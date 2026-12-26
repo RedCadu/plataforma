@@ -1,0 +1,122 @@
+{
+ "tag": "Tema para casa 16",
+ "titulo": [
+  "Combate à",
+  "desinformação"
+ ],
+ "cartoes": [
+  [
+   "O recorte do tema",
+   "A mentira causa danos reais, e combatê-la sem censurar é o desafio.",
+   "O tema pede os impactos e os desafios."
+  ],
+  [
+   "1984",
+   "No romance de George Orwell, o Ministério da Verdade reescreve os fatos todos os dias.",
+   "Alusão: quem controla a informação controla a realidade."
+  ],
+  [
+   "Os Sertões",
+   "Euclides da Cunha narra Canudos, arraial destruído em meio a boatos de que ameaçava a República.",
+   "Alusão: a mentira pode matar."
+  ],
+  [
+   "Constituição Federal, art. 5º",
+   "Garante a todos o acesso à informação.",
+   "D1: a mentira fere esse direito."
+  ],
+  [
+   "Lei de Acesso à Informação",
+   "Obriga o poder público a abrir os seus dados.",
+   "D1: dá fontes para checar uma notícia."
+  ],
+  [
+   "Marilena Chauí",
+   "Em O que é Ideologia, mostra ideias de um grupo apresentadas como verdade de todos.",
+   "D1: por que é preciso desconfiar."
+  ],
+  [
+   "Eli Pariser",
+   "Em O Filtro Invisível, mostra a bolha que isola cada grupo na própria verdade.",
+   "D2: o algoritmo confirma a crença."
+  ],
+  [
+   "Marco Civil da Internet",
+   "Busca equilibrar liberdade de expressão e responsabilidade na rede.",
+   "D2: regular sem censurar."
+  ],
+  [
+   "Cuidado!",
+   "O Projeto Comprova e o exemplo da Finlândia já estão nos textos da prova.",
+   "Não contam como repertório seu: traga outro de fora."
+  ],
+  [
+   "Proposta",
+   "O Congresso Nacional regulamenta a responsabilidade das plataformas, com transparência e respeito à liberdade de expressão.",
+   "Agente + ação + meio + finalidade + detalhe."
+  ]
+ ],
+ "palavras": [
+  "VERDADE",
+  "CHECAGEM",
+  "BOATO",
+  "FONTE",
+  "NOTÍCIA",
+  "ALGORITMO",
+  "CENSURA",
+  "LETRAMENTO",
+  "IMPRENSA"
+ ],
+ "quiz": [
+  [
+   "O tema fala em impactos e desafios. O que fazer?",
+   [
+    "Falar só dos impactos",
+    "Contar um boato famoso",
+    "Tratar dos dois no texto"
+   ],
+   2,
+   "O recorte pede as duas partes."
+  ],
+  [
+   "Qual destes NÃO conta como repertório seu?",
+   [
+    "Os Sertões",
+    "O Projeto Comprova",
+    "Eli Pariser"
+   ],
+   1,
+   "Ele já está nos textos da prova."
+  ],
+  [
+   "Qual repertório combina com o D2, sobre as bolhas?",
+   [
+    "Eli Pariser",
+    "Lei de Acesso à Informação",
+    "Constituição Federal, art. 5º"
+   ],
+   0,
+   "Ele mostra como o algoritmo isola cada grupo."
+  ],
+  [
+   "Qual conectivo abre o D2?",
+   [
+    "De fato",
+    "Em primeiro lugar",
+    "Entretanto"
+   ],
+   2,
+   "O D2 é o contra-argumento do D1."
+  ],
+  [
+   "Qual proposta tem cara de nota alta?",
+   [
+    "Lei que cobre transparência das plataformas",
+    "Apagar as redes sociais",
+    "Ninguém mais compartilhar nada"
+   ],
+   0,
+   "Tem agente, ação e meio."
+  ]
+ ]
+}

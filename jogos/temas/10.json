@@ -1,0 +1,122 @@
+{
+ "tag": "Tema para casa 10",
+ "titulo": [
+  "O futuro das bibliotecas",
+  "físicas"
+ ],
+ "cartoes": [
+  [
+   "O recorte do tema",
+   "A tela mudou a leitura, mas a biblioteca ainda é acesso e convivência. A banca perguntou: elas tendem a desaparecer?",
+   "A sua tese precisa responder à pergunta."
+  ],
+  [
+   "Fahrenheit 451",
+   "No romance de Ray Bradbury, os bombeiros queimam livros numa sociedade que já não quer ler.",
+   "Alusão: a perda do livro começa pelo desinteresse."
+  ],
+  [
+   "Quarto de Despejo",
+   "Carolina Maria de Jesus escrevia em cadernos que encontrava no lixo.",
+   "Alusão: o acesso ao livro e à escrita muda vidas."
+  ],
+  [
+   "Constituição Federal, art. 215",
+   "Garante a todos o acesso às fontes da cultura nacional.",
+   "D1: sustenta a biblioteca pública."
+  ],
+  [
+   "Antonio Candido",
+   "Em O Direito à Literatura, defende a literatura como direito de todos.",
+   "D1: a biblioteca é onde esse direito acontece."
+  ],
+  [
+   "Constituição Federal, art. 205",
+   "Define a educação como direito de todos.",
+   "D1: a biblioteca como espaço de estudo."
+  ],
+  [
+   "Nicholas Carr",
+   "Em A Geração Superficial, mostra que a tela troca a leitura profunda pela varredura rápida.",
+   "D2: a ideia de que a tela basta."
+  ],
+  [
+   "Conceição Evaristo",
+   "Em Becos da Memória, guarda em livro a história de uma favela que deixou de existir.",
+   "D2: a memória que se perde sem cuidado."
+  ],
+  [
+   "Cuidado!",
+   "O conceito de terceiro lugar e a pesquisa do mercado editorial já estão nos textos da prova.",
+   "Não contam como repertório seu: traga outro de fora."
+  ],
+  [
+   "Proposta",
+   "As prefeituras modernizam as bibliotecas públicas, com investimento em acervo, internet e horário no fim de semana.",
+   "Agente + ação + meio + finalidade + detalhe."
+  ]
+ ],
+ "palavras": [
+  "BIBLIOTECA",
+  "LEITURA",
+  "ACERVO",
+  "MEMÓRIA",
+  "CULTURA",
+  "ACESSO",
+  "LIVRO",
+  "CONVIVÊNCIA",
+  "PESQUISA"
+ ],
+ "quiz": [
+  [
+   "Qual tese responde à pergunta da banca?",
+   [
+    "As bibliotecas são prédios antigos",
+    "A leitura é importante",
+    "Elas não desaparecem, desde que recebam investimento"
+   ],
+   2,
+   "Ela toma posição e já aponta a condição."
+  ],
+  [
+   "Qual destes NÃO conta como repertório seu?",
+   [
+    "Fahrenheit 451",
+    "O conceito de terceiro lugar",
+    "Antonio Candido"
+   ],
+   1,
+   "Ele já está nos textos da prova."
+  ],
+  [
+   "Qual repertório combina com o D2, sobre a ideia de que a tela basta?",
+   [
+    "Nicholas Carr",
+    "Constituição Federal, art. 205",
+    "Constituição Federal, art. 215"
+   ],
+   0,
+   "Ele mostra o que a leitura em tela perde."
+  ],
+  [
+   "Qual lado o D1 mostra?",
+   [
+    "O prédio abandonado",
+    "A biblioteca como direito e acesso",
+    "O livro esquecido"
+   ],
+   1,
+   "O D1 traz o avanço. A crítica fica para o D2."
+  ],
+  [
+   "Qual proposta tem cara de nota alta?",
+   [
+    "Prefeituras modernizam as bibliotecas, com acervo e internet",
+    "Fechar as bibliotecas vazias",
+    "As pessoas lerem mais"
+   ],
+   0,
+   "Tem agente, ação e meio."
+  ]
+ ]
+}

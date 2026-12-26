@@ -1,0 +1,122 @@
+{
+ "tag": "Tema para casa 38",
+ "titulo": [
+  "Prevenção de desastres",
+  "naturais"
+ ],
+ "cartoes": [
+  [
+   "O recorte do tema",
+   "A chuva é natural, mas a tragédia tem causa social.",
+   "Prevenção e proteção: trate das duas."
+  ],
+  [
+   "Vidas Secas",
+   "A seca expulsa a família de Fabiano, de Graciliano Ramos, sem que ninguém a proteja.",
+   "Alusão: o desastre castiga os desamparados."
+  ],
+  [
+   "Quarto de Despejo",
+   "Carolina Maria de Jesus mostra a favela como o lugar do que a cidade não quer ver.",
+   "Alusão: as margens são esquecidas."
+  ],
+  [
+   "Constituição Federal, art. 182",
+   "Diz que a política urbana deve garantir o bem-estar dos habitantes.",
+   "D1: pede planejamento contra riscos."
+  ],
+  [
+   "Estatuto da Cidade",
+   "Garante o direito a cidades sustentáveis.",
+   "D1: dá base ao mapa das áreas de risco."
+  ],
+  [
+   "Constituição Federal, art. 6º",
+   "Inclui a moradia entre os direitos sociais.",
+   "D1: moradia precisa ser segura."
+  ],
+  [
+   "Milton Santos",
+   "Em O Espaço do Cidadão, mostra que o lugar onde a pessoa vive pesa na sua cidadania.",
+   "D2: o alerta que não chega."
+  ],
+  [
+   "David Harvey",
+   "Em Cidades Rebeldes, mostra a cidade feita para o investimento, e não para quem mora nela.",
+   "D2: os pobres vão para as encostas."
+  ],
+  [
+   "Cuidado!",
+   "O estudo das áreas de risco e a lei da Defesa Civil já estão nos textos da prova.",
+   "Não contam como repertório seu: traga outro de fora."
+  ],
+  [
+   "Proposta",
+   "O Ministério das Cidades reassenta famílias de áreas de risco, com moradia em local seguro e participação delas.",
+   "Agente + ação + meio + finalidade + detalhe."
+  ]
+ ],
+ "palavras": [
+  "PREVENÇÃO",
+  "ENCHENTE",
+  "ALERTA",
+  "MORADIA",
+  "ENCOSTA",
+  "RISCO",
+  "PROTEÇÃO",
+  "CIDADE",
+  "PLANEJAMENTO"
+ ],
+ "quiz": [
+  [
+   "Desastre natural é só culpa da natureza?",
+   [
+    "Sim, ninguém controla a chuva",
+    "Sim, é azar",
+    "Não: a falta de prevenção também mata"
+   ],
+   2,
+   "O tema pede prevenção e proteção."
+  ],
+  [
+   "Qual destes NÃO conta como repertório seu?",
+   [
+    "Vidas Secas",
+    "A lei da Defesa Civil",
+    "Estatuto da Cidade"
+   ],
+   1,
+   "Ela já está nos textos da prova."
+  ],
+  [
+   "Qual repertório combina com o D2, sobre os pobres empurrados para as encostas?",
+   [
+    "David Harvey",
+    "Constituição Federal, art. 6º",
+    "Constituição Federal, art. 182"
+   ],
+   0,
+   "Ele mostra a cidade feita para o investimento."
+  ],
+  [
+   "Qual lado o D1 mostra?",
+   [
+    "O alerta que não chega",
+    "A moradia em risco",
+    "O direito à moradia segura"
+   ],
+   2,
+   "O D1 traz o avanço. A crítica fica para o D2."
+  ],
+  [
+   "Qual proposta tem cara de nota alta?",
+   [
+    "Moradia segura para famílias de áreas de risco, pelo Ministério",
+    "Torcer para não chover",
+    "Mudar de cidade"
+   ],
+   0,
+   "Tem agente, ação e meio."
+  ]
+ ]
+}

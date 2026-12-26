@@ -1,0 +1,122 @@
+{
+ "tag": "Tema para casa 15",
+ "titulo": [
+  "Pais e adolescentes na internet: entre a segurança e a",
+  "privacidade"
+ ],
+ "cartoes": [
+  [
+   "O recorte do tema",
+   "Proteger é dever dos pais, mas vigiar tudo quebra a confiança.",
+   "O texto precisa dos dois lados: segurança e privacidade."
+  ],
+  [
+   "1984",
+   "No romance de George Orwell, o Grande Irmão vigia todos, o tempo todo.",
+   "Alusão: vigiar demais destrói a confiança."
+  ],
+  [
+   "Capitães da Areia",
+   "Os meninos de Jorge Amado crescem sem nenhum adulto por perto.",
+   "Alusão: a ausência também é perigo."
+  ],
+  [
+   "Constituição Federal, art. 227",
+   "Dá à família, à sociedade e ao Estado o dever de proteger o adolescente.",
+   "D1: legitima o cuidado dos pais."
+  ],
+  [
+   "ECA",
+   "O Estatuto da Criança e do Adolescente garante proteção integral.",
+   "D1: a família responde pela segurança."
+  ],
+  [
+   "ECA Digital",
+   "A Lei nº 15.211, de 2025, obriga as plataformas a proteger crianças e adolescentes.",
+   "D1: o cuidado também é das empresas."
+  ],
+  [
+   "Jonathan Haidt",
+   "Em A Geração Ansiosa, defende dar mais autonomia aos jovens no mundo real.",
+   "D2: sem espaço para errar, não se amadurece."
+  ],
+  [
+   "Lei Geral de Proteção de Dados",
+   "Protege os dados pessoais e a privacidade.",
+   "D2: o adolescente também tem intimidade."
+  ],
+  [
+   "Cuidado!",
+   "A pesquisa TIC Kids Online e a mediação ativa de Sonia Livingstone já estão nos textos da prova.",
+   "Não contam como repertório seu: traga outro de fora."
+  ],
+  [
+   "Proposta",
+   "As escolas orientam as famílias sobre educação digital, com palestras e a participação dos próprios adolescentes.",
+   "Agente + ação + meio + finalidade + detalhe."
+  ]
+ ],
+ "palavras": [
+  "CONFIANÇA",
+  "SEGURANÇA",
+  "PRIVACIDADE",
+  "DIÁLOGO",
+  "AUTONOMIA",
+  "PROTEÇÃO",
+  "CONTROLE",
+  "LIMITE",
+  "CUIDADO"
+ ],
+ "quiz": [
+  [
+   "O que o recorte do tema pede?",
+   [
+    "Defender a proibição da internet",
+    "Equilibrar segurança e privacidade",
+    "Listar aplicativos de controle"
+   ],
+   1,
+   "O tema diz \"entre\": o texto precisa das duas pontas."
+  ],
+  [
+   "Qual destes NÃO conta como repertório seu?",
+   [
+    "A pesquisa TIC Kids Online",
+    "O ECA",
+    "1984"
+   ],
+   0,
+   "Ela já está nos textos da prova."
+  ],
+  [
+   "Qual repertório combina com o D2, sobre a intimidade do adolescente?",
+   [
+    "ECA",
+    "Constituição Federal, art. 227",
+    "Lei Geral de Proteção de Dados"
+   ],
+   2,
+   "Ela trata a privacidade como direito."
+  ],
+  [
+   "Qual conectivo abre o D2?",
+   [
+    "Entretanto",
+    "De fato",
+    "Em primeiro lugar"
+   ],
+   0,
+   "O D2 é o contra-argumento do D1."
+  ],
+  [
+   "Qual proposta tem cara de nota alta?",
+   [
+    "Ler todas as mensagens",
+    "Oficinas nas escolas com pais e adolescentes",
+    "Confiar e pronto"
+   ],
+   1,
+   "Tem agente, ação e meio."
+  ]
+ ]
+}

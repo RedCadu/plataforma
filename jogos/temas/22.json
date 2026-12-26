@@ -1,0 +1,122 @@
+{
+ "tag": "Tema para casa 22",
+ "titulo": [
+  "Jogos de azar entre",
+  "menores"
+ ],
+ "cartoes": [
+  [
+   "O recorte do tema",
+   "A lei proíbe, mas o jogo chega ao celular do adolescente.",
+   "O foco é o menor de idade, não o adulto."
+  ],
+  [
+   "Admirável Mundo Novo",
+   "No romance de Aldous Huxley, o prazer em doses mantém todos presos.",
+   "Alusão: o prazer também pode viciar."
+  ],
+  [
+   "Capitães da Areia",
+   "Os meninos de Jorge Amado crescem expostos a tudo, sem proteção.",
+   "Alusão: a infância desprotegida."
+  ],
+  [
+   "ECA",
+   "O Estatuto da Criança e do Adolescente garante proteção integral.",
+   "D1: obriga a afastar o menor do jogo."
+  ],
+  [
+   "Constituição Federal, art. 227",
+   "Dá à família, à sociedade e ao Estado o dever de proteger o adolescente.",
+   "D1: o dever é dos três."
+  ],
+  [
+   "Lei da Reforma Psiquiátrica",
+   "A Lei nº 10.216, de 2001, trata do cuidado em saúde mental.",
+   "D1: dá base ao tratamento da dependência."
+  ],
+  [
+   "ECA Digital",
+   "A Lei nº 15.211, de 2025, obriga as plataformas a proteger crianças e adolescentes.",
+   "D2: quem lucra também responde."
+  ],
+  [
+   "O Cidadão de Papel",
+   "Gilberto Dimenstein mostra direitos garantidos no papel e ausentes na vida.",
+   "D2: a lei existe, e o menor continua jogando."
+  ],
+  [
+   "Cuidado!",
+   "A lei das apostas e o reconhecimento do transtorno do jogo pela OMS já estão nos textos da prova.",
+   "Não contam como repertório seu: traga outro de fora."
+  ],
+  [
+   "Proposta",
+   "O Congresso Nacional restringe a publicidade de apostas em horários e espaços com público jovem.",
+   "Agente + ação + meio + finalidade + detalhe."
+  ]
+ ],
+ "palavras": [
+  "APOSTA",
+  "VÍCIO",
+  "PROTEÇÃO",
+  "FAMÍLIA",
+  "PUBLICIDADE",
+  "PREVENÇÃO",
+  "IMPULSO",
+  "DÍVIDA",
+  "ADOLESCÊNCIA"
+ ],
+ "quiz": [
+  [
+   "Qual é o foco do recorte?",
+   [
+    "Os adultos que apostam",
+    "A regra dos jogos",
+    "Os menores de idade"
+   ],
+   2,
+   "Falar só de adultos foge do tema."
+  ],
+  [
+   "Qual destes NÃO conta como repertório seu?",
+   [
+    "O ECA",
+    "A lei das apostas",
+    "Capitães da Areia"
+   ],
+   1,
+   "Ela já está nos textos da prova."
+  ],
+  [
+   "Qual repertório combina com o D2, sobre a proteção que fica no papel?",
+   [
+    "O Cidadão de Papel",
+    "Constituição Federal, art. 227",
+    "ECA"
+   ],
+   0,
+   "Ele mostra direitos que não chegam à vida."
+  ],
+  [
+   "Qual lado o D1 mostra?",
+   [
+    "A propaganda sem freio",
+    "As leis que protegem o menor",
+    "A idade sem checagem"
+   ],
+   1,
+   "O D1 traz o avanço. A crítica fica para o D2."
+  ],
+  [
+   "Qual proposta tem cara de nota alta?",
+   [
+    "Jogar com moderação",
+    "Tirar o celular de todos",
+    "Congresso restringe a propaganda de apostas"
+   ],
+   2,
+   "Tem agente, ação e meio."
+  ]
+ ]
+}

@@ -1,0 +1,122 @@
+{
+ "tag": "Tema para casa 13",
+ "titulo": [
+  "Consumo de conteúdo",
+  "acelerado"
+ ],
+ "cartoes": [
+  [
+   "O recorte do tema",
+   "Acelerar economiza tempo, mas pode custar compreensão.",
+   "O texto precisa dos dois lados: ganho e perda."
+  ],
+  [
+   "Fahrenheit 451",
+   "No romance de Ray Bradbury, tudo é tão rápido que as pessoas já não conversam nem pensam.",
+   "Alusão: a pressa empobrece a mente."
+  ],
+  [
+   "A Hora da Estrela",
+   "Macabéa, de Clarice Lispector, ouve curiosidades no rádio sem entender o que significam.",
+   "Alusão: informação solta não é conhecimento."
+  ],
+  [
+   "Constituição Federal, art. 205",
+   "Diz que a educação visa ao pleno desenvolvimento da pessoa.",
+   "D1: cada aluno aprende em um ritmo."
+  ],
+  [
+   "Marco Civil da Internet",
+   "Trata o acesso à internet como essencial ao exercício da cidadania.",
+   "D1: legitima o uso das ferramentas digitais."
+  ],
+  [
+   "Constituição Federal, art. 6º",
+   "Reconhece o lazer como direito social.",
+   "D1: o tempo livre que a aceleração devolve."
+  ],
+  [
+   "Nicholas Carr",
+   "Em A Geração Superficial, mostra que o meio molda o pensamento e troca profundidade por velocidade.",
+   "D2: a memória rasa."
+  ],
+  [
+   "Ailton Krenak",
+   "Em A Vida Não É Útil, critica a vida reduzida à produtividade.",
+   "D2: a pressa que rouba o encontro."
+  ],
+  [
+   "Cuidado!",
+   "A função de acelerar da Netflix e a aceleração social de Hartmut Rosa já estão nos textos da prova.",
+   "Não contam como repertório seu: traga outro de fora."
+  ],
+  [
+   "Proposta",
+   "As escolas ensinam estratégias de estudo, com anotações e revisão espaçada, orientadas pelos professores.",
+   "Agente + ação + meio + finalidade + detalhe."
+  ]
+ ],
+ "palavras": [
+  "VELOCIDADE",
+  "ATENÇÃO",
+  "MEMÓRIA",
+  "PRESSA",
+  "ESCUTA",
+  "PAUSA",
+  "TEMPO",
+  "CONTEÚDO",
+  "COMPREENSÃO"
+ ],
+ "quiz": [
+  [
+   "O que o recorte do tema pede?",
+   [
+    "Ensinar a usar o aplicativo",
+    "Defender só a velocidade",
+    "Mostrar o ganho de tempo e a perda de informação"
+   ],
+   2,
+   "O tema diz \"entre\": o texto precisa das duas pontas."
+  ],
+  [
+   "Qual destes NÃO conta como repertório seu?",
+   [
+    "Nicholas Carr",
+    "A aceleração social de Hartmut Rosa",
+    "A Hora da Estrela"
+   ],
+   1,
+   "Ela já está nos textos da prova."
+  ],
+  [
+   "Qual repertório combina com o D2, sobre a memória rasa?",
+   [
+    "Nicholas Carr",
+    "Marco Civil da Internet",
+    "Constituição Federal, art. 6º"
+   ],
+   0,
+   "Ele mostra a troca da profundidade pela velocidade."
+  ],
+  [
+   "Qual conectivo abre o D2?",
+   [
+    "De fato",
+    "Entretanto",
+    "Em primeiro lugar"
+   ],
+   1,
+   "O D2 é o contra-argumento do D1."
+  ],
+  [
+   "Qual proposta tem cara de nota alta?",
+   [
+    "Proibir vídeos",
+    "Ter mais calma",
+    "Escolas ensinam técnicas de estudo, com revisão espaçada"
+   ],
+   2,
+   "Tem agente, ação e meio."
+  ]
+ ]
+}

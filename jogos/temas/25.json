@@ -1,0 +1,122 @@
+{
+ "tag": "Tema para casa 25",
+ "titulo": [
+  "O imediatismo de",
+  "prazeres"
+ ],
+ "cartoes": [
+  [
+   "O recorte do tema",
+   "O mundo digital entrega prazer em segundos e cobra em ansiedade e impaciência.",
+   "O tema pede as consequências."
+  ],
+  [
+   "Admirável Mundo Novo",
+   "No romance de Aldous Huxley, o prazer imediato mantém todos satisfeitos e passivos.",
+   "Alusão: o prazer rápido controla."
+  ],
+  [
+   "Fahrenheit 451",
+   "No romance de Ray Bradbury, telas gigantes ocupam a casa e a mente de todos.",
+   "Alusão: a distração como modo de vida."
+  ],
+  [
+   "Nicholas Carr",
+   "Em A Geração Superficial, mostra que a internet acostuma o cérebro à pressa.",
+   "D1: de onde vem o imediatismo."
+  ],
+  [
+   "ECA Digital",
+   "A Lei nº 15.211, de 2025, obriga as plataformas a proteger crianças e adolescentes.",
+   "D1: a lei já reconhece o risco."
+  ],
+  [
+   "Eli Pariser",
+   "Em O Filtro Invisível, mostra que o algoritmo decide o que vemos sem que a gente perceba.",
+   "D1: o prazer é programado."
+  ],
+  [
+   "Ailton Krenak",
+   "Em A Vida Não É Útil, critica o consumismo e a vida no automático.",
+   "D2: as relações rasas."
+  ],
+  [
+   "Constituição Federal, art. 205",
+   "Diz que a educação visa ao pleno desenvolvimento da pessoa.",
+   "D2: é preciso formar para a paciência."
+  ],
+  [
+   "Cuidado!",
+   "O livro Nação Dopamina e a rolagem infinita já estão nos textos da prova.",
+   "Não contam como repertório seu: traga outro de fora."
+  ],
+  [
+   "Proposta",
+   "O Congresso Nacional regula os recursos viciantes das plataformas, com limites para menores e fiscalização.",
+   "Agente + ação + meio + finalidade + detalhe."
+  ]
+ ],
+ "palavras": [
+  "PRAZER",
+  "PRESSA",
+  "ANSIEDADE",
+  "PACIÊNCIA",
+  "ATENÇÃO",
+  "RECOMPENSA",
+  "ESPERA",
+  "VÍCIO",
+  "EQUILÍBRIO"
+ ],
+ "quiz": [
+  [
+   "Qual palavra do tema não pode ser esquecida?",
+   [
+    "Consequências",
+    "Celular",
+    "Internet"
+   ],
+   0,
+   "Sem as consequências, o texto só descreve."
+  ],
+  [
+   "Qual destes NÃO conta como repertório seu?",
+   [
+    "Fahrenheit 451",
+    "A rolagem infinita",
+    "Eli Pariser"
+   ],
+   1,
+   "Ela já está nos textos da prova."
+  ],
+  [
+   "Qual repertório combina com o D2, sobre as relações rasas?",
+   [
+    "ECA Digital",
+    "Nicholas Carr",
+    "Ailton Krenak"
+   ],
+   2,
+   "Ele critica a vida no automático."
+  ],
+  [
+   "Qual conectivo abre o D2?",
+   [
+    "De fato",
+    "Entretanto",
+    "Em primeiro lugar"
+   ],
+   1,
+   "O D2 é o contra-argumento do D1."
+  ],
+  [
+   "Qual proposta tem cara de nota alta?",
+   [
+    "Ter força de vontade",
+    "Congresso limita recursos viciantes para menores",
+    "Voltar ao passado"
+   ],
+   1,
+   "Tem agente, ação e meio."
+  ]
+ ]
+}

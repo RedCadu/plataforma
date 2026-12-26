@@ -1,0 +1,122 @@
+{
+ "tag": "Tema para casa 9",
+ "titulo": [
+  "Vida profissional e vida",
+  "pessoal"
+ ],
+ "cartoes": [
+  [
+   "O recorte do tema",
+   "O trabalho ganhou flexibilidade e entrou em casa. A banca perguntou: é possível separar?",
+   "A sua tese precisa responder à pergunta."
+  ],
+  [
+   "1984",
+   "No romance de George Orwell, Winston vive vigiado por telas o tempo todo, até em casa.",
+   "Alusão: a tela que invade a vida privada."
+  ],
+  [
+   "Admirável Mundo Novo",
+   "No romance de Aldous Huxley, cada pessoa vive para cumprir a sua função.",
+   "Alusão: o trabalho como identidade total."
+  ],
+  [
+   "Constituição Federal, art. 7º",
+   "Limita a jornada a 8 horas por dia e 44 por semana, e garante férias remuneradas.",
+   "D1: existe um tempo que não é do trabalho."
+  ],
+  [
+   "Constituição Federal, art. 6º",
+   "Reconhece o lazer como direito social.",
+   "D1: protege o tempo livre."
+  ],
+  [
+   "Ailton Krenak",
+   "Em A Vida Não É Útil, critica a ideia de que viver é só ser útil e produzir.",
+   "D2: a culpa de descansar."
+  ],
+  [
+   "Jessé Souza",
+   "Sociólogo que critica o mito da meritocracia: a pessoa se culpa pelo que é estrutural.",
+   "D2: a cobrança sem fim."
+  ],
+  [
+   "Lei da Reforma Psiquiátrica",
+   "A Lei nº 10.216, de 2001, reorganizou o cuidado em saúde mental no Brasil.",
+   "D2: o adoecimento de quem não desliga."
+  ],
+  [
+   "Cuidado!",
+   "O estudo da OMS sobre longas jornadas e a lei do teletrabalho já estão nos textos da prova.",
+   "Não contam como repertório seu: traga outro de fora."
+  ],
+  [
+   "Proposta",
+   "O Congresso Nacional regulamenta o direito à desconexão, com lei que proíba cobrança fora do expediente.",
+   "Agente + ação + meio + finalidade + detalhe."
+  ]
+ ],
+ "palavras": [
+  "TRABALHO",
+  "DESCANSO",
+  "JORNADA",
+  "LAZER",
+  "FAMÍLIA",
+  "DESCONEXÃO",
+  "EQUILÍBRIO",
+  "CANSAÇO",
+  "LIMITE"
+ ],
+ "quiz": [
+  [
+   "A banca fez uma pergunta. O que não pode faltar?",
+   [
+    "Uma lista de profissões",
+    "Uma tese que responda a ela",
+    "A história do escritório"
+   ],
+   1,
+   "Se a banca perguntou, existe resposta."
+  ],
+  [
+   "Qual destes NÃO conta como repertório seu?",
+   [
+    "A lei do teletrabalho",
+    "1984",
+    "Ailton Krenak"
+   ],
+   0,
+   "Ela já está nos textos da prova."
+  ],
+  [
+   "Qual repertório combina com o D2, sobre a culpa de descansar?",
+   [
+    "Constituição Federal, art. 6º",
+    "Constituição Federal, art. 7º",
+    "Ailton Krenak"
+   ],
+   2,
+   "Ele critica a vida reduzida à utilidade."
+  ],
+  [
+   "Qual conectivo abre o D2?",
+   [
+    "Entretanto",
+    "De fato",
+    "Em primeiro lugar"
+   ],
+   0,
+   "O D2 é o contra-argumento do D1."
+  ],
+  [
+   "Qual proposta tem cara de nota alta?",
+   [
+    "Desligar o celular",
+    "Cada um se organizar",
+    "Lei do Congresso que proíba cobrança fora do expediente"
+   ],
+   2,
+   "Tem agente, ação e meio."
+  ]
+ ]
+}

@@ -1,0 +1,122 @@
+{
+ "tag": "Tema para casa 28",
+ "titulo": [
+  "Transtornos mentais nas",
+  "redes"
+ ],
+ "cartoes": [
+  [
+   "O recorte do tema",
+   "Falar do assunto reduz o preconceito, mas a rede também banaliza.",
+   "O tema diz \"entre\": conscientização e banalização."
+  ],
+  [
+   "A Hora da Estrela",
+   "Macabéa, de Clarice Lispector, não sabe dar nome ao que sente.",
+   "Alusão: o sofrimento pede cuidado, não rótulo."
+  ],
+  [
+   "Admirável Mundo Novo",
+   "No romance de Aldous Huxley, o sofrimento é escondido com prazer em doses.",
+   "Alusão: esconder a dor não é tratá-la."
+  ],
+  [
+   "Lei da Reforma Psiquiátrica",
+   "A Lei nº 10.216, de 2001, protege os direitos de quem tem transtorno mental.",
+   "D1: combate o estigma."
+  ],
+  [
+   "Constituição Federal, art. 196",
+   "Define a saúde como direito de todos.",
+   "D1: inclui a saúde mental."
+  ],
+  [
+   "Conceição Evaristo",
+   "Com a escrevivência, transforma a experiência vivida em escrita.",
+   "D1: contar a própria história pode acolher."
+  ],
+  [
+   "Eli Pariser",
+   "Em O Filtro Invisível, mostra que o algoritmo entrega mais do mesmo.",
+   "D2: a rede reforça o autodiagnóstico."
+  ],
+  [
+   "Nicholas Carr",
+   "Em A Geração Superficial, mostra a troca da compreensão profunda pela informação rápida.",
+   "D2: o vídeo curto no lugar da avaliação."
+  ],
+  [
+   "Cuidado!",
+   "O estudo canadense sobre vídeos de TDAH já está nos textos da prova.",
+   "Não conta como repertório seu: traga outro de fora."
+  ],
+  [
+   "Proposta",
+   "O SUS amplia o acesso à avaliação em saúde mental, nos CAPS e nas unidades básicas, com prioridade aos jovens.",
+   "Agente + ação + meio + finalidade + detalhe."
+  ]
+ ],
+ "palavras": [
+  "CUIDADO",
+  "ESTIGMA",
+  "DIAGNÓSTICO",
+  "ACOLHIMENTO",
+  "INFORMAÇÃO",
+  "ESCUTA",
+  "RÓTULO",
+  "TRATAMENTO",
+  "RESPEITO"
+ ],
+ "quiz": [
+  [
+   "O que o recorte do tema pede?",
+   [
+    "Conscientização e banalização",
+    "Ensinar os sintomas",
+    "Defender o fim das redes"
+   ],
+   0,
+   "O tema diz \"entre\": o texto precisa das duas pontas."
+  ],
+  [
+   "Qual destes NÃO conta como repertório seu?",
+   [
+    "Conceição Evaristo",
+    "Eli Pariser",
+    "O estudo sobre vídeos de TDAH"
+   ],
+   2,
+   "Ele já está nos textos da prova."
+  ],
+  [
+   "Qual repertório combina com o D2, sobre a informação rápida?",
+   [
+    "Constituição Federal, art. 196",
+    "Nicholas Carr",
+    "Lei da Reforma Psiquiátrica"
+   ],
+   1,
+   "Ele mostra o que a pressa tira da compreensão."
+  ],
+  [
+   "Qual conectivo abre o D2?",
+   [
+    "De fato",
+    "Em primeiro lugar",
+    "Entretanto"
+   ],
+   2,
+   "O D2 é o contra-argumento do D1."
+  ],
+  [
+   "Qual proposta tem cara de nota alta?",
+   [
+    "Avaliação nos CAPS e nas unidades básicas, pelo SUS",
+    "Procurar os sintomas na internet",
+    "Não falar do assunto"
+   ],
+   0,
+   "Tem agente, ação e meio."
+  ]
+ ]
+}

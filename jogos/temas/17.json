@@ -1,0 +1,122 @@
+{
+ "tag": "Tema para casa 17",
+ "titulo": [
+  "O papel da",
+  "amizade"
+ ],
+ "cartoes": [
+  [
+   "O recorte do tema",
+   "A amizade sustenta a vida, mas a rotina e as telas deixam os vínculos rasos.",
+   "Mostre o valor da amizade e o que a enfraquece."
+  ],
+  [
+   "A Hora da Estrela",
+   "Macabéa, de Clarice Lispector, vive na cidade grande quase sem ninguém que a enxergue.",
+   "Alusão: a solidão pode ser invisível."
+  ],
+  [
+   "Capitães da Areia",
+   "Os meninos do trapiche, de Jorge Amado, cuidam uns dos outros como família.",
+   "Alusão: a amizade sustenta quem não tem mais nada."
+  ],
+  [
+   "Constituição Federal, art. 6º",
+   "Reconhece o lazer como direito social.",
+   "D1: protege o tempo de convivência."
+  ],
+  [
+   "Estatuto da Pessoa Idosa",
+   "Garante ao idoso a convivência familiar e comunitária.",
+   "D1: vínculo importa em toda idade."
+  ],
+  [
+   "Eli Pariser",
+   "Em O Filtro Invisível, mostra que o algoritmo nos cerca de quem pensa igual.",
+   "D2: a conexão rasa."
+  ],
+  [
+   "Ailton Krenak",
+   "Em A Vida Não É Útil, critica a vida reduzida à produtividade.",
+   "D2: a rotina sem tempo para o outro."
+  ],
+  [
+   "Quem é mais afetado?",
+   "Jovens hiperconectados e adultos isolados.",
+   "O olhar social do tema."
+  ],
+  [
+   "Cuidado!",
+   "O número de Dunbar e o estudo de Harvard já estão nos textos da prova.",
+   "Não contam como repertório seu: traga outro de fora."
+  ],
+  [
+   "Proposta",
+   "As escolas criam espaços de convivência, com projetos coletivos, esporte e grêmio no contraturno.",
+   "Agente + ação + meio + finalidade + detalhe."
+  ]
+ ],
+ "palavras": [
+  "AMIZADE",
+  "CONVIVÊNCIA",
+  "CONFIANÇA",
+  "PRESENÇA",
+  "AFETO",
+  "SOLIDÃO",
+  "ESCUTA",
+  "VÍNCULO",
+  "LEALDADE"
+ ],
+ "quiz": [
+  [
+   "O que a palavra \"papel\" pede no texto?",
+   [
+    "Mostrar o que a amizade faz pela vida das pessoas",
+    "Contar a história de um amigo",
+    "Dar conselhos ao leitor"
+   ],
+   0,
+   "Papel é função: para que serve a amizade."
+  ],
+  [
+   "Qual destes NÃO conta como repertório seu?",
+   [
+    "Capitães da Areia",
+    "Ailton Krenak",
+    "O estudo de Harvard"
+   ],
+   2,
+   "Ele já está nos textos da prova."
+  ],
+  [
+   "Qual repertório combina com o D2, sobre a falta de tempo?",
+   [
+    "Constituição Federal, art. 6º",
+    "Ailton Krenak",
+    "Estatuto da Pessoa Idosa"
+   ],
+   1,
+   "Ele critica a vida que só produz."
+  ],
+  [
+   "Qual lado o D1 mostra?",
+   [
+    "As curtidas no lugar da presença",
+    "A amizade que sustenta",
+    "A rotina sem tempo"
+   ],
+   1,
+   "O D1 traz o avanço. A crítica fica para o D2."
+  ],
+  [
+   "Qual proposta tem cara de nota alta?",
+   [
+    "Fazer mais amigos",
+    "Sair das redes",
+    "Projetos coletivos nas escolas, no contraturno"
+   ],
+   2,
+   "Tem agente, ação e meio."
+  ]
+ ]
+}

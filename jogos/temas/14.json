@@ -1,0 +1,122 @@
+{
+ "tag": "Tema para casa 14",
+ "titulo": [
+  "Inteligência artificial e",
+  "aprendizagem"
+ ],
+ "cartoes": [
+  [
+   "O recorte do tema",
+   "A IA pode orientar o estudo ou pensar no lugar do aluno. A banca perguntou: aliada ou ameaça?",
+   "A sua tese precisa responder à pergunta."
+  ],
+  [
+   "Frankenstein",
+   "No romance de Mary Shelley, Victor cria um ser e não se responsabiliza por ele.",
+   "Alusão: toda criação exige responsabilidade."
+  ],
+  [
+   "1984",
+   "No romance de George Orwell, o Partido reescreve o passado, e todos aceitam.",
+   "Alusão: sem senso crítico, qualquer versão vira verdade."
+  ],
+  [
+   "Constituição Federal, art. 205",
+   "Diz que a educação visa ao pleno desenvolvimento da pessoa.",
+   "D1: novas ferramentas podem ajudar nisso."
+  ],
+  [
+   "Lei de Diretrizes e Bases",
+   "Organiza a educação nacional e prevê a compreensão da tecnologia na formação do aluno.",
+   "D1: abre espaço para a IA na escola."
+  ],
+  [
+   "Boaventura de Sousa Santos",
+   "Defende a ecologia de saberes, em que diferentes conhecimentos dialogam.",
+   "D1: a máquina soma, não substitui."
+  ],
+  [
+   "Nicholas Carr",
+   "Em A Gaiola de Vidro, mostra que a automação enfraquece habilidades que deixamos de usar.",
+   "D2: o pensamento terceirizado."
+  ],
+  [
+   "Eli Pariser",
+   "Em O Filtro Invisível, mostra que o algoritmo escolhe o que vemos sem que a gente perceba.",
+   "D2: o erro com cara de verdade."
+  ],
+  [
+   "Cuidado!",
+   "O estudo do MIT sobre redações feitas com IA já está nos textos da prova.",
+   "Não conta como repertório seu: traga outro de fora."
+  ],
+  [
+   "Proposta",
+   "As escolas criam atividades que exigem autoria, com textos feitos em sala e orientação sobre o uso ético da IA.",
+   "Agente + ação + meio + finalidade + detalhe."
+  ]
+ ],
+ "palavras": [
+  "AUTORIA",
+  "APRENDIZAGEM",
+  "TECNOLOGIA",
+  "PENSAMENTO",
+  "ESCOLA",
+  "ÉTICA",
+  "PLÁGIO",
+  "ESFORÇO",
+  "ALGORITMO"
+ ],
+ "quiz": [
+  [
+   "A banca fez uma pergunta. O que não pode faltar?",
+   [
+    "Uma tese que responda a ela",
+    "O nome de um aplicativo",
+    "A história do computador"
+   ],
+   0,
+   "Se a banca perguntou, existe resposta."
+  ],
+  [
+   "Qual destes NÃO conta como repertório seu?",
+   [
+    "A Gaiola de Vidro",
+    "1984",
+    "O estudo do MIT"
+   ],
+   2,
+   "Ele já está nos textos da prova."
+  ],
+  [
+   "Qual repertório combina com o D2, sobre o pensamento terceirizado?",
+   [
+    "Lei de Diretrizes e Bases",
+    "Nicholas Carr",
+    "Constituição Federal, art. 205"
+   ],
+   1,
+   "Ele mostra que perdemos a habilidade que não usamos."
+  ],
+  [
+   "Qual lado o D1 mostra?",
+   [
+    "A IA como apoio ao estudo",
+    "O plágio fácil",
+    "O erro com cara de verdade"
+   ],
+   0,
+   "O D1 traz o avanço. A crítica fica para o D2."
+  ],
+  [
+   "Qual proposta tem cara de nota alta?",
+   [
+    "Proibir o celular em casa",
+    "Atividades de autoria em sala, com orientação dos professores",
+    "Confiar na máquina"
+   ],
+   1,
+   "Tem agente, ação e meio."
+  ]
+ ]
+}

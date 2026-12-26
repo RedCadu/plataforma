@@ -1,0 +1,122 @@
+{
+ "tag": "Tema para casa 20",
+ "titulo": [
+  "Medicalização da vida: a quem",
+  "interessa"
+ ],
+ "cartoes": [
+  [
+   "O recorte do tema",
+   "Remédio salva quando é necessário, mas nem toda dor é doença. A banca perguntou: a quem interessa?",
+   "Diga quem ganha e quem perde."
+  ],
+  [
+   "Admirável Mundo Novo",
+   "No romance de Aldous Huxley, o soma mantém todos felizes e produtivos.",
+   "Alusão: a química que silencia o sofrimento."
+  ],
+  [
+   "A Hora da Estrela",
+   "Macabéa, de Clarice Lispector, toma aspirina para uma dor que não sabe explicar.",
+   "Alusão: o remédio não cura o que é social."
+  ],
+  [
+   "Lei da Reforma Psiquiátrica",
+   "A Lei nº 10.216, de 2001, prioriza o cuidado em liberdade, na comunidade.",
+   "D1: cuidar vai além do remédio."
+  ],
+  [
+   "Constituição Federal, art. 196",
+   "Define a saúde como direito de todos.",
+   "D1: pede cuidado integral."
+  ],
+  [
+   "Código de Defesa do Consumidor",
+   "Proíbe a publicidade enganosa e a abusiva.",
+   "D1: questiona a promessa da pílula da felicidade."
+  ],
+  [
+   "Marilena Chauí",
+   "Mostra a naturalização: o que é social passa a parecer natural e inevitável.",
+   "D2: a causa social esquecida."
+  ],
+  [
+   "Ailton Krenak",
+   "Em A Vida Não É Útil, critica a vida reduzida à produtividade.",
+   "D2: a tristeza que atrapalha o desempenho."
+  ],
+  [
+   "Cuidado!",
+   "Ivan Illich e o psiquiatra Allen Frances já estão nos textos da prova.",
+   "Não contam como repertório seu: traga outro de fora."
+  ],
+  [
+   "Proposta",
+   "O SUS amplia o acesso à psicoterapia, com atendimento nos CAPS e nas unidades básicas.",
+   "Agente + ação + meio + finalidade + detalhe."
+  ]
+ ],
+ "palavras": [
+  "REMÉDIO",
+  "TRISTEZA",
+  "DIAGNÓSTICO",
+  "CUIDADO",
+  "SAÚDE",
+  "ESCUTA",
+  "LUCRO",
+  "SOFRIMENTO",
+  "TERAPIA"
+ ],
+ "quiz": [
+  [
+   "\"A quem interessa?\" pede o quê?",
+   [
+    "Uma lista de remédios",
+    "A história da medicina",
+    "Dizer quem ganha com a medicalização"
+   ],
+   2,
+   "A tese precisa apontar esse interesse."
+  ],
+  [
+   "Qual destes NÃO conta como repertório seu?",
+   [
+    "Ivan Illich",
+    "Marilena Chauí",
+    "A Hora da Estrela"
+   ],
+   0,
+   "Ele já está nos textos da prova."
+  ],
+  [
+   "Qual repertório combina com o D2, sobre a causa social esquecida?",
+   [
+    "Constituição Federal, art. 196",
+    "Marilena Chauí",
+    "Lei da Reforma Psiquiátrica"
+   ],
+   1,
+   "Ela mostra o social com cara de natural."
+  ],
+  [
+   "Qual conectivo abre o D2?",
+   [
+    "De fato",
+    "Entretanto",
+    "Em primeiro lugar"
+   ],
+   1,
+   "O D2 é o contra-argumento do D1."
+  ],
+  [
+   "Qual proposta tem cara de nota alta?",
+   [
+    "Psicoterapia no SUS, nos CAPS e nas unidades básicas",
+    "Parar de tomar remédio",
+    "Pensar positivo"
+   ],
+   0,
+   "Tem agente, ação e meio."
+  ]
+ ]
+}

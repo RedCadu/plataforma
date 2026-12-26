@@ -1,0 +1,122 @@
+{
+ "tag": "Tema para casa 18",
+ "titulo": [
+  "A importância da divulgação",
+  "científica"
+ ],
+ "cartoes": [
+  [
+   "O recorte do tema",
+   "A ciência protege nas crises, mas só quando a população a entende.",
+   "Ligue a divulgação ao enfrentamento de crises."
+  ],
+  [
+   "Os Sertões",
+   "Euclides da Cunha narra Canudos, destruído em meio a boatos e preconceitos.",
+   "Alusão: a desinformação pode ser fatal."
+  ],
+  [
+   "Fahrenheit 451",
+   "No romance de Ray Bradbury, o conhecimento é queimado numa sociedade distraída.",
+   "Alusão: sem conhecimento, a sociedade fica indefesa."
+  ],
+  [
+   "Constituição Federal, art. 5º",
+   "Garante a todos o acesso à informação.",
+   "D1: sustenta a divulgação da ciência."
+  ],
+  [
+   "Boaventura de Sousa Santos",
+   "Em Epistemologias do Sul, defende o diálogo entre a ciência e outros saberes.",
+   "D1: pede linguagem acessível."
+  ],
+  [
+   "Constituição Federal, art. 196",
+   "Define a saúde como dever do Estado.",
+   "D1: exige informação confiável nas crises."
+  ],
+  [
+   "Eli Pariser",
+   "Em O Filtro Invisível, mostra que o algoritmo isola cada grupo na própria verdade.",
+   "D2: o medo circula mais que o fato."
+  ],
+  [
+   "Nicholas Carr",
+   "Em A Geração Superficial, mostra que a leitura rápida prejudica a compreensão profunda.",
+   "D2: temas complexos ficam de fora."
+  ],
+  [
+   "Cuidado!",
+   "Carl Sagan e o vídeo de Atila Iamarino na pandemia já estão nos textos da prova.",
+   "Não contam como repertório seu: traga outro de fora."
+  ],
+  [
+   "Proposta",
+   "As universidades incentivam a divulgação em linguagem acessível, com programas e bolsas para divulgadores.",
+   "Agente + ação + meio + finalidade + detalhe."
+  ]
+ ],
+ "palavras": [
+  "CIÊNCIA",
+  "PESQUISA",
+  "VACINA",
+  "LINGUAGEM",
+  "EVIDÊNCIA",
+  "CONFIANÇA",
+  "CRISE",
+  "SOCIEDADE",
+  "EDUCAÇÃO"
+ ],
+ "quiz": [
+  [
+   "O que o recorte do tema pede?",
+   [
+    "Explicar uma descoberta",
+    "Elogiar os cientistas",
+    "Ligar a divulgação ao enfrentamento de crises"
+   ],
+   2,
+   "Sem as crises, o texto foge do recorte."
+  ],
+  [
+   "Qual destes NÃO conta como repertório seu?",
+   [
+    "Carl Sagan",
+    "Nicholas Carr",
+    "Os Sertões"
+   ],
+   0,
+   "Ele já está nos textos da prova."
+  ],
+  [
+   "Qual repertório combina com o D2, sobre a leitura rápida?",
+   [
+    "Constituição Federal, art. 196",
+    "Nicholas Carr",
+    "Constituição Federal, art. 5º"
+   ],
+   1,
+   "Ele mostra o que a leitura rápida perde."
+  ],
+  [
+   "Qual conectivo abre o D2?",
+   [
+    "De fato",
+    "Entretanto",
+    "Em primeiro lugar"
+   ],
+   1,
+   "O D2 é o contra-argumento do D1."
+  ],
+  [
+   "Qual proposta tem cara de nota alta?",
+   [
+    "Ler mais artigos",
+    "Universidades com bolsas para divulgadores",
+    "Acabar com as redes"
+   ],
+   1,
+   "Tem agente, ação e meio."
+  ]
+ ]
+}

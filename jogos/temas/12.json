@@ -1,0 +1,122 @@
+{
+ "tag": "Tema para casa 12",
+ "titulo": [
+  "Personas por IA e o",
+  "luto"
+ ],
+ "cartoes": [
+  [
+   "O recorte do tema",
+   "A tecnologia promete conforto na perda, mas pode prender a pessoa à dor. A banca perguntou: beneficia?",
+   "A sua tese precisa responder à pergunta."
+  ],
+  [
+   "Frankenstein",
+   "No romance de Mary Shelley, Victor tenta vencer a morte e cria algo que não controla.",
+   "Alusão: brincar com a morte tem custo."
+  ],
+  [
+   "Olhos d'Água",
+   "No conto de Conceição Evaristo, a narradora tenta lembrar a cor dos olhos da mãe.",
+   "Alusão: a memória de quem amamos é preciosa."
+  ],
+  [
+   "Constituição Federal, art. 5º",
+   "Garante a livre atividade científica e de comunicação.",
+   "D1: protege a inovação."
+  ],
+  [
+   "Becos da Memória",
+   "No romance de Conceição Evaristo, contar as histórias dos que se foram é um modo de resistir.",
+   "D1: guardar a memória tem valor."
+  ],
+  [
+   "Constituição Federal, art. 196",
+   "Define a saúde como direito de todos.",
+   "D1: inclui o cuidado com quem sofre uma perda."
+  ],
+  [
+   "Lei Geral de Proteção de Dados",
+   "Exige regras e finalidade para o uso de dados pessoais.",
+   "D2: o morto que não autorizou virar avatar."
+  ],
+  [
+   "Ailton Krenak",
+   "Em A Vida Não É Útil, critica o consumismo que toma conta da vida.",
+   "D2: a dor que vira produto."
+  ],
+  [
+   "Cuidado!",
+   "A patente da Microsoft e o ensaio de Freud sobre o luto já estão nos textos da prova.",
+   "Não contam como repertório seu: traga outro de fora."
+  ],
+  [
+   "Proposta",
+   "O Ministério da Saúde orienta o uso dessas tecnologias no luto, com protocolos e acompanhamento psicológico no SUS.",
+   "Agente + ação + meio + finalidade + detalhe."
+  ]
+ ],
+ "palavras": [
+  "LUTO",
+  "MEMÓRIA",
+  "SAUDADE",
+  "TECNOLOGIA",
+  "CONSOLO",
+  "LIMITE",
+  "ÉTICA",
+  "DESPEDIDA",
+  "AUSÊNCIA"
+ ],
+ "quiz": [
+  [
+   "Qual tese responde à pergunta da banca?",
+   [
+    "A morte é triste",
+    "A tecnologia só beneficia com limites éticos",
+    "A IA existe há muitos anos"
+   ],
+   1,
+   "Ela toma posição e já aponta a condição."
+  ],
+  [
+   "Qual destes NÃO conta como repertório seu?",
+   [
+    "O ensaio de Freud sobre o luto",
+    "Frankenstein",
+    "Olhos d'Água"
+   ],
+   0,
+   "Ele já está nos textos da prova."
+  ],
+  [
+   "Qual repertório combina com o D2, sobre o uso de dados de quem morreu?",
+   [
+    "Becos da Memória",
+    "Constituição Federal, art. 5º",
+    "Lei Geral de Proteção de Dados"
+   ],
+   2,
+   "Ela cobra regras para o uso de dados pessoais."
+  ],
+  [
+   "Qual lado o D1 mostra?",
+   [
+    "A empresa que lucra com a dor",
+    "O luto interrompido",
+    "A memória que conforta"
+   ],
+   2,
+   "O D1 traz o avanço. A crítica fica para o D2."
+  ],
+  [
+   "Qual proposta tem cara de nota alta?",
+   [
+    "Protocolos do Ministério da Saúde, com apoio psicológico",
+    "Esquecer quem morreu",
+    "Desligar a internet"
+   ],
+   0,
+   "Tem agente, ação e meio."
+  ]
+ ]
+}

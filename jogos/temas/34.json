@@ -1,0 +1,122 @@
+{
+ "tag": "Tema para casa 34",
+ "titulo": [
+  "Cultura de paz contra a violência",
+  "escolar"
+ ],
+ "cartoes": [
+  [
+   "O recorte do tema",
+   "Câmera e punição não bastam: a paz se constrói com convivência.",
+   "A cultura de paz é a estratégia; a violência é o problema."
+  ],
+  [
+   "Esaú e Jacó",
+   "No romance de Machado de Assis, os gêmeos brigam desde o ventre da mãe.",
+   "Alusão: a diferença não precisa virar guerra."
+  ],
+  [
+   "Capitães da Areia",
+   "Os meninos de Jorge Amado são tratados só como caso de polícia.",
+   "Alusão: a punição sozinha não educa."
+  ],
+  [
+   "ECA",
+   "O Estatuto da Criança e do Adolescente garante o direito ao respeito.",
+   "D1: exige um ambiente escolar seguro."
+  ],
+  [
+   "Constituição Federal, art. 205",
+   "Diz que a educação prepara a pessoa para a cidadania.",
+   "D1: conviver também se aprende na escola."
+  ],
+  [
+   "Eli Pariser",
+   "Em O Filtro Invisível, mostra as bolhas que isolam os grupos.",
+   "D2: o ódio da rede chega à escola."
+  ],
+  [
+   "O Cidadão de Papel",
+   "Gilberto Dimenstein mostra direitos que não chegam à vida.",
+   "D2: faltam profissionais nas escolas."
+  ],
+  [
+   "Chimamanda Ngozi Adichie",
+   "Em O Perigo de uma História Única, mostra como o estereótipo diminui as pessoas.",
+   "D2: a exclusão que alimenta o conflito."
+  ],
+  [
+   "Cuidado!",
+   "A Lei nº 13.663 e o ataque de Blumenau já estão nos textos da prova.",
+   "Não contam como repertório seu: traga outro de fora."
+  ],
+  [
+   "Proposta",
+   "As plataformas, com o Ministério da Educação, removem conteúdo violento e criam canal de denúncia para as escolas.",
+   "Agente + ação + meio + finalidade + detalhe."
+  ]
+ ],
+ "palavras": [
+  "PAZ",
+  "RESPEITO",
+  "ESCUTA",
+  "MEDIAÇÃO",
+  "CONVIVÊNCIA",
+  "DIÁLOGO",
+  "ACOLHIMENTO",
+  "ESCOLA",
+  "VÍNCULO"
+ ],
+ "quiz": [
+  [
+   "No tema, a cultura de paz é o quê?",
+   [
+    "O problema",
+    "A estratégia para enfrentar a violência",
+    "Uma data comemorativa"
+   ],
+   1,
+   "O texto precisa mostrar como ela funciona."
+  ],
+  [
+   "Qual destes NÃO conta como repertório seu?",
+   [
+    "A Lei nº 13.663",
+    "Esaú e Jacó",
+    "O ECA"
+   ],
+   0,
+   "Ela já está nos textos da prova."
+  ],
+  [
+   "Qual repertório combina com o D2, sobre o ódio que vem da rede?",
+   [
+    "ECA",
+    "Constituição Federal, art. 205",
+    "Eli Pariser"
+   ],
+   2,
+   "Ele mostra as bolhas que isolam grupos."
+  ],
+  [
+   "Qual lado o D1 mostra?",
+   [
+    "Só detector de metal",
+    "A escola que ensina a conviver",
+    "A expulsão"
+   ],
+   1,
+   "O D1 traz o avanço. A crítica fica para o D2."
+  ],
+  [
+   "Qual proposta tem cara de nota alta?",
+   [
+    "Mais catracas",
+    "Alunos se comportarem",
+    "Plataformas removem ódio, com canal de denúncia"
+   ],
+   2,
+   "Tem agente, ação e meio."
+  ]
+ ]
+}

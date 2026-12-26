@@ -1,0 +1,122 @@
+{
+ "tag": "Tema para casa 35",
+ "titulo": [
+  "Saúde pública e emergência",
+  "climática"
+ ],
+ "cartoes": [
+  [
+   "O recorte do tema",
+   "Calor, seca e enchente adoecem, e o sistema de saúde precisa se preparar.",
+   "Ligue clima e saúde pública."
+  ],
+  [
+   "Vidas Secas",
+   "A seca castiga o corpo da família de Fabiano, de Graciliano Ramos.",
+   "Alusão: o clima adoece quem não tem proteção."
+  ],
+  [
+   "Os Sertões",
+   "Euclides da Cunha mostra o sertanejo num ambiente hostil, sem amparo do Estado.",
+   "Alusão: sem Estado, o ambiente vira ameaça."
+  ],
+  [
+   "Constituição Federal, art. 196",
+   "Define a saúde como direito de todos e dever do Estado.",
+   "D1: exige resposta à emergência."
+  ],
+  [
+   "Constituição Federal, art. 225",
+   "Garante o meio ambiente equilibrado, essencial à sadia qualidade de vida.",
+   "D1: liga ambiente e saúde."
+  ],
+  [
+   "Lei do SUS",
+   "A Lei nº 8.080, de 1990, inclui a vigilância em saúde.",
+   "D1: permite agir antes da doença."
+  ],
+  [
+   "Milton Santos",
+   "Em O Espaço do Cidadão, mostra que o lugar onde a pessoa vive pesa na sua cidadania.",
+   "D2: quem vive sem saneamento adoece mais."
+  ],
+  [
+   "Carolina Maria de Jesus",
+   "Em Quarto de Despejo, mostra a vida sem estrutura nas margens da cidade.",
+   "D2: os mais pobres são os mais expostos."
+  ],
+  [
+   "Cuidado!",
+   "Os dados da OMS sobre clima e a epidemia de dengue de 2024 já estão nos textos da prova.",
+   "Não contam como repertório seu: traga outro de fora."
+  ],
+  [
+   "Proposta",
+   "O Ministério da Saúde cria planos para ondas de calor, com alertas, pontos de hidratação e reforço nas unidades.",
+   "Agente + ação + meio + finalidade + detalhe."
+  ]
+ ],
+ "palavras": [
+  "SAÚDE",
+  "CLIMA",
+  "CALOR",
+  "PREVENÇÃO",
+  "VIGILÂNCIA",
+  "SANEAMENTO",
+  "ALERTA",
+  "CUIDADO",
+  "PROTEÇÃO"
+ ],
+ "quiz": [
+  [
+   "O que o recorte do tema une?",
+   [
+    "Clima e turismo",
+    "Hospital e lucro",
+    "Clima e saúde pública"
+   ],
+   2,
+   "O texto precisa mostrar a ligação entre os dois."
+  ],
+  [
+   "Qual destes NÃO conta como repertório seu?",
+   [
+    "Vidas Secas",
+    "A epidemia de dengue de 2024",
+    "Milton Santos"
+   ],
+   1,
+   "Ela já está nos textos da prova."
+  ],
+  [
+   "Qual repertório combina com o D2, sobre quem vive sem saneamento?",
+   [
+    "Milton Santos",
+    "Constituição Federal, art. 196",
+    "Lei do SUS"
+   ],
+   0,
+   "Ele liga o lugar à cidadania."
+  ],
+  [
+   "Qual conectivo abre o D2?",
+   [
+    "De fato",
+    "Entretanto",
+    "Em primeiro lugar"
+   ],
+   1,
+   "O D2 é o contra-argumento do D1."
+  ],
+  [
+   "Qual proposta tem cara de nota alta?",
+   [
+    "Beber mais água",
+    "Planos do Ministério da Saúde para ondas de calor",
+    "Esperar o inverno"
+   ],
+   1,
+   "Tem agente, ação e meio."
+  ]
+ ]
+}
