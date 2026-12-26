@@ -1737,7 +1737,7 @@ async function matProf(TT){
   else ({error}=await sb.from('tema_cursos').delete().eq('tema_id',t.id).eq('curso_id',id));
   if(error)return msg(0,error.message);matProf(TT)});
 }
-const JOGOS=new Set([1]);/* temas que já têm jogos em /jogos/temas/<id>.json */
+const JOGOS=new Set([1,2]);/* temas que já têm jogos em /jogos/temas/<id>.json */
 const jogoFeito=id=>{try{return (JSON.parse(localStorage.getItem('rc-jogos-'+me.id+'-'+id)||'{}').done||[]).length>=3}catch(_){return false}};
 function abreJogo(id,feita){if($('jogoTela'))return;const d=document.createElement('div');d.id='jogoTela';d.innerHTML='<iframe title="Jogos do tema" src="/jogos/?t='+id+'&a='+encodeURIComponent(me.id)+(feita?'&feita=1':'')+'"></iframe>';
  const rola=document.body.style.overflow,url=location.href;document.body.append(d);document.body.style.overflow='hidden';history.pushState({jogo:id},'',url);d.firstChild.focus();
