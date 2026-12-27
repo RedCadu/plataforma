@@ -232,9 +232,9 @@ footer p{margin:3px 0}
 .pubC{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s .7s;position:relative;overflow:hidden;--b:#fff;background:radial-gradient(46% 78% at 79% 56%,rgba(255,96,32,.50),rgba(255,80,20,.16) 55%,rgba(255,80,20,0) 100%),radial-gradient(60% 90% at 12% 0%,#4b535c 0%,rgba(75,83,92,0) 100%),linear-gradient(115deg,#363c43 0%,#262a30 55%,#1d2024 100%)}
 .pubC.cla{color:#141416;background:radial-gradient(52% 92% at 80% 56%,rgba(255,92,28,.62),rgba(255,140,90,.34) 52%,rgba(255,170,130,0) 100%),linear-gradient(115deg,#fff 0%,#eceef2 45%,#ffd8c5 100%)}
 .pubC.on{opacity:1;visibility:visible;transition:opacity .7s ease}
-.pubW{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px);height:480px;position:relative}
+.pubW{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px);height:516px;position:relative}
 .pubX{position:relative;height:100%}
-.pubL{position:relative;z-index:5;width:500px;height:100%;padding:0 0 66px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.pubL{position:relative;z-index:5;width:500px;height:100%;padding:36px 0 66px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .pubT{container-type:inline-size;width:100%}
 .pubK{margin:0 0 10px;font-size:16px;font-weight:800;letter-spacing:-.02em;line-height:1.25;text-transform:uppercase}
 .pubH{margin:0;font-weight:800;letter-spacing:-.045em;line-height:.95;text-transform:uppercase}
@@ -281,11 +281,12 @@ footer p{margin:3px 0}
 .pubL{width:392px}.pubV i{--r:var(--r2);--u:var(--u2);--w:var(--w2)}
 .pubB p{padding:11px 15px 12px;font-size:14px}.pubB b{font-size:27px}.pubB.m b{font-size:18px}.pubS2{font-size:20px}}
 @media(max-width:800px){
-.pubW{height:590px}.pubL{width:100%;max-width:430px;justify-content:flex-start;padding:22px 0 0}.pubK{font-size:15px;margin-bottom:8px}
+.pubW{height:626px}.pubL{width:100%;max-width:430px;justify-content:flex-start;padding:58px 0 0}.pubK{font-size:15px;margin-bottom:8px}
 .pubV i{--r:var(--r3);--u:var(--u3);--w:var(--w3)}
 .pubB{margin-top:16px;width:100%}.pubB p{flex:1;padding:10px 13px 11px;font-size:14px}.pubB b{font-size:26px}.pubB.m b{font-size:17px}.pubB.m p{flex:auto}@media(max-width:380px){.pubB.m p{padding:10px 10px 11px}.pubB.m b{font-size:16px}}
 .pubA{position:absolute;left:0;bottom:64px;margin:0}.pubA .btn{padding:12px 20px;font-size:15px}
 .pubN{bottom:10px;left:calc(max(4vw,16px) - 9px)}.pubN .ant,.pubN .seg{display:none}}
+@media(max-width:480px){.pubW{height:610px}.pubL{padding-top:42px}}
 </style>
 </head>
 <body>
@@ -338,7 +339,7 @@ for(const c of p.querySelectorAll('[data-ate]'))if(Date.now()>=Date.parse(c.data
 const cs=[...p.querySelectorAll('.pubC')],ds=q('.ds');let i=0,parado=matchMedia('(prefers-reduced-motion:reduce)').matches,sobre=false,fora=false,t,x0=null,y0=0;
 const carrega=c=>c.querySelectorAll('img[data-src]').forEach(m=>{m.src=m.dataset.src;m.removeAttribute('data-src')});
 const bs=cs.map((c,k)=>{const b=document.createElement('button');b.type='button';b.className='d';b.setAttribute('aria-label',c.getAttribute('aria-label'));b.onclick=()=>vai(k);ds.append(b);return b});
-const arma=()=>{clearTimeout(t);if(!parado&&!sobre&&!fora&&!document.hidden&&cs.length>1)t=setTimeout(()=>vai(i+1),3000)};
+const arma=()=>{clearTimeout(t);if(!parado&&!sobre&&!fora&&!document.hidden&&cs.length>1)t=setTimeout(()=>vai(i+1),4000)};
 const vai=k=>{i=(k+cs.length)%cs.length;carrega(cs[i]);cs.forEach((c,n)=>{c.classList.toggle('on',n===i);c.inert=n!==i});bs.forEach((b,n)=>b.setAttribute('aria-current',n===i));arma()};
 const pinta=()=>{q('.pau').setAttribute('aria-label',parado?'Voltar a trocar sozinho':'Parar a troca automática');q('.i1').style.display=parado?'none':'';q('.i2').style.display=parado?'':'none'};
 q('.ant').onclick=()=>vai(i-1);q('.seg').onclick=()=>vai(i+1);q('.pau').onclick=()=>{parado=!parado;pinta();arma()};
