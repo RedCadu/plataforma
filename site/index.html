@@ -224,7 +224,70 @@ footer p{margin:3px 0}
 .ccPaper s{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#FF4103;color:#fff;font:700 14px/30px Poppins,sans-serif;text-align:center;text-decoration:none;box-shadow:0 0 0 6px rgba(255,65,3,.22)}
 .ccFig{height:clamp(150px,15vw,210px);width:auto;align-self:flex-start;margin-top:4px}.ccFig.r{align-self:flex-end}
 @media(max-width:900px){.ccStage{grid-template-columns:1fr}.ccPaper{order:-1;max-width:420px;margin:0 auto}.ccFig{display:none}}
-</style><style id="ccDois">@media(min-width:901px){.ccStage.two{grid-template-columns:minmax(0,460px) minmax(0,520px);justify-content:center;align-items:stretch;gap:clamp(28px,4vw,56px)}.ccStage.two .ccCol{justify-content:space-between;gap:14px}.ccStage.two .ccCard{padding:20px 22px 20px 70px;flex:1;display:flex;flex-direction:column;justify-content:center}.ccStage.two .ccCard em{left:20px;top:50%;margin-top:-17px;width:34px;height:34px;font-size:16px;line-height:34px}.ccStage.two .ccCard b{font-size:18px}.ccStage.two .ccCard span{font-size:14.5px}.ccStage.two .ccBars,.ccStage.two .ccAud{max-width:260px}.ccStage.two .ccLine{max-width:none;width:100%;height:auto}}</style></head>
+</style><style id="ccDois">@media(min-width:901px){.ccStage.two{grid-template-columns:minmax(0,460px) minmax(0,520px);justify-content:center;align-items:stretch;gap:clamp(28px,4vw,56px)}.ccStage.two .ccCol{justify-content:space-between;gap:14px}.ccStage.two .ccCard{padding:20px 22px 20px 70px;flex:1;display:flex;flex-direction:column;justify-content:center}.ccStage.two .ccCard em{left:20px;top:50%;margin-top:-17px;width:34px;height:34px;font-size:16px;line-height:34px}.ccStage.two .ccCard b{font-size:18px}.ccStage.two .ccCard span{font-size:14.5px}.ccStage.two .ccBars,.ccStage.two .ccAud{max-width:260px}.ccStage.two .ccLine{max-width:none;width:100%;height:auto}}</style><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style id="carrossel">
+/* carrossel de avisos do presencial: card com data-ate some sozinho depois do prazo */
+.pub{position:relative;overflow:hidden;background:#24282d;font-family:Montserrat,Poppins,sans-serif;color:#fff;touch-action:pan-y}
+.pubS{display:grid}
+.pubC{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s .7s;position:relative;overflow:hidden;--b:#fff;background:radial-gradient(46% 78% at 79% 56%,rgba(255,96,32,.50),rgba(255,80,20,.16) 55%,rgba(255,80,20,0) 100%),radial-gradient(60% 90% at 12% 0%,#4b535c 0%,rgba(75,83,92,0) 100%),linear-gradient(115deg,#363c43 0%,#262a30 55%,#1d2024 100%)}
+.pubC.cla{color:#141416;background:radial-gradient(52% 92% at 80% 56%,rgba(255,92,28,.62),rgba(255,140,90,.34) 52%,rgba(255,170,130,0) 100%),linear-gradient(115deg,#fff 0%,#eceef2 45%,#ffd8c5 100%)}
+.pubC.on{opacity:1;visibility:visible;transition:opacity .7s ease}
+.pubW{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px);height:480px;position:relative}
+.pubX{position:relative;height:100%}
+.pubL{position:relative;z-index:5;width:500px;height:100%;padding:0 0 66px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.pubT{container-type:inline-size;width:100%}
+.pubK{margin:0 0 10px;font-size:16px;font-weight:800;letter-spacing:-.02em;line-height:1.25;text-transform:uppercase}
+.pubH{margin:0;font-weight:800;letter-spacing:-.045em;line-height:.95;text-transform:uppercase}
+.pubH span{display:block;white-space:nowrap;width:max-content}
+.pubH .a{font-size:calc(var(--a)*1cqi)}
+.pubH .b{font-size:calc(var(--z)*.9cqi);margin-top:.14em;padding:.13em .2em .13em .16em;border-radius:.17em;background:linear-gradient(100deg,#ff4103,#f03a00);color:#fff;box-shadow:0 14px 30px -12px rgba(255,65,3,.75)}
+.pubS2{margin:16px 0 0;font-size:23px;font-weight:700;letter-spacing:-.02em;line-height:1.25}
+.pubB{display:flex;margin-top:18px;border-radius:16px;background:rgba(18,20,23,.62);border:1px solid rgba(255,255,255,.16)}
+.pubB p{margin:0;padding:12px 20px 13px;font-size:15px;font-weight:600;line-height:1.3}
+.pubB p+p{border-left:1px solid rgba(255,255,255,.2)}
+.pubB b{display:block;font-size:31px;font-weight:800;letter-spacing:-.045em;line-height:1.1}
+.pubB.m b{font-size:21px;letter-spacing:-.03em;white-space:nowrap}
+.pubA{margin-top:20px}.pubA .btn{font-family:inherit;font-weight:700;color:#fff;box-shadow:0 12px 26px -12px rgba(255,65,3,.9);transition:transform .2s}
+.pubA .btn:hover{transform:translateY(-2px)}
+.pubZ{position:absolute;inset:0;z-index:1}
+.pubV{position:absolute;inset:0;z-index:0;pointer-events:none}
+.pubV i{position:absolute;display:block;right:calc(var(--r)*1px);bottom:calc(var(--u)*1px);width:calc(var(--w)*1px);--r:var(--r1);--u:var(--u1);--w:var(--w1)}
+.pubV img{display:block;width:100%;height:auto}
+.pubV .f{z-index:0}.pubV .p{z-index:2}.pubV .t{z-index:1}.pubV .d{z-index:3}
+.pubV .t img,.pubV .d img{filter:drop-shadow(0 16px 16px rgba(0,0,0,.34))}
+.cla .pubV .t img,.cla .pubV .d img{filter:drop-shadow(0 16px 16px rgba(90,40,20,.28))}
+.pubV .p img{filter:drop-shadow(0 0 14px rgba(0,0,0,.35))}
+.pubV .o{border-radius:50%;aspect-ratio:1;background:radial-gradient(circle at 34% 28%,#ffb394 0,#ff5a1c 34%,#d73400 78%)}
+.pubN{position:absolute;z-index:6;left:calc(max(0px,50% - 590px) + max(4vw,16px) - 14px);bottom:14px;display:flex;align-items:center;gap:2px;color:#fff}
+.pub:has(.cla.on) .pubN{color:#141416}
+.pubN button{border:0;background:none;padding:0;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;color:inherit;border-radius:50%}
+.pubN button:focus-visible{outline:3px solid var(--or);outline-offset:-3px}
+.pubN svg{width:22px;height:22px;display:block}
+.pubN .d{width:28px}.pubN .d::before{content:"";width:11px;height:11px;border-radius:99px;background:currentColor;opacity:.42;transition:width .3s}
+.pubN .d[aria-current=true]{width:42px}.pubN .d[aria-current=true]::before{width:30px;background:var(--or);opacity:1}
+.pub:not(.js) .pubN{display:none}
+@media(prefers-reduced-motion:no-preference){
+.on .pubV .f img{animation:pubF 1s cubic-bezier(.2,.9,.25,1) both}
+.on .pubV .p img{animation:pubP .8s cubic-bezier(.16,1,.3,1) both}
+.on .pubV .t,.on .pubV .d{animation:pubI .8s cubic-bezier(.25,1.35,.4,1) both;animation-delay:var(--e,.25s)}
+.on .pubV .t img,.on .pubV .d img,.on .pubV .o{animation:pubO var(--v,6s) ease-in-out var(--e,.25s) infinite alternate}
+.on .pubV .o{animation:pubO var(--v,6s) ease-in-out infinite alternate}
+.pub.fora .pubV *{animation-play-state:paused!important}}
+@keyframes pubF{from{opacity:0;transform:scale(.72)}}
+@keyframes pubP{from{opacity:0;transform:translateX(36px)}}
+@keyframes pubI{from{opacity:0;transform:translateY(46px) scale(.6)}}
+@keyframes pubO{from{transform:translateY(7px) rotate(-2.5deg)}to{transform:translateY(-9px) rotate(2.5deg)}}
+@media(max-width:1180px){
+.pubL{width:392px}.pubV i{--r:var(--r2);--u:var(--u2);--w:var(--w2)}
+.pubB p{padding:11px 15px 12px;font-size:14px}.pubB b{font-size:27px}.pubB.m b{font-size:18px}.pubS2{font-size:20px}}
+@media(max-width:800px){
+.pubW{height:590px}.pubL{width:100%;max-width:430px;justify-content:flex-start;padding:22px 0 0}.pubK{font-size:15px;margin-bottom:8px}
+.pubV i{--r:var(--r3);--u:var(--u3);--w:var(--w3)}
+.pubB{margin-top:16px;width:100%}.pubB p{flex:1;padding:10px 13px 11px;font-size:14px}.pubB b{font-size:26px}.pubB.m b{font-size:17px}.pubB.m p{flex:auto}@media(max-width:380px){.pubB.m p{padding:10px 10px 11px}.pubB.m b{font-size:16px}}
+.pubA{position:absolute;left:0;bottom:64px;margin:0}.pubA .btn{padding:12px 20px;font-size:15px}
+.pubN{bottom:10px;left:calc(max(4vw,16px) - 9px)}.pubN .ant,.pubN .seg{display:none}}
+</style>
+</head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-sala" viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 38h20M24 31v7" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M13 17h14M13 23h9" stroke="#FF4103" stroke-width="3" stroke-linecap="round"/></symbol>
@@ -246,6 +309,48 @@ footer p{margin:3px 0}
 </div></header>
 
 <main id="inicio">
+<!-- CARROSSEL DO PRESENCIAL -->
+<section class="pub" id="avisos" aria-roledescription="carrossel" aria-label="Avisos do curso presencial"><div class="pubS">
+<div class="pubC on" role="group" aria-roledescription="aviso" aria-label="Matrículas abertas"><div class="pubW"><div class="pubX">
+<div class="pubV" aria-hidden="true"><i class="f" style="--r1:-70;--u1:24;--w1:440;--r2:-90;--u2:30;--w2:350;--r3:-70;--u3:18;--w3:300"><img src="p/disco.webp" width="706" height="720" alt="" decoding="async"></i><i class="t" style="--r1:-64;--u1:268;--w1:150;--r2:-22;--u2:300;--w2:110;--r3:-12;--u3:258;--w3:76;--e:.45s;--v:7s"><img src="p/caneta.webp" width="306" height="380" alt="" decoding="async"></i><i class="p" style="--r1:6;--u1:0;--w1:478;--r2:-44;--u2:0;--w2:366;--r3:-52;--u3:0;--w3:300"><img src="p/aponta.webp" width="998" height="900" alt="" decoding="async" fetchpriority=high></i><i class="d" style="--r1:368;--u1:256;--w1:160;--r2:222;--u2:226;--w2:130;--r3:206;--u3:146;--w3:122;--e:.3s;--v:6s"><img src="p/ficha.webp" width="350" height="460" alt="" decoding="async"></i><i class="o t" style="--r1:330;--u1:392;--w1:26;--r2:170;--u2:404;--w2:20;--r3:150;--u3:300;--w3:15;--v:5s"></i><i class="o t" style="--r1:610;--u1:150;--w1:18;--r2:330;--u2:130;--w2:16;--r3:176;--u3:300;--w3:0;--v:8s"></i></div>
+<div class="pubL"><div class="pubT"><p class="pubK">Curso de redação<br>presencial 2027</p><p class="pubH"><span class="a" style="--a:14.4">Matrículas</span> <span class="b" style="--z:20.6">Abertas</span></p><p class="pubS2">Campo Grande e Dourados</p></div>
+<div class="pubA"><a class="btn" href="../secretaria/#presencial">Fazer a matrícula</a></div></div>
+</div></div></div>
+<div class="pubC" role="group" aria-roledescription="aviso" aria-label="Aula zero" data-ate="2027-02-19T00:00:00-04:00"><div class="pubW"><div class="pubX">
+<div class="pubV" aria-hidden="true"><i class="f" style="--r1:2;--u1:14;--w1:345;--r2:-52;--u2:10;--w2:270;--r3:-44;--u3:8;--w3:218"><img data-src="p/zero.webp" width="543" height="720" alt="" decoding="async"></i><i class="p" style="--r1:40;--u1:0;--w1:362;--r2:-30;--u2:0;--w2:292;--r3:-38;--u3:0;--w3:232"><img data-src="p/mao.webp" width="768" height="900" alt="" decoding="async"></i><i class="d" style="--r1:402;--u1:40;--w1:226;--r2:242;--u2:34;--w2:152;--r3:196;--u3:122;--w3:122;--e:.3s;--v:6.5s"><img data-src="p/ingresso.webp" width="480" height="405" alt="" decoding="async"></i><i class="t" style="--r1:-58;--u1:300;--w1:132;--r2:-26;--u2:318;--w2:92;--r3:-14;--u3:240;--w3:62;--e:.45s;--v:7s"><img data-src="p/caneta.webp" width="306" height="380" alt="" decoding="async"></i><i class="o t" style="--r1:520;--u1:356;--w1:24;--r2:300;--u2:404;--w2:18;--r3:170;--u3:262;--w3:13;--v:5s"></i></div>
+<div class="pubL"><div class="pubT"><p class="pubK">Curso de redação<br>presencial 2027</p><p class="pubH"><span class="a" style="--a:8.4">Conheça o curso na</span> <span class="b" style="--z:16.6">Aula zero</span></p></div>
+<div class="pubB"><p><b>17/02</b>Dourados, quarta</p><p><b>18/02</b>Campo Grande, quinta</p></div><div class="pubA"><a class="btn" href="../secretaria/#presencial">Ver as turmas</a></div></div>
+</div></div></div>
+<div class="pubC" role="group" aria-roledescription="aviso" aria-label="Dias de aula em Campo Grande e em Dourados"><div class="pubW"><div class="pubX">
+<div class="pubV" aria-hidden="true"><i class="f" style="--r1:-8;--u1:20;--w1:420;--r2:-56;--u2:20;--w2:330;--r3:-48;--u3:14;--w3:262"><img data-src="p/anel.webp" width="698" height="720" alt="" decoding="async"></i><i class="t" style="--r1:-62;--u1:268;--w1:158;--r2:-30;--u2:288;--w2:112;--r3:-14;--u3:206;--w3:74;--e:.45s;--v:7s"><img data-src="p/relogio.webp" width="309" height="320" alt="" decoding="async"></i><i class="p" style="--r1:44;--u1:0;--w1:342;--r2:-28;--u2:0;--w2:276;--r3:-34;--u3:0;--w3:218"><img data-src="p/mochila.webp" width="723" height="900" alt="" decoding="async"></i><i class="d" style="--r1:356;--u1:92;--w1:188;--r2:226;--u2:32;--w2:124;--r3:204;--u3:124;--w3:112;--e:.3s;--v:6s"><img data-src="p/dias.webp" width="427" height="460" alt="" decoding="async"></i><i class="o t" style="--r1:470;--u1:376;--w1:24;--r2:280;--u2:392;--w2:18;--r3:172;--u3:262;--w3:13;--v:5s"></i></div>
+<div class="pubL"><div class="pubT"><p class="pubK">Curso de redação<br>presencial 2027</p><p class="pubH"><span class="a" style="--a:13.1">Dias de aula</span> <span class="b" style="--z:13.8">18h às 20h30</span></p></div>
+<div class="pubB"><p><b>Quarta</b>Dourados, início&nbsp;24/02</p><p><b>Quinta</b>Campo Grande, início&nbsp;25/02</p></div><div class="pubA"><a class="btn" href="../secretaria/#presencial">Ver as turmas</a></div></div>
+</div></div></div>
+<div class="pubC" role="group" aria-roledescription="aviso" aria-label="Boleto em 12 vezes, só até 31 de janeiro" data-ate="2027-02-01T00:00:00-04:00"><div class="pubW"><div class="pubX">
+<div class="pubV" aria-hidden="true"><i class="f" style="--r1:-40;--u1:66;--w1:450;--r2:-70;--u2:60;--w2:350;--r3:-52;--u3:60;--w3:270"><img data-src="p/certo.webp" width="695" height="582" alt="" decoding="async"></i><i class="t" style="--r1:-56;--u1:246;--w1:172;--r2:-34;--u2:300;--w2:120;--r3:-20;--u3:244;--w3:92;--e:.45s;--v:7s"><img data-src="p/boleto.webp" width="400" height="323" alt="" decoding="async"></i><i class="p" style="--r1:34;--u1:0;--w1:372;--r2:-38;--u2:0;--w2:300;--r3:-44;--u3:0;--w3:238"><img data-src="p/bracos.webp" width="779" height="900" alt="" decoding="async"></i><i class="d" style="--r1:388;--u1:140;--w1:196;--r2:244;--u2:96;--w2:144;--r3:208;--u3:124;--w3:112;--e:.3s;--v:6s"><img data-src="p/cal31.webp" width="430" height="460" alt="" decoding="async"></i><i class="d" style="--r1:384;--u1:30;--w1:108;--r2:214;--u2:34;--w2:76;--r3:160;--u3:136;--w3:52;--e:.6s;--v:5.5s"><img data-src="p/selo.webp" width="312" height="320" alt="" decoding="async"></i></div>
+<div class="pubL"><div class="pubT"><p class="pubK">Curso de redação<br>presencial 2027</p><p class="pubH"><span class="a" style="--a:9.1">Boleto em 12 vezes</span> <span class="b" style="--z:15.3">Só até 31/01</span></p></div>
+<div class="pubB m"><p>Se for boleto<b>12 vezes, até&nbsp;31/01</b></p><p>Se for cartão<b>até 12 vezes</b></p></div><div class="pubA"><a class="btn" href="../secretaria/#presencial">Fazer a matrícula</a></div></div>
+</div></div></div>
+</div><div class="pubN"><button type="button" class="ant" aria-label="Aviso anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><span class="ds" style="display:flex"></span><button type="button" class="seg" aria-label="Próximo aviso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button><button type="button" class="pau"><svg viewBox="0 0 24 24" fill="currentColor"><path class="i1" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="i2" d="M8 5l11 7-11 7z"/></svg></button></div></section>
+<script>
+{const p=document.getElementById('avisos'),q=s=>p.querySelector(s);
+for(const c of p.querySelectorAll('[data-ate]'))if(Date.now()>=Date.parse(c.dataset.ate))c.remove();
+const cs=[...p.querySelectorAll('.pubC')],ds=q('.ds');let i=0,parado=matchMedia('(prefers-reduced-motion:reduce)').matches,sobre=false,fora=false,t,x0=null,y0=0;
+const carrega=c=>c.querySelectorAll('img[data-src]').forEach(m=>{m.src=m.dataset.src;m.removeAttribute('data-src')});
+const bs=cs.map((c,k)=>{const b=document.createElement('button');b.type='button';b.className='d';b.setAttribute('aria-label',c.getAttribute('aria-label'));b.onclick=()=>vai(k);ds.append(b);return b});
+const arma=()=>{clearTimeout(t);if(!parado&&!sobre&&!fora&&!document.hidden&&cs.length>1)t=setTimeout(()=>vai(i+1),6000)};
+const vai=k=>{i=(k+cs.length)%cs.length;carrega(cs[i]);cs.forEach((c,n)=>{c.classList.toggle('on',n===i);c.inert=n!==i});bs.forEach((b,n)=>b.setAttribute('aria-current',n===i));arma()};
+const pinta=()=>{q('.pau').setAttribute('aria-label',parado?'Voltar a trocar sozinho':'Parar a troca automática');q('.i1').style.display=parado?'none':'';q('.i2').style.display=parado?'':'none'};
+q('.ant').onclick=()=>vai(i-1);q('.seg').onclick=()=>vai(i+1);q('.pau').onclick=()=>{parado=!parado;pinta();arma()};
+p.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){sobre=true;arma()}});p.addEventListener('pointerleave',()=>{sobre=false;arma()});
+p.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible')){sobre=true;arma()}});p.addEventListener('focusout',()=>{sobre=false;arma()});
+p.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+p.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>45&&Math.abs(dx)>1.5*Math.abs(dy))vai(i+(dx<0?1:-1))},{passive:true});
+document.addEventListener('visibilitychange',arma);new IntersectionObserver(e=>{fora=!e[e.length-1].isIntersecting;p.classList.toggle('fora',fora);arma()}).observe(p);
+const resto=()=>cs.forEach(carrega);if(document.readyState==='complete')resto();else addEventListener('load',resto);
+p.classList.add('js');pinta();vai(0)}
+</script>
+
 <!-- ABERTURA -->
 <section class="hero2"><div class="wrap h2g"><div class="h2t">
 <span class="kick">Matrículas 2027 abertas</span>
