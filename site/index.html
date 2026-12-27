@@ -338,7 +338,7 @@ for(const c of p.querySelectorAll('[data-ate]'))if(Date.now()>=Date.parse(c.data
 const cs=[...p.querySelectorAll('.pubC')],ds=q('.ds');let i=0,parado=matchMedia('(prefers-reduced-motion:reduce)').matches,sobre=false,fora=false,t,x0=null,y0=0;
 const carrega=c=>c.querySelectorAll('img[data-src]').forEach(m=>{m.src=m.dataset.src;m.removeAttribute('data-src')});
 const bs=cs.map((c,k)=>{const b=document.createElement('button');b.type='button';b.className='d';b.setAttribute('aria-label',c.getAttribute('aria-label'));b.onclick=()=>vai(k);ds.append(b);return b});
-const arma=()=>{clearTimeout(t);if(!parado&&!sobre&&!fora&&!document.hidden&&cs.length>1)t=setTimeout(()=>vai(i+1),6000)};
+const arma=()=>{clearTimeout(t);if(!parado&&!sobre&&!fora&&!document.hidden&&cs.length>1)t=setTimeout(()=>vai(i+1),3000)};
 const vai=k=>{i=(k+cs.length)%cs.length;carrega(cs[i]);cs.forEach((c,n)=>{c.classList.toggle('on',n===i);c.inert=n!==i});bs.forEach((b,n)=>b.setAttribute('aria-current',n===i));arma()};
 const pinta=()=>{q('.pau').setAttribute('aria-label',parado?'Voltar a trocar sozinho':'Parar a troca automática');q('.i1').style.display=parado?'none':'';q('.i2').style.display=parado?'':'none'};
 q('.ant').onclick=()=>vai(i-1);q('.seg').onclick=()=>vai(i+1);q('.pau').onclick=()=>{parado=!parado;pinta();arma()};
