@@ -1,0 +1,123 @@
+{
+ "tag": "Tema da sala 5",
+ "titulo": [
+  "Conectados",
+  "e sozinhos"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "E. A frase junta dois opostos: hiperconectados e sozinhos.",
+   "O texto precisa explicar esse contraste."
+  ],
+  [
+   "Cem Anos de Solidão",
+   "No romance de García Márquez, os Buendía vivem juntos, cada um preso ao próprio isolamento.",
+   "Introdução: rodeado de gente e sozinho."
+  ],
+  [
+   "Ela",
+   "No filme de Spike Jonze, um homem se apaixona por uma inteligência artificial.",
+   "Introdução: a máquina no lugar do vínculo."
+  ],
+  [
+   "Marco Civil da Internet",
+   "Trata o acesso à internet como essencial ao exercício da cidadania.",
+   "Lado 1: a rede também aproxima."
+  ],
+  [
+   "Christian Dunker",
+   "Em Reinvenção da Intimidade, analisa como o digital mudou o modo de se vincular.",
+   "Lado 2, caminho A: curtida no lugar de conversa."
+  ],
+  [
+   "Ecléa Bosi",
+   "Em Memória e Sociedade, mostra como a experiência dos velhos é descartada.",
+   "Lado 2, caminho B: isolados dentro de casa."
+  ],
+  [
+   "Muniz Sodré",
+   "Em Antropológica do Espelho, descreve uma vida vivida pela mídia.",
+   "Lado 2, caminho C: a vitrine da vida alheia."
+  ],
+  [
+   "Quem é mais afetado",
+   "Jovens que trocam o encontro pela tela e idosos que vivem sozinhos.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Escrever que a internet é a única culpada fica no senso comum.",
+   "A rede também aproxima: mostre os dois lados."
+  ],
+  [
+   "Fecho",
+   "Na UFMS, feche com um caminho ligado à sua tese: o encontro real precisa recuperar espaço.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "SOLIDÃO",
+  "VÍNCULO",
+  "PRESENÇA",
+  "ENCONTRO",
+  "AMIZADE",
+  "CONVÍVIO",
+  "EMPATIA",
+  "ISOLAMENTO",
+  "CONEXÃO"
+ ],
+ "quiz": [
+  [
+   "Qual palavra cria o contraste nesta frase-tema?",
+   [
+    "Sociedade",
+    "Contemporânea",
+    "E"
+   ],
+   2,
+   "Ela junta hiperconectados e sozinhos, que parecem opostos."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "As 871 mil mortes por ano ligadas à solidão",
+    "Cem Anos de Solidão",
+    "Memória e Sociedade"
+   ],
+   0,
+   "O dado da OMS vem no texto 2. Traga algo seu."
+  ],
+  [
+   "Você escolheu os isolados dentro de casa. Qual autor combina?",
+   [
+    "Muniz Sodré",
+    "Ecléa Bosi",
+    "Christian Dunker"
+   ],
+   1,
+   "Ela mostra como a sociedade descarta a experiência dos velhos."
+  ],
+  [
+   "Qual frase cai no senso comum?",
+   [
+    "Contato não é o mesmo que vínculo",
+    "O idoso passa dias sem conversar",
+    "A internet é a única culpada pela solidão"
+   ],
+   2,
+   "A rede também aproxima quem está longe."
+  ],
+  [
+   "Qual fecho combina com a UFMS?",
+   [
+    "É preciso conscientizar a sociedade",
+    "A solidão só vai recuar quando o encontro real recuperar espaço na rotina",
+    "O Ministério da Saúde deve criar um programa, por meio de verbas, para todos"
+   ],
+   1,
+   "Pede uma saída ligada à tese, sem montar a proposta do ENEM."
+  ]
+ ]
+}

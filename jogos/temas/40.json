@@ -1,0 +1,123 @@
+{
+ "tag": "Tema da sala 4",
+ "titulo": [
+  "Direito ao",
+  "descanso"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Promoção. O tema pede formas de garantir o descanso, e não só mostrar o cansaço.",
+   "É ela que manda na frase."
+  ],
+  [
+   "Vidas Secas",
+   "No romance de Graciliano Ramos, Fabiano trabalha para o patrão e é sempre lesado nas contas.",
+   "Introdução: quem é pobre não domina o próprio tempo."
+  ],
+  [
+   "Quarto de Despejo",
+   "Carolina Maria de Jesus registra a rotina exaustiva de catar papel para sustentar os filhos.",
+   "Introdução: trabalhar sem descanso marca a vida dos pobres."
+  ],
+  [
+   "Constituição Federal, art. 6º",
+   "Inclui o lazer entre os direitos sociais.",
+   "Lado 1: o tempo livre é necessidade, e não luxo."
+  ],
+  [
+   "Michel Foucault",
+   "Em Vigiar e Punir, mostra como a disciplina controla o tempo e o corpo do trabalhador.",
+   "Lado 2, caminho A: corpo esgotado."
+  ],
+  [
+   "Jessé Souza",
+   "Em A Ralé Brasileira, mostra os trabalhadores precarizados que sustentam o país sem reconhecimento.",
+   "Lado 2, caminho B: quem trabalha mais ganha menos."
+  ],
+  [
+   "Milton Santos",
+   "Em Por uma Outra Globalização, critica o mundo que acelera o tempo e aprofunda as desigualdades.",
+   "Lado 2, caminho C: sem tempo para estudar."
+  ],
+  [
+   "Quem é mais afetado",
+   "Trabalhadores de baixa renda do comércio, dos serviços e da alimentação.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Tratar o pedido de descanso como preguiça foge do problema.",
+   "O foco é a jornada pesada de quem ganha menos."
+  ],
+  [
+   "Proposta",
+   "O Ministério do Trabalho fiscaliza as folgas e a jornada, por meio de auditorias no comércio e nos serviços.",
+   "Complete com finalidade e detalhamento."
+  ]
+ ],
+ "palavras": [
+  "DESCANSO",
+  "JORNADA",
+  "REPOUSO",
+  "LAZER",
+  "EXAUSTÃO",
+  "FOLGA",
+  "DIGNIDADE",
+  "CONVIVÊNCIA",
+  "SALÁRIO"
+ ],
+ "quiz": [
+  [
+   "Qual palavra manda nesta frase-tema?",
+   [
+    "Renda",
+    "Brasil",
+    "Promoção"
+   ],
+   2,
+   "Ela pede formas de garantir o descanso."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "Os 14,8 milhões na escala 6x1",
+    "Vidas Secas",
+    "Vigiar e Punir"
+   ],
+   0,
+   "Ele vem no texto 3. Traga algo seu."
+  ],
+  [
+   "Você escolheu corpo esgotado. Qual autor combina?",
+   [
+    "Milton Santos",
+    "Michel Foucault",
+    "Jessé Souza"
+   ],
+   1,
+   "Ele mostra como a disciplina controla o tempo e o corpo."
+  ],
+  [
+   "Qual frase foge do problema?",
+   [
+    "A folga não basta para recuperar o corpo",
+    "As jornadas longas pesam na baixa renda",
+    "Quem pede folga não gosta de trabalhar"
+   ],
+   2,
+   "É preconceito. O foco é a rotina exaustiva de quem ganha menos."
+  ],
+  [
+   "Qual proposta está completa?",
+   [
+    "O Ministério do Trabalho deve fiscalizar a jornada, por meio de auditorias no comércio e nos serviços, com canal de denúncia anônima, para preservar o corpo do trabalhador",
+    "As empresas devem ter mais consciência",
+    "É preciso garantir o descanso de todos"
+   ],
+   0,
+   "Tem quem faz, o que faz, como faz, para quê e um detalhe."
+  ]
+ ]
+}

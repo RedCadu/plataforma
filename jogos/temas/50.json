@@ -1,0 +1,123 @@
+{
+ "tag": "Tema da sala 3",
+ "titulo": [
+  "Verdade e",
+  "deepfakes"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Credibilidade. O tema pergunta em que ainda dá para confiar quando a máquina imita rosto e voz.",
+   "Relacione o avanço da IA à perda de confiança."
+  ],
+  [
+   "As fotos apagadas de Stálin",
+   "O regime soviético retocava fotos oficiais para apagar adversários, como Trótski.",
+   "Introdução: hoje qualquer celular fabrica um rosto."
+  ],
+  [
+   "Marco Civil da Internet",
+   "Responsabiliza o provedor que descumpre a ordem judicial de remover um conteúdo.",
+   "Lado 1: a vítima de montagens tem defesa."
+  ],
+  [
+   "Gilberto Dimenstein",
+   "Em O Cidadão de Papel, há direitos que existem no papel e não chegam à vida.",
+   "Lado 2, caminho A: golpe perfeito."
+  ],
+  [
+   "Leandro Karnal",
+   "Em Todos Contra Todos, o ódio nas redes transforma o outro em inimigo.",
+   "Lado 2, caminho B: eleição manipulada."
+  ],
+  [
+   "Hannah Arendt",
+   "Em Verdade e Política, alerta: quando fato e mentira se misturam, as pessoas perdem a noção do real.",
+   "Lado 2, caminho C: dúvida generalizada."
+  ],
+  [
+   "Quem é mais afetado",
+   "Eleitores, idosos e usuários comuns, alvos de golpes e de manipulação.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Nem toda imagem feita com IA é deepfake: a deepfake imita uma pessoa para enganar.",
+   "Escreva sobre a mentira, e não contra a tecnologia."
+  ],
+  [
+   "O que já está na prova",
+   "A resolução do TSE, a pesquisa Veriff e o monitoramento da Lupa.",
+   "Traga um repertório seu."
+  ],
+  [
+   "Fecho",
+   "Na UFGD, retome a alusão e peça uma saída ligada à tese: checar a identidade antes de acreditar.",
+   "Sem montar a proposta do ENEM."
+  ]
+ ],
+ "palavras": [
+  "VERDADE",
+  "CONFIANÇA",
+  "CHECAGEM",
+  "MONTAGEM",
+  "GOLPE",
+  "ELEITOR",
+  "IDENTIDADE",
+  "MANIPULAÇÃO",
+  "FRAUDE"
+ ],
+ "quiz": [
+  [
+   "Qual palavra manda nesta frase-tema?",
+   [
+    "Propagação",
+    "Tempos",
+    "Credibilidade"
+   ],
+   2,
+   "O tema discute se ainda dá para confiar na informação."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "A resolução do TSE contra as deepfakes",
+    "O Cidadão de Papel",
+    "As fotos apagadas de Stálin"
+   ],
+   0,
+   "Ela vem no texto 5. Traga algo seu."
+  ],
+  [
+   "Você escolheu a dúvida generalizada. Qual autor combina?",
+   [
+    "Leandro Karnal",
+    "Hannah Arendt",
+    "Gilberto Dimenstein"
+   ],
+   1,
+   "Ela alerta para a mistura entre fato e mentira."
+  ],
+  [
+   "Qual é a ponte das fotos de Stálin com o tema?",
+   [
+    "A fotografia deixou de existir",
+    "A censura acabou com a internet",
+    "A imagem manipulada serve para reescrever a história"
+   ],
+   2,
+   "Ontem, o retoque. Hoje, a deepfake."
+  ],
+  [
+   "Qual fecho combina com a UFGD?",
+   [
+    "O Ministério deve, por meio de verbas, criar um programa para resolver tudo",
+    "Se ontem Stálin apagava rostos das fotos, hoje a deepfake só perde força quando o cidadão aprende a checar",
+    "É preciso conscientizar a população"
+   ],
+   1,
+   "Retoma a alusão e pede uma saída ligada à tese."
+  ]
+ ]
+}
