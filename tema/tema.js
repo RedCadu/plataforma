@@ -40,7 +40,7 @@ const pulo=()=>{const x=$('encosta');x.classList.remove('pulo');void x.offsetWid
 let mexeu=Date.now(),seg=0,mandando=false;['pointerdown','pointermove','keydown','wheel','touchstart','scroll'].forEach(n=>addEventListener(n,()=>{mexeu=Date.now()},{passive:true,capture:true}));
 const ativo=()=>!document.hidden&&(!$('vid').paused||Date.now()-mexeu<PARADO);
 async function segundo(){const a=ativo();if(a&&++seg>=60&&!mandando){seg=0;mandando=true;const n=niv();if(await Banco.minuto()){await Banco.pontos();rank();if(niv()>n)aviso('Você subiu para '+NIVEIS[niv()][0]+'!')}mandando=false}online(a)}
-function online(a){const m=meu().online||0,t=m<60?m+' min':Math.floor(m/60)+' h '+m%60+' min';$('onT').className=a?'':'pa';$('onT').lastChild.textContent=(a?'online ':'parado ')+t;const l=$('onL');if(l)l.textContent=Math.min(m,LIMITE)+' de '+LIMITE+' hoje'}
+function online(a){const m=meu().online||0,t=m<60?m+' min':Math.floor(m/60)+' h '+m%60+' min';$('onT').className=a?'':'pa';$('onT').lastChild.innerHTML='<s>'+(a?'online ':'parado ')+'</s>'+t;const l=$('onL');if(l)l.textContent=Math.min(m,LIMITE)+' de '+LIMITE+' hoje'}
 
 /* ---------- abas ---------- */
 const ABAS=['antes','aula','depois'],GA='rc-tema-aba-'+ID;
