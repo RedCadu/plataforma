@@ -1,0 +1,22 @@
+/* Uni-RV · Aula 3. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"Uni-RV",
+ n:3,
+ titulo:"Gramática vale 3 pontos: a conta dos erros",
+ frase:"De 0 a 3 erros, 3 pontos. Com 11, nenhum. <b>Nenhum argumento</b> rende tanto quanto uma boa revisão.",
+ arte:"Um ábaco sobre uma folha de redação: a cada etapa os erros saem das hastes e as contas que ficam viram laranja",
+ fim:"A sua revisão rendeu pontos.",
+ ver:["O que a banca conta: pontuação, acento, ortografia, concordância, regência e pronome", "Os erros que mais se repetem", "A revisão em três leituras, uma para cada tipo de erro"],
+ numeros:[["8", "pontos é a nota máxima: 1 de apresentação, 3 de gramática e 4 de estrutura.", "Edital 11/2026, Medicina 2027/1 da Uni-RV, Anexo III"], ["20", "linhas é o mínimo. Com menos, o texto é anulado.", "Edital 11/2026, Medicina 2027/1 da Uni-RV, Anexo III"], ["0 a 3", "erros de gramática garantem os 3 pontos. Com 11 erros, eles somem.", "Edital 11/2026, Medicina 2027/1 da Uni-RV, Anexo III"], ["1", "ponto a menos para quem cita autor, filósofo, obra, filme, site ou programa de TV.", "Edital 11/2026, Medicina 2027/1 da Uni-RV, Anexo III"]],
+ videos:["virgula"],
+ tema:null,
+ temaTitulo:"Os impactos da sociedade do desempenho na saúde mental e no equilíbrio da vida contemporânea (tema A de Medicina 2026/2)",
+ temaFrase:"Os <b>impactos</b> da <b>sociedade do desempenho</b> na <b>saúde mental</b> e no <b>equilíbrio</b> da vida contemporânea",
+ lentes:["A frase pede impactos em dois lugares: na mente e na rotina.", "O estudante, o trabalhador e quem cuida da casa sem folga.", "Limite, descanso e respeito ao próprio ritmo."],
+ lados:["A dedicação abre portas", "Sem pausa, o esforço vira esgotamento"],
+ caminhos:[["Erro vírgula", "Separo o sujeito do verbo.", "Ache o verbo de cada frase e veja se há uma vírgula entre ele e quem faz a ação.", "É o erro mais fácil de caçar."], ["Erro concordância", "Escrevo “falta oportunidades”.", "Pergunte ao verbo “quem?” e confira o plural.", "Dois erros a menos podem valer um ponto inteiro."], ["Não reviso", "Termino em cima da hora.", "Reserve dez minutos e leia de trás para a frente, frase por frase.", "Você lê o que escreveu, não o que queria escrever."]],
+ repare:"Conte as vírgulas do vermelho. Cada uma separa uma ação da outra, e nenhuma fica entre a estudante e o verbo.",
+ autores:[{"a": "Greves operárias do início do século passado", "b": "Fato histórico", "r": "Trabalhadores pararam por jornada menor e salário melhor. É história, não é citação.", "img": "/aula/i/greves.webp"}],
+ jogo:[["“A pressão por resultados, afeta os jovens.”", "Erro", "Vírgula entre sujeito e verbo."], ["“Falta oportunidades de descanso.”", "Erro", "O certo é “faltam oportunidades”."], ["“Os jovens têm medo de parar.”", "Certo", "“Têm”, com acento, porque são vários."], ["“Assistiu a aula inteira com sono.”", "Erro", "Quem assiste, assiste a algo: “assistiu à aula”."]],
+ tarefa:"Pegue a sua última redação e faça três leituras: uma só para vírgula, uma só para acento e uma só para plural. Anote quantos erros achou e veja quantos pontos a conta daria.",
+ paragrafo:[["k", "Entretanto, embora a dedicação abra portas, a sociedade do desempenho prejudica a saúde mental e o equilíbrio da vida contemporânea."], ["v", "De fato, uma estudante acorda às cinco horas, trabalha à tarde e revisa a matéria de madrugada. No domingo, descansa com culpa e abre o livro na mesa do almoço."], ["a", "A culpa pelo descanso ignora uma conquista antiga, pois operários brasileiros pararam as fábricas, no início do século passado, por uma jornada menor."], ["g", "Assim, sem pausa, o esforço feito para crescer termina em esgotamento, e o resultado chega a quem já não consegue aproveitar."]]};

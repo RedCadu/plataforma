@@ -1,0 +1,22 @@
+/* Uni-RV · Aula 1. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"Uni-RV",
+ n:1,
+ titulo:"A prova que tira ponto de quem cita autor",
+ frase:"Na Uni-RV, o seu argumento precisa <b>ficar de pé sem filósofo</b>.",
+ arte:"Uma mesa apoiada em um busto de filósofo sobre a folha de redação, que ganha uma perna própria a cada etapa até ficar firme sem ele",
+ fim:"Seu argumento fica de pé sozinho.",
+ ver:["Como os 8 pontos se dividem", "O que faz o texto ser anulado", "O que entra no lugar da citação: fato, lei e cena"],
+ numeros:[["8", "pontos é a nota máxima: 1 de apresentação, 3 de gramática e 4 de estrutura.", "Edital 11/2026, Medicina 2027/1 da Uni-RV, Anexo III"], ["20", "linhas é o mínimo. Com menos, o texto é anulado.", "Edital 11/2026, Medicina 2027/1 da Uni-RV, Anexo III"], ["0 a 3", "erros de gramática garantem os 3 pontos. Com 11 erros, eles somem.", "Edital 11/2026, Medicina 2027/1 da Uni-RV, Anexo III"], ["1", "ponto a menos para quem cita autor, filósofo, obra, filme, site ou programa de TV.", "Edital 11/2026, Medicina 2027/1 da Uni-RV, Anexo III"]],
+ videos:["citou"],
+ tema:null,
+ temaTitulo:"A medicalização do corpo na contemporaneidade: entre o tratamento da obesidade e a busca estética pela magreza (tema A de Medicina 2026/2)",
+ temaFrase:"A medicalização do corpo: <b>entre</b> o <b>tratamento</b> da obesidade e a <b>busca estética</b> pela magreza",
+ lentes:["A palavra “entre” separa quem precisa do remédio de quem quer caber em um padrão.", "O paciente com obesidade e o jovem saudável que compra a caneta por conta própria.", "Cuidado, responsabilidade do médico e respeito ao próprio corpo."],
+ lados:["O remédio trata uma doença reconhecida", "A pessoa saudável usa o tratamento como atalho"],
+ caminhos:[["Só sei argumentar com autor", "Sem citação, eu travo.", "Descreva o que o autor diria com uma cena da vida real e uma consequência.", "O argumento fica e o ponto também."], ["Copio a coletânea", "O texto da prova parece melhor do que o meu.", "Feche a prova por dois minutos e conte a ideia com as suas palavras.", "Você evita o mesmo desconto de um ponto."], ["Escrevo pouco", "Paro na linha 18.", "Planeje quatro partes: 5 linhas de introdução, 7 e 8 de desenvolvimento, 5 de fecho.", "O texto passa das 20 linhas com folga."]],
+ repare:"Não há nenhum autor no azul. No lugar dele entrou um fato, a receita retida na farmácia, e o parágrafo não perdeu força.",
+ autores:[{"a": "Anvisa", "b": "Regra da receita retida", "r": "A farmácia passou a reter a receita das canetas. É fato, não é citação de autor, e por isso não tira ponto.", "img": "/aula/i/anvisa.webp"}],
+ jogo:[["“Segundo Foucault, o corpo é controlado.”", "Perde 1 ponto", "Citou filósofo."], ["“A farmácia passou a reter a receita da caneta.”", "Vale", "É fato, sem autor e sem obra."], ["“Como mostra a série que está na TV…”", "Perde 1 ponto", "Programa de TV também está na lista."], ["“Uma jovem saudável compra o remédio por indicação da amiga.”", "Vale", "Cena da vida real sustenta o argumento."]],
+ tarefa:"Pegue uma redação sua com um autor citado. Apague o nome e a obra e reescreva a frase com uma cena. Se a ideia sobreviver, ela era sua.",
+ paragrafo:[["k", "Entretanto, embora o remédio trate uma doença reconhecida, a medicalização do corpo avança entre pessoas saudáveis, na busca estética pela magreza."], ["v", "De fato, uma jovem sem obesidade compra a caneta emagrecedora por indicação de uma amiga e esconde do médico o uso do produto. A roupa passa a servir, o enjoo vira rotina, e o almoço some da mesa."], ["a", "A caneta comprada sem consulta explica a regra atual das farmácias, obrigadas a reter a receita, pois o tratamento de uma doença passou a circular como produto de beleza."], ["g", "Assim, um corpo saudável adoece para caber em um padrão, e o remédio perde a função de cuidar."]]};

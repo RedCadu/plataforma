@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 3. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:3,
+ titulo:"Análise temática: ache a pergunta escondida",
+ frase:"Todo tema da FAPEC esconde uma <b>pergunta</b>. A sua tese é a <b>resposta</b>.",
+ arte:"Um ponto de interrogação atrás de uma cortina, sobre uma folha de redação, que aparece mais a cada etapa, até alguém responder de braço erguido",
+ fim:"A sua tese respondeu à pergunta.",
+ ver:["Como transformar a frase-tema em pergunta", "Como montar o projeto de texto com dois lados", "Por que a resposta precisa aparecer na introdução"],
+ numeros:[["1.000", "pontos é a nota máxima, em cinco tópicos de 200.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["15 a 30", "linhas na prova presencial. Fora disso, a nota é zero.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["100", "é a nota final de quem foge do tema. Os outros tópicos nem são lidos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Mesma regra", "na 3ª etapa do PASSE, com os mesmos cinco tópicos.", "Critérios de redação do PASSE, 3ª etapa, 2027"]],
+ videos:["metade"],
+ tema:63,
+ temaTitulo:"Exposição infantil nas redes sociais: afeto compartilhado ou violação da privacidade?",
+ temaFrase:"Exposição infantil nas redes sociais: <b>afeto compartilhado</b> ou <b>violação da privacidade</b>?",
+ lentes:["Aqui a pergunta está à mostra. A palavra “ou” cobra uma resposta.", "A criança sem idade para dizer sim ou não.", "Afeto, proteção e respeito à história do outro."],
+ lados:["Registrar a infância é um gesto de afeto", "A criança perde o controle da própria imagem"],
+ caminhos:[["Fico em cima do muro", "Escrevo que depende.", "Reconheça o afeto no primeiro desenvolvimento e responda no segundo.", "Há equilíbrio e há posição."], ["Respondo só no fim", "A tese aparece na última linha.", "Coloque a resposta na última frase da introdução.", "O corretor lê o texto já sabendo aonde você vai."], ["Não acho a pergunta", "O tema veio sem interrogação.", "Ponha “até que ponto” antes da frase e veja o que ela cobra.", "O tema fechado vira conversa."]],
+ repare:"O preto reconhece o afeto e responde à pergunta na mesma frase: é violação, porque a criança não pode consentir.",
+ autores:[{"a": "Shoshana Zuboff", "b": "A Era do Capitalismo de Vigilância", "r": "A plataforma lucra com cada foto publicada pela família.", "img": "/tema/63/i/zuboff.webp"}],
+ jogo:[["“Existem pontos positivos e negativos.”", "Muro", "A pergunta continua sem resposta."], ["“O afeto existe, mas não dá aos pais o direito de expor o filho.”", "Resposta", "Reconhece um lado e escolhe o outro."], ["“Hoje todo mundo usa rede social.”", "Conserte", "Frase larga demais. A pergunta é sobre a criança."], ["“Quem não pode consentir precisa ser protegido.”", "Resposta", "Tese curta e clara."]],
+ tarefa:"Transforme em pergunta a frase-tema da Geração Z no trabalho e responda em uma linha. Essa linha é a sua tese.",
+ paragrafo:[["k", "Entretanto, embora registrar a infância seja um gesto de afeto, a exposição nas redes sociais viola a privacidade de uma criança sem idade para consentir."], ["v", "De fato, a foto no banho, a birra no mercado e o uniforme da escola ficam à vista de desconhecidos. Anos depois, o adolescente encontra na rede um passado escolhido por outra pessoa."], ["a", "Esse passado fora do controle do filho também dá lucro, como explica Shoshana Zuboff, em “A Era do Capitalismo de Vigilância”, pois as plataformas usam como matéria-prima cada foto publicada pela família."], ["g", "Assim, o carinho dos pais entrega às empresas uma história que pertence à criança."]]};

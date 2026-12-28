@@ -1,0 +1,22 @@
+/* Uni-RV · Aula 2. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"Uni-RV",
+ n:2,
+ titulo:"Apresentação do texto: o ponto que se ganha antes do argumento",
+ frase:"Letra, margem e limpeza valem <b>nota</b>. E vinte linhas valem <b>a prova inteira</b>.",
+ arte:"Uma folha de redação manchada e torta que a borracha limpa a cada etapa, enquanto a marca laranja sobe na régua",
+ fim:"A sua folha está limpa.",
+ ver:["O que entra no 1 ponto de apresentação: tema, letra, margens e rasuras", "Como errar na folha sem perder ponto à toa", "O roteiro das 20 linhas para nunca ser anulado"],
+ numeros:[["8", "pontos é a nota máxima: 1 de apresentação, 3 de gramática e 4 de estrutura.", "Edital 11/2026, Medicina 2027/1 da Uni-RV, Anexo III"], ["20", "linhas é o mínimo. Com menos, o texto é anulado.", "Edital 11/2026, Medicina 2027/1 da Uni-RV, Anexo III"], ["0 a 3", "erros de gramática garantem os 3 pontos. Com 11 erros, eles somem.", "Edital 11/2026, Medicina 2027/1 da Uni-RV, Anexo III"], ["1", "ponto a menos para quem cita autor, filósofo, obra, filme, site ou programa de TV.", "Edital 11/2026, Medicina 2027/1 da Uni-RV, Anexo III"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"A indústria dos diagnósticos: quando o sofrimento humano vira mercadoria (tema B de Medicina 2026/2)",
+ temaFrase:"A <b>indústria dos diagnósticos</b>: quando o <b>sofrimento humano</b> vira <b>mercadoria</b>",
+ lentes:["A frase acusa. Ela liga doença, venda e lucro.", "Quem sofre por um motivo da vida e sai com um rótulo, e quem está doente e fica na fila.", "Escuta, ética médica e verdade com o paciente."],
+ lados:["O diagnóstico certo alivia e orienta", "O rótulo apressado vira produto"],
+ caminhos:[["Minha letra é difícil", "O corretor precisa adivinhar.", "Aumente o espaço entre as palavras e feche bem o a e o o.", "São até 0,3 ponto só por ser lido."], ["Eu risco muito", "A folha fica escura.", "Um traço só em cima da palavra errada, e siga em frente. O rascunho é o lugar da dúvida.", "São até 0,2 ponto pela folha limpa."], ["Não chego às 20 linhas", "O argumento acaba cedo.", "Depois de cada afirmação, escreva uma cena e uma consequência.", "O texto cresce sem enrolar, e a prova não é anulada."]],
+ repare:"Passe este parágrafo a limpo e conte as linhas. Com quatro partes desse tamanho, você passa das 20 sem esforço.",
+ autores:[{"a": "Constituição Federal", "b": "Direito à saúde", "r": "Lei pode. Ela não é autor nem obra, então não tira ponto.", "img": "/aula/i/constituicao.webp"}],
+ jogo:[["Texto com 19 linhas", "Anulado", "O mínimo é 20. O corretor nem avalia o resto."], ["Uma palavra riscada com um traço", "Tranquilo", "Só o excesso de rasura pesa."], ["Linha que para dois dedos antes da margem", "Perde", "As margens direita e esquerda contam."], ["Título que conversa com a tese", "Ganha", "O título vale até 0,4 na parte de estrutura."]],
+ tarefa:"Copie o parágrafo desta página com a sua letra, em folha pautada. Peça para alguém ler em voz alta. Onde a pessoa parar, a letra precisa melhorar.",
+ paragrafo:[["k", "Entretanto, embora o diagnóstico correto alivie e oriente o paciente, a pressa para dar nome a toda tristeza transforma o sofrimento humano em mercadoria."], ["v", "De fato, um rapaz perde o emprego, dorme mal por duas semanas e encontra na internet um teste de dez perguntas. O resultado aponta um transtorno e, logo abaixo, aparece o anúncio do tratamento."], ["a", "O caminho rápido e pago atrai o rapaz porque o outro demora, já que a saúde é direito garantido na Constituição, mas a consulta no serviço público pode levar meses."], ["g", "Assim, uma dor da vida vira produto, e o doente de verdade disputa atenção com um rótulo vendido."]]};

@@ -1,0 +1,22 @@
+/* UEMS · Aula 3. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:3,
+ titulo:"Análise temática: leia o tema com o mapa do estado na mão",
+ frase:"Antes de procurar o autor, procure <b>onde</b> e <b>com quem</b> o tema acontece em Mato Grosso do Sul.",
+ arte:"Um mapa dobrado sobre uma folha de redação que se abre a cada etapa e ganha alfinetes laranja e pessoas",
+ fim:"Você sabe onde e com quem.",
+ ver:["Como dividir a frase-tema regional em partes", "O que fazer com a palavra que amplia o tema", "Como montar os dois lados com fatos do estado"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:["metade"],
+ tema:58,
+ temaTitulo:"A efetivação dos direitos dos povos indígenas em Mato Grosso do Sul e seus desdobramentos",
+ temaFrase:"A <b>efetivação</b> dos direitos dos povos indígenas em <b>Mato Grosso do Sul</b> e seus <b>desdobramentos</b>",
+ lentes:["“Efetivação” diz que o direito existe e falta cumprir. “Desdobramentos” pede as consequências.", "Os Guarani, os Kaiowá, os Terena e os outros povos do estado.", "Terra, língua, família e respeito à história."],
+ lados:["A Constituição reconhece o direito à terra", "A demarcação demora, e a reserva fica cheia"],
+ caminhos:[["Falo de “índio” no geral", "O texto serviria para qualquer estado.", "Diga o nome do povo e o lugar.", "O tema regional fica respondido e respeitoso."], ["Esqueço a segunda parte", "Falo do direito e não dos desdobramentos.", "Escreva o que acontece com o trabalho, a escola e a língua quando a terra falta.", "O tema inteiro entra no texto."], ["Conto a história e não argumento", "Vira aula de história.", "Depois do fato antigo, escreva “hoje, em Dourados,…”.", "O passado passa a explicar o presente."]],
+ repare:"Procure as consequências: roça, trabalho, língua e família. É a palavra “desdobramentos” respondida linha por linha.",
+ autores:[{"a": "Antonio Brand", "b": "Historiador, pesquisador dos Guarani e Kaiowá", "r": "O confinamento em áreas pequenas explica a falta de espaço de hoje.", "img": "/aula/i/brand.webp"}],
+ jogo:[["“Os índios sofrem no Brasil.”", "Conserte", "Que povo? Onde? E a palavra certa é indígenas."], ["“Sem espaço para a roça, o jovem kaiowá sai cedo para trabalhar longe.”", "Desdobramento", "É consequência, com povo e cena."], ["“A Constituição reconhece o direito à terra.”", "Efetivação", "Primeiro lado. Falta mostrar onde ele não chega."], ["“O estado tem muitas belezas naturais.”", "Fora", "Bonito e longe do tema."]],
+ tarefa:"Divida a frase-tema da crise climática no Pantanal em três partes e escreva ao lado de cada uma um lugar do estado.",
+ paragrafo:[["k", "Entretanto, embora a Constituição reconheça o direito à terra, muitos povos indígenas de Mato Grosso do Sul ainda esperam pela demarcação."], ["v", "De fato, em reservas superlotadas, falta espaço para a roça, e o jovem kaiowá sai cedo para trabalhar em lavouras distantes, longe da língua e da família."], ["a", "A falta de espaço não surgiu por acaso, pois resulta do confinamento descrito pelo historiador Antonio Brand, processo de concentração dos Guarani e Kaiowá em pequenas áreas, depois da ocupação do território por fazendas."], ["g", "Assim, sem a terra, o direito permanece no papel, e os desdobramentos recaem sobre o trabalho, a cultura e a vida de quem espera."]]};

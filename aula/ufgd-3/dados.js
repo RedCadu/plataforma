@@ -1,0 +1,22 @@
+/* UFGD · Aula 3. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFGD",
+ n:3,
+ titulo:"Do tema à seleção de ideias",
+ frase:"Primeiro a <b>frase-tema</b>. Depois a <b>chuva de ideias</b>. O <b>autor</b> vem por último.",
+ arte:"Uma nuvem sobre uma folha de redação: a cada etapa acende a frase-tema, chovem ideias que viram brotos e, no fim, chega o autor com o livro",
+ fim:"As suas ideias já brotaram.",
+ ver:["Como ler uma coletânea atrás de um conflito", "A chuva de ideias em dois lados", "Como escolher só o que serve à tese"],
+ numeros:[["10", "pontos é a nota máxima, em quatro competências de 2,5.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["15 a 30", "linhas. Fora disso, a nota é zero.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["4", "competências: escrita formal, tema com autoria, estrutura com plano de texto e coesão.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["Nível 5", "da competência 3 só vem com argumento e contra-argumento usados de forma crítica.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"]],
+ videos:[],
+ tema:52,
+ temaTitulo:"O uso do celular nas escolas e os desafios da atenção em tempos de hiperconexão",
+ temaFrase:"O uso do <b>celular nas escolas</b> e os <b>desafios da atenção</b> em tempos de <b>hiperconexão</b>",
+ lentes:["O centro é a atenção. O celular é o cenário.", "O estudante que não consegue ler três linhas e o professor que disputa com a tela.", "Limite, cuidado e tempo para pensar."],
+ lados:["A escola já guarda o celular durante a aula", "Fora do portão, a atenção continua em risco"],
+ caminhos:[["Tenho ideias demais", "Quero colocar tudo.", "Risque as ideias que não respondem à palavra “atenção”.", "O plano de texto fica evidente."], ["Não tenho ideia nenhuma", "A folha fica em branco.", "Pergunte o que já melhorou e o que ainda falta. São os dois desenvolvimentos.", "A folha ganha dois lados em um minuto."], ["Começo pelo autor", "Tenho um filósofo pronto.", "Escreva o problema primeiro e só então procure quem fala dele. O edital de 2027 rebaixa repertório de bolso.", "O autor entra porque é necessário."]],
+ repare:"A cena veio antes da autora. Primeiro o aluno que não passa da terceira linha, depois quem explica a pressa.",
+ autores:[{"a": "Maria Rita Kehl", "b": "O Tempo e o Cão", "r": "A velocidade elimina o tempo necessário à reflexão.", "img": "/aula/i/kehl.webp"}],
+ jogo:[["“A bateria do celular vicia.”", "Risque", "Não responde à atenção."], ["“O aluno relê a mesma linha cinco vezes.”", "Guarde", "É a falta de atenção em cena."], ["“O celular foi inventado no século passado.”", "Risque", "Informação sem tese."], ["“A regra vale na aula e acaba no portão.”", "Guarde", "Mostra o que melhorou e o que falta."]],
+ tarefa:"Marque três minutos no relógio e escreva tudo o que o tema faz você lembrar. Depois risque metade. O que sobrar é o seu plano.",
+ paragrafo:[["k", "Entretanto, embora a escola já guarde o celular durante a aula, a atenção dos estudantes continua ameaçada pela hiperconexão."], ["v", "De fato, no caminho de casa, o aluno assiste a dezenas de vídeos curtos. À noite, abre o livro, lê três linhas, olha a tela e recomeça do início."], ["a", "A pressa de passar para o próximo vídeo ilustra a vida acelerada descrita por Maria Rita Kehl, em “O Tempo e o Cão”, pois a velocidade elimina o tempo necessário à reflexão."], ["g", "Assim, a proteção oferecida pela escola termina no portão, e o jovem perde, fora dela, a concentração exigida pelo estudo."]]};

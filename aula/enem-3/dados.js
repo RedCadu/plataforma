@@ -1,0 +1,22 @@
+/* ENEM · Aula 3. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:3,
+ titulo:"Para que servem os textos motivadores",
+ frase:"Os textos da prova mostram <b>a porta</b>. Quem passa por ela é <b>o seu repertório</b>.",
+ arte:"Uma porta sobre uma folha de redação que se abre a cada etapa, até alguém passar por ela com uma pilha de livros",
+ fim:"O seu repertório passou pela porta.",
+ ver:["O que tirar de cada texto motivador", "O que nunca copiar", "Como sair da coletânea com uma ideia sua"],
+ numeros:[["1.000", "pontos é a nota máxima, somando cinco competências de 200.", "Cartilha do ENEM 2026, do Inep"], ["5", "competências, e só a última pede proposta de intervenção.", "Cartilha do ENEM 2026, do Inep"], ["30", "linhas é o limite da folha.", "Cartilha do ENEM 2026, do Inep"], ["7", "linhas ou menos zeram a redação.", "Cartilha do ENEM 2026, do Inep"]],
+ videos:["citou"],
+ tema:41,
+ temaTitulo:"A inclusão de pessoas com Transtorno do Espectro Autista na escola brasileira",
+ temaFrase:"A <b>inclusão</b> de pessoas com <b>Transtorno do Espectro Autista</b> na <b>escola brasileira</b>",
+ lentes:["A palavra é “inclusão”. Ela pede mais do que matrícula.", "O estudante autista, a família e o professor sem formação.", "Respeito às diferenças e direito de aprender."],
+ lados:["A lei garante a vaga na escola comum", "A inclusão para na porta da sala"],
+ caminhos:[["Copio sem perceber", "O texto da prova entra na minha frase.", "Resuma cada texto motivador em três palavras e guarde a prova.", "Linha copiada é descontada do total. A sua não."], ["Uso o dado da prova como repertório", "Cito o número que todo mundo leu.", "Use o dado para entender o tema e traga de fora o autor, a lei ou o fato.", "O repertório conta como seu."], ["Ignoro a coletânea", "Escrevo do meu jeito e fujo do pedido.", "Pergunte a cada texto que lado do tema ele mostra.", "Você confirma o caminho antes de escrever."]],
+ repare:"O autor não estava na prova. Ele entrou de fora e explicou a cena do aluno que ocupa a cadeira e não aprende.",
+ autores:[{"a": "Gilberto Dimenstein", "b": "O Cidadão de Papel", "r": "O direito existe na lei e some dentro da sala de aula.", "img": "/tema/41/i/dimenstein.webp"}],
+ jogo:[["Copiar uma frase do Texto II", "Não", "Cópia sai da conta das linhas e enfraquece a nota."], ["Escrever “conforme o Texto II”", "Não", "O corretor já leu a prova. Ele quer ler você."], ["Resumir o Texto II em três palavras no rascunho", "Sim", "É assim que ele ajuda."], ["Trazer um autor que não está na prova", "Sim", "Isso é repertório, desde que combine com o tema."]],
+ tarefa:"Leia os textos motivadores de um tema da semana e escreva, para cada um, só três palavras. Com essas palavras, sem voltar à prova, escreva a sua tese.",
+ paragrafo:[["k", "Entretanto, embora a lei garanta a matrícula na escola comum, a inclusão de estudantes autistas ainda para na porta da sala de aula."], ["v", "De fato, poucos professores receberam formação para adaptar uma atividade ou uma avaliação. O aluno ocupa a cadeira, ouve a mesma explicação, faz a mesma prova e volta para casa sem aprender."], ["a", "Esse aluno matriculado e sem aprendizagem vive a cidadania de papel denunciada por Gilberto Dimenstein, em “O Cidadão de Papel”, pois tem um direito garantido na lei e negado na sala de aula."], ["g", "Assim, enquanto a lei não chegar à aula, a escola abrirá a porta sem ensinar quem entrou."]]};
