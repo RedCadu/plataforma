@@ -58,16 +58,17 @@ function parte(p){parteSel=p;if(largo())return mapa();const d=ditoParte(p),i=ORD
  T.className='t-parte';T.innerHTML='<div class="larg estreito"><a class="volta" href="#mapa">'+L(VOL)+'Por Partes</a><h1 class="so-leitor">'+PARTES[p].t+'</h1>'+desenho('p_'+p,da(p),'pb','')+m+'<nav class="viz" aria-label="Outras partes">'+(a?'<a href="#parte-'+a+'">'+L(VOL)+PARTES[a].t+'</a>':'<span></span>')+(s?'<a href="#parte-'+s+'">'+PARTES[s].t+L(SEG)+'</a>':'')+'</nav></div>'}
 
 /* ---------- vídeo ---------- */
-let v=null,V=null,barrado=null,resp=null,visto=new Set();
+let v=null,V=null,barrado=null,resp=null,visto=new Set(),fimEspera=false;
 function passos(){return '<ol class="passos">'+v.passos.map(p=>'<li><div><b>'+p[0]+'</b><span>'+p[1]+'</span></div></li>').join('')+'</ol><a class="bt" href="'+fora('ltemas')+'">Abrir o tema da semana</a>'}
 const depois=()=>{const s=proximo(v.id)||PRONTOS.find(x=>x.id!==v.id);return s?'<a class="dep" href="#video-'+s.id+'">'+capa(s)+'<span><small>Depois, veja este</small><b>'+s.t+'</b><em>'+PARTES[s.p].t+'</em></span></a>':''};
-function assistir(id,rever){v=video(id);visto=new Set();barrado=null;resp=null;T.className='t-video';
+function assistir(id,rever){v=video(id);visto=new Set();barrado=null;resp=null;fimEspera=false;T.className='t-video';
  T.innerHTML='<div class="vj"><a class="volta lg" href="'+(da(v.p).length>1?'#parte-'+v.p:'#mapa')+'">'+L(VOL)+PARTES[v.p].t+'</a><div class="tq" id="tq"><video id="vid" playsinline disablepictureinpicture preload="metadata" poster="'+v.capa+'" src="'+v.src+'" aria-label="'+esc(v.t)+'"></video><a class="fechar cel" href="'+(da(v.p).length>1?'#parte-'+v.p:'#mapa')+'" aria-label="Voltar">'+L(VOL)+'</a><span class="selo cel">'+PARTES[v.p].t+'</span><button class="vplay" id="vplay" aria-label="Tocar o vídeo">'+S(PLAY)+'</button><span class="coracao" id="cor" aria-hidden="true">'+S(COR)+'</span><div class="fimL"><button class="bt" id="denovo">Ver de novo</button></div><div class="barra" id="barra"><i></i></div></div><div class="info"><h1>'+v.t+'</h1><div class="acoes" id="acoes"></div></div><section class="fim" id="fim"><div class="fimC"><a class="fechar cl cel" href="#mapa" aria-label="Voltar ao mapa">'+L(VOL)+'</a><h2>Agora,<br>no seu<br>texto</h2><img src="c/caneta.webp" alt=""></div><div class="fimB">'+passos()+'</div></section><div class="proxV"><h2 class="cel">Depois, veja este</h2>'+depois()+'<button class="liso cel" id="denovo2">Ver de novo</button></div><section class="coms" id="coms" aria-label="Comentários"></section></div>';
  V=$('vid');acoes();coms();const toca=()=>{T.classList.remove('acabou');V&&V.play().catch(()=>{})},alterna=()=>{if(V)V.paused?toca():V.pause()};
  V.onplay=()=>{T.classList.add('tocando');$('vplay').setAttribute('aria-label','Pausar o vídeo')};V.onpause=()=>{T.classList.remove('tocando');$('vplay').setAttribute('aria-label','Tocar o vídeo')};
  const viu=()=>{if(!Banco.visto(v.id)){Banco.marcaVisto(v.id);ultimoVisto=v.id;aviso('Visto!')}};
  V.ontimeupdate=()=>{const p=V.duration?V.currentTime/V.duration:0;$('barra').firstChild.style.width=p*100+'%';visto.add(Math.floor(V.currentTime));if(V.duration&&visto.size>V.duration*.85)viu()};
- V.onended=()=>{if(visto.size>V.duration*.5)viu();T.classList.remove('com-aberto');T.classList.add('acabou');T.querySelector('.proxV .dep')?.replaceWith(Object.assign(document.createElement('template'),{innerHTML:depois()}).content);scrollTo(0,0)};
+ /* quem está nos comentários não é interrompido: a tela do fim espera a folha fechar */
+ V.onended=()=>{if(visto.size>V.duration*.5)viu();if(T.classList.contains('com-aberto')&&!largo()){fimEspera=true;return}T.classList.add('acabou');T.querySelector('.proxV .dep')?.replaceWith(Object.assign(document.createElement('template'),{innerHTML:depois()}).content);scrollTo(0,0)};
  V.onerror=()=>aviso('O vídeo não abriu. Confira a internet e toque de novo.');
  $('vplay').onclick=alterna;$('denovo').onclick=$('denovo2').onclick=()=>{V.currentTime=0;visto=new Set();toca()};
  $('barra').onclick=x=>{const r=$('barra').getBoundingClientRect();if(V.duration)V.currentTime=V.duration*(x.clientX-r.left)/r.width};
@@ -78,7 +79,7 @@ function curte(){const on=!Banco.curtiu(v.id);Banco.curte(v.id,on);if(on)coracao
 const todos=()=>Banco.conversa(v.id)?.lista||[],nCom=()=>todos().length;
 function acoes(){const on=Banco.curtiu(v.id),sv=Banco.salvou(v.id);$('acoes').innerHTML='<button id="aC" class="'+(on?'on':'')+'" aria-pressed="'+on+'">'+(on?S(COR):L(COR))+'<span>'+(on?'Curtiu':'Curtir')+'</span></button><button id="aM">'+L(COM)+'<span>'+(nCom()||'Comentar')+'</span></button><button id="aS" class="'+(sv?'on':'')+'" aria-pressed="'+sv+'">'+(sv?S(SAL):L(SAL))+'<span>'+(sv?'Salvo':'Salvar')+'</span></button>';
  $('aC').onclick=curte;$('aS').onclick=()=>{Banco.salva(v.id,!sv);acoes();if(!sv)aviso('Salvo. Fica no topo do Por Partes.')};$('aM').onclick=()=>{if(largo())$('cI')?.focus();else{T.classList.add('com-aberto');coms()}}}
-const fechaCom=()=>{T.classList.remove('com-aberto')};
+const fechaCom=()=>{T.classList.remove('com-aberto');if(fimEspera){fimEspera=false;if(V&&V.ended)V.onended()}};
 
 /* ---------- comentários ---------- */
 function coms(){const C=$('coms'),cv=Banco.conversa(v.id),l=todos(),pais=l.filter(c=>!c.pai),n=l.length;
