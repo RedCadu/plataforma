@@ -59,12 +59,11 @@ function monta(){
  $('seguir').onclick=()=>{const f=falta();f?vai(f[0]):aba('depois','secRank')};
  const A=presencial?meu().aulas||[]:[],TN={dourados:'Dourados','campo-grande':'Campo Grande'},DS=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'],dia=i=>{const d=new Date(i+'T12:00:00');return DS[d.getDay()]+', '+i.slice(8,10)+'/'+i.slice(5,7)};
  if(A.length){$('datas').hidden=false;$('datas').innerHTML=A.map(a=>'<span><small>'+TN[a.turma]+'</small>'+dia(a.dia)+'</span>').join('')}
- if(!presencial)[['antes','Ler'],['aula','Planejar'],['depois','Escrever']].forEach(([k,t])=>$('ab-'+k).textContent=t);
  if(A.length){$('sAula').hidden=false;const u=A.length===1&&!prof?A[0]:null,ja=u&&u.dia<=meu().hoje;$('aulaP').textContent=ja?'Vale '+PONTOS.aula+' pontos.':u?'Vale '+PONTOS.aula+' pontos. O botão abre no dia da sua aula: '+dia(u.dia).toLowerCase()+'.':'Vale '+PONTOS.aula+' pontos. O botão abre para cada turma no dia da aula dela.';$('btAula').dataset.pode=ja?1:''}
  $('btAula').onclick=async()=>{if(!meu().aula&&$('btAula').dataset.pode)marca('aula',null,'aula assistida')};
  VIDEOS.forEach(v=>{const b=E('button','vd','<span class="q"><img class="cheia" src="/por-partes/'+v.capa+'" alt=""><span class="pl">'+S(PLAY)+'</span></span><span class="no">'+v.t+'</span><span class="es ok" data-v="'+v.id+'"></span>');b.onclick=()=>toca(v);$('videos').append(b)});
  $('numeros').innerHTML=D.numeros.map(n=>'<div class="num"><b class="g'+(n[3]?' lj':'')+'">'+n[0]+'</b>'+(n[4]?'<div class="ic">'+[...Array(n[6]||10)].map((_,i)=>S(n[4]==='casa'?CASA:PES,i<n[5]?(n[3]?'#FF4103':'#4A5057'):'#dcd4cb')).join('')+'</div>':'')+'<p>'+n[1]+'</p><small>Fonte: '+n[2]+'</small></div>').join('');
- const X=Banco.textos&&Banco.textos.textos||[];$('secProp').hidden=!X.length;X.forEach((_,i)=>{const b=E('button','','<span class="g">'+(i+1)+'</span><span>'+(D.textos[i]||'Texto '+ROM[i])+'</span>');b.onclick=()=>proposta(i);$('textos').append(b)});$('abrirProp').onclick=()=>proposta();
+ const X=Banco.textos&&Banco.textos.textos||[];$('secProp').hidden=!X.length;X.forEach((_,i)=>{const b=E('button','','<span class="g">'+(i+1)+'</span><span>'+(D.textos[i]||'Texto '+ROM[i])+'</span>');b.onclick=()=>umTexto(i);$('textos').append(b)});$('abrirProp').onclick=()=>proposta();
  $('lenteF').innerHTML=D.lenteFrase;$('lentes').innerHTML=D.lentes.map((l,i)=>'<div class="l'+(i+1)+'"><small>'+l[0]+'</small><b>'+l[1]+'</b><p>'+l[2]+'</p></div>').join('');
  $('lados').innerHTML=D.lados.map((l,i)=>'<div'+(i?' class="esc"':'')+'><span class="selo">Lado '+(i+1)+'</span><b>'+l+'</b></div>').join('');
  D.autores.forEach((a,i)=>{const b=E('button','au '+a.c,'<img src="'+ID+'/i/'+a.o+'.webp" alt="" loading="lazy"><span class="selo">'+a.p+'</span><b>'+a.a+'</b><small>'+a.b+'</small><span class="r">'+a.r+'</span>');b.dataset.i=i;
@@ -82,9 +81,12 @@ async function midias(){const M=Banco.materiais,mp=await Banco.link(M.mapa);$('m
  $('sIntro').hidden=!a;$('mIntro').innerHTML=a;$('sRep').hidden=!(r||au);$('mRep').innerHTML=r+au}
 
 /* ---------- proposta ---------- */
-function proposta(i){const x=Banco.textos;if(!x)return aviso('A proposta ainda não abriu.');
- folha('Proposta, '+(x.estilo||'').replace(/^E/,'e'),(x.textos||[]).map((t,k)=>'<article class="tx" id="tx'+k+'"><h3>Texto '+ROM[k]+'</h3>'+t.html+(t.fonte?'<small>('+esc(t.fonte)+')</small>':'')+'</article>').join('')+'<article class="tx"><h3>Proposta de redação</h3><p>'+esc(x.comando)+'</p><p class="temaP">'+esc(x.tema||Banco.tema.titulo)+'</p></article><div class="fBt"><button class="bt" id="jaLi">'+(feita('ler')?'Fechar':'Já li')+'</button><button class="bt cl" id="impr">Imprimir</button></div>');
- $('jaLi').onclick=()=>{fechaD($('folha'));if(!feita('ler'))marca('leu',null,D.ganhos.leu)};$('impr').onclick=()=>print();if(i&&$('tx'+i))$('tx'+i).scrollIntoView()}
+const artigo=(t,k)=>'<article class="tx" id="tx'+k+'"><h3>Texto '+ROM[k]+'</h3>'+t.html+(t.fonte?'<small>('+esc(t.fonte)+')</small>':'')+'</article>';
+/* uma ideia abre só o texto dela; o botão abre todos, com o comando da proposta */
+function umTexto(k){const X=Banco.textos.textos,t=X[k];folha(D.textos[k]||'Texto '+ROM[k],artigo(t,k)+'<div class="fBt"><button class="bt" id="verTodos">Abrir todos os textos</button>'+(X[k+1]?'<button class="bt cl" id="proxT">Próximo texto</button>':'')+'</div>');$('verTodos').onclick=()=>proposta();if($('proxT'))$('proxT').onclick=()=>umTexto(k+1)}
+function proposta(){const x=Banco.textos;if(!x)return aviso('A proposta ainda não abriu.');
+ folha('Proposta, '+(x.estilo||'').replace(/^E/,'e'),(x.textos||[]).map(artigo).join('')+'<article class="tx"><h3>Proposta de redação</h3><p>'+esc(x.comando)+'</p><p class="temaP">'+esc(x.tema||Banco.tema.titulo)+'</p></article><div class="fBt"><button class="bt" id="jaLi">'+(feita('ler')?'Fechar':'Já li')+'</button><button class="bt cl" id="impr">Imprimir</button></div>');
+ $('jaLi').onclick=()=>{fechaD($('folha'));if(!feita('ler'))marca('leu',null,D.ganhos.leu)};$('impr').onclick=()=>print()}
 
 /* ---------- na aula ---------- */
 let ocupado=false;
@@ -185,7 +187,7 @@ async function comeca(){
  if(!dentro){try{sessionStorage.setItem('tema-volta',location.search+location.hash)}catch(_){}location.replace('/aluno');return}
  prof=Banco.eu.prof;const aberto=await Banco.abre(ID).catch(()=>null);
  if(aberto===null)return para('A página não abriu. Confira a internet.','Tentar de novo',location.href);
- if(!aberto)return para('Este tema ainda não foi liberado para você.','Voltar para os temas',fora('ltemas'));
+ if(!aberto||(!Banco.tema.publicado&&Banco.eu.papel==='aluno'))return para('Este tema ainda não foi liberado para você.','Voltar para os temas',fora('ltemas'));
  try{await dados()}catch(_){return para('Este tema ainda não tem a página nova.','Voltar para os temas',fora('ltemas'))}
  D=window.TEMA;VIDEOS=D.videos.map(i=>window.PP.VIDEOS.find(x=>x.id===i&&x.src)).filter(Boolean);presencial=COMO?COMO==='pres':Banco.eu.papel!=='aluno'||Banco.eu.tipo==='presencial';
  Banco.quandoFalhar(()=>{aviso('Não gravou. Confira a internet e toque de novo.');pinta();if(v&&$('tocador').open)acoes()});
