@@ -1,0 +1,123 @@
+{
+ "tag": "Tema da sala 7",
+ "titulo": [
+  "Autismo",
+  "na escola"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Inclusão. Incluir é participar e aprender, e não apenas ter a matrícula feita.",
+   "É o centro do tema."
+  ],
+  [
+   "A Hora da Estrela",
+   "No romance de Clarice Lispector, Macabéa vive invisível, sem que ninguém perceba quem ela é.",
+   "Introdução: o aluno ocupa a cadeira, mas nem sempre é visto."
+  ],
+  [
+   "Olhos d’Água",
+   "Os contos de Conceição Evaristo dão voz a personagens que a sociedade costuma silenciar.",
+   "Introdução: cada aluno tem um jeito de aprender."
+  ],
+  [
+   "Lei Brasileira de Inclusão",
+   "Garante sistema educacional inclusivo em todos os níveis e proíbe a recusa do aluno com deficiência.",
+   "Lado 1: o Brasil abriu a escola aos autistas."
+  ],
+  [
+   "Anísio Teixeira",
+   "Em Educação Não É Privilégio, defende escola pública de qualidade, com professores bem formados.",
+   "Lado 2, caminho A: professor sem formação."
+  ],
+  [
+   "Gilberto Dimenstein",
+   "Em O Cidadão de Papel, mostra direitos que existem no papel e não chegam à vida.",
+   "Lado 2, caminho B: apoio que não chega."
+  ],
+  [
+   "Chimamanda Ngozi Adichie",
+   "Em O Perigo de uma História Única, mostra como uma só versão reduz pessoas a estereótipos.",
+   "Lado 2, caminho C: preconceito na escola."
+  ],
+  [
+   "Quem é mais afetado",
+   "Estudantes autistas e suas famílias, sobretudo na escola pública.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Chamar o autismo de doença é erro. É uma condição do neurodesenvolvimento, em espectro.",
+   "Cada pessoa autista precisa de um apoio diferente."
+  ],
+  [
+   "Proposta",
+   "O Ministério da Educação oferece formação sobre o TEA, por meio de cursos dentro da carga horária docente.",
+   "Complete com finalidade e detalhamento."
+  ]
+ ],
+ "palavras": [
+  "INCLUSÃO",
+  "ESPECTRO",
+  "MATRÍCULA",
+  "APOIO",
+  "DIAGNÓSTICO",
+  "ACOLHIMENTO",
+  "RESPEITO",
+  "FORMAÇÃO",
+  "IGUALDADE"
+ ],
+ "quiz": [
+  [
+   "Qual palavra manda nesta frase-tema?",
+   [
+    "Inclusão",
+    "Pessoas",
+    "Brasileira"
+   ],
+   0,
+   "Matricular é só o começo. Incluir é participar e aprender."
+  ],
+  [
+   "Você escolheu professor sem formação. Qual autor combina?",
+   [
+    "Chimamanda Ngozi Adichie",
+    "Gilberto Dimenstein",
+    "Anísio Teixeira"
+   ],
+   2,
+   "Ele defendia escola pública com professores bem formados."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "A Hora da Estrela",
+    "A Lei Berenice Piana",
+    "O Cidadão de Papel"
+   ],
+   1,
+   "Ela vem no texto 5. Traga algo seu."
+  ],
+  [
+   "Qual frase repete um preconceito?",
+   [
+    "O aluno autista atrapalha o resto da turma",
+    "Falta profissional de apoio em sala",
+    "A prova pode ser adaptada"
+   ],
+   0,
+   "A diferença não é problema. Problema é a falta de apoio."
+  ],
+  [
+   "Qual proposta está completa?",
+   [
+    "A sociedade precisa aceitar as diferenças",
+    "O MEC deve oferecer formação sobre o TEA, por meio de cursos na carga horária docente, com apoio de especialistas, para o professor saber adaptar as aulas",
+    "É necessário investir na educação inclusiva"
+   ],
+   1,
+   "Tem quem faz, o que faz, como faz, para quê e um detalhe."
+  ]
+ ]
+}

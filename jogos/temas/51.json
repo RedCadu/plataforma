@@ -1,0 +1,123 @@
+{
+ "tag": "Tema da sala 9",
+ "titulo": [
+  "Etarismo no",
+  "trabalho"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Limites. O tema quer saber até onde a experiência é valorizada e onde ela esbarra.",
+   "Mostre o valor e, depois, a barreira."
+  ],
+  [
+   "Admirável Mundo Novo",
+   "No romance de Aldous Huxley, a velhice é escondida, e todos parecem jovens até o fim.",
+   "Introdução: o mercado esconde o cabelo branco."
+  ],
+  [
+   "Constituição Federal, art. 230",
+   "Dá à família, à sociedade e ao Estado o dever de amparar as pessoas idosas.",
+   "Lado 1: a experiência tem valor e proteção."
+  ],
+  [
+   "Ailton Krenak",
+   "Em A Vida Não É Útil, critica quem mede as pessoas só pela utilidade produtiva.",
+   "Lado 2, caminho A: juventude como padrão."
+  ],
+  [
+   "Milton Santos",
+   "Em Por uma Outra Globalização, critica o sistema que valoriza a velocidade e descarta quem não acompanha.",
+   "Lado 2, caminho B: experiência vista como custo."
+  ],
+  [
+   "Chimamanda Ngozi Adichie",
+   "Em Sejamos Todos Feministas, as expectativas impostas às mulheres limitam oportunidades.",
+   "Lado 2, caminho C: mulher envelhece em dobro."
+  ],
+  [
+   "Quem é mais afetado",
+   "Profissionais com mais de 50 anos, sobretudo mulheres.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Escrever que o mais velho não aprende tecnologia repete o preconceito do tema.",
+   "O problema está na barreira, e não na idade."
+  ],
+  [
+   "O que já está na prova",
+   "O Estatuto da Pessoa Idosa e as pesquisas da Michael Page e da Robert Half.",
+   "Traga um repertório seu."
+  ],
+  [
+   "Fecho",
+   "Na UFGD, retome a alusão e peça uma saída ligada à tese: a competência deve pesar mais do que a data de nascimento.",
+   "Sem montar a proposta do ENEM."
+  ]
+ ],
+ "palavras": [
+  "ETARISMO",
+  "EXPERIÊNCIA",
+  "TRIAGEM",
+  "CURRÍCULO",
+  "DIGNIDADE",
+  "RESPEITO",
+  "COMPETÊNCIA",
+  "MATURIDADE",
+  "IGUALDADE"
+ ],
+ "quiz": [
+  [
+   "Qual palavra manda nesta frase-tema?",
+   [
+    "Limites",
+    "Mercado",
+    "Brasileiro"
+   ],
+   0,
+   "Ela pede o ponto em que a valorização da experiência esbarra."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "Admirável Mundo Novo",
+    "A Vida Não É Útil",
+    "O Estatuto da Pessoa Idosa"
+   ],
+   2,
+   "Ele vem no texto 5. Traga algo seu."
+  ],
+  [
+   "Você escolheu a juventude como padrão. Qual autor combina?",
+   [
+    "Milton Santos",
+    "Ailton Krenak",
+    "Chimamanda Ngozi Adichie"
+   ],
+   1,
+   "Ele critica quem mede as pessoas só pela utilidade."
+  ],
+  [
+   "Qual frase repete o preconceito do tema?",
+   [
+    "A triagem elimina pela data de nascimento",
+    "O profissional maduro é ultrapassado",
+    "A mulher madura enfrenta duas barreiras"
+   ],
+   1,
+   "É o rótulo que o texto deve criticar."
+  ],
+  [
+   "Qual fecho combina com a UFGD?",
+   [
+    "A experiência só será valorizada quando a competência pesar mais do que a idade",
+    "O governo deve, por meio de verbas, criar um programa, a fim de resolver tudo",
+    "É preciso que todos se conscientizem"
+   ],
+   0,
+   "É uma saída ligada à tese, sem a proposta do ENEM."
+  ]
+ ]
+}

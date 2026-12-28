@@ -1,0 +1,123 @@
+{
+ "tag": "Tema da sala 8",
+ "titulo": [
+  "Infância exposta",
+  "nas redes"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Ou. O tema pergunta se a exposição é afeto ou violação da privacidade.",
+   "O texto precisa tomar uma posição."
+  ],
+  [
+   "O Show de Truman",
+   "No filme de Peter Weir, Truman tem a vida transmitida ao vivo sem saber.",
+   "Introdução: uma vida exposta sem consentimento."
+  ],
+  [
+   "O álbum de família",
+   "As fotos da infância eram vistas só por parentes e amigos.",
+   "Introdução: o álbum virou um feed aberto."
+  ],
+  [
+   "Estatuto da Criança e do Adolescente",
+   "Garante à criança o direito de crescer no seio da família.",
+   "Lado 1: o afeto dos pais tem valor na lei."
+  ],
+  [
+   "Shoshana Zuboff",
+   "Em A Era do Capitalismo de Vigilância, mostra que as plataformas transformam a experiência humana em dados à venda.",
+   "Lado 2, caminho A: pegada digital sem consentimento."
+  ],
+  [
+   "Ricardo Antunes",
+   "Em O Privilégio da Servidão, mostra novas formas de trabalho invisível na era digital.",
+   "Lado 2, caminho B: infância que vira negócio."
+  ],
+  [
+   "Gilberto Dimenstein",
+   "Em O Cidadão de Papel, denuncia direitos que só existem no papel.",
+   "Lado 2, caminho C: imagem nas mãos erradas."
+  ],
+  [
+   "Quem é mais afetado",
+   "Bebês e crianças sem idade para consentir e filhos de influenciadores.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Escrever que postar foto é inofensivo ignora o direito da criança.",
+   "Reconheça o afeto e mostre o limite dele."
+  ],
+  [
+   "Fecho",
+   "Na UFMS, feche com um caminho ligado à sua tese: pensar no filho adulto antes de publicar.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "INFÂNCIA",
+  "AFETO",
+  "IMAGEM",
+  "INTIMIDADE",
+  "EXPOSIÇÃO",
+  "PROTEÇÃO",
+  "CUIDADO",
+  "PRIVACIDADE",
+  "MEMÓRIA"
+ ],
+ "quiz": [
+  [
+   "Qual palavra pede uma posição nesta frase-tema?",
+   [
+    "Ou",
+    "Redes",
+    "Infantil"
+   ],
+   0,
+   "Ela põe afeto de um lado e violação do outro."
+  ],
+  [
+   "Você escolheu a infância que vira negócio. Qual autor combina?",
+   [
+    "Peter Weir",
+    "Shoshana Zuboff",
+    "Ricardo Antunes"
+   ],
+   2,
+   "Ele mostra o trabalho invisível da era digital."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "O Show de Truman",
+    "O vídeo de Felca sobre adultização",
+    "O Privilégio da Servidão"
+   ],
+   1,
+   "Ele vem no texto 2. Traga algo seu."
+  ],
+  [
+   "Qual frase foge do problema?",
+   [
+    "Postar foto do filho é sempre inofensivo",
+    "A criança não tem como consentir",
+    "A foto pode revelar a rotina da família"
+   ],
+   0,
+   "Ela ignora o direito da criança à própria imagem."
+  ],
+  [
+   "Qual fecho combina com a UFMS?",
+   [
+    "O governo deve multar todos os pais, por meio de fiscais, em cada cidade",
+    "É preciso conscientizar a população",
+    "O afeto só vai respeitar a criança quando a família pensar no filho adulto antes de publicar"
+   ],
+   2,
+   "Pede uma saída ligada à tese, sem montar a proposta do ENEM."
+  ]
+ ]
+}

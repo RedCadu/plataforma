@@ -1,0 +1,123 @@
+{
+ "tag": "Tema da sala 10",
+ "titulo": [
+  "Acesso à",
+  "leitura"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Democratização. É levar o livro a quem ainda não tem acesso a ele.",
+   "É ela que manda na frase."
+  ],
+  [
+   "Quarto de Despejo",
+   "Carolina Maria de Jesus lia e escrevia em cadernos achados no lixo.",
+   "Introdução: a leitura como resistência na pobreza."
+  ],
+  [
+   "Fahrenheit 451",
+   "No romance de Ray Bradbury, bombeiros queimam livros para impedir que as pessoas pensem.",
+   "Introdução: hoje, basta que o livro não chegue."
+  ],
+  [
+   "Antonio Candido",
+   "Em O Direito à Literatura, defende a literatura como direito humano, tão necessário quanto comida e moradia.",
+   "Lado 1: o Brasil tem caminhos para formar leitores."
+  ],
+  [
+   "Jessé Souza",
+   "Em A Ralé Brasileira, mostra como a falta de capital cultural reproduz a desigualdade entre gerações.",
+   "Lado 2, caminho A: sem biblioteca perto."
+  ],
+  [
+   "Nicholas Carr",
+   "Em A Geração Superficial, mostra como a internet treina o cérebro para a leitura rápida e dispersa.",
+   "Lado 2, caminho B: telas roubam a atenção."
+  ],
+  [
+   "Anísio Teixeira",
+   "Em Educação Não É Privilégio, defende a escola que forma cidadãos, e não só aprova alunos.",
+   "Lado 2, caminho C: escola que não forma leitor."
+  ],
+  [
+   "Quem é mais afetado",
+   "Jovens de baixa renda, sem biblioteca perto de casa.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Dizer que o jovem pobre não lê porque não quer foge do problema.",
+   "O foco é o acesso: livro caro e biblioteca longe."
+  ],
+  [
+   "Proposta",
+   "O Ministério da Cultura e as prefeituras instalam bibliotecas comunitárias nas periferias, por meio de editais.",
+   "Complete com finalidade e detalhamento."
+  ]
+ ],
+ "palavras": [
+  "LEITURA",
+  "BIBLIOTECA",
+  "LITERATURA",
+  "ACERVO",
+  "MEDIADOR",
+  "PERIFERIA",
+  "CIDADANIA",
+  "IMAGINAÇÃO",
+  "ACESSO"
+ ],
+ "quiz": [
+  [
+   "Qual palavra manda nesta frase-tema?",
+   [
+    "Leitura",
+    "Democratização",
+    "Jovens"
+   ],
+   1,
+   "Ela pede formas de levar o livro a quem não tem acesso."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "Fahrenheit 451",
+    "O Direito à Literatura",
+    "Os 53% de não leitores"
+   ],
+   2,
+   "Ele vem no texto 3. Traga algo seu."
+  ],
+  [
+   "Você escolheu telas que roubam a atenção. Qual autor combina?",
+   [
+    "Nicholas Carr",
+    "Jessé Souza",
+    "Anísio Teixeira"
+   ],
+   0,
+   "Ele mostra como a internet treina a leitura rápida e dispersa."
+  ],
+  [
+   "Qual frase foge do problema?",
+   [
+    "O livro pesa no orçamento da família",
+    "O jovem pobre não lê porque não quer",
+    "Falta biblioteca perto de casa"
+   ],
+   1,
+   "O foco é a falta de acesso, e não a falta de vontade."
+  ],
+  [
+   "Qual proposta está completa?",
+   [
+    "O governo deve incentivar a leitura",
+    "Os pais precisam dar o exemplo em casa",
+    "O Ministério da Cultura deve instalar bibliotecas comunitárias nas periferias, por meio de editais, com mediadores de leitura, para o livro chegar a quem não pode comprá-lo"
+   ],
+   2,
+   "Tem quem faz, o que faz, como faz, para quê e um detalhe."
+  ]
+ ]
+}

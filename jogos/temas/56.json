@@ -1,0 +1,123 @@
+{
+ "tag": "Tema da sala 6",
+ "titulo": [
+  "Crise climática",
+  "no Pantanal"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Efeitos. O tema pede as consequências da crise climática no Pantanal de MS.",
+   "Seca, fogo e cheia são faces do mesmo desequilíbrio."
+  ],
+  [
+   "Livro de Pré-Coisas",
+   "Manoel de Barros descreve a planície como lugar das águas e do tempo lento.",
+   "Introdução: a água que inspirou o poeta agora falta."
+  ],
+  [
+   "Pantanal, a telenovela",
+   "Benedito Ruy Barbosa mostrou ao país a vida guiada pela cheia e pela seca.",
+   "Introdução: o ciclo previsível ficou instável."
+  ],
+  [
+   "Código Florestal",
+   "Na planície pantaneira, só permite a exploração ecologicamente sustentável.",
+   "Lado 1: o bioma já tem regra própria de proteção."
+  ],
+  [
+   "Nelson Rodrigues",
+   "Em O Óbvio Ululante, o óbvio grita, e ninguém enxerga.",
+   "Lado 2, caminho A: a fumaça virou estação do ano."
+  ],
+  [
+   "Gilberto Freyre",
+   "Em Nordeste, mostra como a monocultura devastou matas e matou rios.",
+   "Lado 2, caminho B: o problema nasce no planalto."
+  ],
+  [
+   "Sérgio Buarque de Holanda",
+   "Em Raízes do Brasil, descreve a exploração da terra pelo proveito imediato.",
+   "Lado 2, caminho C: o fogo começa no pasto."
+  ],
+  [
+   "Quem é mais afetado",
+   "Ribeirinhos, pescadores, peões pantaneiros, povos indígenas e quem respira a fumaça.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Culpar só a natureza foge do problema: a maior parte dos incêndios tem origem humana.",
+   "Está no texto 4 da prova."
+  ],
+  [
+   "Fecho",
+   "Na UEMS, feche com um caminho ligado à sua tese: a fumaça precisa sair do calendário.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "PLANÍCIE",
+  "ESTIAGEM",
+  "FUMAÇA",
+  "BIOMA",
+  "CHEIA",
+  "VAZANTE",
+  "NASCENTE",
+  "PREVENÇÃO",
+  "EQUILÍBRIO"
+ ],
+ "quiz": [
+  [
+   "Qual palavra manda nesta frase-tema?",
+   [
+    "Efeitos",
+    "Contexto",
+    "Pantanal"
+   ],
+   0,
+   "Ela pede as consequências da crise climática para a região."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "Raízes do Brasil",
+    "Livro de Pré-Coisas",
+    "A Lei do Pantanal"
+   ],
+   2,
+   "Ela vem no texto 2. Traga algo seu."
+  ],
+  [
+   "Você escolheu “o problema nasce no planalto”. Qual autor combina?",
+   [
+    "Nelson Rodrigues",
+    "Gilberto Freyre",
+    "Manoel de Barros"
+   ],
+   1,
+   "Em Nordeste, ele mostra como a monocultura matou rios."
+  ],
+  [
+   "Qual frase foge do problema?",
+   [
+    "O pasto queimado espalha o fogo",
+    "O fogo é só azar da natureza",
+    "A fumaça lota os postos de saúde"
+   ],
+   1,
+   "Ela ignora a ação humana: o texto 4 da prova lembra a origem da maior parte dos incêndios."
+  ],
+  [
+   "Qual fecho combina com a UEMS?",
+   [
+    "O governo deve criar um projeto, por meio de verbas, para salvar o Pantanal",
+    "É preciso que todos se conscientizem",
+    "O Pantanal só resistirá quando o cuidado começar nas nascentes, no planalto"
+   ],
+   2,
+   "Pede uma saída ligada à tese, sem montar a proposta do ENEM."
+  ]
+ ]
+}
