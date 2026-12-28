@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 1. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:1,
+ titulo:"Como a FAPEC lê a sua redação",
+ frase:"A nota da FAPEC se decide em <b>cinco tópicos</b>. O primeiro deles pode <b>encerrar a correção</b>.",
+ arte:"Cinco portais em fila sobre a folha de redação, o primeiro bem maior, que se abrem um a cada etapa para uma pessoa passar",
+ fim:"Você passou pelos cinco portais.",
+ ver:["Os cinco tópicos e o que cada um procura", "Por que fugir do tema derruba os outros quatro", "O esquema da prova: tese, argumentos e conclusão"],
+ numeros:[["1.000", "pontos é a nota máxima, em cinco tópicos de 200.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["15 a 30", "linhas na prova presencial. Fora disso, a nota é zero.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["100", "é a nota final de quem foge do tema. Os outros tópicos nem são lidos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Mesma regra", "na 3ª etapa do PASSE, com os mesmos cinco tópicos.", "Critérios de redação do PASSE, 3ª etapa, 2027"]],
+ videos:["metade"],
+ tema:61,
+ temaTitulo:"A Geração Z no mercado de trabalho: entre a busca por propósito e a pressão por desempenho",
+ temaFrase:"A Geração Z no mercado de trabalho: <b>entre</b> a busca por <b>propósito</b> e a pressão por <b>desempenho</b>",
+ lentes:["A palavra “entre” pede os dois lados, propósito e desempenho.", "Jovens no primeiro emprego e quem não pode escolher a vaga.", "Dignidade no trabalho, equilíbrio e respeito entre gerações."],
+ lados:["A saúde de quem trabalha já tem proteção na lei", "O mercado ainda cobra desempenho sem pausa"],
+ caminhos:[["Escrevo como se fosse o ENEM", "O texto termina com uma proposta de intervenção.", "Feche retomando a tese, sem agente e sem projeto. A FAPEC não pede proposta.", "Sobram linhas para argumentar."], ["Fico só em um lado", "Falo de propósito e esqueço o desempenho.", "Sublinhe as duas palavras depois do “entre” e confira se as duas estão na introdução.", "O primeiro tópico fica protegido."], ["Uso texto pronto", "Decoro uma introdução que serve para tudo.", "Comece pela frase-tema do dia. Plágio de texto-modelo zera a redação.", "O texto passa a ser seu."]],
+ repare:"O preto repete “Geração Z”, “mercado de trabalho” e “pressão por desempenho”. O verde traz de volta o “propósito”. O corretor do primeiro tópico não precisa procurar o tema.",
+ autores:[{"a": "Ricardo Antunes", "b": "O Privilégio da Servidão", "r": "Na era digital, até a folga do jovem passa a servir à empresa.", "img": "/tema/61/i/celular.webp"}],
+ jogo:[["“Cabe ao Ministério do Trabalho criar uma campanha.”", "ENEM", "É proposta de intervenção. Aqui ela não soma nada."], ["“Enquanto a meta não tiver hora para acabar, o propósito continuará em segundo plano.”", "FAPEC", "Fecha a ideia e reforça a tese."], ["“Desde os primórdios da humanidade, o trabalho existe.”", "Conserte", "Serve para qualquer tema. É frase de modelo."], ["“O jovem quer sentido e encontra cobrança.”", "FAPEC", "Os dois lados da frase em oito palavras."]],
+ tarefa:"Escreva a última frase da sua redação sobre a Geração Z sem citar governo, escola nem mídia. Diga só o que se ganha quando o problema for resolvido.",
+ paragrafo:[["k", "Entretanto, embora a lei brasileira proteja a saúde do trabalhador, a Geração Z entra no mercado de trabalho sob uma pressão por desempenho sem pausa."], ["v", "De fato, as metas sobem a cada mês, e as mensagens da empresa chegam à noite e no fim de semana. Sem estabilidade, o jovem responde a todas, com medo de perder a primeira oportunidade."], ["a", "Essa disposição para responder a qualquer hora ilustra a análise de Ricardo Antunes, em “O Privilégio da Servidão”: na era digital, desaparece o limite entre trabalho e descanso, e até a folga do jovem passa a servir à empresa."], ["g", "Assim, a busca por propósito dá lugar à corrida por resultado, e o profissional chega ao esgotamento já no primeiro emprego."]]};

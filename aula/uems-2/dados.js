@@ -1,0 +1,22 @@
+/* UEMS · Aula 2. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:2,
+ titulo:"Argumentar com o que é daqui",
+ frase:"Repertório de Mato Grosso do Sul não é <b>enfeite regional</b>. É <b>prova</b>.",
+ arte:"Um vaso de cerâmica sobre uma folha de redação, coberto por uma redoma de vidro que sobe a cada etapa, até ele ganhar cor e um selo de aprovado",
+ fim:"O seu repertório virou prova.",
+ ver:["O que é uma sequência argumentativa", "Como um fato do estado sustenta uma tese", "A diferença entre citar Bonito e argumentar com Bonito"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:["citou"],
+ tema:57,
+ temaTitulo:"Os impactos do ecoturismo para a economia e para as comunidades do estado sul-mato-grossense",
+ temaFrase:"Os <b>impactos do ecoturismo</b> para a <b>economia</b> e para as <b>comunidades</b> do estado sul-mato-grossense",
+ lentes:["São dois pedidos ligados por “e”: economia e comunidades.", "Artesãos indígenas, guias, moradores das cidades turísticas.", "Justiça na divisão do que a natureza rende."],
+ lados:["O turismo movimenta a economia do estado", "A renda nem sempre chega à comunidade"],
+ caminhos:[["Só elogio Bonito", "O texto vira propaganda.", "Depois do elogio, pergunte quem fica com o dinheiro do passeio.", "A crítica aparece sem negar o ganho."], ["Esqueço a comunidade", "Falo de hotel e de visitante.", "Dê nome a quem trabalha: o guia, o artesão terena, o barqueiro.", "A segunda metade da frase-tema entra no texto."], ["O exemplo fica solto", "Cito o lugar e mudo de assunto.", "Feche a frase do exemplo com “pois” e o motivo.", "O fato vira argumento."]],
+ repare:"O fato está no vermelho, a cerâmica de Miranda. O azul explica por que ele importa. Sem o azul, seria só uma notícia.",
+ autores:[{"a": "Darcy Ribeiro", "b": "O Povo Brasileiro", "r": "O país usou a mão de obra indígena em proveito de outros, e a história se repete na loja.", "img": "/tema/57/i/darcy.webp"}],
+ jogo:[["“Bonito tem águas cristalinas.”", "Cartão-postal", "Verdade, mas não prova nada."], ["“O visitante compra a cerâmica, e o artesão recebe a menor parte.”", "Argumento", "Mostra o ganho e a injustiça."], ["“O turismo é importante.”", "Conserte", "Para quem? Por quê?"], ["“A comunidade aparece na foto e some da conta.”", "Argumento", "Defende uma posição com imagem forte."]],
+ tarefa:"Escolha um ponto turístico do estado e escreva duas frases: quem ganha com ele e quem ainda não ganha.",
+ paragrafo:[["k", "Entretanto, embora o ecoturismo movimente a economia sul-mato-grossense, a renda nem sempre alcança as comunidades do estado."], ["v", "De fato, a cerâmica e a cultura dos povos indígenas atraem o visitante, mas é o comércio quem define o preço e fica com o lucro. Em Miranda, artesãos terena já receberam por uma peça um valor bem abaixo do pedido."], ["a", "O trabalho aproveitado sem retorno justo repete a história contada por Darcy Ribeiro, em “O Povo Brasileiro”, de um país erguido com a mão de obra indígena, desgastada até o limite em proveito do colonizador."], ["g", "Assim, o ecoturismo enriquece a loja e a pousada, enquanto a comunidade continua na foto e fora da conta."]]};

@@ -1,0 +1,22 @@
+/* UFGD · Aula 1. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFGD",
+ n:1,
+ titulo:"O que a UFGD quer enxergar em você",
+ frase:"A UFGD não mede só o que você sabe. Ela mede <b>como você pensa, quem você enxerga e que valor defende</b>.",
+ arte:"Três lentes sobre a folha de redação que se alinham a cada etapa, até mostrar uma pessoa em cores do outro lado",
+ fim:"Agora a banca enxerga você.",
+ ver:["As três habilidades por trás da prova: cognitiva, social e emocional", "Como elas aparecem dentro da frase-tema", "Um parágrafo em que as três trabalham juntas"],
+ numeros:[["10", "pontos é a nota máxima, em quatro competências de 2,5.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["15 a 30", "linhas. Fora disso, a nota é zero.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["4", "competências: escrita formal, tema com autoria, estrutura com plano de texto e coesão.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["Nível 5", "da competência 3 só vem com argumento e contra-argumento usados de forma crítica.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"]],
+ videos:["metade"],
+ tema:50,
+ temaTitulo:"A credibilidade da informação em tempos de avanço da inteligência artificial e de propagação das deepfakes",
+ temaFrase:"A <b>credibilidade da informação</b> em tempos de avanço da inteligência artificial e de propagação das <b>deepfakes</b>",
+ lentes:["Ligar a confiança na notícia ao avanço de uma técnica capaz de fabricar rosto e voz.", "O eleitor, a pessoa idosa que recebe o vídeo no celular, a mulher exposta em imagem falsa.", "Verdade, confiança e respeito à imagem do outro."],
+ lados:["A lei já protege a imagem das pessoas", "A mentira corre antes do desmentido"],
+ caminhos:[["Travo no cognitivo", "Eu sei o assunto e não sei o que a frase quer.", "Pergunte que relação a frase cria entre as duas partes dela.", "O texto ganha direção antes da primeira linha."], ["Travo no social", "Eu escrevo “a sociedade” do começo ao fim.", "Troque “a sociedade” por uma pessoa: o eleitor, a avó, o estudante.", "O exemplo aparece sozinho."], ["Travo no emocional", "Eu não sei que valor citar.", "Pergunte do que a sociedade abre mão quando o problema continua.", "A conclusão nasce dessa resposta."]],
+ repare:"Leia as cores com as três lentes. O vermelho mostra quem é afetado, o eleitor. O azul explica como a mentira anda. O verde diz o valor perdido, a confiança.",
+ autores:[{"a": "Leandro Karnal", "b": "Todos contra Todos", "r": "A raiva pelo adversário faz o eleitor espalhar o vídeo sem conferir.", "img": "/tema/50/i/karnal.webp"}],
+ jogo:[["“As deepfakes são um problema da sociedade.”", "Conserte", "Não há ninguém nessa frase. Quem perde com isso?"], ["“Um vídeo falso põe na boca do candidato uma frase nunca dita.”", "Social", "Dá para ver a cena e quem ela atinge."], ["“O avanço da técnica pede mais cuidado com a fonte.”", "Cognitivo", "Relaciona duas partes da frase-tema."], ["“Sem confiança, o voto perde a base.”", "Emocional", "Aponta o valor em jogo."]],
+ tarefa:"Pegue a frase-tema do celular nas escolas e escreva uma linha para cada lente. Se as três linhas disserem a mesma coisa, volte à lente social e escolha uma pessoa.",
+ paragrafo:[["k", "Entretanto, embora o Brasil já proteja por lei a imagem das pessoas, a credibilidade da informação enfraquece com a propagação das deepfakes."], ["v", "De fato, em época de eleição, um vídeo falso põe na boca do candidato uma frase nunca dita e corre de celular em celular antes de qualquer desmentido. O eleitor acredita, compartilha e decide com base na fraude."], ["a", "Essa pressa para compartilhar confirma a análise de Leandro Karnal, em “Todos contra Todos”, sobre a velocidade do ódio na internet, pois o eleitor espalha sem conferir a acusação contra um candidato visto como inimigo."], ["g", "Assim, a mentira encontra a porta aberta pela raiva, e o voto perde a sua base, a informação confiável."]]};

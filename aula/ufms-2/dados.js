@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 2. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:2,
+ titulo:"Argumentar no estilo FAPEC",
+ frase:"Argumento é <b>afirmação com motivo</b>. Sem o “pois”, sobra só opinião.",
+ arte:"Uma locomotiva e um vagão separados sobre trilhos na folha de redação, que se aproximam a cada etapa até engatar e partir",
+ fim:"Afirmação e motivo andam juntos.",
+ ver:["O que é uma sequência argumentativa", "Quatro caminhos do pensamento: do caso para a regra, da regra para o caso, causa e efeito, os dois lados", "O plano antes da folha: ler, planejar, organizar e apresentar a tese"],
+ numeros:[["1.000", "pontos é a nota máxima, em cinco tópicos de 200.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["15 a 30", "linhas na prova presencial. Fora disso, a nota é zero.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["100", "é a nota final de quem foge do tema. Os outros tópicos nem são lidos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Mesma regra", "na 3ª etapa do PASSE, com os mesmos cinco tópicos.", "Critérios de redação do PASSE, 3ª etapa, 2027"]],
+ videos:["citou"],
+ tema:62,
+ temaTitulo:"Hiperconectados e sozinhos: a solidão na sociedade contemporânea",
+ temaFrase:"<b>Hiperconectados e sozinhos</b>: a <b>solidão</b> na sociedade contemporânea",
+ lentes:["A frase junta duas coisas que pareciam opostas: conexão e solidão.", "O avô à mesa, o jovem com mil contatos, quem mora só na cidade grande.", "Escuta, afeto e presença."],
+ lados:["A internet aproxima quem está longe", "A tela afasta quem está na mesma mesa"],
+ caminhos:[["Do caso para a regra", "Você tem um exemplo e não sabe o que fazer com ele.", "Conte a cena do avô e depois diga o que ela mostra sobre a sociedade.", "O exemplo deixa de ser enfeite."], ["Causa e efeito", "As frases ficam soltas.", "Ligue as duas com “pois” ou “por isso” e veja se faz sentido.", "O segundo tópico, a progressão, melhora."], ["Os dois lados", "O texto repete a mesma ideia nos dois desenvolvimentos.", "Dê ao primeiro o ganho e ao segundo o limite.", "A tese aparece no encontro dos dois."]],
+ repare:"Siga o raciocínio: a cena do avô, o motivo depois do “pois” e a regra no verde. É o caminho do caso para a regra.",
+ autores:[{"a": "Ecléa Bosi", "b": "Memória e Sociedade", "r": "Os mais velhos precisam de ouvidos atentos, e a sociedade os empurra para a margem.", "img": "/tema/62/i/eclea.webp"}],
+ jogo:[["“A solidão é muito triste.”", "Opinião", "Falta o motivo."], ["“A solidão cresce, pois a conversa perdeu espaço para a tela.”", "Argumento", "Afirmou e explicou."], ["“O avô almoça ao lado dos netos, e ninguém o ouve.”", "Exemplo", "Bom começo. Falta dizer o que a cena prova."], ["“A tela aproxima quem está longe e afasta quem está perto.”", "Dois lados", "Raciocínio completo em uma linha."]],
+ tarefa:"Escreva “A solidão cresce entre os conectados, pois…” e complete de três jeitos diferentes. O melhor deles é o seu argumento.",
+ paragrafo:[["k", "Entretanto, embora a internet aproxime pessoas distantes, a solidão avança na sociedade contemporânea, até entre os mais conectados."], ["v", "De fato, as mensagens chegam o dia inteiro, mas a conversa perde espaço dentro de casa. O avô almoça ao lado dos netos, cada um olha para a própria tela, e a história dele fica sem ouvinte."], ["a", "A história sem ouvinte revela o abandono estudado por Ecléa Bosi, em “Memória e Sociedade”, pois os mais velhos precisam de ouvidos atentos, mas a sociedade os empurra para a margem."], ["g", "Assim, sem alguém disposto a escutar, a casa cheia de telas vira uma ilha, e a conexão deixa de ser companhia."]]};

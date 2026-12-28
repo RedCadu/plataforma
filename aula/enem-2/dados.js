@@ -1,0 +1,22 @@
+/* ENEM · Aula 2. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:2,
+ titulo:"As partes da proposta",
+ frase:"A proposta tem três partes, e a menor delas manda nas outras: <b>a frase-tema</b>.",
+ arte:"Três folhas em pé sobre a redação; a cada etapa a menor sobe um degrau, até ganhar uma coroa, e as maiores se inclinam para ela",
+ fim:"A frase-tema manda no texto.",
+ ver:["Para que servem os textos motivadores", "Onde fica o pedido da banca", "Como achar as palavras que não podem faltar"],
+ numeros:[["1.000", "pontos é a nota máxima, somando cinco competências de 200.", "Cartilha do ENEM 2026, do Inep"], ["5", "competências, e só a última pede proposta de intervenção.", "Cartilha do ENEM 2026, do Inep"], ["30", "linhas é o limite da folha.", "Cartilha do ENEM 2026, do Inep"], ["7", "linhas ou menos zeram a redação.", "Cartilha do ENEM 2026, do Inep"]],
+ videos:["metade"],
+ tema:39,
+ temaTitulo:"Caminhos para garantir o direito à moradia segura às populações periféricas diante dos desastres climáticos no Brasil",
+ temaFrase:"<b>Caminhos</b> para garantir o direito à <b>moradia segura</b> às <b>populações periféricas</b> diante dos <b>desastres climáticos</b> no Brasil",
+ lentes:["“Caminhos” pede solução. Descrever a chuva não responde à banca.", "Quem mora na encosta e na beira do córrego.", "Segurança e dignidade. Casa não é só teto."],
+ lados:["O direito à cidade já está na lei", "Sem renda, o risco vira o único endereço"],
+ caminhos:[["Leio rápido demais", "Vejo “moradia” e já começo.", "Conte as palavras-chave antes de escrever. Nesta frase são quatro.", "Você não escreve sobre metade do tema."], ["Troco a palavra", "Escrevo “pobres” no lugar de “populações periféricas”.", "Repita a palavra da banca pelo menos na introdução.", "O corretor da segunda competência reconhece o tema."], ["Esqueço o verbo escondido", "Não percebo o que “caminhos” quer.", "Pergunte se a palavra pede causa, efeito ou solução.", "A proposta de intervenção já nasce pronta."]],
+ repare:"O preto traz três das quatro palavras-chave: moradia segura, populações periféricas e desastres climáticos. A quarta, “caminhos”, fica para a proposta.",
+ autores:[{"a": "Milton Santos", "b": "O Espaço do Cidadão", "r": "O lugar onde a pessoa mora decide quanto da cidadania chega até ela.", "img": "/tema/39/i/milton.webp"}],
+ jogo:[["“moradia”", "Metade", "Falta “segura”. Sem ela, o tema vira falta de casa."], ["“populações periféricas”", "Palavra-chave", "Diz quem é afetado."], ["“no Brasil”", "Palavra-chave", "Marca o lugar. Exemplo de fora só entra de passagem."], ["“o aquecimento global no mundo”", "Fora", "É assunto vizinho. A frase fala de casa em área de risco."]],
+ tarefa:"Copie a frase-tema do descanso para trabalhadores de baixa renda e circule as palavras-chave. Se circulou menos de três, leia de novo.",
+ paragrafo:[["k", "Entretanto, embora a Constituição prometa cidades voltadas ao bem-estar dos moradores, as populações periféricas seguem sem moradia segura diante dos desastres climáticos."], ["v", "De fato, sem renda para comprar um terreno firme, muitas famílias constroem na encosta ou na beira do córrego. No Morro da Oficina, em Petrópolis, um deslizamento destruiu dezenas de casas em uma área já mapeada como de alto risco."], ["a", "À luz de Milton Santos, em “O Espaço do Cidadão”, trata-se de uma cidadania mutilada, pois o valor de cada pessoa depende do lugar onde ela vive."], ["g", "Assim, a família da encosta perde o direito à moradia segura muito antes da chuva, no dia em que o risco se torna o único endereço possível."]]};

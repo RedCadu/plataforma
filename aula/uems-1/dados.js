@@ -1,0 +1,22 @@
+/* UEMS · Aula 1. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:1,
+ titulo:"A prova que pergunta pelo seu estado",
+ frase:"Na UEMS, a banca lê com os <b>mesmos cinco tópicos</b> da UFMS. O que muda é o <b>endereço do tema</b>: Mato Grosso do Sul.",
+ arte:"Um alfinete de localização fincado na folha de redação; a cada etapa nasce em volta uma paisagem com rio, ipê, tuiuiú e casinha",
+ fim:"O tema já tem endereço.",
+ ver:["Os cinco tópicos da correção", "Por que os temas costumam falar do estado", "Como trocar um exemplo do Brasil por um de Mato Grosso do Sul"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:["metade"],
+ tema:56,
+ temaTitulo:"Os efeitos da crise climática para o contexto do Pantanal sul-mato-grossense",
+ temaFrase:"Os <b>efeitos</b> da crise climática para o contexto do <b>Pantanal sul-mato-grossense</b>",
+ lentes:["A frase pede efeitos. Não basta provar que a crise existe.", "Ribeirinhos, pequenos produtores e famílias da borda do rio Taquari.", "Cuidado com o que é de todos e respeito por quem vive ali."],
+ lados:["O estado já tem uma lei para o Pantanal", "O dano nasce no planalto e desce pelo rio"],
+ caminhos:[["Escrevo sobre a Amazônia", "O texto fala do Brasil e esquece o estado.", "Troque cada exemplo distante por um rio, uma cidade ou um povo daqui.", "O tema fica no lugar certo."], ["Paro na causa", "Explico o clima e não chego ao efeito.", "Depois de cada causa, escreva “e por isso, em Corumbá,…”.", "O que a frase pede aparece no texto."], ["Só sei falar do tuiuiú", "O repertório vira cartão-postal.", "Procure um escritor, um historiador ou um fato do estado que explique o problema.", "A imagem bonita vira argumento."]],
+ repare:"Repare nos nomes: Taquari, Corumbá, Manoel de Barros. Nenhum deles serviria para uma redação sobre outro estado.",
+ autores:[{"a": "Manoel de Barros", "b": "Livro de Pré-Coisas", "r": "Um Pantanal sem limites recebe todo dano feito no planalto.", "img": "/tema/56/i/manoel.webp"}],
+ jogo:[["“O desmatamento prejudica a natureza.”", "Conserte", "Que rio? Que cidade?"], ["“O leito do Taquari sobe, e as famílias se mudam para Corumbá.”", "Daqui", "Causa, efeito e lugar na mesma frase."], ["“A Amazônia é o pulmão do mundo.”", "Conserte", "Outro bioma e uma frase pronta."], ["“Com o rio raso, o ribeirinho fica longe da escola.”", "Daqui", "Mostra o efeito na vida de alguém."]],
+ tarefa:"Faça uma lista com três lugares do estado que você conhece e escreva ao lado de cada um o problema que ele ajudaria a explicar.",
+ paragrafo:[["k", "Entretanto, embora a lei proteja a planície, os efeitos da crise climática chegam ao Pantanal sul-mato-grossense pelo planalto, onde nascem os rios."], ["v", "De fato, o desmatamento nas cabeceiras solta a terra, a chuva forte, agravada pela crise climática, carrega tudo para o rio Taquari, e o leito sobe. Na planície, a água cobre fazendas e colônias, e famílias inteiras se mudam para a periferia de Corumbá."], ["a", "O estrago nascido longe da planície confirma a imagem de Manoel de Barros, em “Livro de Pré-Coisas”, de um Pantanal sem limites, pois o rio leva para dentro do bioma todo dano feito no planalto."], ["g", "Assim, a proteção limitada à planície chega tarde, quando a terra do planalto já mudou o caminho das águas."]]};

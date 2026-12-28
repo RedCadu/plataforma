@@ -1,0 +1,22 @@
+/* UFGD · Aula 2. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFGD",
+ n:2,
+ titulo:"Escreva sabendo quem corrige",
+ frase:"Quatro perguntas, 2,5 pontos cada uma. A mais difícil é a terceira: <b>cadê o outro lado?</b>",
+ arte:"Uma gangorra sobre a folha de redação com um balão de fala de um lado; a cada etapa o outro balão se forma, até os dois se equilibrarem",
+ fim:"O outro lado também fala.",
+ ver:["O que cada competência pergunta", "O que separa o nível 4 do nível 5", "Onde o contra-argumento entra no texto"],
+ numeros:[["10", "pontos é a nota máxima, em quatro competências de 2,5.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["15 a 30", "linhas. Fora disso, a nota é zero.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["4", "competências: escrita formal, tema com autoria, estrutura com plano de texto e coesão.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["Nível 5", "da competência 3 só vem com argumento e contra-argumento usados de forma crítica.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"]],
+ videos:["ademais"],
+ tema:51,
+ temaTitulo:"O etarismo e os limites da valorização da experiência no mercado de trabalho brasileiro",
+ temaFrase:"O <b>etarismo</b> e os <b>limites da valorização da experiência</b> no mercado de trabalho brasileiro",
+ lentes:["A frase traz um elogio e o limite dele. A experiência é valorizada, até certo ponto.", "Profissionais maduros, cortados na leitura do currículo.", "Respeito entre gerações e justiça na hora de escolher."],
+ lados:["A Constituição proíbe a escolha pela idade", "A vaga continua pedindo perfil jovem"],
+ caminhos:[["Paro no nível 3", "O texto está certo e não traz nada novo.", "Traga uma informação que não esteja na coletânea.", "É a segunda competência pedindo autoria."], ["Paro no nível 4", "Tenho argumentos e nenhum contra-argumento.", "Abra o segundo desenvolvimento com “Entretanto, embora…” e retome o primeiro.", "É a diferença escrita no edital para o nível 5."], ["A conclusão fica solta", "O fim não conversa com o começo.", "Retome a tese com outras palavras antes de fechar.", "O plano de texto fica evidente do início ao fim."]],
+ repare:"O preto é o contra-argumento em ação. Primeiro reconhece a proteção da lei, depois mostra onde ela falha.",
+ autores:[{"a": "Ailton Krenak", "b": "A Vida Não É Útil", "r": "Tratar gente pela utilidade leva a descartar o trabalhador mais velho.", "img": "/tema/51/i/krenak2.webp"}],
+ jogo:[["“Além disso, o etarismo também é ruim.”", "Nível 3", "Soma a mesma ideia. Falta o outro lado."], ["“Entretanto, embora a lei proíba, a vaga pede perfil jovem.”", "Nível 5", "Reconhece um lado e responde com o outro."], ["“Todos devem respeitar os mais velhos.”", "Conserte", "É conselho, não argumento."], ["“A empresa enxerga custo onde existe conhecimento.”", "Nível 4", "Boa autoria. Ligue ao outro lado para subir."]],
+ tarefa:"Escreva uma frase sobre o etarismo que comece com “Entretanto, embora…”. Depois do “embora” vai o que já melhorou. Depois da vírgula, o que falta.",
+ paragrafo:[["k", "Entretanto, embora a Constituição proíba a escolha pela idade, o mercado de trabalho brasileiro ainda descarta a experiência dos profissionais maduros."], ["v", "De fato, anúncios de vaga pedem perfil jovem, e o currículo de uma pessoa com trinta anos de profissão é eliminado antes da entrevista. Onde existe conhecimento, a empresa enxerga apenas custo."], ["a", "A conta fria da empresa segue a lógica criticada por Ailton Krenak, em “A Vida Não É Útil”, pois reduz a pessoa à utilidade e trata como descartável o trabalhador mais velho."], ["g", "Assim, a experiência recebe elogio no discurso e perde valor na hora da contratação."]]};
