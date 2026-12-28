@@ -9,7 +9,7 @@ const PARTES={
 const ORDEM=['antes','intro','dev','conc','todo'];
 /* b = botão no desenho da redação (0 a 6) · pb = botão no desenho da parte */
 const VIDEOS=[
- {id:'metade',p:'antes',b:0,pb:0,t:'Você leu só metade do tema',f:'Leia a frase-tema inteira antes de planejar.',o:'oculos',c:'la',seg:79,src:'v/video1.mp4',capa:'i/q1.webp',erro:'Tangenciamento do tema',
+ {id:'metade',p:'antes',b:0,pb:0,t:'Você leu só metade do tema',f:'Leia a frase-tema inteira antes de planejar.',o:'oculos',c:'la',seg:77,src:'v/video1-musica.mp4',capa:'i/q1.webp',erro:'Tangenciamento do tema',
   passos:[['Separe o assunto e o recorte.','Sobre o que é e de quem é o problema.'],['Ligue os dois.','Essa ligação é a sua tese. Vem antes da primeira linha.']]},
  {id:'isso',p:'dev',b:2,pb:0,t:'“Isso é um problema.” Isso\u00a0o\u00a0quê?',f:'Frase vaga não explica nada ao corretor.',o:'gaveta',c:'cl',seg:65,src:'v/video4.mp4',capa:'i/q4.webp',erro:'Melhore a retomada',
   passos:[['Dê o nome.','No lugar de “isso”, escreva qual é o problema.'],['Faça o teste.','Leia só a primeira frase de cada parágrafo. Ela diz o assunto?']]},
