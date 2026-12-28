@@ -375,7 +375,7 @@ html.escuro .conqBox{background:linear-gradient(180deg,#2a1810 0,#1b1b1b 120px);
 /* Caduzinho na página inicial: a fala dele num balão */
 .tpCont{align-items:flex-end;gap:22px;padding:18px 24px 0;overflow:hidden}.tpCont>img{flex:none;height:190px;width:auto;display:block}
 .tpCont .czFala{position:relative;max-width:760px;background:#fff;border-radius:18px;padding:16px 20px;margin-bottom:18px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.05)}.tpCont .czFala::before{content:"";position:absolute;left:-9px;bottom:74px;border:9px solid transparent;border-left:0;border-right-color:#fff}
-.tpCont .czFala h3{margin:0 0 4px;font:600 21px/1.3 Poppins,sans-serif}.tpCont .czFala p{font-size:15px;line-height:1.5;color:#4d4843}.tpCont .czFala p b{color:#1a1a1a;font-weight:600}
+.tpCont .czFala .czTm{margin:0 0 6px;color:var(--tx);font-weight:600;line-height:1.35}.tpCont .czFala h3{margin:0 0 4px;font:600 21px/1.3 Poppins,sans-serif}.tpCont .czFala p{font-size:15px;line-height:1.5;color:#4d4843}.tpCont .czFala p b{color:#1a1a1a;font-weight:600}
 .tpCont .czBt{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.tpCont .czBt .b2{background:#fff;color:var(--tx);box-shadow:inset 0 0 0 1.5px var(--tx)}.tpCont .czFala small{display:block;margin-top:5px;letter-spacing:0;text-transform:none;font-weight:500;font-size:12px;color:#8a8580}
 html.escuro .tpCont .czFala{background:#1b1b1b}html.escuro .tpCont .czFala::before{border-right-color:#1b1b1b}html.escuro .tpCont .czFala p{color:#cfcac5}html.escuro .tpCont .czFala p b{color:#fff}html.escuro .tpCont .czBt .b2{background:transparent}
 @media(max-width:900px){.tpCont{flex-direction:row;align-items:flex-end}}
@@ -715,6 +715,7 @@ const pacRest=(p,n)=>Math.max(0,p.total-n);
 /* temas que já têm a página nova, inteira, em /tema/ (conteúdo em /tema/<id>/dados.js). Todo caminho que abria a tela antiga passa por aqui. */
 const PAGINA=new Set([39,61]),paginaTema=(id,volta,h)=>{location.href='/tema/?t='+id+(volta?'&v='+volta:'')+(SIM?'&como='+SIM:'')+(h||'')};
 function nav(){
+ if(view==='aula')czMarca('aula-'+(+AULA));
  if(view==='aula'&&PAGINA.has(+AULA)){view=AULA_VOLTA||(me.papel==='aluno'||SIM?'inicio':'temas');paginaTema(+AULA,view);return}
  const prof=me.papel==='professor'&&!SIM;
  document.getElementById('simBar')&&document.getElementById('simBar').remove();
@@ -1426,7 +1427,7 @@ const MOV=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 function contaNum(el){if(!el)return;const n=+el.dataset.n;if(!MOV||!(n>0)){el.textContent=el.dataset.n;return}const t0=performance.now(),d=1300;const f=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=Math.round(n*e);if(k<1)requestAnimationFrame(f)};el.textContent='0';requestAnimationFrame(f)}
 function rabisca(el){if(!el||el.querySelector('svg.rbs'))return;el.classList.add('rbw');el.insertAdjacentHTML('beforeend','<svg class="rbs" viewBox="0 0 100 66" preserveAspectRatio="none" aria-hidden="true"><path d="M 52 6 C 20 4, 2 22, 6 40 C 10 58, 40 64, 70 58 C 96 52, 100 22, 80 10 C 66 2, 40 2, 28 8"/></svg>');const p=el.querySelector('svg.rbs path'),rc=el.getBoundingClientRect(),L=Math.ceil(3*(rc.width+rc.height))+20;p.style.strokeDasharray=L;p.style.strokeDashoffset=L;void p.getBoundingClientRect();el.querySelector('svg.rbs').classList.add('go')}
 function marcasHtml(M,selId){return M.map((m,i)=>'<div class="mk'+(m.status==='sugerida'?' novo':'')+(m.status==='auto'?' novo auto':'')+(selId&&m.id===selId?' sel':'')+'" data-mi="'+m.id+'" style="left:'+m.x*100+'%;top:'+m.y*100+'%;width:'+m.w*100+'%;height:'+m.h*100+'%;border-color:'+cor(m.competencia)+';background:'+cor(m.competencia)+'1f"><i style="background:'+cor(m.competencia)+'">'+(i+1)+'</i>'+(m.status==='auto'||m.status==='sugerida'||selId===m.id?'<b class="rz"></b>':'')+'</div>').join('')}
-function fechaCorr(){$('corr').hidden=true;$('corr').innerHTML='';document.body.style.overflow='';try{if(/^#fila\/c/.test(location.hash))history.replaceState(null,'','#'+view)}catch(_){}}
+function fechaCorr(){if(view==='inicio'&&CZ_RE)CZ_RE();$('corr').hidden=true;$('corr').innerHTML='';document.body.style.overflow='';try{if(/^#fila\/c/.test(location.hash))history.replaceState(null,'','#'+view)}catch(_){}}
 
 /* ---------- banners ---------- */
 let banTimer=null;
@@ -1522,23 +1523,54 @@ async function czDias(){
   const {data}=await sb.from('acessos').select('entrou_em').eq('aluno_id',me.id).lt('entrou_em',h.toISOString()).order('entrou_em',{ascending:false}).limit(1);
   if(data&&data[0]){const u=new Date(data[0].entrou_em);u.setHours(0,0,0,0);CZ_DIAS=Math.round((h-u)/864e5)}}catch(_){}
  return CZ_DIAS}
+/* o que o aluno já abriu neste aparelho (correção, aula e mapa) e o dia em que cada convite do tema apareceu */
+const CZ_K=()=>'rc-cz-'+me.id,czLe=()=>{try{return JSON.parse(localStorage.getItem(CZ_K())||'{}')||{}}catch(_){return {}}};
+function czMarca(k,v){if(SIM||!me||me.papel!=='aluno')return;try{const o=czLe();o[k]=v||Date.now();localStorage.setItem(CZ_K(),JSON.stringify(o))}catch(_){}}
+/* tema da vez: o último liberado no presencial; no online, o tema da semana do aluno. Só vale o que o banco confirma como liberado para ele (tema_meu) */
+async function czTema(){
+ try{let L=[];
+  if(SIM?SIM==='pres':me.tipo==='presencial'){const {data}=await sb.from('temas').select('id,titulo,curto,ordem,liberado_em').eq('curso_id','p-2027').eq('publicado',true).order('ordem');L=data||[]}
+  else{const {data:l}=await sb.from('liberacoes').select('curso_id,plano,liberado_em').eq('aluno_id',me.id);const ids=(l||[]).map(x=>x.curso_id).filter(id=>(CURSOS.find(c=>c.id===id)||{}).grupo==='online');
+   if(ids.length){const {data}=await sb.from('tema_cursos').select('curso_id,nivel,libera_em,tema:temas(id,titulo,curto,ordem)').in('curso_id',ids).neq('nivel','presencial');
+    for(const id of ids){const lb=l.find(x=>x.curso_id===id),q=(data||[]).filter(x=>x.curso_id===id&&x.tema&&(lb.plano==='master'||(lb.plano==='premium'&&x.nivel==='premium'))).map(x=>x.tema).sort((a,b)=>(a.ordem||0)-(b.ordem||0));
+     if(q.length){const d=new Date(lb.liberado_em||Date.now());d.setHours(0,0,0,0);L=q.map((t,i)=>({...t,liberado_em:new Date(+d+i*7*864e5).toISOString()}));break}}}}
+  L=L.filter(t=>!t.liberado_em||new Date(t.liberado_em)<=Date.now());if(!L.length)return null;
+  const t=[...L].sort((a,b)=>new Date(b.liberado_em||0)-new Date(a.liberado_em||0)||(b.ordem||0)-(a.ordem||0))[0];
+  const [{data:meu},{data:M}]=await Promise.all([sb.rpc('tema_meu',{p_tema:t.id}),sb.from('materiais').select('tipo,path,youtube_id,criado_em').eq('tema_id',t.id)]);if(!meu)return null;
+  const mt=(M||[]).filter(m=>m.path||m.youtube_id),mp=mt.find(m=>m.tipo==='mapa'&&m.path);
+  return {...t,primeiro:L[0],meu,aula:mt.find(m=>m.tipo==='video_intro')||mt.find(m=>m.tipo==='video_repertorio'),mapa:mp?(mp.path.startsWith('drive:')?'https://drive.google.com/file/d/'+encodeURIComponent(mp.path.slice(6))+'/view':await fotoUrlB('materiais',mp.path)):null}}catch(_){return null}}
+/* Os nove avisos do "Protocolo de avisos ao aluno, Caduzinho" (frases aprovadas em 28/12/2026): um por vez, com um botão que leva direto à ação.
+   Aula, mapa e jogo convidam uma vez só, um dia cada, antes de o aluno escrever; depois disso o lembrete é a redação da semana, até ele entregar. */
+let CZ_RE=null;
 async function czInicio(RD,rSem,aSem,feitas,total){
- const box=$('tpCont');if(!box)return;const dias=await czDias(),nome=esc((me.nome||'').trim().split(' ')[0]||'aluno');
- const ouvir=[...RD].reverse().find(r=>r.status==='corrigida'&&!r.audio_ouvido_em&&((r.audios&&r.audios.length)||r.audio_path));
- const fila=RD.some(r=>r.status==='fila'||r.status==='corrigindo');
- const NT=RD.map(r=>{const c=Array.isArray(r.correcao)?r.correcao[0]:r.correcao;return r.status==='corrigida'&&c&&c.nota_total!=null?{r,n:c.nota_total*1000/((r.criterio==='unioeste'||r.curso_id==='unioeste')?900:1000),d:new Date(c.corrigida_em||r.enviada_em)}:null}).filter(Boolean).sort((x,y)=>x.d-y.d);
+ const box=$('tpCont');if(!box)return;const [dias,T]=await Promise.all([czDias(),czTema()]);
+ CZ_RE=()=>czInicio(RD,rSem,aSem,feitas,total);
+ const J=czLe(),hoje=new Date().toLocaleDateString('sv-SE'),um=r=>Array.isArray(r.correcao)?r.correcao[0]:r.correcao;
+ const NT=RD.map(r=>{const c=um(r);return r.status==='corrigida'&&c&&c.nota_total!=null?{r,n:c.nota_total*1000/((r.criterio==='unioeste'||r.curso_id==='unioeste')?900:1000),d:new Date(c.corrigida_em||r.enviada_em)}:null}).filter(Boolean).sort((x,y)=>x.d-y.d);
  const ult=NT[NT.length-1],bateu=NT.length>1&&ult.n>Math.max(...NT.slice(0,-1).map(x=>x.n))&&Date.now()-ult.d<7*864e5;
- const O='data-cz="ouvir"',E='data-go2="enviar"',volta=dias>=2,falta=[ouvir&&'<b>ouvir a sua última correção</b>',!rSem&&'<b>entregar a redação da semana</b>'].filter(Boolean);
- let pose,tit,tx,bt;
- if(!me.boas_vindas_em&&!RD.length){pose='explica';tit='Que bom ter você aqui, '+nome+'!';tx='Eu sou o Caduzinho. Vou te lembrar do que falta fazer. Comece pelo vídeo de boas-vindas do professor.';bt=[['Ver o vídeo','data-cz="video"']]}
- else if(volta){pose=falta.length?'caneta':'joinha';tit=nome+', você voltou. Bacana!';tx='Faz '+dias+' dias que você não acessa a plataforma'+(falta.length?' e ainda falta '+falta.join(' e ')+'.':', mas está tudo em dia.');bt=[ouvir&&['Ouvir a correção',O],!rSem&&['Entregar a redação',E]].filter(Boolean);if(!bt.length)bt=[['Entregar outra',E]]}
- else if(ouvir){pose='explica';tit=nome+', sua correção chegou!';tx='Bora ouvir e ver onde dá para crescer?';bt=[['Ouvir a correção',O]]}
- else if(!rSem){pose='caneta';tit='Falta só a redação da semana, '+nome+'.';tx='Bora entregar?';bt=[['Entregar a redação',E]]}
- else if(bateu){pose='joinha';tit='Você se superou, '+nome+'!';tx='Esta é a sua maior nota até agora.';bt=[['Ver a correção','data-cz="nota"']]}
- else{pose='joinha';tit='Tudo em dia por aqui, '+nome+'!';tx='Assim se constrói uma nota alta.'+(fila?' Sua redação está com o professor.':'');bt=[['Entregar outra',E]]}
- box.innerHTML='<img src="/caduzinho/'+pose+'.webp" alt="Caduzinho"><div class="czFala"><h3>'+tit+'</h3><p>'+tx+'</p><div class="czBt">'+bt.map((b,i)=>'<button type="button"'+(i?' class="b2"':'')+' '+b[1]+'>'+b[0]+'</button>').join('')+'</div>'+
-  (bt[0][1]==='data-cz="video"'?'':'<div class="tpPg"><u style="width:'+Math.round(feitas/total*100)+'%"></u></div><small>Missões da semana: '+feitas+' de '+total+'</small>')+'</div>';
- box.onclick=async e=>{const b=e.target.closest('[data-cz]');if(!b)return;if(b.dataset.cz==='video'){const v=$('inVid');if(v)v.scrollIntoView({behavior:'smooth',block:'center'})}else{const alvo=b.dataset.cz==='nota'?ult.r:ouvir;const {data:x}=await sb.from('redacoes').select('*,tema:temas(titulo)').eq('id',alvo.id).single();if(x)verCorrecao(x,(x.tema&&x.tema.titulo)||x.proposta_tema||'Redação')}};
+ const nova=[...NT].reverse().find(x=>!x.r.audio_ouvido_em&&!J['corr-'+x.r.id]&&Date.now()-x.d<30*864e5);
+ const p=pacDe(),resta=!p||pacRest(p,RD.filter(r=>new Date(r.enviada_em)>=new Date(p.inicio)).length)>0,deve=!rSem&&resta;
+ const vez=k=>T&&(!J[k+'-dia-'+T.id]||J[k+'-dia-'+T.id]===hoje),escreveu=T&&RD.some(r=>r.tema_id===T.id);
+ const E='data-go2="enviar"',tm=T?'<small class="czTm">Tema '+(T.ordem||'')+' · '+esc(T.curto||T.titulo)+'</small>':'';
+ const A=[
+  ['primeiro',!RD.length&&dias==null&&!me.boas_vindas_em,'explica','Que bom ter você aqui!',T?'Comece pela aula do primeiro tema.':'',T?['Abrir o primeiro tema','data-cz="primeiro"']:['Ver as aulas','data-go2="cursos"']],
+  ['correcao',nova,'explica','Sua correção chegou!','Bora ver onde dá para crescer?',['Ver a correção','data-cz="correcao"']],
+  ['voltou',deve&&dias>=2,'caneta','Você voltou, bacana!','Faz '+dias+' dias que não aparece por aqui. Bora entregar a redação da semana?',['Entregar a redação',E]],
+  ['aula',T&&T.aula&&!escreveu&&!T.meu.aula&&!(J['aula-'+T.id]>new Date(T.aula.criado_em||0))&&vez('aula'),'explica','A aula deste tema já está aqui.','Assista antes de escrever.',['Assistir à aula','data-cz="aula"'],tm],
+  ['mapa',T&&T.mapa&&!escreveu&&!J['mapa-'+T.id]&&vez('mapa'),'pensa','Travou nas ideias?','O mapa mental deste tema ajuda.',['Abrir o mapa mental','data-cz="mapa"'],tm],
+  ['jogo',T&&(JOGOS.has(+T.id)||PAGINA.has(+T.id))&&!T.meu.jogou&&!jogoFeito(T.id)&&vez('jogo'),'joinha','Tem jogo novo deste tema.','Bora testar o que você já sabe?',['Jogar agora','data-cz="jogo"'],tm],
+  ['redacao',deve,'caneta','Falta só a redação da semana.','Bora entregar?',['Entregar a redação',E]],
+  ['nota',bateu,'joinha','Você se superou!','Esta é a sua maior nota até agora.',['Ver a correção','data-cz="nota"']],
+  ['dia',true,'joinha','Tudo em dia por aqui.','Assim se constrói uma nota alta.',['Entregar outra',E]]].find(x=>x[1]);
+ const [k,,pose,tit,tx,bt,tag]=A;if(tag)czMarca(k+'-dia-'+T.id,hoje);
+ box.dataset.aviso=k;box.innerHTML='<img src="/caduzinho/'+pose+'.webp" alt="Caduzinho"><div class="czFala">'+(tag||'')+'<h3>'+tit+'</h3>'+(tx?'<p>'+tx+'</p>':'')+'<div class="czBt"><button type="button" '+bt[1]+'>'+bt[0]+'</button></div>'+
+  (k==='primeiro'?'':'<div class="tpPg"><u style="width:'+Math.round(feitas/total*100)+'%"></u></div><small>Missões da semana: '+feitas+' de '+total+'</small>')+'</div>';
+ box.onclick=async e=>{const b=e.target.closest('[data-cz]');if(!b)return;const q=b.dataset.cz;
+  if(q==='mapa'){window.open(T.mapa,'_blank');czMarca('mapa-'+T.id);CZ_RE();return}
+  if(q==='jogo'){abreJogo(+T.id,!!escreveu);return}
+  if(q==='aula'&&PAGINA.has(+T.id)){czMarca('aula-'+T.id);paginaTema(+T.id,'inicio',T.aula.tipo==='video_intro'?'#antes':'#depois');return}
+  if(q==='aula'||q==='primeiro'){AULA=+(q==='aula'?T:T.primeiro).id;AULA_VOLTA='inicio';view='aula';nav();scrollTo(0,0);return}
+  const alvo=q==='nota'?ult.r:nova.r;const {data:x}=await sb.from('redacoes').select('*,tema:temas(titulo)').eq('id',alvo.id).single();if(x)verCorrecao(x,(x.tema&&x.tema.titulo)||x.proposta_tema||'Redação')};
 }
 async function gami(RD){
  estudoTracker();
@@ -1802,9 +1834,10 @@ const jogoFeito=id=>{try{return (JSON.parse(localStorage.getItem('rc-jogos-'+me.
 function abreJogo(id,feita){if($('jogoTela'))return;const d=document.createElement('div');d.id='jogoTela';d.innerHTML='<iframe title="Jogos do tema" src="/jogos/?t='+id+'&a='+encodeURIComponent(me.id)+(feita?'&feita=1':'')+'"></iframe>';
  const rola=document.body.style.overflow,url=location.href;document.body.append(d);document.body.style.overflow='hidden';history.pushState({jogo:id},'',url);d.firstChild.focus();
  let depois=null;const some=()=>{removeEventListener('message',ouve);removeEventListener('popstate',some);d.remove();document.body.style.overflow=rola;
-  if(jogoFeito(id)&&$('stJogo')){$('stJogo').classList.add('ok');$('stJogo').querySelector('.nb').textContent='✓'}if(depois)depois()};
+  if(jogoFeito(id)&&$('stJogo')){$('stJogo').classList.add('ok');$('stJogo').querySelector('.nb').textContent='✓'}if(depois)depois();else if(view==='inicio'&&CZ_RE)CZ_RE()};
  const ouve=e=>{if(e.origin!==location.origin||e.source!==d.firstChild.contentWindow||!e.data)return;const x=e.data.jogos;
-  if(x==='escrever')depois=()=>{const b=$('auL').querySelector('[data-env]');if(b)b.click()};else if(x==='minhas')depois=()=>{view='minhas';nav();scrollTo(0,0)};else if(x!=='fechar')return;history.back()};
+  if(x==='completo'){if(PAGINA.has(+id)&&!SIM&&me.papel==='aluno')sb.rpc('tema_marca',{p_tema:+id,p_chave:'jogou',p_valor:null}).then(()=>{},()=>{});return}
+  if(x==='escrever')depois=()=>{if(view!=='aula'){view='enviar';nav();scrollTo(0,0);return}const b=$('auL').querySelector('[data-env]');if(b)b.click()};else if(x==='minhas')depois=()=>{view='minhas';nav();scrollTo(0,0)};else if(x!=='fechar')return;history.back()};
  addEventListener('message',ouve);addEventListener('popstate',some)}
 async function aula(){
  const {data:t}=await sb.from('temas').select('*').eq('id',AULA).single();
@@ -1821,7 +1854,7 @@ async function aula(){
  const midia=tp=>{const m=M[tp];if(!m)return breve;if(m.youtube_id)return '<div class="vid" style="margin-top:10px;max-width:520px"><iframe src="https://www.youtube-nocookie.com/embed/'+esc(m.youtube_id)+'?rel=0" allowfullscreen></iframe></div>';const u=URL_[tp];if(!u)return breve;
   if(tp==='audio')return '<audio controls preload="none" src="'+u+'" style="width:100%;margin-top:10px"></audio>';
   if(tp==='gabarito')return '<div class="sb"><a class="btn ghost sm" href="'+u+'" target="_blank" rel="noopener">Ver gabarito do professor</a></div>';
-  if(tp==='mapa')return /\.pdf$/i.test(m.path)||m.path.startsWith('drive:')?'<div class="sb"><a class="btn ghost sm" href="'+u+'" target="_blank" rel="noopener">Ver / baixar mapa</a></div>':'<a href="'+u+'" target="_blank" rel="noopener"><img src="'+u+'" alt="Mapa mental" style="width:100%;max-width:520px;border-radius:12px;margin-top:10px;border:1px solid #eee"></a>';
+  if(tp==='mapa')return /\.pdf$/i.test(m.path)||m.path.startsWith('drive:')?'<div class="sb"><a class="btn ghost sm" data-mapa="1" href="'+u+'" target="_blank" rel="noopener">Ver / baixar mapa</a></div>':'<a data-mapa="1" href="'+u+'" target="_blank" rel="noopener"><img src="'+u+'" alt="Mapa mental" style="width:100%;max-width:520px;border-radius:12px;margin-top:10px;border:1px solid #eee"></a>';
   return /\.(mp3|m4a|wav|ogg|webm)$/i.test(m.path)&&!/video/.test(m.path)?'<audio controls preload="none" src="'+u+'" style="width:100%;margin-top:10px"></audio>':'<video controls preload="metadata" src="'+u+'" style="width:100%;max-width:520px;border-radius:12px;margin-top:10px;background:#000"></video>'};
  $('auL').innerHTML='<button class="voltar" type="button" data-go2="'+(AULA_VOLTA||'inicio')+'">← Voltar</button><div class="chips"><span class="chip or">'+(PA?'Uni-RV · Prova anterior':t.curso_id===CASA||cEnv==='uems'?'Tema comentado':'Tema da sala')+'</span>'+(PA?'<span class="chip">'+esc((t.etiquetas||[]).slice(1).join(' · '))+'</span>':bc?'<span class="chip">'+esc(bc)+'</span>':'')+'</div><h1>'+esc(t.titulo)+'</h1>'+(prazo?'<p class="hint" style="margin:4px 0 14px">Entrega até '+prazo.toLocaleDateString('pt-BR')+'</p>':'<div style="height:12px"></div>')+
   st(1,0,'Proposta','Leia a proposta',t.proposta_path?'Abra a proposta e leia os textos motivadores.':'A proposta está na sua apostila impressa.',t.proposta_path?'<div class="sb"><button class="btn sm" type="button" data-prop="'+esc(t.proposta_path)+'">Abrir a proposta →</button></div>':'')+
@@ -1832,7 +1865,7 @@ st(2,0,'Vídeo','Introdução ao tema','O professor apresenta o tema, o recorte 
   st(5,0,'Áudio','Explicação do professor','Dicas do professor para escrever este tema.',midia('audio'))+
   (JG?'<div class="st jg'+(jogoFeito(t.id)?' ok':'')+'" id="stJogo"><span class="nb">'+(jogoFeito(t.id)?'✓':6)+'</span><div class="bd"><span class="tp">Jogos do tema</span><h3>Aqueça antes de escrever</h3><p>Flashcards, caça-palavras e quiz deste tema. Leva poucos minutos.</p><div class="sb"><button class="btn sm" type="button" data-jogo="'+t.id+'">Jogar agora →</button></div></div><img src="/caduzinho/explica.webp" alt=""></div>':'')+
   st(JG?7:6,!!s,'Redação','Escreva e envie',s?'Você já enviou esta redação.':(me.papel==='aluno'&&me.tipo!=='presencial'?'Escreva à mão ou digite e envie para correção.':'Escreva à mão ou digite e envie até o prazo da sua turma.'),s?'':'<div class="sb"><button class="btn sm" type="button" data-env="'+t.id+'" data-c="'+cEnv+'">Enviar minha redação</button></div>')+(M.gabarito?st(JG?8:7,0,'Gabarito','Gabarito do professor','Depois de escrever, compare o seu texto com o modelo do professor.',midia('gabarito')):''));
- $('auL').onclick=async e=>{const p=e.target.closest('[data-prop]');if(p){abrirProp(p.dataset.prop);return}const j=e.target.closest('[data-jogo]');if(j){abreJogo(+j.dataset.jogo,!!s);return}const b=e.target.closest('[data-env]');if(b){TEMA_ESCOLHIDO={curso:b.dataset.c,tema:b.dataset.env};view='enviar';nav()}};
+ $('auL').onclick=async e=>{if(e.target.closest('[data-mapa]'))czMarca('mapa-'+t.id);const p=e.target.closest('[data-prop]');if(p){abrirProp(p.dataset.prop);return}const j=e.target.closest('[data-jogo]');if(j){abreJogo(+j.dataset.jogo,!!s);return}const b=e.target.closest('[data-env]');if(b){TEMA_ESCOLHIDO={curso:b.dataset.c,tema:b.dataset.env};view='enviar';nav()}};
 }
 
 async function abrirProp(p){if(p.startsWith('pg:')&&PAGINA.has(+p.slice(3))){paginaTema(+p.slice(3),view,'#proposta');return}
@@ -2000,6 +2033,7 @@ async function minhas(){
  $('miT').onclick=e=>{const t=e.target.closest('[data-id]');if(!t)return;const r=R.find(x=>x.id==t.dataset.id);if(r.status==='corrigida')verCorrecao(r,nome(r));};
 }
 async function verCorrecao(r,titulo){
+ czMarca('corr-'+r.id);
  setGrade(r);
  $('corr').innerHTML='<div class="top"><button class="sair" type="button" id="cX">← Voltar</button><div><b>'+esc(titulo)+'</b></div></div><div style="padding:24px">Abrindo a correção…</div>';$('corr').hidden=false;document.body.style.overflow='hidden';$('cX').onclick=fechaCorr;
  const [url,{data:M},{data:C}]=await Promise.all([fotoUrl(r.foto_path).catch(()=>''),sb.from('marcacoes').select('*').eq('redacao_id',r.id).eq('status','aprovada').order('ordem'),sb.from('correcoes').select('*').eq('redacao_id',r.id).maybeSingle()]);
