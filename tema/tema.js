@@ -161,9 +161,10 @@ const apoioH=t=>'<div class="ajuda"><span class="cr">'+S(COR)+'</span><h2>Você 
 function apoio(){V.pause();const b=$('coms');b.innerHTML='<div class="fTopo"><span></span><button class="fechar" id="cX" aria-label="Fechar">×</button></div><div class="rol">'+apoioH('O seu comentário não apareceu para a turma.')+'</div>';$('cX').onclick=()=>b.hidden=true}
 
 /* ---------- joguinhos ---------- */
-function jogos(){$('jgF').src='/jogos/?t='+ID+'&a='+encodeURIComponent(Banco.eu.id)+(meu().escreveu?'&feita=1':'');abreD($('jogo'))}
-$('jogo').addEventListener('close',()=>{$('jgF').src='about:blank'});
-addEventListener('message',x=>{if(x.origin!==location.origin||x.source!==$('jgF').contentWindow||!x.data||!x.data.jogos)return;const j=x.data.jogos;if(j==='mexeu'){mexeu=Date.now();return}
+/* o quadro nasce e morre a cada vez, para não sobrar página no "voltar" do celular */
+function jogos(){const f=E('iframe');f.id='jgF';f.title='Joguinhos do tema';f.src='/jogos/?t='+ID+'&a='+encodeURIComponent(Banco.eu.id)+(meu().escreveu?'&feita=1':'');$('jogo').replaceChildren(f);abreD($('jogo'));f.focus()}
+$('jogo').addEventListener('close',()=>$('jogo').replaceChildren());
+addEventListener('message',x=>{if(x.origin!==location.origin||!$('jgF')||x.source!==$('jgF').contentWindow||!x.data||!x.data.jogos)return;const j=x.data.jogos;if(j==='mexeu'){mexeu=Date.now();return}
  if(j==='completo'){if(!meu().jogou)marca('jogou',null,'joguinhos completos')}else if(j==='minhas')location.href=fora('minhas');else fechaD($('jogo'),j==='escrever'?()=>aba('depois','btEscr'):null)});
 
 /* ---------- pinta ---------- */
