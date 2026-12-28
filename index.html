@@ -711,7 +711,7 @@ const parteAviso=p=>'<div class="card" style="border-color:'+(p.atraso?'#c4161c'
 const pacDe=()=>SIM==='pres'?{total:140,inicio:'2026-12-25'}:SIM?null:PAC;
 const pacRest=(p,n)=>Math.max(0,p.total-n);
 /* temas que já têm a página nova, inteira, em /tema/ (conteúdo em /tema/<id>/dados.js). Todo caminho que abria a tela antiga passa por aqui. */
-const PAGINA=new Set([39]),paginaTema=(id,volta,h)=>{location.href='/tema/?t='+id+(volta?'&v='+volta:'')+(SIM?'&como='+SIM:'')+(h||'')};
+const PAGINA=new Set([39,61]),paginaTema=(id,volta,h)=>{location.href='/tema/?t='+id+(volta?'&v='+volta:'')+(SIM?'&como='+SIM:'')+(h||'')};
 function nav(){
  if(view==='aula'&&PAGINA.has(+AULA)){view=AULA_VOLTA||(me.papel==='aluno'||SIM?'inicio':'temas');paginaTema(+AULA,view);return}
  const prof=me.papel==='professor'&&!SIM;
@@ -1867,7 +1867,7 @@ async function enviar(){
  $('evTesteAviso').hidden=!TESTE;$('evTeste').hidden=!TESTE;$('evNormal').hidden=TESTE;$('evMsg').textContent='';$('evPropBox').hidden=!TESTE;$('evPropQt').textContent='Pode mandar até 4 fotos.';
  if(TESTE){PROVA=null;$('evGenBox').hidden=true;$('evGen').value='';[...$('evProva').children].forEach(b=>{b.style.cssText='border-color:#1A1A1A;color:#1A1A1A'});
   const te=TEMA_ESCOLHIDO&&PAGINA.has(+TEMA_ESCOLHIDO.tema)?+TEMA_ESCOLHIDO.tema:0;TEMA_ESCOLHIDO=null;TEMA_FIXO=null;$('evTemaFixo').hidden=true;
-  if(te){const {data:tf}=await sb.from('temas').select('id,titulo').eq('id',te).maybeSingle();if(tf&&view==='enviar'){TEMA_FIXO=tf;$('evPropBox').hidden=true;$('evTemaFixo').hidden=false;$('evTemaFixo').innerHTML='<b>Tema desta redação</b><p>'+esc(tf.titulo)+'</p><span class="hint">A proposta já está na plataforma: não precisa mandar foto dela.</span><br><button type="button" class="btn ghost sm" id="evOutro" style="margin-top:10px">Enviar outro tema</button>';$('evOutro').onclick=()=>{TEMA_FIXO=null;$('evTemaFixo').hidden=true;$('evPropBox').hidden=false};$('evProva').querySelector('[data-v="enem|"]').click()}}
+  if(te){const {data:tf}=await sb.from('temas').select('id,titulo,etiquetas').eq('id',te).maybeSingle();if(tf&&view==='enviar'){TEMA_FIXO=tf;$('evPropBox').hidden=true;$('evTemaFixo').hidden=false;$('evTemaFixo').innerHTML='<b>Tema desta redação</b><p>'+esc(tf.titulo)+'</p><span class="hint">A proposta já está na plataforma: não precisa mandar foto dela.</span><br><button type="button" class="btn ghost sm" id="evOutro" style="margin-top:10px">Enviar outro tema</button>';$('evOutro').onclick=()=>{TEMA_FIXO=null;$('evTemaFixo').hidden=true;$('evPropBox').hidden=false};const pv={ENEM:'enem|',UFMS:'p-ufms|',UFGD:'p-ufgd|',UEMS:'uems|'}[(tf.etiquetas||[])[0]],pb=pv&&$('evProva').querySelector('[data-v="'+pv+'"]');if(pb)pb.click()}}
   return}
  const {data:L}=await sb.from('liberacoes').select('curso_id').eq('aluno_id',me.id);const s=LIBS(L);
  const lista=CURSOS.filter(c=>s.has(c.id));

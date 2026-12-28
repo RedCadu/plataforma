@@ -1,0 +1,123 @@
+{
+ "tag": "Tema da sala 2",
+ "titulo": [
+  "Geração Z no",
+  "trabalho"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Entre. O tema põe o jovem no meio de duas forças: propósito e desempenho.",
+   "O texto precisa dos dois lados."
+  ],
+  [
+   "Tempos Modernos",
+   "No filme de Charles Chaplin, o operário é engolido pelo ritmo da máquina e adoece.",
+   "Introdução: a esteira virou meta e notificação."
+  ],
+  [
+   "O Mito de Sísifo",
+   "Em Albert Camus, Sísifo empurra uma pedra morro acima para sempre.",
+   "Introdução: trabalhar sem propósito vira castigo."
+  ],
+  [
+   "Constituição Federal, art. 7º",
+   "Garante a redução dos riscos do trabalho, com normas de saúde e segurança.",
+   "Lado 1: a saúde do trabalhador já tem proteção."
+  ],
+  [
+   "Ricardo Antunes",
+   "Em O Privilégio da Servidão, a era digital apaga o limite entre trabalho e descanso.",
+   "Lado 2, caminho A: metas e conexão sem pausa."
+  ],
+  [
+   "Gilberto Dimenstein",
+   "Em O Cidadão de Papel, há direitos que existem no papel e não chegam à vida.",
+   "Lado 2, caminho B: propósito que não paga as contas."
+  ],
+  [
+   "Marilena Chaui",
+   "Em O que é Ideologia, mostra como o que é social passa a parecer natural.",
+   "Lado 2, caminho C: o rótulo de “geração de cristal”."
+  ],
+  [
+   "Quem é mais afetado",
+   "Jovens no primeiro emprego e quem não pode escolher a vaga.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Escrever que o jovem não quer trabalhar repete um preconceito.",
+   "Os textos da prova mostram o contrário."
+  ],
+  [
+   "Fecho",
+   "Na UFMS, feche com um caminho ligado à sua tese: o trabalho precisa ter hora para acabar.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "PROPÓSITO",
+  "DESEMPENHO",
+  "EQUILÍBRIO",
+  "CARREIRA",
+  "DESCANSO",
+  "JORNADA",
+  "LIMITE",
+  "GERAÇÃO",
+  "DIGNIDADE"
+ ],
+ "quiz": [
+  [
+   "Qual palavra manda nesta frase-tema?",
+   [
+    "Mercado",
+    "Entre",
+    "Geração"
+   ],
+   1,
+   "Ela pede os dois lados: propósito e desempenho."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "Tempos Modernos",
+    "O recorde de afastamentos por saúde mental",
+    "O Cidadão de Papel"
+   ],
+   1,
+   "Ele vem no texto 3. Traga algo seu."
+  ],
+  [
+   "Você escolheu metas e conexão sem pausa. Qual autor combina?",
+   [
+    "Ricardo Antunes",
+    "Albert Camus",
+    "Gilberto Dimenstein"
+   ],
+   0,
+   "Ele mostra o fim do limite entre trabalho e descanso."
+  ],
+  [
+   "Qual frase foge do problema?",
+   [
+    "A meta sobe todo mês",
+    "Falta proteção a quem vive do aplicativo",
+    "O jovem de hoje não quer trabalhar"
+   ],
+   2,
+   "É preconceito, e os textos da prova mostram o contrário."
+  ],
+  [
+   "Qual fecho combina com a UFMS?",
+   [
+    "O Ministério deve criar um programa, por meio de verbas, para resolver tudo",
+    "O jovem só vai crescer sem adoecer quando o trabalho tiver hora para acabar",
+    "É preciso conscientizar a sociedade"
+   ],
+   1,
+   "Pede uma saída ligada à tese, sem montar a proposta do ENEM."
+  ]
+ ]
+}
