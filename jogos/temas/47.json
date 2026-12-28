@@ -1,0 +1,123 @@
+{
+ "tag": "Tema da sala 25",
+ "titulo": [
+  "População",
+  "de rua"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Estratégias. O tema pede saídas para devolver a cidadania a quem vive na rua.",
+   "Descrever a pobreza é pouco."
+  ],
+  [
+   "Quarto de Despejo",
+   "Carolina Maria de Jesus chama a favela de quarto de despejo da cidade.",
+   "Introdução: para muitos, resta só a calçada."
+  ],
+  [
+   "Capitães da Areia",
+   "No romance de Jorge Amado, meninos abandonados vivem em um trapiche em Salvador.",
+   "Introdução: a rua é o lugar de quem a sociedade abandonou."
+  ],
+  [
+   "Constituição Federal",
+   "Lista moradia, saúde e assistência entre os direitos sociais.",
+   "Lado 1: o Brasil já reconhece a população de rua."
+  ],
+  [
+   "Chimamanda Ngozi Adichie",
+   "Em O Perigo de uma História Única, mostra como um só relato reduz pessoas a estereótipos.",
+   "Lado 2, caminho A: invisíveis para a cidade."
+  ],
+  [
+   "Gilberto Dimenstein",
+   "Em O Cidadão de Papel, há direitos que existem no papel e não chegam à vida.",
+   "Lado 2, caminho B: abrigo que não resolve."
+  ],
+  [
+   "Milton Santos",
+   "Em O Espaço do Cidadão, mostra a cidadania mutilada de quem vive à margem dos serviços públicos.",
+   "Lado 2, caminho C: sem documento, sem direito."
+  ],
+  [
+   "Quem é mais afetado",
+   "Pessoas em situação de rua, sobretudo nas grandes cidades.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Evite “mendigo” e “morador de rua”. Prefira “pessoa em situação de rua”.",
+   "A rua é uma situação, e não a identidade de alguém."
+  ],
+  [
+   "Proposta",
+   "O Ministério do Desenvolvimento Social amplia a moradia permanente, com aluguel social e unidades habitacionais.",
+   "Complete com finalidade e detalhamento."
+  ]
+ ],
+ "palavras": [
+  "CIDADANIA",
+  "CALÇADA",
+  "MORADIA",
+  "ABRIGO",
+  "DIGNIDADE",
+  "DOCUMENTO",
+  "ESTEREÓTIPO",
+  "ENDEREÇO",
+  "ACOLHIMENTO"
+ ],
+ "quiz": [
+  [
+   "Qual palavra pede saídas nesta frase-tema?",
+   [
+    "Cidadania",
+    "População",
+    "Estratégias"
+   ],
+   2,
+   "Ela pede caminhos para mudar a situação."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "Capitães da Areia",
+    "A decisão do STF contra a remoção forçada",
+    "O Espaço do Cidadão"
+   ],
+   1,
+   "Ela vem no texto 5. Traga algo seu."
+  ],
+  [
+   "Você escolheu invisíveis para a cidade. Qual obra combina?",
+   [
+    "O Perigo de uma História Única",
+    "O Cidadão de Papel",
+    "O Espaço do Cidadão"
+   ],
+   0,
+   "Nela, Chimamanda Ngozi Adichie mostra como a história única cria estereótipos."
+  ],
+  [
+   "Qual é a forma mais respeitosa de escrever?",
+   [
+    "Mendigos",
+    "Pessoas em situação de rua",
+    "Moradores de rua"
+   ],
+   1,
+   "É a expressão da frase-tema, e ela mostra uma situação que pode mudar."
+  ],
+  [
+   "Você escolheu sem documento, sem direito. Qual proposta combina?",
+   [
+    "Os Centros Pop devem organizar mutirões de documentação, em parceria com cartórios",
+    "As pessoas devem ajudar mais o próximo",
+    "A prefeitura deve retirar as barracas da praça"
+   ],
+   0,
+   "Ela resolve a falta de papel e respeita os direitos humanos."
+  ]
+ ]
+}

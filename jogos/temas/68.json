@@ -1,0 +1,123 @@
+{
+ "tag": "Tema da sala 23",
+ "titulo": [
+  "Cirurgia plástica",
+  "entre jovens"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Ou. A frase pergunta se a cirurgia é escolha livre ou resposta à pressão estética.",
+   "A sua tese precisa responder à pergunta."
+  ],
+  [
+   "O Retrato de Dorian Gray",
+   "No romance de Oscar Wilde, Dorian segue belo enquanto o retrato envelhece.",
+   "Introdução: a obsessão pela aparência perfeita."
+  ],
+  [
+   "Branca de Neve",
+   "A rainha pergunta ao espelho quem é a mais bela e não suporta perder o posto.",
+   "Introdução: o espelho virou câmera frontal."
+  ],
+  [
+   "Cirurgia reparadora no SUS",
+   "Atende queimados, pessoas com fissura labiopalatina e vítimas de acidentes.",
+   "Lado 1: a plástica também devolve dignidade."
+  ],
+  [
+   "Jurandir Freire Costa",
+   "Em O Vestígio e a Aura, mostra como o corpo virou vitrine na moral do espetáculo.",
+   "Lado 2, caminho A: o rosto do filtro."
+  ],
+  [
+   "Gilberto Dimenstein",
+   "Em O Cidadão de Papel, há direitos que existem no papel e não chegam à vida.",
+   "Lado 2, caminho B: risco com preço de promoção."
+  ],
+  [
+   "Neusa Santos Souza",
+   "Em Tornar-se Negro, revela como o negro brasileiro aprende a desejar o ideal branco.",
+   "Lado 2, caminho C: um padrão que embranquece."
+  ],
+  [
+   "Quem é mais afetado",
+   "Adolescentes, sobretudo meninas, e jovens negros pressionados por um padrão branco.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Reduzir a cirurgia a “vaidade” cai no senso comum e julga o jovem.",
+   "O problema é a pressão, e não a pessoa."
+  ],
+  [
+   "Fecho",
+   "Na UFMS, feche com um caminho ligado à sua tese: o rosto real precisa voltar a ser a medida.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "AUTONOMIA",
+  "ESTÉTICA",
+  "PRESSÃO",
+  "AUTOESTIMA",
+  "ESPELHO",
+  "PADRÃO",
+  "FILTRO",
+  "ACEITAÇÃO",
+  "IDENTIDADE"
+ ],
+ "quiz": [
+  [
+   "O que a palavra “ou” pede nesta frase-tema?",
+   [
+    "Uma lista de cirurgias",
+    "Uma resposta entre autonomia e pressão estética",
+    "A história da beleza"
+   ],
+   1,
+   "A tese precisa se posicionar diante da pergunta."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "Branca de Neve",
+    "A cirurgia reparadora no SUS",
+    "O Brasil como líder em cirurgias plásticas"
+   ],
+   2,
+   "Ele vem no texto 2. Traga algo seu."
+  ],
+  [
+   "Você escolheu “Um padrão que embranquece”. Qual obra combina?",
+   [
+    "Tornar-se Negro",
+    "O Cidadão de Papel",
+    "O Vestígio e a Aura"
+   ],
+   0,
+   "Nela, Neusa Santos Souza revela como o negro brasileiro aprende a desejar o ideal branco."
+  ],
+  [
+   "Qual frase foge do problema?",
+   [
+    "O filtro cria um rosto que só existe na tela",
+    "Clínicas irregulares põem o paciente em risco",
+    "Quem faz plástica é apenas vaidoso"
+   ],
+   2,
+   "É senso comum e esconde a pressão das redes."
+  ],
+  [
+   "Qual fecho combina com a UFMS?",
+   [
+    "O governo deve proibir todas as cirurgias, por meio de multas",
+    "Quando o rosto real voltar a ser a medida, a autoestima deixará de depender da câmera",
+    "É preciso que todos se amem mais"
+   ],
+   1,
+   "Pede uma saída ligada à tese, sem montar a proposta do ENEM."
+  ]
+ ]
+}

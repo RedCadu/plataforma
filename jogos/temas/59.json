@@ -1,0 +1,123 @@
+{
+ "tag": "Tema da sala 24",
+ "titulo": [
+  "A celulose",
+  "em MS"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Reorganização. O tema pede como estradas, água e energia mudam por causa da celulose.",
+   "E a quem essa mudança serve primeiro."
+  ],
+  [
+   "Inocência",
+   "No romance de Taunay, o sertão de Sant’Ana do Paranaíba é isolado e distante de tudo.",
+   "Introdução: a cidade com esse nome recebe uma fábrica gigante."
+  ],
+  [
+   "Companhia Matte Laranjeira",
+   "Uma única empresa controlou terras, portos, estradas e trabalhadores da erva-mate.",
+   "Introdução: um produto já organizou o território."
+  ],
+  [
+   "Código Florestal",
+   "Exige reserva legal e áreas de preservação também onde há eucalipto.",
+   "Lado 1: a expansão das florestas plantadas tem limites."
+  ],
+  [
+   "Raymundo Faoro",
+   "Em Os Donos do Poder, a estrutura pública fica a serviço de interesses privados.",
+   "Lado 2, caminho A: a estrada é da carga."
+  ],
+  [
+   "Jaime Lerner",
+   "Em Acupuntura Urbana, defende intervenções rápidas nos pontos doentes da cidade.",
+   "Lado 2, caminho B: a cidade cresce sem planejamento."
+  ],
+  [
+   "José Lutzenberger",
+   "Em Fim do Futuro?, critica quem trata a natureza só como fonte de lucro.",
+   "Lado 2, caminho C: o deserto verde."
+  ],
+  [
+   "Quem é mais afetado",
+   "Moradores das cidades pequenas do leste, agricultores familiares e trabalhadores das obras.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Escrever só contra a fábrica enfraquece o texto: ela também trouxe emprego e qualificação.",
+   "Reconheça os ganhos no Lado 1 e critique no Lado 2."
+  ],
+  [
+   "Fecho",
+   "Na UEMS, feche com um caminho ligado à sua tese: a estrada também é do morador.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "RODOVIA",
+  "MORADIA",
+  "EUCALIPTO",
+  "INDÚSTRIA",
+  "PLANEJAMENTO",
+  "PROGRESSO",
+  "MOBILIDADE",
+  "EXPORTAÇÃO",
+  "SERVIÇOS"
+ ],
+ "quiz": [
+  [
+   "Qual palavra manda nesta frase-tema?",
+   [
+    "Indústria",
+    "População",
+    "Reorganização"
+   ],
+   2,
+   "Ela pede o que mudou na infraestrutura e a quem a mudança serve."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "O ciclo da erva-mate",
+    "O Estatuto da Cidade",
+    "Os Donos do Poder"
+   ],
+   1,
+   "Ele vem no texto 2. Traga algo seu."
+  ],
+  [
+   "Você escolheu a cidade que cresce sem planejamento. Qual autor combina?",
+   [
+    "Jaime Lerner",
+    "José Lutzenberger",
+    "Raymundo Faoro"
+   ],
+   0,
+   "Ele defende cuidado rápido nos pontos doentes da cidade."
+  ],
+  [
+   "Qual frase foge do tema?",
+   [
+    "As carretas desgastam as rodovias do leste",
+    "Os aluguéis subiram com a obra",
+    "Todo mundo deveria usar menos papel"
+   ],
+   2,
+   "O tema é a infraestrutura de MS, e não o consumo de papel."
+  ],
+  [
+   "Qual fecho combina com a UEMS?",
+   [
+    "O DNIT deve duplicar rodovias, por meio de verbas federais, para evitar acidentes",
+    "A celulose só trará progresso quando a estrada voltar a servir também ao morador",
+    "É preciso pensar no futuro do estado"
+   ],
+   1,
+   "Pede uma saída ligada à tese, sem montar a proposta do ENEM."
+  ]
+ ]
+}

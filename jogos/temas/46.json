@@ -1,0 +1,123 @@
+{
+ "tag": "Tema da sala 22",
+ "titulo": [
+  "Agricultura",
+  "familiar"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Ampliar. O apoio ao agricultor familiar já existe, e o tema pede que ele cresça e chegue a mais gente.",
+   "Dizer que não há apoio nenhum é um erro."
+  ],
+  [
+   "Torto Arado",
+   "No romance de Itamar Vieira Junior, famílias trabalham a terra por gerações sem poder possuí-la.",
+   "Introdução: quem cultiva a terra nem sempre tem direito a ela."
+  ],
+  [
+   "Vidas Secas",
+   "No livro de Graciliano Ramos, Fabiano e a família vagam pelo sertão em busca de trabalho e comida.",
+   "Introdução: a falta de apoio expulsa o pobre do campo."
+  ],
+  [
+   "Programa Nacional de Alimentação Escolar",
+   "Reserva parte da verba da merenda para alimentos da agricultura familiar.",
+   "Lado 1: o pequeno produtor já tem um mercado garantido."
+  ],
+  [
+   "Raymundo Faoro",
+   "Em Os Donos do Poder, o Estado brasileiro historicamente favorece uma elite próxima do poder.",
+   "Lado 2, caminho A: crédito concentrado."
+  ],
+  [
+   "Gilberto Dimenstein",
+   "Em O Cidadão de Papel, há direitos que existem no papel e não chegam à vida.",
+   "Lado 2, caminho B: sem assistência técnica."
+  ],
+  [
+   "Milton Santos",
+   "Em Por uma Outra Globalização, critica o modelo que privilegia a exportação e esquece as necessidades locais.",
+   "Lado 2, caminho C: terra desigual."
+  ],
+  [
+   "Quem é mais afetado",
+   "Pequenos agricultores, assentados, quilombolas e indígenas.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Falar só da fome e esquecer o agricultor deixa metade do tema de fora.",
+   "Ligue sempre os dois: quem planta e quem come."
+  ],
+  [
+   "Proposta",
+   "O Ministério do Desenvolvimento Agrário reserva parte do Pronaf aos menores produtores, com juros mais baixos.",
+   "Complete com finalidade e detalhamento."
+  ]
+ ],
+ "palavras": [
+  "COLHEITA",
+  "CRÉDITO",
+  "LAVOURA",
+  "MERENDA",
+  "ALIMENTO",
+  "PRODUTOR",
+  "GARANTIA",
+  "SEMENTE",
+  "TITULAÇÃO"
+ ],
+ "quiz": [
+  [
+   "O que a palavra “ampliar” mostra na frase-tema?",
+   [
+    "Não existe apoio ao agricultor",
+    "O apoio existe, mas ainda é pouco",
+    "O apoio deve acabar"
+   ],
+   1,
+   "Por isso o Lado 1 mostra o que já existe."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "O recorde do Plano Safra",
+    "Torto Arado",
+    "Os Donos do Poder"
+   ],
+   0,
+   "Ele vem no texto 2. Traga algo seu."
+  ],
+  [
+   "Você escolheu crédito concentrado. Qual autor combina?",
+   [
+    "Milton Santos",
+    "Graciliano Ramos",
+    "Raymundo Faoro"
+   ],
+   2,
+   "Ele mostra o Estado que favorece quem está perto do poder."
+  ],
+  [
+   "Qual repertório cabe no Lado 1?",
+   [
+    "A merenda comprada do pequeno produtor",
+    "A família de Fabiano sem terra",
+    "A elite próxima do poder"
+   ],
+   0,
+   "O Lado 1 mostra o apoio já existente."
+  ],
+  [
+   "Você escolheu terra desigual. Qual proposta responde ao problema?",
+   [
+    "A escola deve dar palestras sobre alimentação",
+    "O Incra deve acelerar a titulação das terras dos agricultores familiares",
+    "O governo deve aumentar as exportações"
+   ],
+   1,
+   "A proposta precisa resolver o problema do seu D2."
+  ]
+ ]
+}

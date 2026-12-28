@@ -1,0 +1,123 @@
+{
+ "tag": "Tema da sala 21",
+ "titulo": [
+  "Doar sangue",
+  "e órgãos"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Entre. O tema põe a doação no meio de duas forças: a solidariedade e a desinformação.",
+   "O texto precisa dos dois lados."
+  ],
+  [
+   "Frankenstein",
+   "No romance de Mary Shelley, Victor monta um ser com partes de corpos e o rejeita.",
+   "Introdução: o corpo misturado à ciência desperta medo."
+  ],
+  [
+   "Constituição Federal, art. 196",
+   "Define a saúde como direito de todos e dever do Estado.",
+   "Lado 1: o Brasil tem um sistema de doação forte."
+  ],
+  [
+   "Marilena Chauí",
+   "Em Convite à Filosofia, a reflexão ajuda a superar o senso comum.",
+   "Lado 2, caminho A: desejo não declarado."
+  ],
+  [
+   "Eli Pariser",
+   "Em O Filtro Invisível, as bolhas digitais reforçam crenças sem contraditório.",
+   "Lado 2, caminho B: medo e boatos."
+  ],
+  [
+   "Milton Santos",
+   "Em Por uma Outra Globalização, o individualismo enfraquece a solidariedade.",
+   "Lado 2, caminho C: doador eventual."
+  ],
+  [
+   "Quem é mais afetado",
+   "Pacientes na fila do transplante e quem depende de transfusão.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "O tema tem duas doações: a de sangue e a de órgãos. Não esqueça uma delas.",
+   "E não culpe a família: falta informação."
+  ],
+  [
+   "O que já está na prova",
+   "O tamanho da fila, a recusa das famílias e as leis da doação.",
+   "Traga um repertório seu."
+  ],
+  [
+   "Fecho",
+   "Na UFGD, retome a alusão e peça uma saída ligada à tese: a conversa em vida evita a dúvida no hospital.",
+   "Sem montar a proposta do ENEM."
+  ]
+ ],
+ "palavras": [
+  "DOAÇÃO",
+  "TRANSPLANTE",
+  "SANGUE",
+  "FAMÍLIA",
+  "CONFIANÇA",
+  "HEMOCENTRO",
+  "AUTORIZAÇÃO",
+  "REFLEXÃO",
+  "BOATO"
+ ],
+ "quiz": [
+  [
+   "Qual palavra manda nesta frase-tema?",
+   [
+    "Doação",
+    "Brasil",
+    "Entre"
+   ],
+   2,
+   "Ela pede os dois lados: solidariedade e desinformação."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "Frankenstein",
+    "A recusa em 45% das entrevistas com as famílias",
+    "O Filtro Invisível"
+   ],
+   1,
+   "Ela vem no texto 2. Traga algo seu."
+  ],
+  [
+   "Você escolheu doador eventual. Qual autor combina?",
+   [
+    "Milton Santos",
+    "Raymundo Faoro",
+    "Eli Pariser"
+   ],
+   0,
+   "Ele critica o individualismo, que enfraquece a solidariedade."
+  ],
+  [
+   "O que falta quando o texto só fala de transplante?",
+   [
+    "A doação de sangue",
+    "A história da medicina",
+    "O preço dos órgãos"
+   ],
+   0,
+   "A frase-tema pede as duas doações."
+  ],
+  [
+   "Qual fecho combina com a UFGD?",
+   [
+    "O governo deve, por meio de verbas, criar uma campanha, a fim de resolver tudo",
+    "Doar é um gesto bonito",
+    "A solidariedade só vencerá quando cada pessoa contar à família o desejo de doar"
+   ],
+   2,
+   "É uma saída ligada à tese, sem a proposta do ENEM."
+  ]
+ ]
+}
