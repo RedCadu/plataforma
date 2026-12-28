@@ -13,7 +13,7 @@ const VIDEOS=[
   passos:[['Separe o assunto e o recorte.','Sobre o que é e de quem é o problema.'],['Ligue os dois.','Essa ligação é a sua tese. Vem antes da primeira linha.']]},
  {id:'isso',p:'dev',b:2,pb:0,t:'“Isso é um problema.” Isso\u00a0o\u00a0quê?',f:'Frase vaga não explica nada ao corretor.',o:'gaveta',c:'cl',seg:65,src:'v/video4.mp4',capa:'i/q4.webp',erro:'Melhore a retomada',
   passos:[['Dê o nome.','No lugar de “isso”, escreva qual é o problema.'],['Faça o teste.','Leia só a primeira frase de cada parágrafo. Ela diz o assunto?']]},
- {id:'citou',p:'dev',b:3,pb:1,t:'Citou o autor. E\u00a0daí?',f:'Repertório precisa de explicação ligada ao tema.',o:'livro',c:'cl',seg:70,src:'v/video2.mp4',capa:'i/q2.webp',erro:'Repertório solto',
+ {id:'citou',p:'dev',b:3,pb:1,t:'Citou o autor. E\u00a0daí?',f:'Repertório precisa de explicação ligada ao tema.',o:'livro',c:'cl',seg:67,src:'v/video2-musica.mp4',capa:'i/q2.webp',erro:'Repertório solto',
   passos:[['Troque a biografia pela ideia.','O que esse autor defendia?'],['Ligue a ideia ao tema.','Escreva a ideia do autor antes da primeira linha.']]},
  {id:'ademais',p:'dev',b:4,pb:2,t:'O “ademais” não salva o seu texto',f:'Conectivo só funciona quando existe ligação entre as ideias.',o:'mochila',c:'cl',seg:77,src:'v/video3.mp4',capa:'i/q3.webp',erro:'Conectivo inadequado',
   passos:[['Pergunte o que a segunda frase faz.','Ela soma, explica ou contraria a primeira?'],['Só depois escolha a palavra.','Pense na ligação antes de escrever o conectivo.']]},
