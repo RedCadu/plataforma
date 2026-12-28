@@ -144,6 +144,8 @@ const say=(t,p)=>{$('say').innerHTML=t;if(p)$('czi').src='/caduzinho/'+p+'.webp'
 ['joinha','explica','nota1000','pensa'].forEach(n=>{const im=new Image();im.src='/caduzinho/'+n+'.webp'});
 const gain=(c,x)=>{coins+=c;xp+=x;$('coins').textContent=coins;$('xpb').style.width=Math.min(100,xp/300*100)+'%';$('xpt').textContent=xp>=300?'Nível 2!':'Nível 1';guarda()};
 const avisaCompleto=()=>{if(parent!==window)parent.postMessage({jogos:'completo',tema:TEMA},location.origin)};
+/* a página do tema conta o tempo online: avisa que o aluno está jogando */
+{let u=0;['pointerdown','pointermove','keydown','wheel','scroll'].forEach(n=>addEventListener(n,()=>{const a=Date.now();if(parent!==window&&a-u>5000){u=a;parent.postMessage({jogos:'mexeu',tema:TEMA},location.origin)}},{passive:true,capture:true}))}
 const lv=k=>document.querySelector('.lv[data-k='+k+']');
 function finish(k){if(done.has(k))return;done.add(k);gain(20,80);if(done.size===3)avisaCompleto();lv(k).classList.add('done');$('stars').textContent=done.size;boom();
  if(done.size===3){lv('go').classList.add('open');say(FEITA?'As 3 fases estão completas! <b>E a redação deste tema você já enviou.</b>':'As 3 fases estão completas! <b>Agora enfrente o chefão: a sua redação.</b>','nota1000')}}
@@ -182,7 +184,7 @@ function cp(){
   const dr=Math.sign(r-r0),dc=Math.sign(c-c0),len=Math.max(Math.abs(r-r0),Math.abs(c-c0))+1;let tx='';for(let k=0;k<len;k++)tx+=G[r0+dr*k][c0+dc*k];
   const w=words.find(x=>x===tx||x===[...tx].reverse().join(''));
   if(w&&!found.has(w)){found.add(w);gain(2,10);for(let k=0;k<len;k++)cell(r0+dr*k,c0+dc*k).classList.add('got');$('w-'+w).classList.add('got');
-   if(found.size===words.length){finish('cp');setTimeout(()=>eu===vez&&end('Todas achadas!','Use essas palavras para não repetir "IA" o texto inteiro.','qz','Próxima fase'),900);say('Olho de águia! <b>Fase 2 concluída.</b>','joinha')}else say('Boa! <b>'+found.size+' de '+words.length+'</b>.','joinha')}
+   if(found.size===words.length){finish('cp');setTimeout(()=>eu===vez&&end('Todas achadas!',D.dica||'Use essas palavras para não repetir "IA" o texto inteiro.','qz','Próxima fase'),900);say('Olho de águia! <b>Fase 2 concluída.</b>','joinha')}else say('Boa! <b>'+found.size+' de '+words.length+'</b>.','joinha')}
   else say('Quase! <b>Tenta de novo.</b>','pensa')};
 }
 function qz(){

@@ -1,0 +1,123 @@
+{
+ "tag": "Tema da sala 1",
+ "titulo": [
+  "Moradia",
+  "segura"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "Aluísio Azevedo",
+   "Em O Cortiço, famílias pobres vivem amontoadas em moradias precárias.",
+   "Introdução: o cortiço virou encosta e beira de córrego."
+  ],
+  [
+   "Carolina Maria de Jesus",
+   "Em Quarto de Despejo, ela narra a vida na favela do Canindé, à beira do rio Tietê.",
+   "Introdução: a favela como o lugar que a cidade reserva aos pobres."
+  ],
+  [
+   "Constituição Federal",
+   "A política urbana deve garantir o bem-estar de quem mora na cidade.",
+   "Lado 1: o Brasil já tem bases."
+  ],
+  [
+   "Milton Santos",
+   "Em O Espaço do Cidadão, mostra a cidadania mutilada de quem vive em territórios esquecidos.",
+   "Lado 2, caminho A: ocupação sem escolha."
+  ],
+  [
+   "Gilberto Dimenstein",
+   "Em O Cidadão de Papel, mostra direitos que existem no papel e não chegam à vida.",
+   "Lado 2, caminho B: prevenção no papel."
+  ],
+  [
+   "Ailton Krenak",
+   "Em Ideias para Adiar o Fim do Mundo, critica quem trata a natureza só como recurso.",
+   "Lado 2, caminho C: clima mais extremo."
+  ],
+  [
+   "A palavra-chave",
+   "Segura. Não basta ter casa: ela precisa estar fora do risco.",
+   "É o centro do tema."
+  ],
+  [
+   "Quem é mais afetado",
+   "Moradores de periferias, encostas e margens de rios.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Culpar quem mora na área de risco foge do problema.",
+   "O foco é a falta de alternativa e de prevenção."
+  ],
+  [
+   "Proposta",
+   "O Ministério das Cidades amplia a moradia popular em áreas seguras, pelo Minha Casa, Minha Vida.",
+   "Agente, ação, meio, finalidade e detalhamento."
+  ]
+ ],
+ "palavras": [
+  "ENCOSTA",
+  "MORADIA",
+  "PERIFERIA",
+  "PREVENÇÃO",
+  "DRENAGEM",
+  "DIGNIDADE",
+  "EXCLUSÃO",
+  "SEGURANÇA",
+  "ALERTA"
+ ],
+ "quiz": [
+  [
+   "Qual palavra muda tudo na frase-tema?",
+   [
+    "Brasil",
+    "Segura",
+    "Caminhos"
+   ],
+   1,
+   "Não basta ter casa. Ela precisa estar fora do risco."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "O Cortiço",
+    "O número de moradores de favelas",
+    "O Cidadão de Papel"
+   ],
+   1,
+   "Ele vem no texto 3. Traga algo seu."
+  ],
+  [
+   "Você escolheu ocupação sem escolha. Qual autor combina?",
+   [
+    "Milton Santos",
+    "Ailton Krenak",
+    "Gilberto Dimenstein"
+   ],
+   0,
+   "A cidadania mutilada explica quem é empurrado para a encosta."
+  ],
+  [
+   "Qual frase foge do problema?",
+   [
+    "Falta moradia em área segura",
+    "Faltam planos de prevenção",
+    "A culpa é de quem mora na encosta"
+   ],
+   2,
+   "O foco é a falta de alternativa e de prevenção."
+  ],
+  [
+   "Qual proposta está completa?",
+   [
+    "O governo deve conscientizar as pessoas",
+    "O Ministério das Cidades amplia a moradia popular em áreas seguras, pelo Minha Casa, Minha Vida, para que ninguém precise construir na encosta",
+    "É preciso mudar essa realidade"
+   ],
+   1,
+   "Tem quem faz, o que faz, como faz e para quê."
+  ]
+ ]
+}
