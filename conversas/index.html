@@ -54,6 +54,11 @@ footer p{margin:0 0 10px;text-align:center;color:var(--mute);font-size:15px}
 .esc textarea{flex:1;border:1.5px solid #999;border-radius:24px;padding:11px 18px;resize:none;max-height:150px;min-height:50px}
 .esc .btn{width:auto;flex:none}
 .erro{color:#B3261E!important;font-weight:500}
+#ig{border-top:1px solid var(--line);padding:18px 14px 28px}
+#ig h2{font-size:17px;margin:0 0 4px}
+#ig p{margin:0 0 12px;color:#333}
+#ig label{display:block;font-weight:500;margin:0 0 4px}
+#ig input{width:100%;min-height:50px;border:1.5px solid #999;border-radius:12px;padding:0 14px;margin-bottom:10px}
 #entrar{max-width:400px;margin:0 auto;padding:32px 20px}
 #entrar label{display:block;font-weight:500;margin:14px 0 4px}
 #entrar input{width:100%;min-height:50px;border:1.5px solid #999;border-radius:12px;padding:0 14px}
@@ -69,7 +74,12 @@ footer p{margin:0 0 10px;text-align:center;color:var(--mute);font-size:15px}
 <form id="fEnt"><label for="em">E-mail</label><input id="em" type="email" autocomplete="email" required><label for="pw">Senha</label><input id="pw" type="password" autocomplete="current-password" required><button class="btn" id="bEnt">Entrar</button></form>
 <p class="erro" id="eEnt" role="alert"></p>
 </section>
-<section id="lista" class="larg" hidden><div class="filtros" id="filtros"></div><div id="itens"></div></section>
+<section id="lista" class="larg" hidden><div class="filtros" id="filtros"></div><div id="itens"></div>
+<div id="ig" hidden><h2>Instagram</h2><p id="igTx"></p>
+<form id="fIg" hidden><label for="igCh">Chave do ManyChat</label><input id="igCh" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required><button class="btn" id="bIg">Guardar a chave</button></form>
+<button class="btn b2" id="bIgT" type="button" hidden>Trocar a chave</button>
+<button class="btn b2" id="bIgD" type="button" hidden>Desligar no Instagram</button>
+<p class="erro" id="igEr" role="alert" hidden></p></div></section>
 <section id="msgs" hidden><div class="larg" id="bal"></div></section>
 </main>
 <footer id="pe" hidden><div class="larg">
@@ -90,7 +100,8 @@ const dia=d=>new Date(d).toLocaleDateString('pt-BR',{timeZone:TZ,day:'2-digit',m
 const hora=d=>new Date(d).toLocaleTimeString('pt-BR',{timeZone:TZ,hour:'2-digit',minute:'2-digit'});
 const HJ=()=>dia(Date.now()),ON=()=>dia(Date.now()-864e5);
 const quando=d=>dia(d)===HJ()?hora(d):dia(d)===ON()?'ontem':dia(d);
-const nome=c=>c.nome||'Sem nome ainda';
+const IG=c=>c.canal==='instagram';
+const nome=c=>c.nome||(c.arroba?'@'+c.arroba:'Sem nome ainda');
 const TIPO={audio:'Mandou um áudio',image:'Mandou uma imagem',video:'Mandou um vídeo',document:'Mandou um arquivo',sticker:'Mandou uma figurinha',location:'Mandou uma localização',contacts:'Mandou um contato'};
 function corpo(m){
  if(m.de==='professor'&&m.tipo==='audio')return 'Seu áudio foi entregue';
@@ -122,11 +133,11 @@ function desenha(){
  const chave=JSON.stringify([FIL,HJ(),CS]);if(chave===ULTL)return;ULTL=chave;
  $('filtros').replaceChildren(...Object.entries(FILT).map(([k,[t,f]])=>{const n=k==='todas'?0:CS.filter(f).length,b=el('button','',t+(n?' '+n:''));b.type='button';b.setAttribute('aria-pressed',k===FIL);b.onclick=()=>{FIL=k;desenha()};return b}));
  const L=CS.filter(FILT[FIL][1]);L.sort((a,b)=>(b.pendente==='risco')-(a.pendente==='risco'));
- if(!L.length){$('itens').replaceChildren(el('p','vazio',FIL==='todas'?'Nenhuma conversa ainda. Quando alguém escrever para o número do curso, ela aparece aqui.':'Nenhuma conversa aqui agora.'));return}
+ if(!L.length){$('itens').replaceChildren(el('p','vazio',FIL==='todas'?'Nenhuma conversa ainda. Quando alguém escrever para o curso, ela aparece aqui.':'Nenhuma conversa aqui agora.'));return}
  $('itens').replaceChildren(...L.map(c=>{
   const b=el('button','item');b.type='button';const u=(c.conversas_wa||[])[0];
   const l=el('span','l1');l.append(el('b','',nome(c)),el('small','',quando(c.ultima_em)));
-  const [t,k]=selo(c);const cid=el('div','cid',[c.cidade,c.papel==='responsavel'?'responsável':c.papel].filter(Boolean).join(' · ')||'Cidade não informada');
+  const [t,k]=selo(c);const cid=el('div','cid',[IG(c)?'Instagram'+(c.nome&&c.arroba?' @'+c.arroba:''):'',c.cidade,c.papel==='responsavel'?'responsável':c.papel].filter(Boolean).join(' · ')||'Cidade não informada');
   b.append(l,cid,el('div','ult',u?(u.de==='pessoa'?'':u.de==='professor'?'Você: ':'Caduzinho: ')+corpo(u).replace(/\s+/g,' '):''),el('span','tag '+k,t));
   b.onclick=()=>{location.hash='c'+c.id};return b}));
 }
@@ -139,7 +150,7 @@ async function conversa(id){
  const c=a.data,M=(b.data||[]).reverse(),chave=JSON.stringify([c,M.length,M.at(-1)?.id,HJ()]);
  so('msgs');$('pe').hidden=false;
  if(chave===ULT)return;const abre=!ULT;ULT=chave;
- $('tit').textContent=nome(c)+(c.cidade?' · '+c.cidade:'');
+ $('tit').textContent=nome(c)+(IG(c)?' · Instagram':'')+(c.cidade?' · '+c.cidade:'');
  const m=$('main'),fim=abre||m.scrollHeight-m.scrollTop-m.clientHeight<120;let d='';const S=[];
  for(const x of M){
   if(x.tipo==='recebida')continue;
@@ -150,7 +161,7 @@ async function conversa(id){
  }
  $('bal').replaceChildren(...S);
  const meu=c.modo==='professor',ult=M.filter(x=>x.de==='pessoa').at(-1),velha=!ult||Date.now()-Date.parse(ult.criado_em)>864e5;
- $('peTx').textContent=meu?(velha?'Você está atendendo. Passaram 24 horas da última mensagem da pessoa, e o WhatsApp não deixa mais escrever por aqui.':'Você está atendendo. O Caduzinho parou aqui.'):c.pendente==='risco'?'Urgente: o Caduzinho está acolhendo. Se puder, ligue agora.'+(c.telefone?' Telefone: +'+c.telefone:''):'O Caduzinho está atendendo';
+ $('peTx').textContent=meu?(velha?'Você está atendendo. Passaram 24 horas da última mensagem da pessoa, e o '+(IG(c)?'Instagram só deixa responder pelo aplicativo dele.':'WhatsApp não deixa mais escrever por aqui.'):'Você está atendendo. O Caduzinho parou aqui.'):c.pendente==='risco'?'Urgente: o Caduzinho está acolhendo. Se puder, ligue agora.'+(c.telefone&&!IG(c)?' Telefone: +'+c.telefone:''):'O Caduzinho está atendendo';
  $('esc').hidden=!meu||velha;
  $('bAs').textContent=meu?'Devolver ao Caduzinho':'Assumir a conversa';$('bAs').className='btn'+(meu?' b2':'');$('bAs').dataset.a=meu?'tela_devolver':'tela_assumir';
  if(fim)m.scrollTop=m.scrollHeight;
@@ -159,7 +170,22 @@ async function chama(corpo){
  const {data:{session}}=await sb.auth.getSession();if(!session)throw new Error('Entre de novo com o seu login.');
  let r;try{r=await fetch(URLB+'/functions/v1/caduzinho',{method:'POST',headers:{'Content-Type':'application/json',apikey:CH,Authorization:'Bearer '+session.access_token},body:JSON.stringify(corpo)})}catch(_){throw new Error('Sem internet agora. Confira se a mensagem apareceu antes de mandar de novo.')}
  const o=await r.json().catch(()=>({}));if(!r.ok)throw new Error(o.erro||'Não consegui agora. Tente de novo.');
+ return o;
 }
+// ---------- Instagram: chave do ManyChat e botão de desligar ----------
+let CF=null,TROCA=false;
+const EST={desligado:'O Caduzinho está desligado no Instagram.',teste:'O Caduzinho está em teste no Instagram. Só responde aos perfis de teste.',aberto:'O Caduzinho está atendendo no Instagram.'};
+async function insta(){const {data}=await sb.from('caduzinho_config').select('ig_estado,ig_pagina').eq('id',1).maybeSingle();if(data){CF=data;desIg()}}
+function desIg(){
+ const p=CF.ig_pagina;$('ig').hidden=false;
+ $('igTx').textContent=EST[CF.ig_estado]+(p?' ManyChat ligado: '+p+'.':' Para ligar o ManyChat, cole a chave dele aqui.');
+ $('fIg').hidden=!!p&&!TROCA;$('bIgT').hidden=!p||TROCA;$('bIgD').hidden=CF.ig_estado==='desligado';
+}
+const igErro=t=>{$('igEr').hidden=!t;$('igEr').textContent=t||''};
+async function fazIg(b,fn){if(b.disabled)return;b.disabled=true;igErro('');try{await fn()}catch(e){igErro(e.message)}finally{b.disabled=false;await insta()}}
+$('fIg').onsubmit=e=>{e.preventDefault();const k=$('igCh').value.trim();if(k)fazIg($('bIg'),async()=>{await chama({acao:'tela_manychat',chave:k});$('igCh').value='';TROCA=false})};
+$('bIgT').onclick=()=>{TROCA=true;desIg();$('igCh').focus()};
+$('bIgD').onclick=()=>fazIg($('bIgD'),()=>chama({acao:'tela_ig_desligar'}));
 const erro=t=>{$('peEr').hidden=!t;$('peEr').textContent=t||''};
 async function faz(b,fn){if(b.disabled)return;b.disabled=true;erro('');const id=CID;try{await fn(id)}catch(e){if(CID===id)erro(e.message)}finally{b.disabled=false;if(CID===id){ULT=ULT&&'x';await conversa(id)}}}
 $('bAs').onclick=()=>faz($('bAs'),id=>chama({acao:$('bAs').dataset.a,contato:id}));
@@ -171,10 +197,10 @@ $('volta').onclick=e=>{if(CID){e.preventDefault();location.hash=''}};
 function rota(){
  if(!pronto)return;
  const m=/^#c(\d+)$/.exec(location.hash);CID=m?+m[1]:null;ULT='';erro('');$('main').scrollTop=0;
- if(CID){$('tx').value=rasc[CID]||'';$('tit').textContent='Conversa';diz('Abrindo...');conversa(CID)}else{ULTL='';if(CS.length)desenha();lista()}
+ if(CID){$('tx').value=rasc[CID]||'';$('tit').textContent='Conversa';diz('Abrindo...');conversa(CID)}else{ULTL='';if(CS.length)desenha();lista();insta()}
 }
 addEventListener('hashchange',rota);
-const atual=()=>{if(pronto&&document.visibilityState==='visible')CID?conversa(CID):lista()};
+const atual=()=>{if(pronto&&document.visibilityState==='visible'){if(CID)conversa(CID);else{lista();insta()}}};
 setInterval(atual,8000);document.addEventListener('visibilitychange',atual);
 
 async function abre(){
