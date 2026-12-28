@@ -98,7 +98,7 @@ $('plano').onclick=async x=>{const b=x.target.closest('[data-in]');if(b&&!ocupad
 function paragrafo(){let n=0,tm=null;const w=[];D.paragrafo.forEach(([c,t])=>t.split(' ').forEach(p=>{const s=E('span',c==='g'?'gr':c);s.textContent=p+' ';s.dataset.c=c;w.push(s);$('parTx').append(s)}));
  const NOME={k:'Tópico frasal',v:'Argumento',a:'Repertório',g:'Desfecho'},P2='M7 5h4v14H7zM13 5h4v14h-4z',bt=$('parBt');bt.innerHTML=S(PLAY);
  const para=()=>{clearInterval(tm);tm=null;bt.innerHTML=S(PLAY)};
- bt.onclick=()=>{if(tm)return para();if(n>=w.length){n=0;w.forEach(s=>s.className=s.className.split(' ')[0])}bt.innerHTML=S(P2);
+ bt.onclick=()=>{if(tm)return para();if(n>=w.length){n=0;w.forEach(s=>s.className=s.className.split(' ')[0])}$('parTx').className='toca';bt.innerHTML=S(P2);
   tm=setInterval(()=>{if(n>=w.length){w.forEach(s=>s.classList.remove('ag'));$('parLeg').textContent='Parágrafo completo';return para()}const c=w[n].dataset.c;w.forEach((s,i)=>s.classList.toggle('ag',s.dataset.c===c&&i<=n));w[n].classList.add('li');$('parLeg').textContent=NOME[c];n++},210)}}
 
 /* ---------- ranking ---------- */
