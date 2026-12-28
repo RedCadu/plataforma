@@ -15,7 +15,7 @@ const CAMINHOS={
 const PARAGRAFO=[
  ['k','Entretanto, embora a internet aproxime pessoas distantes, a solidão avança na sociedade contemporânea, até entre os mais conectados.'],
  ['v','De fato, as mensagens chegam o dia inteiro, mas a conversa perde espaço dentro de casa. O avô almoça ao lado dos netos, cada um olha para a própria tela, e a história dele fica sem ouvinte.'],
- ['a','A história sem ouvinte revela o abandono estudado por Ecléa Bosi, em “Memória e Sociedade”, pois os mais velhos precisam de ouvidos atentos e, mesmo em família, acabam empurrados para a margem.'],
+ ['a','A história sem ouvinte revela o abandono estudado por Ecléa Bosi, em “Memória e Sociedade”, pois os mais velhos precisam de ouvidos atentos, mas a sociedade os empurra para a margem.'],
  ['g','Assim, sem alguém disposto a escutar, a casa cheia de telas vira uma ilha, e a conexão deixa de ser companhia.']];
 window.TEMA={
  titulo:'Solidão hiperconectada',selos:['Tema da sala 5','UFMS'],fecho:true,arte:'Ilhas com pessoas sozinhas, ligadas por uma ponte a cada etapa',

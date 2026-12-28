@@ -1,0 +1,123 @@
+{
+ "tag": "Tema da sala 14",
+ "titulo": [
+  "Ultraprocessados",
+  "no prato"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Como combater. A pergunta pede caminhos, e não só os danos.",
+   "Responda à banca já na introdução."
+  ],
+  [
+   "Tempos Modernos",
+   "No filme de Charles Chaplin, uma máquina tenta alimentar o operário sem parar a produção.",
+   "Introdução: comer virou etapa do trabalho."
+  ],
+  [
+   "Câmara Cascudo",
+   "Mostrou que a comida brasileira é herança indígena, africana e portuguesa.",
+   "Introdução: comer é cultura."
+  ],
+  [
+   "Programa Nacional de Alimentação Escolar",
+   "Restringe ultraprocessados na merenda e compra da agricultura familiar.",
+   "Lado 1: o país já tem ferramentas."
+  ],
+  [
+   "Maria Rita Kehl",
+   "Em O Tempo e o Cão, analisa uma sociedade acelerada, sem tempo para o próprio corpo.",
+   "Lado 2, caminho A: sem tempo para cozinhar."
+  ],
+  [
+   "Josué de Castro",
+   "Em Geografia da Fome, mostra que a fome nasce da desigualdade, e não da natureza.",
+   "Lado 2, caminho B: mais barato encher do que nutrir."
+  ],
+  [
+   "Gilberto Dimenstein",
+   "Em O Cidadão de Papel, denuncia direitos que só existem no papel.",
+   "Lado 2, caminho C: publicidade que fala com a criança."
+  ],
+  [
+   "Quem é mais afetado",
+   "Trabalhadores sem tempo, famílias de baixa renda e crianças expostas à publicidade.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Escrever que basta ter força de vontade ignora a rotina e o preço.",
+   "Nem todos podem escolher o que comem."
+  ],
+  [
+   "Fecho",
+   "Na UFMS, feche com um caminho ligado à sua tese: a comida de verdade precisa caber no dia.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "ALIMENTAÇÃO",
+  "MERENDA",
+  "FEIRA",
+  "ROTINA",
+  "CULTURA",
+  "SAÚDE",
+  "ROTULAGEM",
+  "PUBLICIDADE",
+  "COZINHA"
+ ],
+ "quiz": [
+  [
+   "O que a pergunta “como combater” pede?",
+   [
+    "Uma lista de doenças",
+    "A história da indústria",
+    "Caminhos para mudar o prato do brasileiro"
+   ],
+   2,
+   "O texto precisa apontar saídas, e não só danos."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "Geografia da Fome",
+    "O imposto sobre as bebidas açucaradas",
+    "A herança indígena da nossa comida"
+   ],
+   1,
+   "Ele vem no texto 5. Traga algo seu."
+  ],
+  [
+   "Você escolheu mais barato encher do que nutrir. Qual autor combina?",
+   [
+    "Josué de Castro",
+    "Maria Rita Kehl",
+    "Charles Chaplin"
+   ],
+   0,
+   "Ele mostra que a fome nasce da desigualdade."
+  ],
+  [
+   "Qual frase cai no senso comum?",
+   [
+    "A feira fica longe da periferia",
+    "A embalagem colorida atrai a criança",
+    "Basta ter força de vontade para comer bem"
+   ],
+   2,
+   "Ela esquece a rotina e o preço."
+  ],
+  [
+   "Qual fecho combina com a UFMS?",
+   [
+    "A comida de verdade só vai voltar ao prato quando couber na rotina do trabalhador",
+    "É preciso conscientizar as famílias",
+    "O Ministério da Saúde deve criar uma campanha, por meio da TV, para todos"
+   ],
+   0,
+   "Pede uma saída ligada à tese, sem montar a proposta do ENEM."
+  ]
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "tag": "Tema da sala 17",
+ "titulo": [
+  "Superar o",
+  "capacitismo"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Caminhos. O tema pede saídas para superar o preconceito.",
+   "Só descrever o problema não basta."
+  ],
+  [
+   "Extraordinário",
+   "No filme de Stephen Chbosky, Auggie enfrenta olhares e exclusão ao entrar na escola.",
+   "Introdução: o preconceito começa no olhar."
+  ],
+  [
+   "Ensaio sobre a Cegueira",
+   "No romance de José Saramago, uma epidemia de cegueira revela o pior e o melhor das pessoas.",
+   "Introdução: cegueira é não enxergar o outro."
+  ],
+  [
+   "Lei de Libras",
+   "Reconhece a Libras como meio legal de comunicação.",
+   "Lado 1: a inclusão tem garantia em lei."
+  ],
+  [
+   "Debora Diniz",
+   "Em O que é Deficiência, mostra que a deficiência nasce das barreiras do ambiente.",
+   "Lado 2, caminho A: acessibilidade que não sai do papel."
+  ],
+  [
+   "Gilberto Dimenstein",
+   "Em O Cidadão de Papel, denuncia direitos que só existem no papel.",
+   "Lado 2, caminho B: cota cumprida, carreira travada."
+  ],
+  [
+   "Sérgio Buarque de Holanda",
+   "Em Raízes do Brasil, descreve o homem cordial, que tudo resolve pelo afeto.",
+   "Lado 2, caminho C: pena no lugar de respeito."
+  ],
+  [
+   "Quem é mais afetado",
+   "Pessoas com deficiência, pessoas com autismo e suas famílias.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Chamar a pessoa com deficiência de “exemplo de superação” repete o senso comum.",
+   "Fale de direitos, e não de pena."
+  ],
+  [
+   "Fecho",
+   "Na UFMS, feche com um caminho ligado à sua tese: ruas, transportes e escolas para todos.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "RESPEITO",
+  "INCLUSÃO",
+  "AUTONOMIA",
+  "BARREIRA",
+  "CARREIRA",
+  "DIREITO",
+  "DIGNIDADE",
+  "CALÇADA",
+  "CONVIVÊNCIA"
+ ],
+ "quiz": [
+  [
+   "Qual palavra manda nesta frase-tema?",
+   [
+    "Caminhos",
+    "Sociedade",
+    "Brasileira"
+   ],
+   0,
+   "Ela pede saídas, e não só a descrição do preconceito."
+  ],
+  [
+   "Você escolheu a pena no lugar do respeito. Qual autor combina?",
+   [
+    "Debora Diniz",
+    "Sérgio Buarque de Holanda",
+    "José Saramago"
+   ],
+   1,
+   "O homem cordial resolve tudo pelo afeto, e a pena disfarça o preconceito."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "A Lei de Libras",
+    "Raízes do Brasil",
+    "A Lei de Cotas"
+   ],
+   2,
+   "Ela vem nos textos 4 e 5. Traga algo seu."
+  ],
+  [
+   "Qual frase repete o capacitismo?",
+   [
+    "Apesar da deficiência, ela é um exemplo de superação",
+    "A escola sem rampa exclui o estudante",
+    "A empresa contrata, mas não promove"
+   ],
+   0,
+   "Ela troca o respeito pela pena."
+  ],
+  [
+   "Qual fecho combina com a UFMS?",
+   [
+    "O governo federal deve fazer obras, por meio de verbas, em cada município",
+    "O capacitismo só será superado quando a cidade for acessível de fato",
+    "É preciso conscientizar a sociedade"
+   ],
+   1,
+   "Pede uma saída ligada à tese, sem montar a proposta do ENEM."
+  ]
+ ]
+}

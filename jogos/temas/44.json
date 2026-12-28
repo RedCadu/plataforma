@@ -1,0 +1,123 @@
+{
+ "tag": "Tema da sala 16",
+ "titulo": [
+  "Jovem trabalhador",
+  "na escola"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Valorização. O tema pede apoio à permanência do jovem que precisa trabalhar.",
+   "É ela que manda na frase."
+  ],
+  [
+   "Capitães da Areia",
+   "No romance de Jorge Amado, meninos abandonados sobrevivem nas ruas de Salvador, longe da escola.",
+   "Introdução: a infância pobre vai cedo para a luta."
+  ],
+  [
+   "Vidas Secas",
+   "No romance de Graciliano Ramos, os filhos de Fabiano crescem sem escola.",
+   "Introdução: sem estudo, a pobreza passa de geração em geração."
+  ],
+  [
+   "Lei de Diretrizes e Bases",
+   "Prevê ensino noturno adequado às condições do aluno.",
+   "Lado 1: a lei já reconhece o jovem trabalhador."
+  ],
+  [
+   "Jessé Souza",
+   "Em A Ralé Brasileira, mostra como a necessidade imediata prende os pobres a um ciclo de exclusão.",
+   "Lado 2, caminho A: renda que não espera."
+  ],
+  [
+   "Anísio Teixeira",
+   "Em Educação Não É Privilégio, defende a escola que prepara para a vida, e não só para provas.",
+   "Lado 2, caminho B: escola distante da vida."
+  ],
+  [
+   "Milton Santos",
+   "Em O Espaço do Cidadão, mostra a cidadania mutilada de quem não acessa os direitos básicos.",
+   "Lado 2, caminho C: cansaço e repetência."
+  ],
+  [
+   "Quem é mais afetado",
+   "Jovens trabalhadores de famílias pobres, sobretudo os homens.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Abandono é sair no meio do ano. Evasão é não se matricular no ano seguinte.",
+   "Não use uma palavra no lugar da outra."
+  ],
+  [
+   "Proposta",
+   "O Ministério da Educação amplia o Pé-de-Meia, por meio da inclusão automática dos jovens do CadÚnico.",
+   "Complete com finalidade e detalhamento."
+  ]
+ ],
+ "palavras": [
+  "PERMANÊNCIA",
+  "EVASÃO",
+  "ABANDONO",
+  "DIPLOMA",
+  "TRABALHO",
+  "CANSAÇO",
+  "FUTURO",
+  "RENDA",
+  "TUTORIA"
+ ],
+ "quiz": [
+  [
+   "Qual palavra manda nesta frase-tema?",
+   [
+    "Jovens",
+    "Valorização",
+    "Escolar"
+   ],
+   1,
+   "Ela pede apoio à permanência de quem precisa trabalhar."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "O Pé-de-Meia",
+    "Capitães da Areia",
+    "O Espaço do Cidadão"
+   ],
+   0,
+   "Ele vem no texto 5. Traga algo seu."
+  ],
+  [
+   "Você escolheu cansaço e repetência. Qual autor combina?",
+   [
+    "Anísio Teixeira",
+    "Jessé Souza",
+    "Milton Santos"
+   ],
+   2,
+   "Ele mostra a cidadania mutilada de quem não acessa os direitos."
+  ],
+  [
+   "Qual frase foge do problema?",
+   [
+    "O jovem larga a escola por preguiça",
+    "A família precisa do salário agora",
+    "O horário da aula bate com o do trabalho"
+   ],
+   0,
+   "Os textos da prova mostram a necessidade de trabalhar."
+  ],
+  [
+   "Qual proposta está completa?",
+   [
+    "O jovem deve se esforçar mais",
+    "É preciso valorizar a educação no país",
+    "O MEC deve ampliar o Pé-de-Meia, por meio da inclusão automática dos jovens do CadÚnico, com bônus para quem concluir, para o estudo disputar com o salário imediato"
+   ],
+   2,
+   "Tem quem faz, o que faz, como faz, para quê e um detalhe."
+  ]
+ ]
+}

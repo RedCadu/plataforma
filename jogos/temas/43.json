@@ -1,0 +1,123 @@
+{
+ "tag": "Tema da sala 13",
+ "titulo": [
+  "Bets e",
+  "baixa renda"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Impactos. O tema pede os efeitos das bets no orçamento das famílias pobres.",
+   "É ela que manda na frase."
+  ],
+  [
+   "A Hora da Estrela",
+   "No romance de Clarice Lispector, a cartomante promete a Macabéa um futuro rico.",
+   "Introdução: a sorte fácil seduz quem tem pouco."
+  ],
+  [
+   "Admirável Mundo Novo",
+   "No romance de Aldous Huxley, os cidadãos consomem o soma para esquecer a realidade.",
+   "Introdução: o prazer imediato anestesia a consciência."
+  ],
+  [
+   "Código de Defesa do Consumidor",
+   "Proíbe a publicidade enganosa e abusiva.",
+   "Lado 1: o consumidor já tem proteção contra a promessa falsa."
+  ],
+  [
+   "Jessé Souza",
+   "Em A Ralé Brasileira, mostra a classe que vive na precariedade, exposta a promessas de saída fácil.",
+   "Lado 2, caminho A: renda que escorre."
+  ],
+  [
+   "Eli Pariser",
+   "Em O Filtro Invisível, mostra como algoritmos escolhem o que cada usuário vê.",
+   "Lado 2, caminho B: promessa de ganho fácil."
+  ],
+  [
+   "Ailton Krenak",
+   "Em A Vida Não É Útil, critica a sociedade que transforma a vida em busca de lucro.",
+   "Lado 2, caminho C: vício que adoece."
+  ],
+  [
+   "Quem é mais afetado",
+   "Famílias de baixa renda e beneficiários de programas sociais.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Culpar só a família que aposta foge do problema.",
+   "O foco é a promessa de ganho fácil e a falta de proteção."
+  ],
+  [
+   "Proposta",
+   "O Ministério da Fazenda limita o valor apostado por mês conforme a renda, por regras nas plataformas.",
+   "Complete com finalidade e detalhamento."
+  ]
+ ],
+ "palavras": [
+  "APOSTA",
+  "DÍVIDA",
+  "ORÇAMENTO",
+  "ALGORITMO",
+  "PUBLICIDADE",
+  "VÍCIO",
+  "SEGURANÇA",
+  "AUTONOMIA",
+  "PROMESSA"
+ ],
+ "quiz": [
+  [
+   "Qual palavra manda nesta frase-tema?",
+   [
+    "Impactos",
+    "Brasil",
+    "Financeira"
+   ],
+   0,
+   "Ela pede os efeitos das bets na vida das famílias."
+  ],
+  [
+   "Você escolheu promessa de ganho fácil. Qual autor combina?",
+   [
+    "Ailton Krenak",
+    "Eli Pariser",
+    "Jessé Souza"
+   ],
+   1,
+   "Ele mostra como o algoritmo escolhe o que cada um vê."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "Admirável Mundo Novo",
+    "O Filtro Invisível",
+    "O gasto de mais de R$ 30 bilhões por mês"
+   ],
+   2,
+   "Ele vem no texto 2. Traga algo seu."
+  ],
+  [
+   "Qual frase foge do problema?",
+   [
+    "O dinheiro da comida vai para a aposta",
+    "O influenciador vende a bet como renda extra",
+    "A família pobre se endivida porque é irresponsável"
+   ],
+   2,
+   "O foco é a promessa de ganho fácil e a falta de proteção."
+  ],
+  [
+   "Qual proposta está completa?",
+   [
+    "As pessoas devem parar de apostar",
+    "O Ministério da Fazenda deve limitar o valor apostado conforme a renda, por meio de regras nas plataformas, com bloqueio automático no teto, para proteger o dinheiro da casa",
+    "É urgente combater as bets no Brasil"
+   ],
+   1,
+   "Tem quem faz, o que faz, como faz, para quê e um detalhe."
+  ]
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "tag": "Tema da sala 12",
+ "titulo": [
+  "Ecoturismo",
+  "em MS"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Impactos. O tema pede as consequências para a economia e para as comunidades.",
+   "Falar só de dinheiro deixa metade da frase de fora."
+  ],
+  [
+   "A viola pantaneira",
+   "A música de Almir Sater levou o som e a paisagem do Pantanal para o país inteiro.",
+   "Introdução: a cultura regional virou cartão-postal."
+  ],
+  [
+   "Inocência",
+   "No romance de Taunay, o sertão de Sant’Ana do Paranaíba é isolado e distante.",
+   "Introdução: o “fim de mundo” virou destino turístico."
+  ],
+  [
+   "Lei das Unidades de Conservação",
+   "Permite a visitação em áreas protegidas, como a Serra da Bodoquena.",
+   "Lado 1: a natureza em pé também gera renda."
+  ],
+  [
+   "Jessé Souza",
+   "Em A Elite do Atraso, mostra como o Brasil naturaliza os privilégios de poucos.",
+   "Lado 2, caminho A: natureza privatizada e cara."
+  ],
+  [
+   "Darcy Ribeiro",
+   "Em O Povo Brasileiro, os povos originários foram tratados como obstáculo ou mão de obra.",
+   "Lado 2, caminho B: povos tradicionais como cenário."
+  ],
+  [
+   "Nêgo Bispo",
+   "Em A Terra Dá, a Terra Quer, opõe quem esgota a terra a quem vive em troca com ela.",
+   "Lado 2, caminho C: agro e turismo disputam a água."
+  ],
+  [
+   "Quem é mais afetado",
+   "Povos indígenas, quilombolas, ribeirinhos e trabalhadores do setor com renda baixa.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Elogiar Bonito do começo ao fim vira propaganda, e não argumento.",
+   "A frase-tema também pergunta pelas comunidades."
+  ],
+  [
+   "Fecho",
+   "Na UEMS, feche com um caminho ligado à sua tese: a natureza ao alcance de todos.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "NATUREZA",
+  "RENDA",
+  "VISITANTE",
+  "PATRIMÔNIO",
+  "CONSERVAÇÃO",
+  "COMUNIDADE",
+  "TERRITÓRIO",
+  "IDENTIDADE",
+  "ACESSO"
+ ],
+ "quiz": [
+  [
+   "O que a frase-tema pede?",
+   [
+    "A história do Pantanal",
+    "Uma lista de passeios em Bonito",
+    "Os impactos na economia e nas comunidades"
+   ],
+   2,
+   "“Impactos” manda na frase e vale para os dois lugares."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "O voucher único de Bonito",
+    "A Elite do Atraso",
+    "A viola de Almir Sater"
+   ],
+   0,
+   "Ele vem no texto 3. Traga algo seu."
+  ],
+  [
+   "Você escolheu os povos tradicionais como cenário. Qual autor combina?",
+   [
+    "Nêgo Bispo",
+    "Darcy Ribeiro",
+    "Jessé Souza"
+   ],
+   1,
+   "Ele mostra como os povos originários foram tratados na formação do país."
+  ],
+  [
+   "Qual frase fica fora do tema?",
+   [
+    "O passeio caro afasta o morador",
+    "A lavoura ameaça a água cristalina",
+    "Viajar faz bem para a mente"
+   ],
+   2,
+   "Ela serve para qualquer viagem e não fala de MS nem das comunidades."
+  ],
+  [
+   "Qual fecho combina com a UEMS?",
+   [
+    "O ecoturismo só será justo quando as comunidades decidirem e lucrarem com ele",
+    "O Ministério do Turismo deve fazer campanhas, por meio da TV, para atrair visitantes",
+    "É preciso valorizar mais a natureza"
+   ],
+   0,
+   "Pede uma saída ligada à tese, sem montar a proposta do ENEM."
+  ]
+ ]
+}

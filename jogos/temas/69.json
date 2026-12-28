@@ -1,0 +1,123 @@
+{
+ "tag": "Tema da sala 11",
+ "titulo": [
+  "Algoritmos",
+  "e consumo"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Impactos. O tema pede os efeitos do algoritmo no jeito de comprar.",
+   "Mostre o que muda no bolso e no planeta."
+  ],
+  [
+   "Vida para Consumo",
+   "Em Zygmunt Bauman, as pessoas são consumidoras e mercadorias ao mesmo tempo.",
+   "Introdução: o usuário virou comprador e dado."
+  ],
+  [
+   "1984",
+   "No romance de George Orwell, o Grande Irmão vigia cada passo dos cidadãos.",
+   "Introdução: agora a plataforma vigia para vender."
+  ],
+  [
+   "Lei do Superendividamento",
+   "Prevê a renegociação das dívidas e preserva o mínimo para viver.",
+   "Lado 1: o consumidor já tem proteção."
+  ],
+  [
+   "Marilena Chauí",
+   "Em O que é Ideologia, mostra como o que foi construído passa a parecer natural.",
+   "Lado 2, caminho A: compra por impulso."
+  ],
+  [
+   "Milton Santos",
+   "Em Por uma Outra Globalização, critica o consumo transformado em ideal de vida.",
+   "Lado 2, caminho B: parcelado até perder a conta."
+  ],
+  [
+   "Ailton Krenak",
+   "Critica uma humanidade que consome a Terra como se ela fosse infinita.",
+   "Lado 2, caminho C: trocar antes de estragar."
+  ],
+  [
+   "Quem é mais afetado",
+   "Famílias endividadas no cartão e jovens expostos a anúncios o dia inteiro.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Escrever que a culpa é só do consumidor esquece o tema.",
+   "A frase fala do algoritmo: ele precisa aparecer."
+  ],
+  [
+   "Fecho",
+   "Na UFMS, feche com um caminho ligado à sua tese: uma pausa antes do clique.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "ALGORITMO",
+  "IMPULSO",
+  "CONSUMO",
+  "ANÚNCIO",
+  "DÍVIDA",
+  "DESCARTE",
+  "DESEJO",
+  "ORÇAMENTO",
+  "ESCOLHA"
+ ],
+ "quiz": [
+  [
+   "Qual palavra manda nesta frase-tema?",
+   [
+    "Brasileiros",
+    "Impactos",
+    "Comportamento"
+   ],
+   1,
+   "Ela pede os efeitos do algoritmo sobre o consumo."
+  ],
+  [
+   "Você escolheu trocar antes de estragar. Qual autor combina?",
+   [
+    "Ailton Krenak",
+    "George Orwell",
+    "Marilena Chauí"
+   ],
+   0,
+   "Ele critica quem consome a Terra como se fosse infinita."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "1984",
+    "Vida para Consumo",
+    "O direito de desistir da compra em sete dias"
+   ],
+   2,
+   "Ele vem no texto 5. Traga algo seu."
+  ],
+  [
+   "Qual frase esquece o algoritmo?",
+   [
+    "O anúncio segue o consumidor em todas as redes",
+    "A culpa é só de quem gasta demais",
+    "A plataforma lê sinais de comportamento"
+   ],
+   1,
+   "O tema pede os impactos do algoritmo, e não um julgamento do consumidor."
+  ],
+  [
+   "Qual fecho combina com a UFMS?",
+   [
+    "O brasileiro só vai comprar com liberdade quando houver pausa antes do clique",
+    "O Congresso deve criar uma lei, por meio de votação, para fechar as lojas on-line",
+    "É preciso conscientizar os consumidores"
+   ],
+   0,
+   "Pede uma saída ligada à tese, sem montar a proposta do ENEM."
+  ]
+ ]
+}

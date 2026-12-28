@@ -1,0 +1,123 @@
+{
+ "tag": "Tema da sala 15",
+ "titulo": [
+  "Celular e",
+  "atenção"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Desafios. A frase quer saber o que ainda atrapalha a atenção, mesmo com o celular restrito.",
+   "A restrição é o começo, e não o fim do texto."
+  ],
+  [
+   "Ulisses e as sereias",
+   "Na Odisseia, o herói pede para ser amarrado ao mastro e resiste ao canto.",
+   "Introdução: a escola virou o mastro."
+  ],
+  [
+   "Constituição Federal, art. 205",
+   "Define a educação como direito de todos, para o pleno desenvolvimento da pessoa.",
+   "Lado 1: a restrição já protege a atenção."
+  ],
+  [
+   "Jonathan Haidt",
+   "Em A Geração Ansiosa, o smartphone reconfigurou a infância e ampliou a ansiedade.",
+   "Lado 2, caminho A: vício em notificação."
+  ],
+  [
+   "Michel Foucault",
+   "Em Vigiar e Punir, a disciplina imposta de fora gera obediência, e não convicção.",
+   "Lado 2, caminho B: adesão difícil."
+  ],
+  [
+   "Nicholas Carr",
+   "Em A Geração Superficial, a internet treina o cérebro para a leitura rápida e dispersa.",
+   "Lado 2, caminho C: leitura rasa."
+  ],
+  [
+   "Quem é mais afetado",
+   "Estudantes da educação básica, sobretudo os do ensino médio.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "A lei não proíbe toda tecnologia: o uso pedagógico, com o professor, continua permitido.",
+   "Não escreva que a escola baniu a tela."
+  ],
+  [
+   "O que já está na prova",
+   "A lei do celular, a TIC Kids e a pesquisa da Frente Parlamentar.",
+   "Traga um repertório seu."
+  ],
+  [
+   "Fecho",
+   "Na UFGD, retome a alusão e peça uma saída ligada à tese: a proteção não pode terminar no portão da escola.",
+   "Sem montar a proposta do ENEM."
+  ]
+ ],
+ "palavras": [
+  "ATENÇÃO",
+  "NOTIFICAÇÃO",
+  "HIPERCONEXÃO",
+  "DISTRAÇÃO",
+  "CONVIVÊNCIA",
+  "LEITURA",
+  "ANSIEDADE",
+  "DISCIPLINA",
+  "FAMÍLIA"
+ ],
+ "quiz": [
+  [
+   "Qual palavra manda nesta frase-tema?",
+   [
+    "Celular",
+    "Desafios",
+    "Tempos"
+   ],
+   1,
+   "Ela pede o que ainda atrapalha a atenção."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "A lei que restringe o celular na escola",
+    "O canto das sereias",
+    "A Geração Ansiosa"
+   ],
+   0,
+   "Ela vem no texto 5. Traga algo seu."
+  ],
+  [
+   "Você escolheu a leitura rasa. Qual autor combina?",
+   [
+    "Michel Foucault",
+    "Jonathan Haidt",
+    "Nicholas Carr"
+   ],
+   2,
+   "Ele mostra o cérebro treinado para a leitura rápida."
+  ],
+  [
+   "O que o mastro de Ulisses representa neste tema?",
+   [
+    "O celular na mochila",
+    "A regra que ajuda a resistir à tentação",
+    "O castigo para o aluno distraído"
+   ],
+   1,
+   "O herói sabe: sozinho, não resistiria."
+  ],
+  [
+   "Qual fecho combina com a UFGD?",
+   [
+    "O MEC deve, por meio de verbas, criar um projeto, a fim de acabar com o celular",
+    "É preciso ter bom senso",
+    "A atenção só estará protegida quando o cuidado com as telas também chegar em casa"
+   ],
+   2,
+   "É uma saída ligada à tese, sem a proposta do ENEM."
+  ]
+ ]
+}
