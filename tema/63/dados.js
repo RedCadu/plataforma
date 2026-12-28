@@ -16,7 +16,7 @@ const PARAGRAFO=[
  ['k','Entretanto, embora registrar a infância seja um gesto de afeto, a exposição nas redes sociais viola a privacidade de uma criança sem idade para consentir.'],
  ['v','De fato, a foto no banho, a birra no mercado e o uniforme da escola ficam à vista de desconhecidos. Anos depois, o adolescente encontra na rede um passado escolhido por outra pessoa.'],
  ['a','Esse passado fora do controle do filho também dá lucro, como explica Shoshana Zuboff, em “A Era do Capitalismo de Vigilância”, pois as plataformas usam como matéria-prima cada foto publicada pela família.'],
- ['g','Assim, o carinho dos pais entrega às empresas uma história de direito da criança.']];
+ ['g','Assim, o carinho dos pais entrega às empresas uma história que pertence à criança.']];
 window.TEMA={
  titulo:'Exposição infantil',selos:['Tema da sala 8','UFMS'],fecho:true,arte:'Celular com um ursinho na tela, que ganha uma cortina de proteção a cada etapa',
  frase:'<b>Exposição infantil</b> nas <b>redes sociais</b>: <b>afeto compartilhado</b> ou <b>violação da privacidade</b>?',

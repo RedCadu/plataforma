@@ -1,0 +1,123 @@
+{
+ "tag": "Tema da sala 19",
+ "titulo": [
+  "Infância",
+  "hiperconectada"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Garantia. O tema pede como garantir proteção integral à criança em um mundo conectado.",
+   "Contar que a criança usa muito o celular é pouco."
+  ],
+  [
+   "1984",
+   "No romance de George Orwell, o Grande Irmão observa todos, o tempo todo, pelas teletelas.",
+   "Introdução: hoje, a própria criança se expõe às telas."
+  ],
+  [
+   "Fahrenheit 451",
+   "No livro de Ray Bradbury, as famílias passam o dia diante de telões nas paredes da sala.",
+   "Introdução: a tela ocupa o lugar da conversa em família."
+  ],
+  [
+   "Convenção sobre os Direitos da Criança",
+   "O tratado da ONU põe o interesse da criança em primeiro lugar, em qualquer espaço.",
+   "Lado 1: o Brasil já protege a criança na rede."
+  ],
+  [
+   "Jonathan Haidt",
+   "Em A Geração Ansiosa, o smartphone substitui a infância do brincar pela infância da tela.",
+   "Lado 2, caminho A: acesso cada vez mais cedo."
+  ],
+  [
+   "Eli Pariser",
+   "Em O Filtro Invisível, algoritmos decidem o que cada usuário vê, sem que ele perceba.",
+   "Lado 2, caminho B: adultização e exposição."
+  ],
+  [
+   "Nicholas Carr",
+   "Em A Geração Superficial, a internet molda o cérebro para a distração constante.",
+   "Lado 2, caminho C: pais sem mediação."
+  ],
+  [
+   "Quem é mais afetado",
+   "Crianças, sobretudo as que usam telas sem supervisão.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Defender o fim da internet para crianças foge do tema.",
+   "O foco é proteger a criança enquanto ela está conectada."
+  ],
+  [
+   "Proposta",
+   "A Agência Nacional de Proteção de Dados fiscaliza o ECA Digital, com auditorias e multas às plataformas.",
+   "Complete com finalidade e detalhamento."
+  ]
+ ],
+ "palavras": [
+  "INFÂNCIA",
+  "PROTEÇÃO",
+  "MEDIAÇÃO",
+  "SUPERVISÃO",
+  "ALGORITMO",
+  "EXPOSIÇÃO",
+  "VIGILÂNCIA",
+  "PLATAFORMA",
+  "BRINCADEIRA"
+ ],
+ "quiz": [
+  [
+   "Qual palavra manda nesta frase-tema?",
+   [
+    "Garantia",
+    "Brasil",
+    "Crianças"
+   ],
+   0,
+   "Ela pede como garantir a proteção integral."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "A Geração Ansiosa",
+    "1984",
+    "O ECA Digital"
+   ],
+   2,
+   "Ele aparece nos textos 2 e 5. Traga algo seu."
+  ],
+  [
+   "Você escolheu adultização e exposição. Qual autor combina?",
+   [
+    "Nicholas Carr",
+    "Eli Pariser",
+    "Ray Bradbury"
+   ],
+   1,
+   "Ele mostra o algoritmo que escolhe o que cada um vê."
+  ],
+  [
+   "Qual frase foge do problema?",
+   [
+    "A solução é proibir a internet para sempre",
+    "Falta aos pais tempo para acompanhar os filhos",
+    "A criança pequena já vive diante da tela"
+   ],
+   0,
+   "O tema pede proteção no mundo conectado, e não o fim da conexão."
+  ],
+  [
+   "Qual proposta está completa, no modelo do ENEM?",
+   [
+    "Os pais precisam ter mais consciência",
+    "O governo deve fazer campanhas",
+    "As escolas devem oferecer oficinas de mediação parental, por meio de encontros com especialistas e com materiais simples, para que os pais acompanhem o uso da rede"
+   ],
+   2,
+   "Tem agente, ação, meio, detalhamento e finalidade."
+  ]
+ ]
+}

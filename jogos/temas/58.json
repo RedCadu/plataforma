@@ -1,0 +1,123 @@
+{
+ "tag": "Tema da sala 18",
+ "titulo": [
+  "Direitos dos",
+  "povos indígenas"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Efetivação. É o direito que sai da lei e chega à vida.",
+   "“Desdobramentos” pede o que acontece quando ele não chega."
+  ],
+  [
+   "Marçal de Souza",
+   "O líder Guarani denunciou ao papa a invasão das terras indígenas e foi assassinado em MS.",
+   "Introdução: defender a terra custa vidas."
+  ],
+  [
+   "Torto Arado",
+   "No romance de Itamar Vieira Junior, famílias trabalham uma terra que não podem possuir.",
+   "Introdução: quem cuida da terra nem sempre tem direito a ela."
+  ],
+  [
+   "Lei da História e Cultura Indígena",
+   "Torna obrigatório o ensino da história e da cultura indígena nas escolas.",
+   "Lado 1: a escola combate o preconceito."
+  ],
+  [
+   "Gilberto Dimenstein",
+   "Em O Cidadão de Papel, há direitos que existem no papel e não chegam à vida.",
+   "Lado 2, caminho A: confinamento."
+  ],
+  [
+   "Ailton Krenak",
+   "Em Ideias para Adiar o Fim do Mundo, a humanidade é um clube fechado.",
+   "Lado 2, caminho B: trabalho precário."
+  ],
+  [
+   "Milton Santos",
+   "Em O Espaço do Cidadão, mostra a cidadania mutilada nos territórios esquecidos.",
+   "Lado 2, caminho C: conflito e morte."
+  ],
+  [
+   "Quem é mais afetado",
+   "Os povos Guarani, Kaiowá e Terena de Mato Grosso do Sul.",
+   "A lente social da frase. Dê o nome dos povos."
+  ],
+  [
+   "Cuidado!",
+   "Prefira “povos indígenas” a “índios”: são povos diferentes, com línguas e histórias próprias.",
+   "O nome certo mostra respeito e domínio do tema."
+  ],
+  [
+   "Fecho",
+   "Na UEMS, feche com um caminho ligado à sua tese: a demarcação precisa sair do papel.",
+   "O pedido responde ao caminho que você escolheu."
+  ]
+ ],
+ "palavras": [
+  "DEMARCAÇÃO",
+  "TERRITÓRIO",
+  "ALDEIA",
+  "DIGNIDADE",
+  "JUSTIÇA",
+  "RESPEITO",
+  "ANCESTRAL",
+  "CULTURA",
+  "CIDADANIA"
+ ],
+ "quiz": [
+  [
+   "O que significa “efetivação” nesta frase-tema?",
+   [
+    "A criação de uma lei nova",
+    "O direito cumprido na prática",
+    "A opinião de cada povo"
+   ],
+   1,
+   "A lei já existe. O tema pergunta se ela chega à vida."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "A Reserva Indígena de Dourados",
+    "Torto Arado",
+    "A denúncia de Marçal de Souza"
+   ],
+   0,
+   "Ela vem no texto 3. Traga algo seu."
+  ],
+  [
+   "Você escolheu o confinamento. Qual autor combina?",
+   [
+    "Ailton Krenak",
+    "Itamar Vieira Junior",
+    "Gilberto Dimenstein"
+   ],
+   2,
+   "Ele mostra direitos que existem no papel e não chegam à vida."
+  ],
+  [
+   "Qual frase repete um preconceito?",
+   [
+    "Os Terena vivem em aldeias e em cidades de MS",
+    "Indígena que mora na cidade deixa de ser indígena",
+    "Muitas famílias esperam a demarcação"
+   ],
+   1,
+   "A própria consciência define a identidade, como mostra o texto 1."
+  ],
+  [
+   "Qual fecho responde ao confinamento?",
+   [
+    "Concluir as demarcações, para que o direito deixe de existir só no papel",
+    "Fiscalizar as usinas do estado",
+    "Pedir mais respeito a todos"
+   ],
+   0,
+   "O fecho segue a mesma letra do caminho: terra para viver."
+  ]
+ ]
+}

@@ -14,7 +14,7 @@ const CAMINHOS={
  C:{t:'Agro e turismo disputam a mesma água',d:'Lavouras sem manejo adequado turvam os rios cristalinos.',a:5,p:'As águas acima do lucro imediato',e:[['Pede','equilíbrio entre a produção agrícola e a proteção dos rios'],['Vantagem','as águas seguem cristalinas, e a renda do turismo se mantém']]}};
 const PARAGRAFO=[
  ['k','Entretanto, embora o ecoturismo movimente a economia sul-mato-grossense, a renda nem sempre alcança as comunidades do estado.'],
- ['v','De fato, a cerâmica e a cultura dos povos indígenas atraem o visitante, mas é o comércio quem define o preço e fica com o lucro. Em Miranda, artesãos terena já receberam por uma peça muito menos do valor pedido.'],
+ ['v','De fato, a cerâmica e a cultura dos povos indígenas atraem o visitante, mas é o comércio quem define o preço e fica com o lucro. Em Miranda, artesãos terena já receberam por uma peça um valor bem abaixo do pedido.'],
  ['a','O trabalho aproveitado sem retorno justo repete a história contada por Darcy Ribeiro, em “O Povo Brasileiro”, de um país erguido com a mão de obra indígena, desgastada até o limite em proveito do colonizador.'],
  ['g','Assim, o ecoturismo enriquece a loja e a pousada, enquanto a comunidade continua na foto e fora da conta.']];
 window.TEMA={

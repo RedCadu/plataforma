@@ -1,0 +1,123 @@
+{
+ "tag": "Tema da sala 20",
+ "titulo": [
+  "Cigarro",
+  "eletrônico"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Impactos. O tema pede os efeitos do vape na vida dos jovens, e não só a descrição do aparelho.",
+   "Mostre consequências: dependência, saúde e convivência."
+  ],
+  [
+   "O Cavalo de Troia",
+   "Os gregos entregam um presente bonito, com soldados escondidos dentro.",
+   "Introdução: o sabor doce esconde a nicotina."
+  ],
+  [
+   "Obrigado por Fumar",
+   "No filme de Jason Reitman, um porta-voz do tabaco usa a dúvida para defender o cigarro.",
+   "Introdução: hoje a dúvida é a “alternativa menos nociva”."
+  ],
+  [
+   "Lei Antifumo",
+   "Proíbe o fumo em ambientes coletivos fechados e protege quem não fuma.",
+   "Lado 1: o Brasil é referência no combate ao cigarro."
+  ],
+  [
+   "Milton Santos",
+   "Em Por uma Outra Globalização, a publicidade das grandes empresas fabrica o desejo de consumo.",
+   "Lado 2, caminho A: sabor de fruta, dose de nicotina."
+  ],
+  [
+   "Gilberto Dimenstein",
+   "Em O Cidadão de Papel, há direitos que existem no papel e não chegam à vida.",
+   "Lado 2, caminho B: proibido, mas à venda."
+  ],
+  [
+   "Jurandir Freire Costa",
+   "Em O Vestígio e a Aura, analisa a moral do espetáculo: a identidade construída pela imagem.",
+   "Lado 2, caminho C: fumaça para pertencer."
+  ],
+  [
+   "Quem é mais afetado",
+   "Adolescentes e jovens, sobretudo meninas e alunos da rede pública.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Escrever que o vape faz menos mal repete o senso comum que a prova combate.",
+   "Os textos mostram dependência e uso duplo."
+  ],
+  [
+   "Fecho",
+   "Na UFMS, feche com um caminho ligado à sua tese: a proibição precisa sair do papel.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "NICOTINA",
+  "DEPENDÊNCIA",
+  "FUMAÇA",
+  "PULMÃO",
+  "PUBLICIDADE",
+  "PROIBIÇÃO",
+  "DISFARCE",
+  "PREVENÇÃO",
+  "JUVENTUDE"
+ ],
+ "quiz": [
+  [
+   "Qual palavra manda nesta frase-tema?",
+   [
+    "Cigarros",
+    "Brasileiros",
+    "Impactos"
+   ],
+   2,
+   "Ela pede os efeitos do vape na vida dos jovens."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "A proibição da Anvisa",
+    "A Lei Antifumo",
+    "O Cavalo de Troia"
+   ],
+   0,
+   "Ela vem no texto 5. Traga algo seu."
+  ],
+  [
+   "Você escolheu “Proibido, mas à venda”. Qual autor combina?",
+   [
+    "Milton Santos",
+    "Gilberto Dimenstein",
+    "Jurandir Freire Costa"
+   ],
+   1,
+   "Ele mostra direitos que existem no papel e não chegam à vida."
+  ],
+  [
+   "O Cavalo de Troia ajuda a mostrar o quê?",
+   [
+    "A coragem de quem fuma",
+    "O perigo disfarçado de algo atraente",
+    "A origem do tabaco na Grécia"
+   ],
+   1,
+   "O sabor e o design escondem a nicotina."
+  ],
+  [
+   "Qual fecho combina com a UFMS?",
+   [
+    "Interromper de fato a venda ilegal afasta a nicotina dos adolescentes",
+    "O Ministério da Saúde deve criar um programa, por meio de verbas, com detalhamento",
+    "Basta cada jovem ter força de vontade"
+   ],
+   0,
+   "Pede uma saída ligada à tese, sem montar a proposta do ENEM."
+  ]
+ ]
+}

@@ -14,7 +14,7 @@ const CAMINHOS={
 const PARAGRAFO=[
  ['k','Entretanto, embora a Constituição proíba a escolha pela idade, o mercado de trabalho brasileiro ainda descarta a experiência dos profissionais maduros.'],
  ['v','De fato, anúncios de vaga pedem perfil jovem, e o currículo de uma pessoa com trinta anos de profissão é eliminado antes da entrevista. Onde existe conhecimento, a empresa enxerga apenas custo.'],
- ['a','A conta fria da empresa segue a lógica criticada por Ailton Krenak, em “A Vida Não é Útil”, pois reduz a pessoa à utilidade e trata como descartável o trabalhador mais velho.'],
+ ['a','A conta fria da empresa segue a lógica criticada por Ailton Krenak, em “A Vida Não É Útil”, pois reduz a pessoa à utilidade e trata como descartável o trabalhador mais velho.'],
  ['g','Assim, a experiência recebe elogio no discurso e perde valor na hora da contratação.']];
 window.TEMA={
  titulo:'Etarismo no trabalho',selos:['Tema da sala 9','UFGD'],fecho:true,arte:'Escada de trabalho com degraus faltando, que se completa a cada etapa',

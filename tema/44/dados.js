@@ -16,7 +16,7 @@ const CAMINHOS={
 const PARAGRAFO=[
  ['k','Entretanto, embora a lei preveja o ensino noturno, muitos jovens brasileiros ainda trocam a escola pelo trabalho.'],
  ['v','De fato, um entregador de dezoito anos passa o dia na rua, chega à aula depois do intervalo e dorme sobre o caderno. Na semana da prova, escolhe o turno extra, porque o aluguel vence antes do boletim.'],
- ['a','A mesma troca marcou a infância de Florestan Fernandes, obrigado a trabalhar aos seis anos e a deixar o primário. Mais tarde, o sociólogo voltou aos estudos por um curso noturno e defendeu a escola pública.'],
+ ['a','A mesma troca marcou a infância de Florestan Fernandes, obrigado a trabalhar aos seis anos e a deixar o primário. Mais tarde, o sociólogo voltou aos estudos por um curso para jovens e adultos e defendeu a escola pública.'],
  ['g','Assim, sem uma escola compatível com o trabalho, o jovem de hoje perde a oportunidade aproveitada por Florestan, e a permanência continua a ser privilégio.']];
 window.TEMA={
  titulo:'Permanência escolar',selos:['Tema da sala 16','ENEM'],arte:'Ponte entre o trabalho e a escola, com uma tábua a mais a cada etapa',

@@ -16,7 +16,7 @@ const CAMINHOS={
 const PARAGRAFO=[
  ['k','Entretanto, embora a Constituição garanta o acesso à cultura, o livro ainda não chega aos jovens de baixa renda no Brasil.'],
  ['v','De fato, na periferia, a livraria fica longe, e o preço do livro disputa espaço com a conta do mercado. Na escola, muitas vezes, a biblioteca não existe ou vira depósito de carteiras.'],
- ['a','Essa escola sem livros contraria a defesa de Anísio Teixeira, em “Educação Não é Privilégio”, de um ensino público completo, capaz de oferecer ao filho do trabalhador a mesma formação do filho do rico.'],
+ ['a','Essa escola sem livros contraria a defesa de Anísio Teixeira, em “Educação Não É Privilégio”, de um ensino público completo, capaz de oferecer ao filho do trabalhador a mesma formação do filho do rico.'],
  ['g','Assim, sem biblioteca em casa nem na escola, o jovem de baixa renda continua longe da leitura, e o livro permanece um privilégio.']];
 window.TEMA={
  titulo:'Leitura entre jovens',selos:['Tema da sala 10','ENEM'],arte:'Porta em forma de livro, que se abre e acende a cada etapa',
