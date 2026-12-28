@@ -1,0 +1,123 @@
+{
+ "tag": "Tema da sala 30",
+ "titulo": [
+  "Polarização política",
+  "na escola"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Reflexos. O tema pede como a briga política dos adultos aparece na escola.",
+   "Falar só de eleição foge da convivência escolar."
+  ],
+  [
+   "Esaú e Jacó",
+   "Em Machado de Assis, os gêmeos Pedro e Paulo brigam por causa da política.",
+   "Introdução: a política ainda divide colegas de turma."
+  ],
+  [
+   "O homem cordial",
+   "Em Raízes do Brasil, Sérgio Buarque de Holanda mostra que o brasileiro age mais pela emoção do que pela regra.",
+   "Introdução: nas redes, a emoção virou hostilidade."
+  ],
+  [
+   "Lei do Grêmio Livre",
+   "Garante aos estudantes o direito de se organizar dentro da escola.",
+   "Lado 1: o debate já faz parte da vida escolar."
+  ],
+  [
+   "Luiz Felipe Pondé",
+   "Em A Era do Ressentimento, mostra o sentimento que guia o debate contemporâneo.",
+   "Lado 2, caminho A: as redes armam o conflito."
+  ],
+  [
+   "Anísio Teixeira",
+   "Em Educação Não É Privilégio, a escola pública é espaço de formação democrática.",
+   "Lado 2, caminho B: o professor sob suspeita."
+  ],
+  [
+   "Leandro Karnal",
+   "Em Todos Contra Todos, analisa o ódio como prática cotidiana no Brasil.",
+   "Lado 2, caminho C: o rótulo vira exclusão."
+  ],
+  [
+   "Quem é mais afetado",
+   "Estudantes que pensam diferente da maioria, professores e famílias das escolas de MS.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Não defenda partido nem ataque candidato: o tema é a convivência na escola.",
+   "Critique a intolerância, venha ela de onde vier."
+  ],
+  [
+   "Fecho",
+   "Na UEMS, feche com um caminho ligado à sua tese: desarmar o debate na escola.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "DIÁLOGO",
+  "TOLERÂNCIA",
+  "DIVERGÊNCIA",
+  "EMPATIA",
+  "RESPEITO",
+  "DEBATE",
+  "MEDIAÇÃO",
+  "CONVIVÊNCIA",
+  "PLURALISMO"
+ ],
+ "quiz": [
+  [
+   "Qual palavra manda nesta frase-tema?",
+   [
+    "Política",
+    "Reflexos",
+    "Escolar"
+   ],
+   1,
+   "Ela pede como a polarização aparece na convivência da escola."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "Esaú e Jacó",
+    "A Lei do Grêmio Livre",
+    "A lei que incluiu o bullying no Código Penal"
+   ],
+   2,
+   "Ela vem no texto 2. Traga algo seu."
+  ],
+  [
+   "Você escolheu o rótulo que vira exclusão. Qual autor combina?",
+   [
+    "Leandro Karnal",
+    "Anísio Teixeira",
+    "Machado de Assis"
+   ],
+   0,
+   "Em Todos Contra Todos, ele analisa o ódio como prática cotidiana."
+  ],
+  [
+   "Qual frase foge do tema?",
+   [
+    "O apelido político isola o colega",
+    "O partido adversário é o culpado de tudo",
+    "O professor evita o debate por medo"
+   ],
+   1,
+   "Ela toma partido em vez de discutir a convivência escolar."
+  ],
+  [
+   "Qual fecho combina com a UEMS?",
+   [
+    "A Secretaria de Educação deve promover palestras, por meio de verbas, para acabar com o bullying",
+    "É preciso que todos se respeitem",
+    "A escola só ensinará a conviver quando o aluno aprender a ler as redes com olhar crítico"
+   ],
+   2,
+   "Pede uma saída ligada à tese, sem montar a proposta do ENEM."
+  ]
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "tag": "Tema da sala 32",
+ "titulo": [
+  "Fast fashion",
+  "e meio ambiente"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Ou. A frase pergunta se a moda rápida é liberdade de consumo ou ameaça ao meio ambiente.",
+   "A sua tese precisa responder à pergunta."
+  ],
+  [
+   "O Diabo Veste Prada",
+   "No filme de David Frankel, até o suéter azul da liquidação foi decidido no topo da moda.",
+   "Introdução: a tendência é imposta, e não escolhida."
+  ],
+  [
+   "Admirável Mundo Novo",
+   "No romance de Aldous Huxley, as pessoas aprendem que é melhor jogar fora do que consertar.",
+   "Introdução: o descarte como regra."
+  ],
+  [
+   "Política Nacional de Resíduos Sólidos",
+   "Prevê responsabilidade compartilhada pelo ciclo de vida dos produtos.",
+   "Lado 1: já há base para reaproveitar roupas."
+  ],
+  [
+   "Ailton Krenak",
+   "Em Ideias para Adiar o Fim do Mundo, critica quem trata a Terra como estoque infinito.",
+   "Lado 2, caminho A: usar duas vezes e jogar fora."
+  ],
+  [
+   "Ricardo Antunes",
+   "Em O Privilégio da Servidão, mostra a precarização espalhada pelas cadeias produtivas.",
+   "Lado 2, caminho B: a costura escondida."
+  ],
+  [
+   "Jurandir Freire Costa",
+   "Em O Vestígio e a Aura, analisa o consumo como espetáculo.",
+   "Lado 2, caminho C: tendência toda semana."
+  ],
+  [
+   "Quem é mais afetado",
+   "Costureiras e costureiros em oficinas precárias e comunidades que recebem o lixo das roupas.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Escrever que roupa barata é sempre vantagem esquece quem paga o preço.",
+   "Também não culpe quem compra barato por necessidade."
+  ],
+  [
+   "Fecho",
+   "Na UFMS, feche com um caminho ligado à sua tese: usar, consertar e reaproveitar a roupa até o fim.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "DESCARTE",
+  "CONSUMO",
+  "TENDÊNCIA",
+  "COSTURA",
+  "RECICLAGEM",
+  "ETIQUETA",
+  "CONSERTO",
+  "BRECHÓ",
+  "TECIDO"
+ ],
+ "quiz": [
+  [
+   "O que a palavra “ou” pede nesta frase-tema?",
+   [
+    "Uma resposta entre liberdade e ameaça",
+    "Uma lista de marcas",
+    "A história da moda"
+   ],
+   0,
+   "A tese precisa se posicionar diante da pergunta."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "Admirável Mundo Novo",
+    "A Política Nacional de Resíduos Sólidos",
+    "As roupas no deserto do Atacama"
+   ],
+   2,
+   "Elas vêm no texto 2. Traga algo seu."
+  ],
+  [
+   "Você escolheu “A costura escondida”. Qual autor combina?",
+   [
+    "Ailton Krenak",
+    "Ricardo Antunes",
+    "Aldous Huxley"
+   ],
+   1,
+   "Ele mostra a precarização espalhada pelas cadeias produtivas."
+  ],
+  [
+   "A cena do suéter azul, em O Diabo Veste Prada, mostra o quê?",
+   [
+    "A tendência imposta por poucos",
+    "O fim das liquidações",
+    "A roupa feita à mão"
+   ],
+   0,
+   "Até a peça da liquidação foi decidida no topo da moda."
+  ],
+  [
+   "Qual fecho combina com a UFMS?",
+   [
+    "Cada um compra o que quiser",
+    "O Ministério do Meio Ambiente deve criar um fundo, por meio de verbas, com detalhamento",
+    "Usar, consertar e reaproveitar as peças tira o guarda-roupa do ciclo do descarte"
+   ],
+   2,
+   "Pede uma saída ligada à tese, sem montar a proposta do ENEM."
+  ]
+ ]
+}

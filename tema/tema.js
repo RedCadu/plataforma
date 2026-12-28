@@ -50,10 +50,11 @@ document.querySelectorAll('[data-aba]').forEach(b=>b.onclick=()=>{aba(b.dataset.
 function vai(k){if(k==='ler')return proposta();if(k==='ver'){aba('antes');return toca(VIDEOS.find(v=>!Banco.visto(v.id))||VIDEOS[0])}if(k==='escolher')return aba('aula','caminhos');if(k==='jogar')return jogos();aba('depois','btEscr')}
 
 /* ---------- o que não muda ---------- */
+function cabeTit(){const h=$('tit');if(!h)return;h.style.fontSize='';const w=h.clientWidth,s=h.scrollWidth;if(w&&s>w+1)h.style.fontSize=Math.floor(parseFloat(getComputedStyle(h).fontSize)*w/s)+'px'}
 function monta(){
  document.title='Tema '+(Banco.tema.ordem||'')+' · '+D.titulo;$('volta').href=casa();
  $('selos').innerHTML=D.selos.map((s,i)=>'<span class="selo '+(i?'':'lar')+'">'+(i||presencial?s:'Tema comentado')+'</span>').join('');
- $('tit').textContent=D.titulo;$('frase').innerHTML=D.frase;$('encosta').setAttribute('aria-label',D.arte);
+ $('tit').textContent=D.titulo;window.ResizeObserver&&new ResizeObserver(cabeTit).observe($('tit').parentElement);document.fonts&&document.fonts.load('100px Anton').then(cabeTit,()=>{});$('frase').innerHTML=D.frase;$('encosta').setAttribute('aria-label',D.arte);
  for(let n=0;n<6;n++){const i=E('img');i.src=ID+'/i/enc'+n+'.webp';i.alt='';$('encosta').append(i)}
  ET.forEach(([k,t])=>{const b=E('button','','<i></i>'+t);b.onclick=()=>vai(k);$('passos').append(b)});
  $('seguir').onclick=()=>{const f=falta();f?vai(f[0]):aba('depois','secRank')};

@@ -22,9 +22,10 @@ function aba(n,alvo){for(const a of ABAS){$(a).hidden=a!==n;$('ab-'+a).setAttrib
 document.querySelectorAll('[data-aba]').forEach(b=>b.onclick=()=>{aba(b.dataset.aba);scrollTo({top:document.querySelector('.painel:not([hidden])').offsetTop-78})});
 const vai=k=>k==='ver'?aba('antes','tela'):k==='escolher'?aba('aula','caminhos'):aba('depois',{ler:'parBt',jogar:'jgo',escrever:'tarT'}[k]);
 
+function cabeTit(){const h=$('tit');if(!h)return;h.style.fontSize='';const w=h.clientWidth,s=h.scrollWidth;if(w&&s>w+1)h.style.fontSize=Math.floor(parseFloat(getComputedStyle(h).fontSize)*w/s)+'px'}
 function monta(){
  document.title=D.curso+' · Aula '+D.n+' · '+D.titulo;$('volta').href='/aluno#'+(eu.prof&&!COMO?'cursos':'cursos');$('cursoT').textContent=D.curso;
- $('selos').innerHTML='<span class="selo lar">Aula '+D.n+'</span><span class="selo">Curso online '+esc(D.curso)+'</span>';$('tit').textContent=D.titulo;$('frase').innerHTML=D.frase;$('encosta').setAttribute('aria-label',D.arte);
+ $('selos').innerHTML='<span class="selo lar">Aula '+D.n+'</span><span class="selo">Curso online '+esc(D.curso)+'</span>';$('tit').textContent=D.titulo;window.ResizeObserver&&new ResizeObserver(cabeTit).observe($('tit').parentElement);document.fonts&&document.fonts.load('100px Anton').then(cabeTit,()=>{});$('frase').innerHTML=D.frase;$('encosta').setAttribute('aria-label',D.arte);
  for(let n=0;n<6;n++){const i=E('img');i.src=P+'/i/enc'+n+'.webp';i.alt='';$('encosta').append(i)}
  ET.forEach(([k,t])=>{const b=E('button','','<i></i>'+t);b.onclick=()=>vai(k);$('passos').append(b)});$('seguir').onclick=()=>{const f=falta();vai(f?f[0]:'escrever')};
  $('tela').innerHTML='<button aria-label="Tocar a aula"><span class="tt"><small>'+esc(D.curso)+' · Aula '+D.n+'</small><b>'+esc(D.titulo)+'</b><em>Vídeo do curso: '+esc(AU.titulo)+'</em></span><img src="/caduzinho/explica.webp" alt="" class="cz"><span class="toc"><i>'+S(PLAY)+'</i>Tocar a aula</span></button>';

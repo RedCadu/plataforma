@@ -1,0 +1,123 @@
+{
+ "tag": "Tema da sala 29",
+ "titulo": [
+  "Combate à",
+  "desinformação"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Como combater. A frase pergunta por caminhos, e não apenas por exemplos de mentira.",
+   "A tese precisa responder à pergunta."
+  ],
+  [
+   "O Mito da Caverna",
+   "Em Platão, prisioneiros tomam as sombras na parede pela realidade.",
+   "Introdução: a caverna virou bolha."
+  ],
+  [
+   "A Guerra dos Mundos",
+   "Na transmissão de Orson Welles, parte dos ouvintes acreditou em uma invasão marciana.",
+   "Introdução: a mentira que parece notícia."
+  ],
+  [
+   "Lei de Acesso à Informação",
+   "Obriga os órgãos públicos a divulgar dados e a responder ao cidadão.",
+   "Lado 1: nunca foi tão fácil checar."
+  ],
+  [
+   "Paulo Freire",
+   "Em Pedagogia da Autonomia, defende uma leitura crítica do mundo.",
+   "Lado 2, caminho A: encaminhado com frequência."
+  ],
+  [
+   "Muniz Sodré",
+   "Em A Sociedade Incivil, analisa como a lógica das redes enfraquece o debate público.",
+   "Lado 2, caminho B: presos na bolha."
+  ],
+  [
+   "Milton Santos",
+   "Em Por uma Outra Globalização, denuncia a tirania da informação e do dinheiro.",
+   "Lado 2, caminho C: a mentira que dá lucro."
+  ],
+  [
+   "Quem é mais afetado",
+   "Idosos em grupos de família, jovens que se informam por vídeos curtos e vítimas de golpes.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Escrever que a culpa é só das redes apaga o papel de quem compartilha.",
+   "Mostre também o hábito de não checar."
+  ],
+  [
+   "Fecho",
+   "Na UFMS, feche com um caminho ligado à sua tese: ler e checar antes de encaminhar.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "CHECAGEM",
+  "BOATO",
+  "ALGORITMO",
+  "VERDADE",
+  "FONTE",
+  "MANIPULAÇÃO",
+  "CONFIANÇA",
+  "BOLHA",
+  "CRÍTICA"
+ ],
+ "quiz": [
+  [
+   "O que “como combater” pede nesta frase-tema?",
+   [
+    "Uma lista de boatos famosos",
+    "A história da internet",
+    "Caminhos para enfrentar a mentira"
+   ],
+   2,
+   "A pergunta pede resposta: por onde quebrar a corrente."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "A Lei de Acesso à Informação",
+    "A decisão do STF sobre as plataformas",
+    "O Mito da Caverna"
+   ],
+   1,
+   "Ela vem no texto 5. Traga algo seu."
+  ],
+  [
+   "Você escolheu “Presos na bolha”. Qual autor combina?",
+   [
+    "Muniz Sodré",
+    "Orson Welles",
+    "Paulo Freire"
+   ],
+   0,
+   "Ele analisa como a lógica das redes enfraquece o debate público."
+  ],
+  [
+   "Qual frase cai no senso comum?",
+   [
+    "O parente repassa a mensagem sem abrir o link",
+    "A culpa é só das redes",
+    "A mentira rende cliques e dinheiro"
+   ],
+   1,
+   "Ela apaga a responsabilidade de quem compartilha."
+  ],
+  [
+   "Qual fecho combina com a UFMS?",
+   [
+    "Checar cada conteúdo antes de repassar rompe a corrente da mentira no primeiro elo",
+    "O Ministério da Educação deve criar um curso, por meio de verbas, com detalhamento",
+    "A mentira sempre existiu e sempre vai existir"
+   ],
+   0,
+   "Pede uma saída ligada à tese, sem montar a proposta do ENEM."
+  ]
+ ]
+}

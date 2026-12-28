@@ -1,0 +1,123 @@
+{
+ "tag": "Tema da sala 31",
+ "titulo": [
+  "Trabalhadoras",
+  "domésticas"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Invisibilidade. O tema pergunta por que os direitos das domésticas não são vistos nem cumpridos.",
+   "Os direitos existem: o problema é ninguém enxergar."
+  ],
+  [
+   "Quarto de Despejo",
+   "Carolina Maria de Jesus, mulher negra e pobre, trabalha sem descanso para sustentar os filhos sozinha.",
+   "Introdução: muitas domésticas são chefes de família."
+  ],
+  [
+   "A Hora da Estrela",
+   "No livro de Clarice Lispector, Macabéa é uma datilógrafa mal paga, invisível para o patrão.",
+   "Introdução: há trabalhadoras que ninguém vê."
+  ],
+  [
+   "Constituição Federal",
+   "Estendeu os direitos trabalhistas às trabalhadoras domésticas.",
+   "Lado 1: a categoria conquistou direitos."
+  ],
+  [
+   "Gilberto Dimenstein",
+   "Em O Cidadão de Papel, há direitos que existem no papel e não chegam à vida.",
+   "Lado 2, caminho A: informalidade como regra."
+  ],
+  [
+   "Lélia Gonzalez",
+   "Em Racismo e Sexismo na Cultura Brasileira, mostra a mulher negra fixada no lugar de serviçal.",
+   "Lado 2, caminho B: herança escravocrata."
+  ],
+  [
+   "Jessé Souza",
+   "Em A Elite do Atraso, mostra o desprezo pelo trabalho manual herdado da escravidão.",
+   "Lado 2, caminho C: exaustão sem limite."
+  ],
+  [
+   "Quem é mais afetado",
+   "Trabalhadoras domésticas, sobretudo negras e chefes de família.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Dizer que a doméstica é “quase da família” esconde a falta de direitos.",
+   "Carinho não substitui carteira assinada."
+  ],
+  [
+   "Proposta",
+   "O Ministério do Trabalho intensifica a fiscalização, com o cruzamento de dados do eSocial e das denúncias.",
+   "Agente, ação, meio, finalidade e detalhamento."
+  ]
+ ],
+ "palavras": [
+  "CARTEIRA",
+  "REGISTRO",
+  "DESCANSO",
+  "SALÁRIO",
+  "INVISÍVEL",
+  "DOMÉSTICA",
+  "HERANÇA",
+  "SINDICATO",
+  "JORNADA"
+ ],
+ "quiz": [
+  [
+   "Qual palavra manda nesta frase-tema?",
+   [
+    "Domésticas",
+    "Brasil",
+    "Invisibilidade"
+   ],
+   2,
+   "Ela pede o motivo de os direitos não serem vistos nem cumpridos."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "A parcela de domésticas sem carteira assinada",
+    "A Elite do Atraso",
+    "A Hora da Estrela"
+   ],
+   0,
+   "Ela vem no texto 3. Traga algo seu."
+  ],
+  [
+   "Você escolheu herança escravocrata. Qual autora combina?",
+   [
+    "Clarice Lispector",
+    "Lélia Gonzalez",
+    "Carolina Maria de Jesus"
+   ],
+   1,
+   "Ela mostra a mulher negra fixada no lugar de serviçal."
+  ],
+  [
+   "Qual frase esconde o problema?",
+   [
+    "Ela trabalha sem registro",
+    "Ela não tem intervalo para o almoço",
+    "Ela é quase da família"
+   ],
+   2,
+   "O elogio disfarça a falta de direitos."
+  ],
+  [
+   "Você escolheu exaustão sem limite. Qual proposta combina?",
+   [
+    "A Defensoria Pública deve orientar as trabalhadoras sobre jornada e intervalo, por meio de atendimento itinerante nos bairros",
+    "Os patrões precisam ter mais empatia",
+    "O Brasil precisa valorizar o trabalho"
+   ],
+   0,
+   "Tem agente, ação e meio ligados ao problema do seu D2."
+  ]
+ ]
+}

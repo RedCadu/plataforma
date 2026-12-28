@@ -1,0 +1,123 @@
+{
+ "tag": "Tema da sala 33",
+ "titulo": [
+  "Arte",
+  "periférica"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Limites. O tema pede a fronteira entre a expressão cultural e o crime.",
+   "O texto precisa dizer quem pode traçar essa linha."
+  ],
+  [
+   "A capoeira no Código Penal",
+   "Em 1890, a República tratou a capoeira como crime. Hoje, ela é patrimônio.",
+   "Introdução: o funk e o rap enfrentam a mesma suspeita."
+  ],
+  [
+   "Constituição Federal, art. 216",
+   "Inclui as formas de expressão no patrimônio cultural brasileiro.",
+   "Lado 1: a arte periférica já é reconhecida."
+  ],
+  [
+   "Hermano Vianna",
+   "Em O Mundo Funk Carioca, mostra o baile como espaço de convivência e criação da juventude.",
+   "Lado 1: outro repertório para o D1."
+  ],
+  [
+   "Gilberto Dimenstein",
+   "Em O Cidadão de Papel, há direitos que existem no papel e não chegam à vida.",
+   "Lado 2, caminho A: censura disfarçada."
+  ],
+  [
+   "Milton Santos",
+   "Em O Espaço do Cidadão, mostra a cidadania mutilada de quem vive em territórios esquecidos.",
+   "Lado 2, caminho B: suspeita pela origem."
+  ],
+  [
+   "Djamila Ribeiro",
+   "Em O que é Lugar de Fala?, defende a voz de grupos historicamente silenciados.",
+   "Lado 2, caminho C: voz silenciada."
+  ],
+  [
+   "Quem é mais afetado",
+   "Jovens negros e periféricos, artistas e público do funk, do rap e do trap.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Retratar a violência da favela não é o mesmo que defendê-la.",
+   "Apologia é crime, e quem decide é a Justiça."
+  ],
+  [
+   "Fecho",
+   "Na UFGD, retome a capoeira e peça uma saída ligada à sua tese: a arte precisa ser livre.",
+   "O fecho responde ao caminho do seu D2."
+  ]
+ ],
+ "palavras": [
+  "PERIFERIA",
+  "RESISTÊNCIA",
+  "CENSURA",
+  "EXPRESSÃO",
+  "CAPOEIRA",
+  "PATRIMÔNIO",
+  "SUSPEITA",
+  "IDENTIDADE",
+  "LIBERDADE"
+ ],
+ "quiz": [
+  [
+   "Qual palavra manda nesta frase-tema?",
+   [
+    "Arte",
+    "Limites",
+    "Forma"
+   ],
+   1,
+   "Ela pede a fronteira entre expressão cultural e crime."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "A “Lei Anti-Oruam”",
+    "A capoeira no Código Penal de 1890",
+    "O artigo 216 da Constituição"
+   ],
+   0,
+   "Ela vem no texto 2. Traga algo seu."
+  ],
+  [
+   "Você escolheu “Voz silenciada”. Qual autor ou autora combina?",
+   [
+    "Gilberto Dimenstein",
+    "Milton Santos",
+    "Djamila Ribeiro"
+   ],
+   2,
+   "Ela defende o reconhecimento da voz de grupos silenciados."
+  ],
+  [
+   "Qual frase foge do problema?",
+   [
+    "Leis vetam artistas pelo conteúdo das letras",
+    "Todo funk faz apologia ao crime",
+    "O artista vira suspeito por vir da favela"
+   ],
+   1,
+   "É preconceito. Apologia se julga caso a caso, na Justiça."
+  ],
+  [
+   "Qual fecho combina com este tema?",
+   [
+    "O funk precisa mudar para ser aceito",
+    "É preciso conscientizar a sociedade",
+    "Barrar leis que vetam gêneros musicais devolve à periferia o direito de narrar a própria vida"
+   ],
+   2,
+   "Retoma a tese e pede uma saída ligada ao caminho."
+  ]
+ ]
+}
