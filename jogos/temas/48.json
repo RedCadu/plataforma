@@ -1,0 +1,123 @@
+{
+ "tag": "Tema da sala 28",
+ "titulo": [
+  "Mobilidade",
+  "acessível"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Acessível. O tema trata da cidade em que a pessoa com deficiência circula com autonomia.",
+   "Falar só de trânsito e engarrafamento foge do tema."
+  ],
+  [
+   "A Hora da Estrela",
+   "No livro de Clarice Lispector, Macabéa circula pela cidade sem que ninguém a perceba.",
+   "Introdução: há barreiras que os outros não enxergam."
+  ],
+  [
+   "Becos da Memória",
+   "Conceição Evaristo retrata a favela em becos estreitos, onde a vida se aperta.",
+   "Introdução: o desenho da cidade mostra quem ela exclui."
+  ],
+  [
+   "Constituição Federal",
+   "Exige normas para adaptar ruas e veículos de transporte coletivo.",
+   "Lado 1: a cidade acessível já estava prevista."
+  ],
+  [
+   "David Harvey",
+   "Em Cidades Rebeldes, defende o direito de todos de usufruir do espaço urbano.",
+   "Lado 2, caminho A: calçada que exclui."
+  ],
+  [
+   "Gilberto Dimenstein",
+   "Em O Cidadão de Papel, há direitos que existem no papel e não chegam à vida.",
+   "Lado 2, caminho B: transporte que falha."
+  ],
+  [
+   "Djamila Ribeiro",
+   "Em O que é Lugar de Fala?, defende que grupos silenciados tenham sua voz reconhecida.",
+   "Lado 2, caminho C: capacitismo no trajeto."
+  ],
+  [
+   "Quem é mais afetado",
+   "Pessoas com deficiência ou com mobilidade reduzida, sobretudo nas periferias.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Não escreva “portador de deficiência” nem “deficiente”. Use “pessoa com deficiência”.",
+   "É a expressão da frase-tema e da Lei Brasileira de Inclusão."
+  ],
+  [
+   "Proposta",
+   "As prefeituras padronizam e fiscalizam as calçadas, com prioridade às rotas de escolas e postos de saúde.",
+   "Agente, ação, meio, finalidade e detalhamento."
+  ]
+ ],
+ "palavras": [
+  "ACESSÍVEL",
+  "AUTONOMIA",
+  "CALÇADA",
+  "BARREIRA",
+  "INCLUSÃO",
+  "CAPACITISMO",
+  "OBSTÁCULO",
+  "ELEVADOR",
+  "TRAJETO"
+ ],
+ "quiz": [
+  [
+   "Qual palavra não pode faltar na sua leitura da frase-tema?",
+   [
+    "Urbana",
+    "Acessível",
+    "Brasil"
+   ],
+   1,
+   "Sem ela, o texto vira redação sobre trânsito."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "Cidades Rebeldes",
+    "Becos da Memória",
+    "O número de pessoas em ruas sem rampa"
+   ],
+   2,
+   "Ele vem no texto 2. Traga algo seu."
+  ],
+  [
+   "Você escolheu capacitismo no trajeto. Qual autora combina?",
+   [
+    "Djamila Ribeiro",
+    "Clarice Lispector",
+    "Conceição Evaristo"
+   ],
+   0,
+   "Ela defende a voz de grupos historicamente silenciados."
+  ],
+  [
+   "Qual expressão é a correta na redação?",
+   [
+    "Portador de deficiência",
+    "Pessoa com deficiência",
+    "Pessoa especial"
+   ],
+   1,
+   "É a expressão usada na frase-tema e na lei."
+  ],
+  [
+   "Você escolheu transporte que falha. Qual proposta combina?",
+   [
+    "As famílias devem acompanhar a pessoa com deficiência",
+    "O governo deve melhorar o transporte",
+    "As secretarias municipais de mobilidade devem garantir a manutenção dos elevadores, com multa nos contratos das empresas de ônibus"
+   ],
+   2,
+   "Tem agente, ação e meio ligados ao problema do seu D2."
+  ]
+ ]
+}

@@ -188,6 +188,7 @@ async function comeca(){
  prof=Banco.eu.prof;const aberto=await Banco.abre(ID).catch(()=>null);
  if(aberto===null)return para('A página não abriu. Confira a internet.','Tentar de novo',location.href);
  if(!aberto||(!Banco.tema.publicado&&Banco.eu.papel==='aluno'))return para('Este tema ainda não foi liberado para você.','Voltar para os temas',fora('ltemas'));
+ if(Banco.pagina&&!Banco.pagina.liberada&&!prof)return location.replace(fora('ltemas'));
  try{await dados()}catch(_){return para('Este tema ainda não tem a página nova.','Voltar para os temas',fora('ltemas'))}
  D=window.TEMA;VIDEOS=D.videos.map(i=>window.PP.VIDEOS.find(x=>x.id===i&&x.src)).filter(Boolean);presencial=COMO?COMO==='pres':Banco.eu.papel!=='aluno'||Banco.eu.tipo==='presencial';
  Banco.quandoFalhar(()=>{aviso('Não gravou. Confira a internet e toque de novo.');pinta();if(v&&$('tocador').open)acoes()});

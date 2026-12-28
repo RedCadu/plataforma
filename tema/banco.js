@@ -2,7 +2,7 @@
    Vídeos: tabelas pp_ do Por Partes, com os mesmos nomes de vídeo. Marcas, tempo, pontos, pesquisa e ideias: só pelas funções do banco, que conferem quem é e calculam os pontos. */
 const Banco=(()=>{
  let sb,fila=Promise.resolve(),falha=()=>{};const eu={id:null,nome:'',papel:'aluno',prof:false,tipo:null,foto:null},m={visto:new Set(),curtida:new Set(),salvo:new Set()},conv={};
- const B={eu,tema:null,textos:null,materiais:{},meu:null,quadro:null};
+ const B={eu,tema:null,pagina:null,textos:null,materiais:{},meu:null,quadro:null};
  const manda=f=>{const p=fila.then(f);fila=p.catch(()=>{});return p};
  const liga=tipo=>(id,on)=>{const s=m[tipo];on?s.add(id):s.delete(id);
   return manda(async()=>{const {error}=on?await sb.from('pp_marcas').insert({video:id,tipo}):await sb.from('pp_marcas').delete().eq('aluno_id',eu.id).eq('tipo',tipo).eq('video',id);if(error&&error.code!=='23505')throw error;return true}).catch(()=>{on?s.delete(id):s.add(id);falha();return false})};
@@ -14,8 +14,10 @@ const Banco=(()=>{
    const p=dado(await sb.from('perfis').select('id,nome,papel,tipo,foto_path').eq('id',session.user.id).single());
    Object.assign(eu,{id:p.id,papel:p.papel,prof:p.papel==='professor',tipo:p.tipo,foto:p.foto_path||null});
    eu.nome=eu.prof?'Cadu':(p.nome||'').trim().split(' ')[0].toLowerCase().replace(/^./,x=>x.toUpperCase())||'Aluno';return true},
-  abre:async id=>{const [t,x,mt,mk,meu,q]=await Promise.all([sb.from('temas').select('id,titulo,ordem,publicado,liberado_em,prazo_dias').eq('id',id).maybeSingle(),sb.from('tema_textos').select('*').eq('tema_id',id).maybeSingle(),sb.from('materiais').select('*').eq('tema_id',id),sb.from('pp_marcas').select('video,tipo').eq('aluno_id',eu.id),sb.rpc('tema_meu',{p_tema:id}),sb.rpc('rk_quadro')]);
-   B.tema=dado(t);B.textos=dado(x);B.materiais={};for(const r of dado(mt))B.materiais[r.tipo]=r;for(const r of dado(mk))if(m[r.tipo])m[r.tipo].add(r.video);B.meu=dado(meu);B.quadro=dado(q);return!!(B.tema&&B.meu)},
+  abre:async id=>{const [t,x,mt,mk,meu,q]=await Promise.all([sb.from('temas').select('id,titulo,ordem,publicado,liberado_em,prazo_dias,curso_id').eq('id',id).maybeSingle(),sb.from('tema_textos').select('*').eq('tema_id',id).maybeSingle(),sb.from('materiais').select('*').eq('tema_id',id),sb.from('pp_marcas').select('video,tipo').eq('aluno_id',eu.id),sb.rpc('tema_meu',{p_tema:id}),sb.rpc('rk_quadro')]);
+   B.tema=dado(t);B.textos=dado(x);B.materiais={};for(const r of dado(mt))B.materiais[r.tipo]=r;for(const r of dado(mk))if(m[r.tipo])m[r.tipo].add(r.video);B.meu=dado(meu);B.quadro=dado(q);
+   /* tema para casa: a página nova tem a própria chave; sem ela liberada, o aluno segue na tela antiga */
+   if(B.tema&&B.tema.curso_id==='p-casa')B.pagina=dado(await sb.from('tema_paginas').select('liberada').eq('tema_id',id).maybeSingle())||{liberada:false};return!!(B.tema&&B.meu)},
   releMateriais:async()=>{const l=dado(await sb.from('materiais').select('*').eq('tema_id',B.tema.id));B.materiais={};for(const r of l)B.materiais[r.tipo]=r},
   marca:(k,v)=>manda(async()=>{const r=dado(await sb.rpc('tema_marca',{p_tema:B.tema.id,p_chave:k,p_valor:v==null?null:String(v)}));if(!r)throw 0;B.meu=r;return true}).catch(()=>{falha();return false}),
   pontos:async()=>{const {data,error}=await sb.rpc('rk_quadro');if(!error&&data)B.quadro=data;return B.quadro},

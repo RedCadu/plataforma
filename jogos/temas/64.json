@@ -1,0 +1,123 @@
+{
+ "tag": "Tema da sala 26",
+ "titulo": [
+  "Apostas",
+  "on-line"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Impactos. O tema pede os efeitos das apostas no modo como o brasileiro lida com o dinheiro.",
+   "Não basta contar como o jogo funciona."
+  ],
+  [
+   "A Cigarra e a Formiga",
+   "Na fábula de Esopo, a formiga guarda para o inverno, e a cigarra não pensa no amanhã.",
+   "Introdução: hoje a cigarra aposta o salário."
+  ],
+  [
+   "O Jogador",
+   "No romance de Dostoiévski, o protagonista perde tudo na roleta e volta sempre.",
+   "Introdução: a roleta agora cabe no celular."
+  ],
+  [
+   "Código de Defesa do Consumidor",
+   "Proíbe a publicidade enganosa e abusiva.",
+   "Lado 1: o país já tem regras contra a promessa de lucro fácil."
+  ],
+  [
+   "Milton Santos",
+   "Em Por uma Outra Globalização, mostra a fábula de uma riqueza prometida a todos.",
+   "Lado 2, caminho A: dinheiro fácil vendido nas redes."
+  ],
+  [
+   "Jessé Souza",
+   "Em A Ralé Brasileira, revela como os mais pobres ficam sem condições de planejar o futuro.",
+   "Lado 2, caminho B: o salário que some no Pix."
+  ],
+  [
+   "Maria Rita Kehl",
+   "Em O Tempo e o Cão, analisa o sofrimento de uma sociedade que não suporta esperar.",
+   "Lado 2, caminho C: o jogo que não desliga."
+  ],
+  [
+   "Quem é mais afetado",
+   "Famílias de baixa renda, beneficiários de programas sociais e jovens.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Escrever que quem aposta é irresponsável cai no senso comum.",
+   "Os textos da prova mostram dívida e doença."
+  ],
+  [
+   "Fecho",
+   "Na UFMS, feche com um caminho ligado à sua tese: o dinheiro do sustento precisa ficar fora do jogo.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "APOSTA",
+  "DÍVIDA",
+  "SALÁRIO",
+  "ILUSÃO",
+  "ORÇAMENTO",
+  "VÍCIO",
+  "SUSTENTO",
+  "AUTOCONTROLE",
+  "ROLETA"
+ ],
+ "quiz": [
+  [
+   "Qual palavra manda nesta frase-tema?",
+   [
+    "Impactos",
+    "On-line",
+    "Brasileiros"
+   ],
+   0,
+   "Ela pede os efeitos das apostas sobre o dinheiro."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "A Cigarra e a Formiga",
+    "O Código de Defesa do Consumidor",
+    "As 269 mil famílias inadimplentes"
+   ],
+   2,
+   "Elas vêm no texto 2. Traga algo seu."
+  ],
+  [
+   "Você escolheu “O jogo que não desliga”. Qual autora combina?",
+   [
+    "Neusa Santos Souza",
+    "Maria Rita Kehl",
+    "Marilena Chauí"
+   ],
+   1,
+   "Ela analisa a sociedade acelerada, que não suporta esperar."
+  ],
+  [
+   "Qual frase foge do problema?",
+   [
+    "O influenciador vende a aposta como renda",
+    "O empréstimo tenta cobrir a perda",
+    "Só aposta quem é irresponsável"
+   ],
+   2,
+   "É senso comum. Os textos da prova tratam o jogo também como doença."
+  ],
+  [
+   "Qual fecho combina com a UFMS?",
+   [
+    "Manter o aluguel e o mercado longe das apostas tira as famílias do ciclo de dívidas",
+    "O Banco Central deve criar um aplicativo, por meio de verbas, com detalhamento",
+    "Cada um faz o que quer com o próprio dinheiro"
+   ],
+   0,
+   "Pede uma saída ligada à tese, sem montar a proposta do ENEM."
+  ]
+ ]
+}

@@ -1,0 +1,22 @@
+/* ENEM · Aula 1. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:1,
+ titulo:"O que o ENEM chama de redação",
+ frase:"Quem só informa conta o que acontece. Quem argumenta <b>defende uma ideia</b>.",
+ arte:"Uma folha de redação com uma bandeira que sobe a cada etapa",
+ fim:"A sua ideia está de pé.",
+ ver:["As três marcas do texto dissertativo-argumentativo", "A diferença entre contar o tema e defender uma tese", "Um parágrafo de opinião escrito sem usar “eu acho”"],
+ numeros:[["1.000", "pontos é a nota máxima, somando cinco competências de 200.", "Cartilha do ENEM 2026, do Inep"], ["5", "competências, e só a última pede proposta de intervenção.", "Cartilha do ENEM 2026, do Inep"], ["30", "linhas é o limite da folha.", "Cartilha do ENEM 2026, do Inep"], ["7", "linhas ou menos zeram a redação.", "Cartilha do ENEM 2026, do Inep"]],
+ videos:["metade", "citou"],
+ tema:40,
+ temaTitulo:"A promoção do direito ao descanso para trabalhadores de baixa renda no Brasil",
+ temaFrase:"A <b>promoção</b> do direito ao descanso para <b>trabalhadores de baixa renda</b> no Brasil",
+ lentes:["A frase pede promoção. A lei já reconhece o descanso, então falta fazer chegar.", "Diaristas, entregadores e balconistas, com um dia de folga ou nenhum.", "Dignidade. Descansar não é preguiça, é direito."],
+ lados:["O descanso já é direito na Constituição", "O salário curto transforma a folga em bico"],
+ caminhos:[["Meu texto parece notícia", "Você conta o problema e não toma posição.", "Termine a introdução com uma frase da qual alguém possa discordar.", "O corretor encontra a sua tese sem procurar."], ["Eu escrevo “eu acho”", "A opinião aparece como desabafo.", "Troque “eu acho que falta descanso” por “falta descanso a quem ganha menos”.", "A opinião continua sua e ganha força de argumento."], ["Eu esqueço a proposta", "O texto termina sem dizer quem resolve.", "Guarde de cinco a seis linhas para agente, ação, meio, finalidade e detalhe.", "A quinta competência deixa de ser uma corrida contra o relógio."]],
+ repare:"Procure a opinião no parágrafo. Ela está no fim, quando o texto diz que o descanso “vira privilégio”. Ninguém escreveu “eu acho”, e mesmo assim há uma posição.",
+ autores:[{"a": "Jessé Souza", "b": "A Ralé Brasileira", "r": "A diarista e o entregador sustentam o conforto alheio com a própria folga.", "img": "/tema/40/i/jesse.webp"}],
+ jogo:[["“No começo de 2026, cerca de um terço dos trabalhadores cumpria a escala de seis dias.”", "Informa", "É dado. Falta dizer o que ele prova."], ["“O descanso virou privilégio de quem pode pagar por ele.”", "Defende", "Alguém pode discordar. Então é tese."], ["“Eu acho que as pessoas precisam descansar mais.”", "Conserte", "Tire o “eu acho” e diga quem precisa e por quê."], ["“O direito ao lazer existe na lei e falha na vida da diarista.”", "Defende", "Mostra os dois lados e escolhe um."]],
+ tarefa:"Escreva uma frase só sobre o tema do descanso, sem “eu acho” e sem número. Se alguém puder discordar dela, você tem uma tese.",
+ paragrafo:[["k", "Entretanto, embora a Constituição reconheça o lazer como direito de todos, os trabalhadores de baixa renda continuam sem descanso no Brasil."], ["v", "De fato, com o salário curto para o aluguel e o mercado, muitos ocupam a folga com bicos. A diarista aceita uma faxina no domingo, o entregador faz mais uma corrida à noite, e o corpo não para."], ["a", "A diarista e o entregador fazem parte da classe desprezada descrita por Jessé Souza, em “A Ralé Brasileira”, pois sustentam o conforto alheio com a própria folga e não recebem reconhecimento."], ["g", "Assim, o descanso deixa de ser direito e vira privilégio de quem pode pagar por ele."]]};

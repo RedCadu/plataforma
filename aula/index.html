@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<base href="/aula/">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="robots" content="noindex,nofollow">
+<title>Aula · RedCadu</title>
+<link rel="icon" href="/logo.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/app-180.png">
+<meta name="theme-color" content="#FFFFFF">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tema/estilo.css"><link rel="stylesheet" href="aula.css">
+</head>
+<body class="abrindo">
+<header class="topo"><div class="larg">
+ <a class="casa" id="volta" href="/aluno#cursos" aria-label="Voltar para o curso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg><img src="/tema/logo.webp" alt="Professor Cadu" class="logo"></a>
+ <nav class="abas" role="tablist" aria-label="Momentos da aula">
+  <button role="tab" id="ab-antes" data-aba="antes">Interpretar</button><button role="tab" id="ab-aula" data-aba="aula">Planejar</button><button role="tab" id="ab-depois" data-aba="depois">Escrever</button>
+ </nav>
+ <span class="cursoT" id="cursoT"></span>
+</div></header>
+<div id="espera" class="espera"><p>Abrindo a aula…</p></div>
+<main id="tudo" hidden>
+<div id="prof" hidden></div>
+<section class="capa"><div class="larg">
+ <div class="capaTx">
+  <p class="selos" id="selos"></p><h1 id="tit"></h1><p class="frase" id="frase"></p>
+  <button class="bt" id="seguir">Começar</button>
+ </div>
+ <div class="capaIm">
+  <div class="encosta" id="encosta" role="img"></div>
+  <div class="prog"><p><b id="prT">0 de 5 etapas</b><span id="prF"></span></p><div class="passos" id="passos"></div></div>
+ </div>
+</div></section>
+
+<div id="antes" class="painel" role="tabpanel" aria-labelledby="ab-antes">
+ <section class="larg"><h2>Assista à aula</h2>
+  <div class="aulaV"><div class="tela" id="tela"></div><div class="cx vera"><b>O que você vai ver</b><ol id="ver"></ol><button class="bt" id="btVi">Já assisti</button></div></div></section>
+ <section class="larg"><h2>A prova em números</h2><p class="sub">O que a banca escreveu, com a fonte.</p><div class="numeros" id="numeros"></div></section>
+ <section class="larg" id="sVid" hidden><h2>Vídeos curtos desta aula</h2><div class="trilho" id="videos"></div></section>
+</div>
+
+<div id="aula" class="painel" role="tabpanel" aria-labelledby="ab-aula" hidden>
+ <section class="larg"><h2>O tema do treino</h2><p class="lente-frase" id="lenteF"></p><div class="lentes" id="lentes"></div></section>
+ <section class="larg"><h2>Os dois lados</h2><div class="lados" id="lados"></div></section>
+ <section class="larg"><h2>Onde você trava?</h2><p class="sub">Toque em um e veja o que fazer.</p><div class="caminhos" id="caminhos"></div></section>
+</div>
+
+<div id="depois" class="painel" role="tabpanel" aria-labelledby="ab-depois" hidden>
+ <section class="larg"><h2>O parágrafo em quatro cores</h2><p class="sub">Toque e veja cada parte acender.</p>
+  <div class="cx par"><div class="parTop"><button class="play" id="parBt" aria-label="Ver o parágrafo acender"></button><div><b id="parLeg">Toque para ver acender</b><small>Tópico, argumento, repertório e desfecho.</small></div></div><p id="parTx"></p><p class="cores"><span class="k">Tópico frasal</span><span class="v">Argumento</span><span class="a">Repertório</span><span class="gr">Desfecho</span></p></div>
+  <div class="repare"><b>Repare</b><p id="rec"></p></div></section>
+ <section class="larg"><h2>Quem ajuda neste tema</h2><div class="quem" id="quem"></div></section>
+ <section class="larg"><h2>Jogo rápido</h2><p class="sub" id="jgS">Como você marcaria cada frase?</p><div class="cx jgo" id="jgo"></div></section>
+ <section class="larg"><h2>A sua tarefa</h2><div class="cx tar"><p id="tarP"></p><textarea id="tarT" maxlength="700" aria-label="A sua resposta" placeholder="Escreva aqui"></textarea><div class="tarB"><button class="bt" id="tarE">Guardar</button><small class="nota" id="tarN">Fica guardada para você e para o professor.</small></div></div></section>
+ <section class="larg" id="sTreino" hidden><div class="faixa lar"><div><h2>Treine o tema inteiro</h2><p id="treP"></p><a class="bt br" id="btTre">Abrir o tema</a></div><img src="/caduzinho/caneta.webp" alt="" class="cz"></div></section>
+</div>
+<footer class="larg pe" id="pe"></footer>
+</main>
+<div id="aviso" role="status" aria-live="polite"></div>
+<dialog id="tocador" aria-label="Vídeo"><div class="tq"><video id="vid" playsinline controls controlslist="noplaybackrate nodownload" preload="metadata"></video><button class="fechar" id="fecha" aria-label="Fechar o vídeo">×</button></div></dialog>
+<script src="/por-partes/dados.js"></script><script src="aula.js"></script>
+</body>
+</html>

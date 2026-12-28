@@ -1,0 +1,123 @@
+{
+ "tag": "Tema da sala 27",
+ "titulo": [
+  "Professor",
+  "e IA"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Valorização. O centro do tema é o professor; a inteligência artificial é a situação.",
+   "Não faça um texto só sobre tecnologia."
+  ],
+  [
+   "Sócrates e a escrita",
+   "No Fedro, de Platão, ele temia a confusão entre informação e sabedoria.",
+   "Introdução: toda nova tecnologia assusta quem ensina."
+  ],
+  [
+   "Constituição Federal, art. 206",
+   "Põe a valorização dos profissionais da educação entre os princípios do ensino.",
+   "Lado 1: a IA pode fortalecer o professor."
+  ],
+  [
+   "Nicholas Carr",
+   "Em A Geração Superficial, a internet terceiriza a memória e enfraquece o pensamento.",
+   "Lado 2, caminho A: resposta pronta."
+  ],
+  [
+   "Gilberto Dimenstein",
+   "Em O Cidadão de Papel, há regras que existem no papel e não chegam à vida.",
+   "Lado 2, caminho B: escola sem regra."
+  ],
+  [
+   "Milton Santos",
+   "Em O Espaço do Cidadão, quem não tem acesso aos direitos vive uma cidadania mutilada.",
+   "Lado 2, caminho C: professor descartável."
+  ],
+  [
+   "Quem é mais afetado",
+   "Professores da educação básica e alunos que usam IA sem orientação.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Tratar a IA só como vilã contradiz os textos: muitos professores já a usam para preparar aulas.",
+   "O problema é trocar quem ensina pela máquina."
+  ],
+  [
+   "O que já está na prova",
+   "A TIC Educação, a Talis, o Semesp, a LDB e o referencial do MEC.",
+   "Traga um repertório seu."
+  ],
+  [
+   "Fecho",
+   "Na UFGD, retome a alusão e peça uma saída ligada à tese: a máquina responde, mas o professor ensina a perguntar.",
+   "Sem montar a proposta do ENEM."
+  ]
+ ],
+ "palavras": [
+  "PROFESSOR",
+  "TECNOLOGIA",
+  "AUTONOMIA",
+  "DIRETRIZ",
+  "FORMAÇÃO",
+  "MEDIAÇÃO",
+  "CARREIRA",
+  "DIÁLOGO",
+  "SABEDORIA"
+ ],
+ "quiz": [
+  [
+   "Qual palavra manda nesta frase-tema?",
+   [
+    "Valorização",
+    "Presença",
+    "Aula"
+   ],
+   0,
+   "O centro do tema é o professor, e não a máquina."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "Fedro, de Platão",
+    "A Geração Superficial",
+    "O referencial do MEC sobre IA"
+   ],
+   2,
+   "Ele vem no texto 5. Traga algo seu."
+  ],
+  [
+   "Você escolheu a escola sem regra. Qual autor combina?",
+   [
+    "Nicholas Carr",
+    "Gilberto Dimenstein",
+    "Milton Santos"
+   ],
+   1,
+   "Ele mostra regras que ficam no papel."
+  ],
+  [
+   "O que Sócrates temia na escrita?",
+   [
+    "A confusão entre informação e sabedoria",
+    "O preço dos livros",
+    "O trabalho de copiar à mão"
+   ],
+   0,
+   "É a ponte com a resposta pronta da IA."
+  ],
+  [
+   "Qual fecho combina com a UFGD?",
+   [
+    "O MEC deve, por meio de verbas, proibir a IA, a fim de resolver tudo",
+    "O professor só será valorizado quando conduzir a tecnologia, em vez de ser trocado por ela",
+    "A tecnologia é o futuro"
+   ],
+   1,
+   "É uma saída ligada à tese, sem a proposta do ENEM."
+  ]
+ ]
+}
