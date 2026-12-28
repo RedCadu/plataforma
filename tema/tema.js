@@ -162,8 +162,8 @@ function apoio(){V.pause();const b=$('coms');b.innerHTML='<div class="fTopo"><sp
 
 /* ---------- joguinhos ---------- */
 /* o quadro nasce e morre a cada vez, para não sobrar página no "voltar" do celular */
-function jogos(){const f=E('iframe');f.id='jgF';f.title='Joguinhos do tema';f.src='/jogos/?t='+ID+'&a='+encodeURIComponent(Banco.eu.id)+(meu().escreveu?'&feita=1':'');$('jogo').replaceChildren(f);abreD($('jogo'));f.focus()}
-$('jogo').addEventListener('close',()=>$('jogo').replaceChildren());
+function jogos(){const f=E('iframe');f.id='jgF';f.title='Joguinhos do tema';f.src='/jogos/?t='+ID+'&a='+encodeURIComponent(Banco.eu.id)+(meu().escreveu?'&feita=1':'');$('jogo').append(f);abreD($('jogo'));f.focus()}
+$('jogo').addEventListener('close',()=>{const f=$('jgF');if(f)f.remove()});
 addEventListener('message',x=>{if(x.origin!==location.origin||!$('jgF')||x.source!==$('jgF').contentWindow||!x.data||!x.data.jogos)return;const j=x.data.jogos;if(j==='mexeu'){mexeu=Date.now();return}
  if(j==='completo'){if(!meu().jogou)marca('jogou',null,'joguinhos completos')}else if(j==='minhas')location.href=fora('minhas');else fechaD($('jogo'),j==='escrever'?()=>aba('depois','btEscr'):null)});
 
