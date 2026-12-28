@@ -715,7 +715,7 @@ const parteAviso=p=>'<div class="card" style="border-color:'+(p.atraso?'#c4161c'
 const pacDe=()=>SIM==='pres'?{total:140,inicio:'2026-12-25'}:SIM?null:PAC;
 const pacRest=(p,n)=>Math.max(0,p.total-n);
 /* temas que já têm a página nova, inteira, em /tema/ (conteúdo em /tema/<id>/dados.js). Todo caminho que abria a tela antiga passa por aqui. */
-const PAGINA_AULA=new Set(['enem-1','enem-2','ufgd-1','ufgd-2','ufms-1','ufms-2','uems-1','uems-2','enem-3','ufgd-3','ufms-3','uems-3','unirv-1','unirv-2','unirv-3']),PAGINA_CASA=new Set([]),PAGINA=new Set([39,61,50,40,62,56,41,63,51,42,69,57,43,65,52,44,66,58,45,67,53,46,68,59,47,64,54,48,70,60,49,71,55]),paginaTema=(id,volta,h)=>{location.href='/tema/?t='+id+(volta?'&v='+volta:'')+(SIM?'&como='+SIM:'')+(h||'')};
+const PAGINA_AULA=new Set(['enem-1','enem-2','ufgd-1','ufgd-2','ufms-1','ufms-2','uems-1','uems-2','enem-3','ufgd-3','ufms-3','uems-3','unirv-1','unirv-2','unirv-3']),PAGINA_CASA=new Set([1,2,3,4,5,6,7,8,16,30]),PAGINA=new Set([39,61,50,40,62,56,41,63,51,42,69,57,43,65,52,44,66,58,45,67,53,46,68,59,47,64,54,48,70,60,49,71,55]),paginaTema=(id,volta,h)=>{location.href='/tema/?t='+id+(volta?'&v='+volta:'')+(SIM?'&como='+SIM:'')+(h||'')};
 function nav(){
  if(view==='aula')czMarca('aula-'+(+AULA));
  if(view==='aula'&&PAGINA.has(+AULA)){view=AULA_VOLTA||(me.papel==='aluno'||SIM?'inicio':'temas');paginaTema(+AULA,view);return}
