@@ -1,0 +1,22 @@
+/* UEMS · Aula 9. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:9,
+ titulo:"Três partes e uma fronteira",
+ frase:"A introdução abre a <b>fronteira</b>, o desenvolvimento <b>atravessa</b>, o desfecho mostra <b>o que ficou do outro lado</b>.",
+ arte:"Uma cancela de fronteira sobre a folha de redação que se levanta mais a cada etapa, até a pessoa passar",
+ fim:"A passagem está aberta.",
+ ver:["O trabalho de cada parte do texto", "Como um tema do país inteiro ganha endereço em Mato Grosso do Sul", "Como fechar sem proposta"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:["metade"],
+ tema:null,
+ temaTitulo:"A soberania nacional e os desafios da proteção das fronteiras e da Amazônia",
+ temaFrase:"A <b>soberania nacional</b> e os <b>desafios da proteção</b> das <b>fronteiras</b> e da Amazônia",
+ lentes:["Soberania é o país mandar no próprio território. Quem mora na fronteira sabe quando isso falha.", "Em Ponta Porã, basta atravessar a avenida para estar em outro país.", "Orgulho da mistura de povos e medo da violência."],
+ lados:["O país vigia com radar e soldado", "Falta escola, saúde e trabalho na beira da linha"],
+ caminhos:[["Só falo da Amazônia", "Esqueço que o tema também diz fronteiras.", "Use o que você conhece: Ponta Porã com o Paraguai, Corumbá com a Bolívia.", "A sua redação fica diferente das outras."], ["Trato a fronteira como crime", "O texto só tem tráfico e contrabando.", "Ponha gente comum na cena: a professora, o feirante, o estudante que atravessa todo dia.", "O argumento ganha o segundo lado."], ["Não sei como terminar", "Escrevo uma proposta como no ENEM.", "Feche com a consequência: o que o estado perde quando só o crime contrata.", "O fim nasce do argumento."]],
+ repare:"Troque a vila do rio por um bairro de fronteira do nosso estado e releia. O parágrafo continua de pé, porque o problema é o mesmo: onde o serviço público falta, outro patrão aparece.",
+ autores:[{"a": "Bertha Becker", "b": "Geógrafa, estudiosa da Amazônia", "r": "A presença pública é o que o morador mais reivindica. Cite a geógrafa e a ideia, sem inventar livro.", "img": "/aula/i/becker.webp"}],
+ jogo:[["“Em Ponta Porã, a mesma avenida pertence a dois países.”", "Introdução", "Imagem daqui que já abre o tema."], ["“O posto de saúde abre uma vez por mês.”", "Desenvolvimento", "Prova a ausência do Estado."], ["“O governo deve enviar mais tropas para a fronteira.”", "Fora do lugar", "Proposta. Esta banca não pede."], ["“A linha que separa dois países não pode separar o morador dos próprios direitos.”", "Desfecho", "Fecha e volta à imagem do começo."]],
+ tarefa:"Escreva três frases sobre a fronteira do nosso estado: uma para abrir, uma para provar e uma para fechar. A mesma imagem deve aparecer na primeira e na última.",
+ paragrafo:[["k", "Entretanto, embora o país vigie o território com radares e tropas, a soberania nacional continua frágil nas fronteiras e na Amazônia."], ["v", "De fato, em uma vila à beira do rio, a escola fecha por falta de professor, e o posto de saúde abre uma vez por mês. O garimpo ilegal paga em dia e contrata o filho do pescador."], ["a", "O emprego oferecido pelo crime confirma a análise da geógrafa Bertha Becker, estudiosa da Amazônia, sobre a fragilidade do Estado na região, pois a presença pública é a principal reivindicação de quem vive ali."], ["g", "Assim, a fronteira se defende com soldado e também com escola, ciência e trabalho para manter a floresta em pé."]]};

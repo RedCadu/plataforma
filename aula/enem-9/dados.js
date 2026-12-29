@@ -1,0 +1,22 @@
+/* ENEM · Aula 9. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:9,
+ titulo:"O título: a menor frase do texto",
+ frase:"O título é o seu texto em <b>cinco palavras</b>. No ENEM ele é opcional, mas quem sabe escrever um sabe o que defendeu.",
+ arte:"Um bolo sobre a folha de redação que ganha uma camada a cada etapa, até receber a cereja no topo",
+ fim:"O título é a cereja.",
+ ver:["O que o título mostra sobre o seu projeto de texto", "A diferença entre resumir e recortar", "Três testes: claro, curto e só seu"],
+ numeros:[["1.000", "pontos é a nota máxima, somando cinco competências de 200.", "Cartilha do ENEM 2026, do Inep"], ["5", "competências, e só a última pede proposta de intervenção.", "Cartilha do ENEM 2026, do Inep"], ["30", "linhas é o limite da folha.", "Cartilha do ENEM 2026, do Inep"], ["7", "linhas ou menos zeram a redação.", "Cartilha do ENEM 2026, do Inep"]],
+ videos:[],
+ tema:47,
+ temaTitulo:"Estratégias para garantir a cidadania da população em situação de rua no Brasil",
+ temaFrase:"<b>Estratégias</b> para <b>garantir a cidadania</b> da <b>população em situação de rua</b> no Brasil",
+ lentes:["O tema quer estratégias. O centro é a cidadania, e não só o teto.", "O homem que dorme na porta da loja e é acordado antes da abertura.", "Vergonha de pedir, cansaço e vontade de voltar a ter nome."],
+ lados:["A Constituição já garante direitos a todos", "Sem documento, nenhum direito chega"],
+ caminhos:[["Meu título é o tema copiado", "Escrevo “População em situação de rua”.", "Pergunte o que você diz sobre o tema. Ponha no título essa resposta, e não o assunto.", "O título passa a ter posição."], ["Meu título é um provérbio", "Uso frase pronta que caberia em qualquer texto.", "Procure no seu texto a palavra que só existe nele: marquise, cadastro, cômodo dos fundos.", "Ninguém mais terá aquele título."], ["Perco tempo com ele", "Fico dez minutos parado na primeira linha.", "Deixe a linha em branco e volte no fim. O texto pronto entrega o título.", "A nota não depende dele, e o relógio agradece."]],
+ repare:"Experimente tirar o título de dentro do parágrafo. “O cômodo dos fundos” nasce do azul e resume a ideia inteira: a cidade esconde quem ela não quer ver.",
+ autores:[{"a": "Carolina Maria de Jesus", "b": "Quarto de Despejo", "r": "A cidade cuida da sala de visita e esconde os pobres nos fundos.", "img": "/tema/8/i/carolina.webp"}],
+ jogo:[["“O cômodo dos fundos”", "Só seu", "Recorta uma imagem do texto e mostra a crítica."], ["“A população em situação de rua no Brasil”", "Só o tema", "Diz o assunto e esconde a opinião."], ["“A esperança é a última que morre”", "Serve para tudo", "Provérbio não é título."], ["“Sem endereço, sem direito”", "Claro e curto", "Quatro palavras e uma tese."]],
+ tarefa:"Pegue as suas três últimas redações e dê um título a cada uma. Se não conseguir, o problema não é o título: falta uma ideia central.",
+ paragrafo:[["k", "Entretanto, embora a Constituição garanta direitos sociais a todos, a cidadania ainda não alcança a população em situação de rua no Brasil."], ["v", "De fato, um homem dorme na porta de uma loja, é acordado antes da abertura e caminha até a próxima marquise. No posto de atendimento, sem documento, não consegue nem o cadastro."], ["a", "A expulsão de porta em porta prolonga a denúncia de Carolina Maria de Jesus, em “Quarto de Despejo”, na qual a cidade cuida da sala de visita e esconde os pobres em um cômodo nos fundos."], ["g", "Assim, longe dos olhos e fora do cadastro, a pessoa perde primeiro o endereço e, depois, os direitos."]]};

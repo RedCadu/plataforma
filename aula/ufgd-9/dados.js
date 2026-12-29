@@ -1,0 +1,22 @@
+/* UFGD · Aula 9. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFGD",
+ n:9,
+ titulo:"A introdução: três frases com três trabalhos",
+ frase:"A introdução <b>apresenta</b>, <b>posiciona</b> e <b>anuncia</b>. Se uma frase não faz nada disso, ela sai.",
+ arte:"Um foguete de três partes montado sobre a folha de redação, uma a cada etapa, até decolar",
+ fim:"A sua introdução decolou.",
+ ver:["O trabalho de cada frase da introdução", "Como a tese já mostra os dois lados do texto", "Como anunciar o caminho sem escrever “neste texto”"],
+ numeros:[["10", "pontos é a nota máxima, em quatro competências de 2,5.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["15 a 30", "linhas. Fora disso, a nota é zero.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["4", "competências: escrita formal, tema com autoria, estrutura com plano de texto e coesão.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["Nível 5", "da competência 3 só vem com argumento e contra-argumento usados de forma crítica.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"]],
+ videos:["metade"],
+ tema:null,
+ temaTitulo:"O papel da memória histórica na construção da identidade nacional",
+ temaFrase:"O papel da <b>memória histórica</b> na <b>construção da identidade nacional</b>",
+ lentes:["Memória é o que o país escolhe lembrar. Identidade é o que ele diz ser a partir disso.", "O guia da fazenda que mostra os lustres e passa pela senzala sem parar.", "Orgulho do que é bonito e desconforto com o que foi escondido."],
+ lados:["Museus e datas guardam parte da história", "A outra parte continua atrás de uma porta"],
+ caminhos:[["Começo na Grécia antiga", "Gasto três linhas até chegar ao Brasil.", "Comece pela palavra mais importante do tema e já no país de hoje.", "Sobra espaço para a tese."], ["Minha tese é uma pergunta", "Termino a introdução com uma dúvida.", "Responda a pergunta e apague a pergunta. A resposta é a tese.", "O corretor sabe o que você defende."], ["Digo “neste texto falarei”", "Anuncio o caminho como se fosse uma palestra.", "Ponha os dois argumentos dentro da tese, ligados por “embora” ou por “e”.", "O anúncio fica escondido na própria frase."]],
+ repare:"Este é um desenvolvimento, e a primeira frase dele só funciona se a introdução já tiver prometido a “memória contada pela metade”. Escreva a introdução que prepara este parágrafo.",
+ autores:[{"a": "Lilia Schwarcz", "b": "Sobre o Autoritarismo Brasileiro", "r": "O país gosta de contar uma versão pacífica e bonita de si, e essa versão esconde a escravidão.", "img": "/aula/i/lilia.webp"}],
+ jogo:[["“O Brasil guarda a própria história em museus e datas.”", "Apresenta", "Põe o assunto na mesa."], ["“Essa memória, embora exista, ainda é contada pela metade.”", "Posiciona", "Aqui mora a tese."], ["“Desde os primórdios, o homem conta histórias.”", "Não faz nada", "Serve para qualquer tema. Corte."], ["“O silêncio aparece no passeio da escola e no livro usado na sala.”", "Anuncia", "Já mostra os dois desenvolvimentos."]],
+ tarefa:"Escreva uma introdução de três frases para o tema desta página. Ao lado de cada frase, anote o trabalho dela: apresenta, posiciona ou anuncia.",
+ paragrafo:[["k", "Entretanto, embora o país tenha museus e datas cívicas, a memória histórica ainda é contada pela metade na construção da identidade nacional."], ["v", "De fato, em uma visita guiada, os alunos admiram a louça e os lustres da fazenda de café. A senzala, nos fundos, serve de depósito, e o guia passa por ela sem parar."], ["a", "A porta ignorada no fundo da fazenda ilustra a crítica de Lilia Schwarcz, em “Sobre o Autoritarismo Brasileiro”, ao mito do país pacífico e acolhedor, pois a versão bonita esconde a herança da escravidão."], ["g", "Assim, uma nação só se reconhece por inteiro quando abre também a porta dos fundos."]]};

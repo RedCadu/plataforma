@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 9. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:9,
+ titulo:"Tópico 3: cada parte no seu lugar",
+ frase:"Introdução <b>promete</b>, desenvolvimento <b>cumpre</b>, desfecho <b>fecha</b>. O corretor precisa ver as três sem procurar.",
+ arte:"Um estojo sobre a folha de redação com um lugar para cada objeto, preenchido um a um a cada etapa",
+ fim:"Tudo no seu lugar.",
+ ver:["O que cada parte deve à parte anterior", "Como ligar os parágrafos sem encher de conectivo", "Como fechar o texto sem proposta de intervenção"],
+ numeros:[["1.000", "pontos é a nota máxima, em cinco tópicos de 200.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["15 a 30", "linhas na prova presencial. Fora disso, a nota é zero.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["100", "é a nota final de quem foge do tema. Os outros tópicos nem são lidos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Mesma regra", "na 3ª etapa do PASSE, com os mesmos cinco tópicos.", "Critérios de redação do PASSE, 3ª etapa, 2027"]],
+ videos:[],
+ tema:64,
+ temaTitulo:"Os impactos das apostas on-line no comportamento financeiro dos brasileiros",
+ temaFrase:"Os <b>impactos</b> das <b>apostas on-line</b> no <b>comportamento financeiro</b> dos brasileiros",
+ lentes:["O centro é o comportamento com o dinheiro, e não o vício como doença.", "O motorista que separa o aluguel e aposta uma parte no domingo.", "Pressa, esperança e vergonha de contar em casa."],
+ lados:["Já existem limites para as apostas", "O jogo continua mudando a relação com o salário"],
+ caminhos:[["As partes não conversam", "Cada parágrafo parece de um texto diferente.", "Copie em uma folha só a primeira frase de cada parágrafo e leia em voz alta. Precisa parecer uma conversa.", "Você enxerga onde a linha arrebenta."], ["Meu fim repete o começo", "O último parágrafo copia a introdução.", "Volte à ideia da tese e diga o que mudou depois dos argumentos.", "O fecho acrescenta, sem abrir assunto novo."], ["Ponho proposta por costume", "Escrevo governo, ação, meio e finalidade.", "Esta banca não pede. Use as linhas para fechar a relação entre os dois argumentos.", "Você ganha espaço para argumentar."]],
+ repare:"Leia só o preto e o verde. O preto promete que o jogo muda o modo de lidar com o dinheiro. O verde cumpre: a aposta tomou o lugar da poupança.",
+ autores:[{"a": "Jessé Souza", "b": "A Ralé Brasileira", "r": "Quem vive na urgência do presente não consegue planejar o futuro.", "img": "/tema/3/i/jesse.webp"}],
+ jogo:[["“Os limites impostos às apostas ainda não chegaram ao bolso do trabalhador.”", "Introdução", "Apresenta e já toma posição."], ["“Na segunda, o motorista pega um empréstimo.”", "Desenvolvimento", "É a cena que prova."], ["“Portanto, o Ministério da Educação deve criar campanhas.”", "Fora do lugar", "É proposta. Esta prova não pede."], ["“Enquanto a aposta prometer o que a poupança demora a dar, o aluguel seguirá em risco.”", "Desfecho", "Fecha a relação sem repetir."]],
+ tarefa:"Recorte uma redação sua em quatro tiras, uma por parágrafo, e embaralhe. Peça para alguém pôr na ordem. Se a pessoa errar, falta ligação.",
+ paragrafo:[["k", "Entretanto, embora o poder público já tenha imposto limites às apostas, o jogo on-line ainda muda o modo de muitos brasileiros lidarem com o dinheiro."], ["v", "De fato, um motorista recebe na sexta-feira, separa o valor do aluguel e, no domingo, aposta uma parte para tentar aumentar o resto. Na segunda, pega um empréstimo e tenta recuperar tudo na próxima rodada, até em um site ilegal."], ["a", "A pressa de resolver a semana expressa a condição analisada por Jessé Souza, em “A Ralé Brasileira”, pois a urgência do presente impede o trabalhador mais pobre de planejar o futuro."], ["g", "Assim, a aposta ocupa o lugar da poupança, e cada tentativa de sair da dívida abre uma dívida nova."]]};
