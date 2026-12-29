@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 11. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:11,
+ titulo:"Tópico 3: o argumento que nasce da tese",
+ frase:"Tire a tese. Se o argumento <b>continua de pé sozinho</b>, ele não era daquela tese.",
+ arte:"Cinco velas sobre a folha de redação, acesas uma pela outra a cada etapa",
+ fim:"Uma ideia acendeu a outra.",
+ ver:["O teste do “porque” entre a tese e o argumento", "Como manter os dois argumentos no centro do tema", "O que fazer com a boa ideia que não cabe"],
+ numeros:[["1.000", "pontos é a nota máxima, em cinco tópicos de 200.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["15 a 30", "linhas na prova presencial. Fora disso, a nota é zero.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["100", "é a nota final de quem foge do tema. Os outros tópicos nem são lidos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Mesma regra", "na 3ª etapa do PASSE, com os mesmos cinco tópicos.", "Critérios de redação do PASSE, 3ª etapa, 2027"]],
+ videos:[],
+ tema:71,
+ temaTitulo:"Fast fashion: liberdade de consumo ou ameaça ao meio ambiente?",
+ temaFrase:"<b>Fast fashion</b>: <b>liberdade de consumo</b> ou <b>ameaça ao meio ambiente</b>?",
+ lentes:["O “ou” pede posição. A moda rápida é o centro, e não o consumo em geral.", "A jovem que compra três blusas e usa cada uma duas vezes.", "Prazer da novidade, armário cheio, culpa pequena."],
+ lados:["A roupa barata deu acesso a quem não tinha", "O preço baixo é pago pela terra"],
+ caminhos:[["Meu argumento é verdadeiro, mas é de outro tema", "Falo de plástico no mar.", "Leia a tese, diga “porque” e leia o argumento. Se soar estranho, troque.", "O texto fica no centro do tema."], ["Tenho uma ideia ótima que não cabe", "Não quero jogar fora.", "Guarde no caderno para outro tema. Ideia boa no lugar errado tira nota.", "A página fica limpa, e o caderno cresce."], ["Os dois argumentos dizem o mesmo", "Um fala de lixo, e o outro fala de descarte.", "Um pode falar de quem compra, e o outro, de como a peça é feita.", "Você tem dois passos, e não um passo repetido."]],
+ repare:"Faça o teste: “a moda rápida ameaça o meio ambiente porque a peça foi feita para durar pouco”. Funcionou. Por isso o vermelho mostra a blusa usada duas vezes.",
+ autores:[{"a": "Ailton Krenak", "b": "Ideias para Adiar o Fim do Mundo", "r": "Quando a natureza vira só recurso, o descarte deixa de incomodar.", "img": "/tema/3/i/krenak.webp"}],
+ jogo:[["“…porque a peça foi feita para durar pouco.”", "No centro", "Responde direto à tese."], ["“…porque os carros poluem as cidades.”", "Outra tese", "Verdade, mas de outra redação."], ["“…porque a promoção transforma vontade em necessidade.”", "No centro", "Explica quem compra."], ["“…porque a moda existe há séculos.”", "Solto", "Não prova ameaça nenhuma."]],
+ tarefa:"Escreva uma tese e cinco argumentos com “porque”. Risque três. Explique em uma linha por que cada riscado saiu.",
+ paragrafo:[["k", "Entretanto, embora a moda barata tenha ampliado o acesso ao consumo, o modelo da fast fashion representa uma ameaça ao meio ambiente."], ["v", "De fato, uma jovem compra três blusas na promoção, usa cada uma duas vezes e abre espaço no armário para a coleção seguinte. As peças, feitas para durar pouco, seguem para o lixo comum."], ["a", "O descarte sem culpa parte da visão criticada por Ailton Krenak, em “Ideias para Adiar o Fim do Mundo”, na qual a natureza deixa de ser parte da vida e se torna um simples recurso."], ["g", "Assim, a liberdade de comprar dura uma semana, enquanto o tecido permanece na terra por gerações."]]};

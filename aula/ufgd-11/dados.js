@@ -1,0 +1,22 @@
+/* UFGD · Aula 11. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFGD",
+ n:11,
+ titulo:"O desfecho, em uma prova de verdade: 2022",
+ frase:"O desfecho não repete. Ele <b>devolve</b> a primeira imagem ao leitor <b>com outro peso</b>.",
+ arte:"Um presente sobre a folha de redação que ganha tampa, fitas e laço, um a cada etapa",
+ fim:"O seu texto fechou com laço.",
+ ver:["O que a UFGD já pediu sobre o prato vazio", "Como fazer a chuva de ideias de um tema longo", "Como fechar o texto sem proposta e sem “portanto, conclui-se”"],
+ numeros:[["10", "pontos é a nota máxima, em quatro competências de 2,5.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["15 a 30", "linhas. Fora disso, a nota é zero.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["4", "competências: escrita formal, tema com autoria, estrutura com plano de texto e coesão.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["Nível 5", "da competência 3 só vem com argumento e contra-argumento usados de forma crítica.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"]],
+ videos:["metade"],
+ tema:null,
+ temaTitulo:"Segurança alimentar no Brasil: direito fundamental de todos, mas incerteza para muitos (prova da UFGD, 2022)",
+ temaFrase:"<b>Segurança alimentar</b> no Brasil: <b>direito fundamental</b> de todos, mas <b>incerteza</b> para muitos",
+ lentes:["Segurança alimentar é saber que haverá comida amanhã. A palavra “incerteza” diz o contrário.", "A mãe que divide o último ovo e diz estar sem fome.", "Vergonha, cuidado, medo da noite."],
+ lados:["O alimento é direito garantido na Constituição", "Muitas famílias não sabem se vão jantar"],
+ caminhos:[["Escrevo só sobre fome", "Esqueço a palavra “incerteza”.", "Pergunte o que é pior: não ter hoje ou não saber se terá amanhã. Escreva sobre a dúvida.", "Você responde ao tema inteiro."], ["Minha lista tem uma palavra só", "Só me vem “fome”.", "Puxe por partes: quem planta, quem compra, quem cozinha, quem espera.", "A lista chega a oito palavras em dois minutos."], ["Fecho com “conclui-se”", "O final parece carimbo.", "Volte à cena do vermelho e mude uma coisa nela.", "O leitor termina com uma imagem."]],
+ repare:"“Direito” está no preto, e “incerteza” também. O tema tem duas pontas, e a primeira frase segura as duas. O verde devolve a dúvida da mãe com outro peso.",
+ autores:[{"a": "Josué de Castro", "b": "Geografia da Fome", "r": "A fome não é castigo da natureza. Ela tem causa na forma como a sociedade se organiza.", "img": "/tema/65/i/josue.webp"}],
+ jogo:[["“Conclui-se que a fome é um problema grave.”", "Repete", "O leitor já sabia."], ["“Um país só se senta à mesa quando a última cadeira também tem prato.”", "Devolve a imagem", "Fecha com a cena em outro tamanho."], ["“Por isso, o governo deve distribuir cestas básicas.”", "Proposta", "Os critérios da UFGD não pedem."], ["“Outro problema é o preço do combustível.”", "Assunto novo", "Desfecho não abre porta."]],
+ tarefa:"Faça a chuva de ideias desta prova com oito palavras. Risque seis. Escreva um desfecho de duas frases com as duas que ficaram.",
+ paragrafo:[["k", "Entretanto, embora a alimentação seja um direito garantido na Constituição, muitas famílias brasileiras ainda vivem a incerteza do próximo prato."], ["v", "De fato, uma mãe divide o último ovo entre os dois filhos, diz estar sem fome e vai dormir cedo. Na manhã seguinte, a merenda da escola é a primeira refeição das crianças."], ["a", "O jantar dividido confirma a denúncia de Josué de Castro, em “Geografia da Fome”, para quem a falta de comida tem causa social, e não natural, pois a terra produz, e o alimento não chega a todos."], ["g", "Assim, o direito escrito só alimenta alguém no dia em que a resposta para o jantar deixa de ser uma dúvida."]]};

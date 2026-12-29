@@ -1,0 +1,22 @@
+/* UEMS · Aula 11. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:11,
+ titulo:"A tese puxa, o argumento vem",
+ frase:"Entre a tese e o argumento cabe um <b>“porque”</b>. Entre o argumento e o estado cabe um <b>nome de lugar</b>.",
+ arte:"Um ímã laranja sobre a folha de redação que atrai mais uma peça a cada etapa",
+ fim:"A tese puxou, o argumento veio.",
+ ver:["O teste do “porque” em um tema sobre água e terra", "Como trazer um rio daqui para dentro do argumento", "Como não copiar a coletânea sem perceber"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"O impacto da desertificação e da escassez de água na vida das populações brasileiras",
+ temaFrase:"O <b>impacto</b> da <b>desertificação</b> e da <b>escassez de água</b> na <b>vida das populações</b> brasileiras",
+ lentes:["O centro é a vida das pessoas. Terra e água são a causa.", "O agricultor que derrubou a mata e viu o poço secar.", "Arrependimento, medo de partir e apego ao lugar."],
+ lados:["Já existem formas de guardar água", "Sem mata na beira, a água vai embora"],
+ caminhos:[["Acho que o tema é só do Nordeste", "Não vejo nada daqui.", "Lembre do rio Taquari, tomado pela areia que desce das terras sem mata.", "O nosso estado entra no texto com razão."], ["Explico o clima e esqueço a gente", "Vira aula de geografia.", "Depois de cada causa, escreva o que muda na casa de alguém.", "O tema pede a vida das populações."], ["Repito a frase do texto de apoio", "Mudo só duas palavras.", "Feche a coletânea e conte a ideia para um amigo. Escreva como você contou.", "Você foge do desconto por paráfrase."]],
+ repare:"O “porque” está no azul: o poço secou porque o machado chegou antes. Troque o riacho pelo Taquari, e o argumento ganha endereço.",
+ autores:[{"a": "Euclides da Cunha", "b": "Os Sertões", "r": "O homem também fabrica o deserto, com o machado e a queimada.", "img": "/tema/8/i/euclides.webp"}],
+ jogo:[["“…porque a terra sem mata não segura a chuva.”", "Argumento", "O “porque” encaixa na tese."], ["“…porque a água é fonte de vida.”", "Frase feita", "Serve para qualquer tema de água."], ["“No Taquari, a areia tomou o caminho do barco.”", "Prova daqui", "Lugar com função no texto."], ["“O deserto do Saara é muito grande.”", "Longe", "Não fala do Brasil nem de gente."]],
+ tarefa:"Escolha um rio do estado e escreva uma tese sobre ele. Depois escreva dois argumentos, cada um começando por “porque”.",
+ paragrafo:[["k", "Entretanto, embora existam cisternas e canais, a desertificação e a escassez de água ainda expulsam populações brasileiras da própria terra."], ["v", "De fato, um agricultor derruba a mata da beira do riacho para vender lenha e abrir pasto. A terra descoberta endurece, a chuva escorre sem entrar no chão, e o poço seca antes de setembro."], ["a", "O poço seco depois da derrubada confirma “Os Sertões”, de Euclides da Cunha, no qual o homem é um terrível fazedor de desertos, pois o machado e a queimada agravam o castigo do clima."], ["g", "Assim, levar água sem recuperar a terra equivale a encher um balde furado, e o sertanejo continua à espera da próxima seca."]]};

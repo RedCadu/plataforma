@@ -1,0 +1,22 @@
+/* ENEM · Aula 11. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:11,
+ titulo:"Introdução, parte 2: o contexto que abre a porta",
+ frase:"O contexto não é <b>enfeite de entrada</b>. Ele precisa <b>conversar com a tese</b> na mesma frase.",
+ arte:"Uma janela sobre a folha de redação que se abre a cada etapa e mostra uma paisagem",
+ fim:"O contexto abriu a janela.",
+ ver:["Como abrir com uma imagem da cultura brasileira", "Como sair do passado e chegar ao Brasil de hoje em uma linha", "Como a introdução já mostra os dois lados"],
+ numeros:[["1.000", "pontos é a nota máxima, somando cinco competências de 200.", "Cartilha do ENEM 2026, do Inep"], ["5", "competências, e só a última pede proposta de intervenção.", "Cartilha do ENEM 2026, do Inep"], ["30", "linhas é o limite da folha.", "Cartilha do ENEM 2026, do Inep"], ["7", "linhas ou menos zeram a redação.", "Cartilha do ENEM 2026, do Inep"]],
+ videos:["citou"],
+ tema:49,
+ temaTitulo:"A invisibilidade dos direitos das trabalhadoras domésticas no Brasil",
+ temaFrase:"A <b>invisibilidade</b> dos <b>direitos</b> das <b>trabalhadoras domésticas</b> no Brasil",
+ lentes:["O problema não é a falta de lei. É a lei que ninguém vê dentro de casa.", "A mulher que pede o registro e recebe um abraço.", "Carinho verdadeiro misturado com injustiça, e a dificuldade de reclamar."],
+ lados:["A lei já reconheceu a categoria", "A casa ainda funciona pela regra antiga"],
+ caminhos:[["Meu contexto não liga com nada", "Falo do passado e pulo para o tema.", "Escreva a palavra que existe nos dois: a casa, a cozinha, o quarto dos fundos. Ela é a ponte.", "O leitor atravessa sem tropeçar."], ["Conto a história do Brasil inteira", "A introdução passa de dez linhas.", "Uma imagem basta. Escolha a mais visual e siga para a tese.", "Você entra no assunto na segunda frase."], ["Só mostro um lado", "A tese só reclama.", "Reconheça o que avançou em meia frase, com “embora”, e diga o que falta.", "O corretor vê um projeto de texto."]],
+ repare:"O “quase da família” do vermelho daria uma ótima abertura: é uma frase que todo brasileiro já ouviu. Teste a sua introdução a partir dela.",
+ autores:[{"a": "Lélia Gonzalez", "b": "Racismo e Sexismo na Cultura Brasileira", "r": "A sociedade ainda reserva à doméstica o lugar da mucama.", "img": "/tema/6/i/lelia.webp"}],
+ jogo:[["“‘Quase da família’: a frase carinhosa esconde um contrato que nunca foi assinado.”", "Abre e já posiciona", "Contexto e tese juntos."], ["“Desde a pré-história, o ser humano trabalha.”", "Longe demais", "Quantas linhas até chegar à cozinha?"], ["“Nas casas antigas, havia o quarto dos fundos. Nos prédios novos, ele mudou de nome.”", "Analogia com hoje", "O passado encosta no presente."], ["“A trabalhadora doméstica é muito importante para todos nós.”", "Elogio", "Não mostra problema nenhum."]],
+ tarefa:"Escreva três aberturas para o mesmo tema: uma com uma frase que todo mundo conhece, uma com um lugar da casa e uma com um objeto. Escolha a que chega mais rápido à tese.",
+ paragrafo:[["k", "Entretanto, embora a lei tenha reconhecido a categoria, os direitos das trabalhadoras domésticas permanecem invisíveis em grande parte dos lares brasileiros."], ["v", "De fato, uma mulher chega às sete, cozinha, lava, cuida do filho da patroa e volta à noite para cuidar dos próprios. Depois de quinze anos, pede o registro e recebe um abraço, com o lembrete de ser “quase da família”."], ["a", "A frase carinhosa encobre a herança denunciada por Lélia Gonzalez, em “Racismo e Sexismo na Cultura Brasileira”, para quem a sociedade ainda reserva à doméstica o lugar da mucama."], ["g", "Assim, o afeto substitui o contrato, e quem cuida da casa inteira continua sem proteção na própria velhice."]]};
