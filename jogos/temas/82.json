@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 52",
+ "titulo": [
+  "Saúde como",
+  "mercadoria"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Mercantilização. A saúde passa a ser tratada como produto à venda.",
+   "Explique a ideia com uma cena, e não só com a palavra."
+  ],
+  [
+   "A Hora da Estrela",
+   "Macabéa, de Clarice Lispector, é atendida por um médico que despreza os pobres.",
+   "Introdução: diagnóstico sem cuidado."
+  ],
+  [
+   "Torto Arado",
+   "No romance de Itamar Vieira Junior, o hospital fica longe, e o povo recorre ao curador.",
+   "Introdução: o tratamento que não chega."
+  ],
+  [
+   "Lei dos Genéricos",
+   "Permitiu vender o mesmo princípio ativo sem a marca, com preço menor.",
+   "Lado 1: o tratamento pode custar menos."
+  ],
+  [
+   "Milton Santos",
+   "Em O Espaço do Cidadão, critica a formação de consumidores no lugar de cidadãos.",
+   "Lado 2, caminho A: o bolso define a espera."
+  ],
+  [
+   "Ailton Krenak",
+   "Em A Vida Não É Útil, critica um mundo que mede a vida pela economia.",
+   "Lado 2, caminho B: remédio com preço de luxo."
+  ],
+  [
+   "Jessé Souza",
+   "Em A Ralé Brasileira, mostra a classe tratada com descaso pelas instituições.",
+   "Lado 2, caminho C: pobre atendido às pressas."
+  ],
+  [
+   "Quem é mais afetado",
+   "Pacientes de baixa renda, moradores do interior e pessoas com doenças raras.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Equidade não é dar o mesmo a todos: é dar mais atenção a quem mais precisa.",
+   "Não troque equidade por igualdade."
+  ],
+  [
+   "Fecho",
+   "Na UFGD, feche com um caminho ligado à sua tese: fila pela gravidade, e não pelo bolso.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "EQUIDADE",
+  "TRATAMENTO",
+  "REMÉDIO",
+  "CONSULTA",
+  "LUCRO",
+  "PACIENTE",
+  "DIREITO",
+  "ESPERA",
+  "DIAGNÓSTICO"
+ ],
+ "quiz": [
+  [
+   "O que é equidade, no tema da saúde?",
+   [
+    "Atender mais quem mais precisa",
+    "Dar o mesmo remédio a todos",
+    "Cobrar o mesmo preço de todos"
+   ],
+   0,
+   "É a justiça que olha para a necessidade de cada um."
+  ],
+  [
+   "Você escolheu remédio com preço de luxo. Qual autor combina?",
+   [
+    "Milton Santos",
+    "Clarice Lispector",
+    "Ailton Krenak"
+   ],
+   2,
+   "Ele critica um mundo que mede a vida pela economia."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "A Lei dos Genéricos",
+    "Os critérios do STF para remédios fora do SUS",
+    "Torto Arado"
+   ],
+   1,
+   "Eles vêm no texto 3. Traga algo seu."
+  ],
+  [
+   "O que o Lado 1 mostra neste tema?",
+   [
+    "A espera de meses por um exame",
+    "A lei que barateou parte dos remédios",
+    "A consulta feita às pressas"
+   ],
+   1,
+   "O Lado 1 traz o avanço. A crítica fica para o Lado 2."
+  ],
+  [
+   "Qual fecho combina com a UFGD?",
+   [
+    "O Ministério da Saúde deve abrir hospitais, por meio de verbas, com metas mensais",
+    "É preciso melhorar a saúde no país",
+    "A saúde só deixa de ser mercadoria quando a fila seguir a gravidade, e não o bolso"
+   ],
+   2,
+   "Pede uma saída ligada à tese, sem montar a proposta do ENEM."
+  ]
+ ]
+}

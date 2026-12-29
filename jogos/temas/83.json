@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 53",
+ "titulo": [
+  "Globalização",
+  "cultural"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Impactos. O tema pede os efeitos da cultura global em quem está crescendo.",
+   "Há efeitos bons e ruins: mostre os dois lados."
+  ],
+  [
+   "Manifesto Antropófago",
+   "Oswald de Andrade propõe devorar a cultura estrangeira e criar algo brasileiro.",
+   "Introdução: misturar não é copiar."
+  ],
+  [
+   "O Perigo de uma História Única",
+   "Chimamanda Adichie, criança, lia livros estrangeiros e só criava personagens brancos.",
+   "Introdução: quem só vê o outro esquece de si."
+  ],
+  [
+   "Constituição Federal",
+   "Manda proteger as culturas populares, indígenas e afro-brasileiras.",
+   "Lado 1: a cultura daqui já tem proteção."
+  ],
+  [
+   "Nelson Rodrigues",
+   "Criou a expressão “complexo de vira-latas” para a inferioridade que o brasileiro assume.",
+   "Lado 2, caminho A: vergonha do próprio sotaque."
+  ],
+  [
+   "Muniz Sodré",
+   "Em Antropológica do Espelho, mostra a mídia como ambiente que molda costumes.",
+   "Lado 2, caminho B: vida copiada da série."
+  ],
+  [
+   "Ecléa Bosi",
+   "Em Memória e Sociedade, mostra o valor da memória dos velhos.",
+   "Lado 2, caminho C: avô sem ouvinte."
+  ],
+  [
+   "Quem é mais afetado",
+   "Jovens que formam o gosto e a identidade diante de telas do mundo inteiro.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Escrever que tudo o que vem de fora é ruim enfraquece o texto.",
+   "O problema é copiar sem conhecer o que é nosso."
+  ],
+  [
+   "Fecho",
+   "Na UFGD, feche com um caminho ligado à sua tese: orgulho da cultura de casa.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "IDENTIDADE",
+  "CULTURA",
+  "JUVENTUDE",
+  "MISTURA",
+  "SOTAQUE",
+  "TRADIÇÃO",
+  "MEMÓRIA",
+  "RAÍZES",
+  "PADRÃO"
+ ],
+ "quiz": [
+  [
+   "Qual palavra manda nesta frase-tema?",
+   [
+    "Cultural",
+    "Impactos",
+    "Brasileira"
+   ],
+   1,
+   "Ela pede os efeitos sobre a formação do jovem."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "Manifesto Antropófago",
+    "Memória e Sociedade",
+    "Por uma Outra Globalização"
+   ],
+   2,
+   "Ele vem no texto 2. Traga algo seu."
+  ],
+  [
+   "Você escolheu vergonha do próprio sotaque. Qual autor combina?",
+   [
+    "Nelson Rodrigues",
+    "Oswald de Andrade",
+    "Muniz Sodré"
+   ],
+   0,
+   "É dele a expressão “complexo de vira-latas”."
+  ],
+  [
+   "Qual frase cai no exagero?",
+   [
+    "O jovem pode misturar o rap e a viola",
+    "A cultura estrangeira só destrói",
+    "A tela sugere modelos de vida"
+   ],
+   1,
+   "O contato com o mundo também ensina. O problema é apagar as raízes."
+  ],
+  [
+   "Qual fecho combina com a UFGD?",
+   [
+    "O jovem só vai ganhar o mundo inteiro quando não tiver vergonha de casa",
+    "A prefeitura deve criar oficinas, por meio de editais, com relatórios mensais",
+    "É preciso conscientizar os jovens"
+   ],
+   0,
+   "Pede uma saída ligada à tese, sem montar a proposta do ENEM."
+  ]
+ ]
+}

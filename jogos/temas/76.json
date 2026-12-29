@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 43",
+ "titulo": [
+  "Sentido de",
+  "comunidade"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "As palavras-chave",
+   "Desafio de resgatar. O tema pede o que se perdeu e como o convívio pode voltar.",
+   "Resgatar supõe algo que já existiu."
+  ],
+  [
+   "Becos da Memória",
+   "No romance de Conceição Evaristo, a remoção da favela separa os moradores.",
+   "Introdução: perder o lugar é perder a vida em comum."
+  ],
+  [
+   "Ubuntu",
+   "A filosofia africana ensina que “eu sou porque nós somos”.",
+   "Introdução: ninguém se faz pessoa sozinho."
+  ],
+  [
+   "Constituição Federal",
+   "Uma sociedade livre, justa e solidária está entre os objetivos do país.",
+   "Lado 1: a solidariedade já é meta de todos."
+  ],
+  [
+   "Christian Dunker",
+   "Em Mal-estar, Sofrimento e Sintoma, usa o condomínio como imagem do Brasil entre muros.",
+   "Lado 2, caminho A: vida atrás do muro."
+  ],
+  [
+   "Sérgio Buarque de Holanda",
+   "Em Raízes do Brasil, mostra a dificuldade de cooperação duradoura no país.",
+   "Lado 2, caminho B: cada um no seu."
+  ],
+  [
+   "Nêgo Bispo",
+   "Em A Terra Dá, a Terra Quer, diferencia trocar objetos de compartilhar afetos.",
+   "Lado 2, caminho C: a festa que virou ingresso."
+  ],
+  [
+   "Quem é mais afetado",
+   "Idosos que vivem sós, jovens sem grupo e vizinhos que não se conhecem.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "O tema vai além da solidão. Ele fala da perda da vida em comum.",
+   "Fale do grupo, e não apenas da pessoa sozinha."
+  ],
+  [
+   "Fecho",
+   "Na EsPCEx, feche com um valor ligado à tese: bater à porta do vizinho.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "COMUNIDADE",
+  "VIZINHO",
+  "PARTILHA",
+  "MUTIRÃO",
+  "CONFIANÇA",
+  "CONVÍVIO",
+  "COOPERAÇÃO",
+  "VÍNCULO",
+  "COLETIVO"
+ ],
+ "quiz": [
+  [
+   "O que o verbo “resgatar” supõe?",
+   [
+    "Algo que nunca existiu",
+    "Algo que já existiu e se perdeu",
+    "Algo que ninguém quer"
+   ],
+   1,
+   "O texto precisa mostrar o que se perdeu no convívio."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "A filosofia ubuntu",
+    "Raízes do Brasil",
+    "O livro Comunidade, de Zygmunt Bauman"
+   ],
+   2,
+   "Ele vem no texto 3. Traga algo seu."
+  ],
+  [
+   "Você escolheu “vida atrás do muro”. Qual autor combina?",
+   [
+    "Christian Dunker",
+    "Nêgo Bispo",
+    "Conceição Evaristo"
+   ],
+   0,
+   "Ele usa o condomínio como imagem do país entre muros."
+  ],
+  [
+   "Qual cena mostra comunidade?",
+   [
+    "Mil seguidores na rede",
+    "Os vizinhos reformam juntos a quadra da rua",
+    "O prédio instala mais uma câmera"
+   ],
+   1,
+   "Comunidade pede tarefa, cuidado e presença."
+  ],
+  [
+   "Qual fecho combina com a EsPCEx?",
+   [
+    "A comunidade renasce no dia em que alguém bate à porta do vizinho",
+    "A prefeitura deve criar um evento, por meio de verbas, todo mês",
+    "Todos devem se unir"
+   ],
+   0,
+   "Retoma a tese com um gesto concreto, sem a proposta do ENEM."
+  ]
+ ]
+}

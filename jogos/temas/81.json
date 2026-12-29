@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 51",
+ "titulo": [
+  "Liberdade de",
+  "expressão"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Ou. A pergunta pede que você escolha uma posição e a defenda.",
+   "Dá para defender um direito com responsabilidade."
+  ],
+  [
+   "As fotos apagadas de Stálin",
+   "O regime soviético fazia adversários sumirem das fotos oficiais.",
+   "Introdução: o perigo da censura."
+  ],
+  [
+   "A Guerra dos Mundos",
+   "Orson Welles narrou no rádio uma invasão marciana, e parte dos ouvintes acreditou.",
+   "Introdução: o perigo da mentira com voz de notícia."
+  ],
+  [
+   "Lei de Acesso à Informação",
+   "Obriga os órgãos públicos a divulgar dados e a responder ao cidadão.",
+   "Lado 1: quem fala também pode conferir."
+  ],
+  [
+   "Hannah Arendt",
+   "Em Verdade e Política, separa a opinião do fato.",
+   "Lado 2, caminho A: mentira com nome de opinião."
+  ],
+  [
+   "Eli Pariser",
+   "Em O Filtro Invisível, mostra como o algoritmo entrega aquilo com que já concordamos.",
+   "Lado 2, caminho B: bolha sem contraditório."
+  ],
+  [
+   "Paulo Freire",
+   "Em Pedagogia da Autonomia, defende que a curiosidade ingênua se torne crítica.",
+   "Lado 2, caminho C: ninguém ensinou a checar."
+  ],
+  [
+   "Quem é mais afetado",
+   "Quem recebe a mentira no celular e quem é atingido por ela.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Defender a censura para acabar com a mentira troca um problema por outro.",
+   "Peça responsabilidade, e não silêncio."
+  ],
+  [
+   "Fecho",
+   "Na UFGD, feche com um caminho ligado à sua tese: opinião com base no fato.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "LIBERDADE",
+  "CENSURA",
+  "OPINIÃO",
+  "VERDADE",
+  "BOATO",
+  "FONTE",
+  "DEBATE",
+  "LIMITE",
+  "DEMOCRACIA"
+ ],
+ "quiz": [
+  [
+   "O que o “ou” da frase-tema pede?",
+   [
+    "Uma lista de redes sociais",
+    "Uma posição defendida",
+    "A história da internet"
+   ],
+   1,
+   "A pergunta espera uma resposta clara na tese."
+  ],
+  [
+   "Você escolheu mentira com nome de opinião. Qual autora combina?",
+   [
+    "Hannah Arendt",
+    "Conceição Evaristo",
+    "Clarice Lispector"
+   ],
+   0,
+   "Ela separa a opinião do fato."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "A Guerra dos Mundos",
+    "O Filtro Invisível",
+    "As diretrizes da Unesco para as plataformas"
+   ],
+   2,
+   "Elas vêm no texto 3. Traga algo seu."
+  ],
+  [
+   "Qual frase é a mais arriscada para a nota?",
+   [
+    "Só quem estudou deveria poder publicar",
+    "Opinar é livre, mas inventar fatos tem consequência",
+    "A escola pode ensinar a conferir a fonte"
+   ],
+   0,
+   "Tirar o direito de falar fere os direitos humanos."
+  ],
+  [
+   "Qual fecho combina com a UFGD?",
+   [
+    "É preciso ter mais consciência na internet",
+    "O Congresso deve criar um órgão, por meio de votação, para fiscalizar perfis",
+    "A palavra só será livre de verdade quando a opinião partir do fato"
+   ],
+   2,
+   "Pede uma saída ligada à tese, sem montar a proposta do ENEM."
+  ]
+ ]
+}

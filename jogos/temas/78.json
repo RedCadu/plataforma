@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 46",
+ "titulo": [
+  "Redes e",
+  "identidades"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Influência. O tema pede como a rede age sobre o modo de cada um se definir.",
+   "Fale de identidade, e não só de tempo de tela."
+  ],
+  [
+   "Esaú e Jacó",
+   "No romance de Machado de Assis, os gêmeos Pedro e Paulo discordam até na política.",
+   "Introdução: a opinião ainda separa irmãos."
+  ],
+  [
+   "Manifesto Antropófago",
+   "Oswald de Andrade propõe devorar a cultura de fora para criar algo brasileiro.",
+   "Introdução: dá para se abrir ao mundo sem se apagar."
+  ],
+  [
+   "Marco Civil da Internet",
+   "Põe a pluralidade e a diversidade entre os fundamentos da rede no Brasil.",
+   "Lado 1: a internet pode ser de todas as vozes."
+  ],
+  [
+   "Leandro Karnal",
+   "Em Todos Contra Todos, analisa o ódio como prática cotidiana no Brasil.",
+   "Lado 2, caminho A: adversário vira inimigo."
+  ],
+  [
+   "Eli Pariser",
+   "Em O Filtro Invisível, mostra que o algoritmo escolhe o que cada um vê.",
+   "Lado 2, caminho B: bolha de iguais."
+  ],
+  [
+   "Ailton Krenak",
+   "Critica a ideia de uma humanidade única, que apaga a diferença entre os povos.",
+   "Lado 2, caminho C: cultura no molde da tela."
+  ],
+  [
+   "Quem é mais afetado",
+   "Jovens que formam a identidade on-line e culturas locais.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "O tema pede identidades culturais e políticas.",
+   "Quem fala só de eleição esquece metade da frase."
+  ],
+  [
+   "Fecho",
+   "Na UFGD, feche com um caminho ligado à sua tese: discordar sem romper.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "IDENTIDADE",
+  "CULTURA",
+  "POLÍTICA",
+  "PERTENÇA",
+  "BOLHA",
+  "DIÁLOGO",
+  "RESPEITO",
+  "DIFERENÇA",
+  "ALGORITMO"
+ ],
+ "quiz": [
+  [
+   "Qual palavra manda nesta frase-tema?",
+   [
+    "Sociais",
+    "Culturais",
+    "Influência"
+   ],
+   2,
+   "Ela pede como a rede age sobre as identidades."
+  ],
+  [
+   "Você escolheu cultura no molde da tela. Qual autor combina?",
+   [
+    "Ailton Krenak",
+    "Leandro Karnal",
+    "Machado de Assis"
+   ],
+   0,
+   "Ele critica a ideia de uma humanidade única, sem diferenças."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "Esaú e Jacó",
+    "O livro de Stuart Hall sobre identidade",
+    "O Marco Civil da Internet"
+   ],
+   1,
+   "Ele vem no texto 3. Traga algo seu."
+  ],
+  [
+   "Qual frase esquece a identidade?",
+   [
+    "O celular gasta muita bateria com vídeos",
+    "O grupo da família se dividiu por causa do voto",
+    "O sotaque some no vídeo da moda"
+   ],
+   0,
+   "Ela fala do aparelho, e não do modo de cada um se definir."
+  ],
+  [
+   "Qual fecho combina com a UFGD?",
+   [
+    "É preciso conscientizar os internautas",
+    "O Governo deve criar leis, por meio do Congresso, para punir as redes",
+    "A rede só fortalece identidades quando a diferença cabe na mesma conversa"
+   ],
+   2,
+   "Pede uma saída ligada à tese, sem montar a proposta do ENEM."
+  ]
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 47",
+ "titulo": [
+  "Serviço",
+  "voluntário"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Valor. O tema pede o que o serviço voluntário ensina a quem serve.",
+   "Mostre a formação do cidadão, e não só a ajuda recebida."
+  ],
+  [
+   "Betinho",
+   "Nos anos 1990, mobilizou voluntários de todo o país contra a fome.",
+   "Introdução: gente comum também muda o país."
+  ],
+  [
+   "Ensaio sobre a Cegueira",
+   "No romance de José Saramago, a única mulher que vê cuida de todo o grupo.",
+   "Introdução: quem enxerga o problema tem um dever."
+  ],
+  [
+   "Lei de Diretrizes e Bases",
+   "Inclui o preparo para a cidadania entre as finalidades da educação.",
+   "Lado 1: formar cidadãos já é tarefa da escola."
+  ],
+  [
+   "Sérgio Buarque de Holanda",
+   "Em Raízes do Brasil, descreve o homem cordial, guiado pelo afeto até na vida pública.",
+   "Lado 2, caminho A: ajuda só para os de casa."
+  ],
+  [
+   "Maria Rita Kehl",
+   "Em O Tempo e o Cão, analisa uma sociedade acelerada.",
+   "Lado 2, caminho B: agenda sem lugar para o outro."
+  ],
+  [
+   "Anísio Teixeira",
+   "Defende uma escola pública capaz de formar para a vida em comum.",
+   "Lado 2, caminho C: cidadania só na teoria."
+  ],
+  [
+   "Quem é mais afetado",
+   "Jovens em formação e comunidades que dependem dessa ajuda.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Voluntariado não substitui o dever do Estado.",
+   "Escreva que os dois se somam: direito e dever."
+  ],
+  [
+   "Fecho",
+   "Na EsPCEx, feche com a sua tese e um valor cívico: servir, cuidar ou dar o exemplo.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "SERVIÇO",
+  "DEVER",
+  "CIVISMO",
+  "CIDADÃO",
+  "EXEMPLO",
+  "DISCIPLINA",
+  "SOLIDÁRIO",
+  "MUTIRÃO",
+  "PÁTRIA"
+ ],
+ "quiz": [
+  [
+   "Qual palavra manda nesta frase-tema?",
+   [
+    "Cívico",
+    "Valor",
+    "Serviço"
+   ],
+   1,
+   "Ela pede a importância do voluntariado para formar o cidadão."
+  ],
+  [
+   "Você escolheu ajuda só para os de casa. Qual autor combina?",
+   [
+    "Anísio Teixeira",
+    "José Saramago",
+    "Sérgio Buarque de Holanda"
+   ],
+   2,
+   "O homem cordial dele cuida dos próximos e esquece o espaço de todos."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "A frase de Kennedy sobre servir ao país",
+    "A campanha de Betinho",
+    "Raízes do Brasil"
+   ],
+   0,
+   "Ela vem no texto 2. Traga algo seu."
+  ],
+  [
+   "Qual frase enfraquece o texto?",
+   [
+    "Servir ensina responsabilidade",
+    "O mutirão aproxima os vizinhos",
+    "Com voluntários, o Estado não precisa fazer nada"
+   ],
+   2,
+   "O voluntário soma: ele não tira o dever do Estado."
+  ],
+  [
+   "Qual fecho combina com a EsPCEx?",
+   [
+    "O Governo deve criar um aplicativo, por meio de verbas, para que haja voluntários",
+    "Quem aprende cedo a servir ao bairro estará pronto para servir ao país",
+    "É preciso conscientizar os jovens"
+   ],
+   1,
+   "Retoma a tese com um valor cívico, sem montar a proposta do ENEM."
+  ]
+ ]
+}

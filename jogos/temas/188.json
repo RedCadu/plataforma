@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 45",
+ "titulo": [
+  "Memória",
+  "histórica"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Papel. O tema pergunta para que serve a memória histórica em uma nação.",
+   "Mostre a função dela, e não só os fatos do passado."
+  ],
+  [
+   "Cem Anos de Solidão",
+   "No romance de García Márquez, uma peste apaga a memória dos moradores de Macondo.",
+   "Introdução: um povo sem memória esquece quem é."
+  ],
+  [
+   "1984",
+   "No romance de George Orwell, o Partido reescreve o passado para controlar o presente.",
+   "Introdução: a memória também é disputa."
+  ],
+  [
+   "Lei da História Afro-Brasileira e Indígena",
+   "Torna obrigatório esse ensino nas escolas do país.",
+   "Lado 1: a escola já tem o dever de contar a história de todos."
+  ],
+  [
+   "Darcy Ribeiro",
+   "Em O Povo Brasileiro, mostra a nação nascida do encontro de indígenas, africanos e portugueses.",
+   "Lado 2, caminho A: história pela metade."
+  ],
+  [
+   "Gilberto Dimenstein",
+   "Em O Cidadão de Papel, há direitos que existem na lei e não chegam à vida.",
+   "Lado 2, caminho B: museu longe de casa."
+  ],
+  [
+   "Ecléa Bosi",
+   "Em Memória e Sociedade, ouviu pessoas idosas e mostrou o valor das lembranças delas.",
+   "Lado 2, caminho C: avós sem ouvintes."
+  ],
+  [
+   "Quem é mais afetado",
+   "Povos indígenas, população negra e moradores de cidades sem museu.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Contar um fato histórico inteiro não responde ao tema.",
+   "A prova quer saber como a memória forma a nação."
+  ],
+  [
+   "Fecho",
+   "Na EsPCEx, feche com a sua tese e um valor cívico: respeito, união ou serviço ao país.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "MEMÓRIA",
+  "IDENTIDADE",
+  "NAÇÃO",
+  "PATRIMÔNIO",
+  "HERANÇA",
+  "CIVISMO",
+  "TRADIÇÃO",
+  "PASSADO",
+  "PÁTRIA"
+ ],
+ "quiz": [
+  [
+   "Qual palavra manda nesta frase-tema?",
+   [
+    "Papel",
+    "Histórica",
+    "Nacional"
+   ],
+   0,
+   "Ela pede a função da memória na construção da nação."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "O Povo Brasileiro",
+    "O incêndio do Museu Nacional",
+    "Memória e Sociedade"
+   ],
+   1,
+   "Ele vem no texto 2. Traga algo seu."
+  ],
+  [
+   "Você escolheu avós sem ouvintes. Qual autor combina?",
+   [
+    "Darcy Ribeiro",
+    "George Orwell",
+    "Ecléa Bosi"
+   ],
+   2,
+   "Ela mostrou o valor da lembrança das pessoas idosas."
+  ],
+  [
+   "Qual frase foge do tema?",
+   [
+    "Um povo cuida melhor da história que conhece",
+    "A família real chegou ao Rio de Janeiro e abriu os portos",
+    "A escola ainda conta a história pela metade"
+   ],
+   1,
+   "Ela só narra um fato, sem dizer o papel da memória."
+  ],
+  [
+   "Qual fecho combina com a EsPCEx?",
+   [
+    "A nação que conhece a história de todos os seus povos forma cidadãos prontos a servi-la",
+    "O MEC deve criar um projeto, por meio de verbas, para que haja museus",
+    "É preciso conscientizar a população"
+   ],
+   0,
+   "Retoma a tese com um valor cívico, sem montar a proposta do ENEM."
+  ]
+ ]
+}

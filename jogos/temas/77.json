@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 44",
+ "titulo": [
+  "IA e relações",
+  "humanas"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Impactos. O tema pede os efeitos da inteligência artificial nos vínculos.",
+   "Mostre o que muda na amizade, na família e no amor."
+  ],
+  [
+   "Ela",
+   "No filme de Spike Jonze, um homem solitário se apaixona por um sistema de inteligência artificial.",
+   "Introdução: a ficção já chegou ao celular."
+  ],
+  [
+   "Pigmalião",
+   "No mito grego, o escultor se apaixona pela estátua que ele mesmo criou.",
+   "Introdução: o amigo virtual também é feito para agradar."
+  ],
+  [
+   "Lei Geral de Proteção de Dados",
+   "Garante à pessoa o direito de saber como os seus dados são usados.",
+   "Lado 1: a conversa com o robô também tem regra."
+  ],
+  [
+   "Christian Dunker",
+   "Em Reinvenção da Intimidade, analisa como a vida digital mudou os vínculos.",
+   "Lado 2, caminho A: amizade sem conflito."
+  ],
+  [
+   "Shoshana Zuboff",
+   "Mostra que as plataformas usam a vida das pessoas como matéria-prima para lucrar.",
+   "Lado 2, caminho B: segredo que vira dado."
+  ],
+  [
+   "Paulo Freire",
+   "Em Pedagogia da Autonomia, defende que ensinar exige saber escutar.",
+   "Lado 2, caminho C: diálogo sem discordância."
+  ],
+  [
+   "Quem é mais afetado",
+   "Adolescentes, idosos e pessoas que se sentem sozinhas.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Escrever só sobre emprego e IA foge do tema.",
+   "A frase fala de relações humanas: o vínculo precisa aparecer."
+  ],
+  [
+   "Fecho",
+   "Na UFGD, feche com um caminho ligado à sua tese: a conversa frente a frente.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "VÍNCULO",
+  "AFETO",
+  "INTIMIDADE",
+  "CONVÍVIO",
+  "DIÁLOGO",
+  "ESCUTA",
+  "SOLIDÃO",
+  "EMPATIA",
+  "CONFLITO"
+ ],
+ "quiz": [
+  [
+   "Qual palavra manda nesta frase-tema?",
+   [
+    "Construção",
+    "Impactos",
+    "Contemporâneas"
+   ],
+   1,
+   "Ela pede os efeitos da inteligência artificial nas relações."
+  ],
+  [
+   "Você escolheu amizade sem conflito. Qual autor combina?",
+   [
+    "Shoshana Zuboff",
+    "Spike Jonze",
+    "Christian Dunker"
+   ],
+   2,
+   "Ele analisa como a vida digital mudou o modo de criar vínculos."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "O aplicativo Replika",
+    "O mito de Pigmalião",
+    "O filme Ela"
+   ],
+   0,
+   "Ele vem no texto 2. Traga algo seu."
+  ],
+  [
+   "Qual frase foge do tema?",
+   [
+    "O robô concorda com tudo",
+    "A fábrica trocou operários por robôs",
+    "O jovem desabafa com a máquina"
+   ],
+   1,
+   "Ela fala de emprego, e o tema pede relações humanas."
+  ],
+  [
+   "Qual fecho combina com a UFGD?",
+   [
+    "O Ministério deve criar um programa, por meio de verbas, para resolver tudo",
+    "É preciso conscientizar a sociedade",
+    "A máquina só será boa companhia quando não tomar o lugar da conversa frente a frente"
+   ],
+   2,
+   "Pede uma saída ligada à tese, sem montar a proposta do ENEM."
+  ]
+ ]
+}

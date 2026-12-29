@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 49",
+ "titulo": [
+  "Soberania e",
+  "Amazônia"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Desafios. O tema pede os obstáculos para proteger o território.",
+   "Fale das fronteiras e da Amazônia, e não de uma só."
+  ],
+  [
+   "Marechal Rondon",
+   "Levou o telégrafo ao interior e defendeu o contato pacífico com os povos indígenas.",
+   "Introdução: proteger também é respeitar."
+  ],
+  [
+   "Companhia Matte Laranjeira",
+   "Controlou terras, portos e trabalhadores na fronteira com o Paraguai.",
+   "Introdução: onde o Estado não chega, outro poder manda."
+  ],
+  [
+   "Constituição Federal",
+   "Põe a soberania como o primeiro fundamento da República.",
+   "Lado 1: defender o território é defender a República."
+  ],
+  [
+   "Milton Santos",
+   "Em O Espaço do Cidadão, mostra a cidadania mutilada de quem vive em lugares esquecidos.",
+   "Lado 2, caminho A: fronteira sem serviços."
+  ],
+  [
+   "José Lutzenberger",
+   "Em Fim do Futuro?, critica o progresso que gasta a natureza sem limite.",
+   "Lado 2, caminho B: riqueza que sai pelo rio."
+  ],
+  [
+   "Marçal de Souza",
+   "Em Manaus, o líder Guarani denunciou ao papa a invasão das terras indígenas.",
+   "Lado 2, caminho C: guardiões sem proteção."
+  ],
+  [
+   "Quem é mais afetado",
+   "Moradores da fronteira, ribeirinhos e povos indígenas.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Tratar o indígena como ameaça à soberania contraria os textos da prova.",
+   "Quem vive na floresta ajuda a protegê-la."
+  ],
+  [
+   "Fecho",
+   "Na EsPCEx, feche com a sua tese e um valor cívico: dever, presença ou respeito.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "SOBERANIA",
+  "FRONTEIRA",
+  "AMAZÔNIA",
+  "FLORESTA",
+  "GARIMPO",
+  "PRESENÇA",
+  "DEFESA",
+  "TERRITÓRIO",
+  "PÁTRIA"
+ ],
+ "quiz": [
+  [
+   "Qual palavra manda nesta frase-tema?",
+   [
+    "Nacional",
+    "Amazônia",
+    "Desafios"
+   ],
+   2,
+   "Ela pede os obstáculos para proteger o território."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "A Matte Laranjeira",
+    "O Sisfron, do Exército",
+    "As linhas telegráficas de Rondon"
+   ],
+   1,
+   "Ele vem no texto 1. Traga algo seu."
+  ],
+  [
+   "Você escolheu fronteira sem serviços. Qual autor combina?",
+   [
+    "Milton Santos",
+    "José Lutzenberger",
+    "Marçal de Souza"
+   ],
+   0,
+   "Ele mostra que o valor da pessoa depende do lugar onde ela vive."
+  ],
+  [
+   "Qual frase contraria os textos da prova?",
+   [
+    "O crime usa os rios da fronteira",
+    "A escola também protege o território",
+    "Os povos indígenas atrapalham a defesa do país"
+   ],
+   2,
+   "Os documentos de defesa pedem respeito a esses povos."
+  ],
+  [
+   "Qual fecho combina com a EsPCEx?",
+   [
+    "A fronteira só estará segura quando o Estado chegar antes do crime",
+    "O Ministério da Defesa deve comprar radares, por meio de licitação, para vigiar",
+    "É preciso conscientizar os moradores"
+   ],
+   0,
+   "Retoma a tese com o dever do Estado, sem montar a proposta do ENEM."
+  ]
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 50",
+ "titulo": [
+  "Arte e",
+  "resistência"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Papel. O tema pede a função da arte e da literatura diante da opressão.",
+   "Mostre o que a arte faz: denuncia, guarda a memória e dá voz."
+  ],
+  [
+   "Fahrenheit 451",
+   "No romance de Ray Bradbury, bombeiros queimam livros para impedir o pensamento.",
+   "Introdução: quem quer calar um povo começa pelos livros."
+  ],
+  [
+   "A capoeira proibida",
+   "O Código Penal de 1890 tratou a capoeira como crime.",
+   "Introdução: a arte resistiu e virou patrimônio."
+  ],
+  [
+   "Lei Aldir Blanc",
+   "Leva recursos federais a estados e municípios para apoiar a cultura.",
+   "Lado 1: a arte já tem apoio público."
+  ],
+  [
+   "Djamila Ribeiro",
+   "Em O que é Lugar de Fala?, mostra que a posição social interfere em quem é ouvido.",
+   "Lado 2, caminho A: voz da periferia calada."
+  ],
+  [
+   "Gilberto Dimenstein",
+   "Em O Cidadão de Papel, há direitos escritos que não chegam à vida.",
+   "Lado 2, caminho B: arte longe do bairro."
+  ],
+  [
+   "Augusto Boal",
+   "No Teatro do Oprimido, o espectador entra em cena e ensaia a mudança.",
+   "Lado 2, caminho C: plateia sem voz."
+  ],
+  [
+   "Quem é mais afetado",
+   "Artistas e leitores da periferia, negros, indígenas e quem vive sob censura.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Escrever só que a arte é bonita ou relaxa foge do tema.",
+   "A frase fala de resistência: mostre a opressão enfrentada."
+  ],
+  [
+   "Fecho",
+   "Na UFGD, feche com um caminho ligado à sua tese: praça aberta ao verso.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "RESISTÊNCIA",
+  "DENÚNCIA",
+  "CENSURA",
+  "MEMÓRIA",
+  "LITERATURA",
+  "OPRESSÃO",
+  "PERIFERIA",
+  "POESIA",
+  "LIBERDADE"
+ ],
+ "quiz": [
+  [
+   "Qual palavra manda nesta frase-tema?",
+   [
+    "Contextos",
+    "Social",
+    "Papel"
+   ],
+   2,
+   "Ela pede a função da arte e da literatura."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "A canção Cálice",
+    "Fahrenheit 451",
+    "O Teatro do Oprimido"
+   ],
+   0,
+   "Ela vem no texto 1. Traga algo seu."
+  ],
+  [
+   "Você escolheu plateia sem voz. Qual autor combina?",
+   [
+    "Ray Bradbury",
+    "Augusto Boal",
+    "Djamila Ribeiro"
+   ],
+   1,
+   "No método dele, o espectador entra em cena."
+  ],
+  [
+   "Qual frase foge do tema?",
+   [
+    "O verso da praça denuncia o racismo",
+    "A capoeira resistiu à proibição",
+    "A arte serve para enfeitar a casa"
+   ],
+   2,
+   "O tema pede a arte como resistência, e não como enfeite."
+  ],
+  [
+   "Qual fecho combina com a UFGD?",
+   [
+    "A arte só vai resistir por inteiro quando a praça ouvir a voz da periferia",
+    "O Ministério da Cultura deve criar um programa, por meio de editais, com metas anuais",
+    "É preciso conscientizar a população"
+   ],
+   0,
+   "Pede uma saída ligada à tese, sem montar a proposta do ENEM."
+  ]
+ ]
+}

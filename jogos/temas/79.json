@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 48",
+ "titulo": [
+  "Ética da",
+  "biotecnologia"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Desafios éticos. O tema pede dilemas, e não uma aula de Biologia.",
+   "A pergunta da frase precisa de resposta na sua tese."
+  ],
+  [
+   "Admirável Mundo Novo",
+   "No romance de Aldous Huxley, as pessoas são produzidas em laboratório, já divididas em castas.",
+   "Introdução: o bebê sob encomenda não parece só ficção."
+  ],
+  [
+   "Frankenstein",
+   "No romance de Mary Shelley, o cientista cria a vida e foge da responsabilidade.",
+   "Introdução: criar exige responder pela criação."
+  ],
+  [
+   "Constituição Federal",
+   "A saúde é direito de todos, e o SUS já oferece terapia gênica a bebês.",
+   "Lado 1: a biotecnologia também salva."
+  ],
+  [
+   "Debora Diniz",
+   "Em O que é Deficiência, mostra a deficiência como um dos modos de viver.",
+   "Lado 2, caminho A: filho sob encomenda."
+  ],
+  [
+   "Jessé Souza",
+   "Em A Ralé Brasileira, mostra como as vantagens passam de pais para filhos.",
+   "Lado 2, caminho B: cura para poucos."
+  ],
+  [
+   "Marilena Chauí",
+   "Em Convite à Filosofia, questiona a ideia de uma ciência neutra.",
+   "Lado 2, caminho C: ciência movida pelo lucro."
+  ],
+  [
+   "Quem é mais afetado",
+   "Pacientes sem acesso, pessoas com deficiência e futuras gerações.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Ser contra toda a ciência enfraquece o texto.",
+   "Defenda o limite, e não o fim da pesquisa."
+  ],
+  [
+   "Fecho",
+   "Na UFGD, feche com um caminho ligado à sua tese: curar, não escolher.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "ÉTICA",
+  "LIMITE",
+  "EMBRIÃO",
+  "DIGNIDADE",
+  "GENÉTICA",
+  "PRUDÊNCIA",
+  "DIFERENÇA",
+  "CUIDADO",
+  "DILEMA"
+ ],
+ "quiz": [
+  [
+   "O que manda nesta frase-tema?",
+   [
+    "Desafios éticos",
+    "Ciência",
+    "Biotecnologia"
+   ],
+   0,
+   "O tema pede os dilemas, e não a explicação da técnica."
+  ],
+  [
+   "Você escolheu cura para poucos. Qual autor combina?",
+   [
+    "Marilena Chauí",
+    "Jessé Souza",
+    "Mary Shelley"
+   ],
+   1,
+   "Ele mostra como as vantagens passam de pais para filhos."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "Frankenstein",
+    "O que é Deficiência",
+    "A Lei de Biossegurança"
+   ],
+   2,
+   "Ela vem no texto 3. Traga algo seu."
+  ],
+  [
+   "Qual frase enfraquece o texto?",
+   [
+    "Toda pesquisa genética deveria acabar",
+    "Curar não é o mesmo que escolher",
+    "O risco precisa ser conhecido antes"
+   ],
+   0,
+   "O tema pede limites, e não o fim da ciência."
+  ],
+  [
+   "Qual fecho combina com a UFGD?",
+   [
+    "O Ministério da Saúde deve fiscalizar, por meio de equipes, para punir clínicas",
+    "A ciência só amplia a humanidade quando cura sem escolher quem merece nascer",
+    "É preciso conscientizar os cientistas"
+   ],
+   1,
+   "Responde à pergunta do tema, sem montar a proposta do ENEM."
+  ]
+ ]
+}
