@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 17. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:17,
+ titulo:"A abordagem completa do tema",
+ frase:"Cada palavra da frase-tema precisa de <b>pelo menos uma linha</b> no seu texto.",
+ arte:"Um xilofone sobre a folha de redação que ganha mais teclas a cada etapa, até tocar",
+ fim:"Todas as notas do tema.",
+ ver:["Como dividir a frase-tema em peças", "Como saber que uma peça ficou de fora", "Onde o repertório entra sem tomar o lugar do tema"],
+ numeros:[["1.000", "pontos é a nota máxima, em cinco tópicos de 200.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["15 a 30", "linhas na prova presencial. Fora disso, a nota é zero.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["100", "é a nota final de quem foge do tema. Os outros tópicos nem são lidos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Mesma regra", "na 3ª etapa do PASSE, com os mesmos cinco tópicos.", "Critérios de redação do PASSE, 3ª etapa, 2027"]],
+ videos:["metade"],
+ tema:null,
+ temaTitulo:"Consumo de conteúdo on-line acelerado: entre a otimização do tempo e a perda de informações",
+ temaFrase:"<b>Consumo de conteúdo on-line acelerado</b>: entre a <b>otimização do tempo</b> e a <b>perda de informações</b>",
+ lentes:["São três peças: o consumo acelerado, o tempo ganho e a informação perdida.", "A filha que ouve a mãe no dobro da velocidade.", "Pressa, sensação de eficiência e culpa quando descobre o que não ouviu."],
+ lados:["Acelerar poupa minutos de verdade", "O que se perde nem sempre aparece na hora"],
+ caminhos:[["Esqueço a palavra “acelerado”", "Escrevo sobre celular em geral.", "Escreva a palavra no alto da folha e confira se ela aparece na introdução e nos dois desenvolvimentos.", "A abordagem fica completa."], ["Trato só de um lado do “entre”", "Falo da perda e não do ganho.", "Dê ao ganho pelo menos uma frase honesta.", "O corretor vê o tema inteiro."], ["Meu repertório vira o assunto", "O parágrafo é sobre o autor.", "Mantenha o autor em uma frase. A cena e a explicação são suas.", "O tema continua no centro."]],
+ repare:"O preto tem as três peças: “velocidade aumentada poupe minutos”, “consumo acelerado de conteúdo on-line” e “perda de informações”. Nenhuma ficou de fora.",
+ autores:[{"a": "Rubem Alves", "b": "Escutatória", "r": "Todos querem aprender a falar, e quase ninguém quer aprender a ouvir.", "img": "/aula/i/escuta.webp"}],
+ jogo:[["“O celular é o maior vilão da juventude.”", "Faltam peças", "Cadê a velocidade? Cadê a informação?"], ["“Quem acelera a aula ganha dez minutos e perde a pausa em que a ideia faz sentido.”", "Completa", "As três peças em uma frase."], ["“O tempo é relativo, já dizia a ciência.”", "Repertório solto", "Não toca no tema."], ["“Acelerar o recado da vizinha é prático. Acelerar o da mãe custa mais caro.”", "Completa e própria", "Mostra ganho e perda."]],
+ tarefa:"Copie a frase-tema e numere as peças. Depois numere cada frase da sua redação com a peça que ela trabalha. Se um número não aparecer, você já sabe o que falta.",
+ paragrafo:[["k", "Entretanto, embora a velocidade aumentada poupe minutos, o consumo acelerado de conteúdo on-line provoca perda de informações e de convivência."], ["v", "De fato, uma filha ouve no dobro da velocidade o áudio de quatro minutos da mãe. Entende o pedido do remédio, responde com um polegar e não percebe a voz embargada no fim da mensagem."], ["a", "A voz embargada e não percebida ilustra a crônica “Escutatória”, de Rubem Alves, na qual todos querem aprender a falar e ninguém quer aprender a ouvir, pois escutar exige silêncio e demora."], ["g", "Assim, o tempo economizado custa caro, porque a informação mais importante estava na pausa, e não na palavra."]]};

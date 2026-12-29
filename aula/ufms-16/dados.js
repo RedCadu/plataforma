@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 16. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:16,
+ titulo:"Os quatro níveis da adequação ao tema",
+ frase:"Não basta <b>falar do tema</b>. A nota sobe quando você diz <b>o que os outros não disseram</b>.",
+ arte:"Um elevador sobre a folha de redação que sobe um andar a cada etapa",
+ fim:"Você chegou ao último andar.",
+ ver:["O que separa cada nível do Tópico 1", "Como perceber que a sua ideia é senso comum", "Como subir um degrau sem mudar de tema"],
+ numeros:[["200", "pontos é o valor do Tópico 1, adequação temática.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["4", "níveis: do tratamento superficial à ideia que foge do senso comum.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível IV", "pede bom desenvolvimento e repertório que ajuda a ideia.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["100", "é a nota final de quem foge do tema. Os outros tópicos nem são lidos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"É possível um futuro off-line?",
+ temaFrase:"É <b>possível</b> um <b>futuro off-line</b>?",
+ lentes:["A pergunta tem só cinco palavras. “Possível” pede condição: em que caso, para quem, por quanto tempo?", "A família que não sabe onde pôr as mãos em um jantar sem celular.", "Tédio, vergonha de sentir falta da tela e alívio de conversar."],
+ lados:["Trabalho, banco e escola já passam pela rede", "Ainda dá para escolher a hora de sair dela"],
+ caminhos:[["Fico no nível da superfície", "“A internet tem pontos positivos e negativos.”", "Escolha um lugar e uma hora: a mesa, às oito da noite.", "O tema deixa de ser geral."], ["Digo o que todos dizem", "“O celular afasta as pessoas.”", "Pergunte “e o que quase ninguém nota?”. Escreva essa resposta.", "Você sai do senso comum."], ["Meu repertório é bonito e parado", "Cito e sigo em frente.", "Diga o que o autor explica na cena que você acabou de contar.", "O repertório fica produtivo, como pede o nível IV."]],
+ repare:"“O celular vicia” é o senso comum. O parágrafo vai além: o desafio é “recuperar a escolha de guardá-lo na gaveta”. O problema passou do aparelho para a liberdade.",
+ autores:[{"a": "Anna Lucia King", "b": "Psicóloga, fundadora do Instituto Delete", "r": "Nem todo excesso é doença. Muitas vezes é hábito, e hábito se corrige.", "img": "/aula/i/king.webp"}],
+ jogo:[["“A tecnologia faz parte do nosso dia a dia.”", "Superficial", "Ninguém discorda, e nada foi dito."], ["“O excesso de celular prejudica a família.”", "Senso comum", "Certo, mas todos vão escrever."], ["“O silêncio à mesa assusta mais do que o celular desligado.”", "Ideia própria", "O leitor para e pensa."], ["“O futebol também passa na televisão.”", "Fora do tema", "Não responde à pergunta."]],
+ tarefa:"Escreva a primeira ideia que vem à cabeça sobre este tema. Risque. Escreva a segunda. Risque. A terceira costuma ser a sua.",
+ paragrafo:[["k", "Entretanto, embora a rede faça parte do trabalho e do estudo, um futuro com momentos off-line ainda é possível e necessário."], ["v", "De fato, uma família combina um jantar sem celular. Nos primeiros dez minutos, ninguém sabe onde colocar as mãos, o pai olha para o bolso, e a filha caçula é a primeira a puxar conversa."], ["a", "A mão perdida sobre a mesa confirma a posição da psicóloga Anna Lucia King, fundadora do Instituto Delete, para quem o excesso nem sempre é doença, mas falta de educação digital, um hábito possível de corrigir."], ["g", "Assim, o desafio não é jogar o aparelho fora, e sim recuperar a escolha de guardá-lo na gaveta."]]};

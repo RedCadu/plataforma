@@ -1,0 +1,22 @@
+/* UFGD · Aula 18. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFGD",
+ n:18,
+ titulo:"Os dois desenvolvimentos juntos: de um lado ao outro",
+ frase:"Entre o primeiro e o segundo desenvolvimento existe uma <b>dobradiça</b>. Sem ela, a porta <b>não abre</b>.",
+ arte:"Uma porta sobre a folha de redação que ganha dobradiças a cada etapa, até abrir",
+ fim:"A porta abre sem ranger.",
+ ver:["Como ligar o lado 1 ao lado 2 com uma frase de passagem", "Como equilibrar o tamanho dos dois parágrafos", "Como conferir se os dois olham para a mesma tese"],
+ numeros:[["10", "pontos é a nota máxima, em quatro competências de 2,5.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["15 a 30", "linhas. Fora disso, a nota é zero.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["4", "competências: escrita formal, tema com autoria, estrutura com plano de texto e coesão.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["Nível 5", "da competência 3 só vem com argumento e contra-argumento usados de forma crítica.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"]],
+ videos:["ademais"],
+ tema:null,
+ temaTitulo:"Os impactos da corrupção no enfraquecimento da democracia brasileira",
+ temaFrase:"Os <b>impactos da corrupção</b> no <b>enfraquecimento da democracia</b> brasileira",
+ lentes:["Impacto é efeito. O tema quer o caminho entre o desvio de dinheiro e a perda de confiança.", "As trezentas crianças da escola que parou na laje.", "Raiva, desânimo e a frase “são todos iguais”."],
+ lados:["O país criou leis de transparência", "A obra parada ainda ensina a não acreditar"],
+ caminhos:[["Meus parágrafos não se falam", "Um acaba, e o outro começa do nada.", "Na primeira frase do segundo, retome a última palavra forte do primeiro.", "O leitor passa de um para o outro sem tropeço."], ["Um tem dez linhas, e o outro tem quatro", "O texto fica torto.", "No rascunho, dê sete ou oito linhas a cada um.", "Os dois lados pesam na balança."], ["Uso “ademais” como dobradiça", "A palavra não liga ideias opostas.", "Entre lados contrários, use “porém”, “ainda assim” ou “no entanto”.", "A relação fica certa."]],
+ repare:"O verde faz a conta dos dois lados: a obra custa “no imposto já pago” e “na confiança perdida”. O primeiro é dinheiro, e o segundo é democracia. O tema inteiro cabe ali.",
+ autores:[{"a": "Raymundo Faoro", "b": "Os Donos do Poder", "r": "Um grupo pequeno cuida do que é público como se fosse dele.", "img": "/tema/46/i/faoro.webp"}],
+ jogo:[["“A lei, porém, não termina a laje.”", "Dobradiça", "Sai da lei e entra na obra."], ["“Ademais, a corrupção é ruim.”", "Dobradiça quebrada", "Soma onde devia opor."], ["“Se a transparência mostra o desvio, por que o mato ainda cresce na obra?”", "Dobradiça em pergunta", "Puxa o segundo parágrafo."], ["“Mudando de assunto, há a questão da saúde.”", "Porta errada", "Saiu do tema."]],
+ tarefa:"Escreva só três frases: a última do lado 1, a dobradiça e a primeira do lado 2. Leia em voz alta. Se soar como uma conversa, use na redação.",
+ paragrafo:[["k", "Entretanto, embora o país tenha criado leis de transparência, a corrupção continua a enfraquecer a democracia brasileira."], ["v", "De fato, uma escola orçada para receber trezentas crianças para na laje. O dinheiro acabou, a empresa pertence ao primo do secretário, e o mato cresce entre as colunas durante dois mandatos."], ["a", "O contrato do primo é um caso do patrimonialismo descrito por Raymundo Faoro, em “Os Donos do Poder”, pois um pequeno grupo administra o bem público como se fosse propriedade particular."], ["g", "Assim, a obra parada custa duas vezes, no imposto já pago e na confiança perdida do eleitor, base de qualquer democracia."]]};

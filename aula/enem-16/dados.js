@@ -1,0 +1,22 @@
+/* ENEM · Aula 16. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:16,
+ titulo:"Técnicas argumentativas: quatro jeitos de provar",
+ frase:"Quem só conhece uma técnica <b>escreve sempre o mesmo parágrafo</b>. Tenha <b>quatro</b> no bolso.",
+ arte:"Um canivete sobre a folha de redação que abre uma ferramenta a cada etapa",
+ fim:"Cada parte, uma função.",
+ ver:["História: comparar passado e presente", "Lados e contra-argumento: mostrar os dois e responder a um deles", "Ação e reação: ligar causa e consequência"],
+ numeros:[["1.000", "pontos é a nota máxima, somando cinco competências de 200.", "Cartilha do ENEM 2026, do Inep"], ["5", "competências, e só a última pede proposta de intervenção.", "Cartilha do ENEM 2026, do Inep"], ["30", "linhas é o limite da folha.", "Cartilha do ENEM 2026, do Inep"], ["7", "linhas ou menos zeram a redação.", "Cartilha do ENEM 2026, do Inep"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"Desafios para a prevenção de desastres naturais e a proteção de populações vulneráveis no Brasil",
+ temaFrase:"<b>Desafios</b> para a <b>prevenção de desastres naturais</b> e a <b>proteção de populações vulneráveis</b> no Brasil",
+ lentes:["São dois desafios, prevenir e proteger. Um vem antes da chuva, e o outro, depois.", "A família que dorme no ginásio seis meses depois do temporal.", "Medo de cada nuvem escura e cansaço de esperar."],
+ lados:["A prevenção já está prevista em lei", "A obra só chega depois da tragédia"],
+ caminhos:[["Só uso causa e consequência", "Todo parágrafo tem a mesma cara.", "Troque uma vez: conte como era o mesmo morro há cinquenta anos e como ele está hoje.", "A redação ganha variedade."], ["Tenho medo do lado contrário", "Acho que ele me contradiz.", "Escreva “é verdade que” e “porém” na mesma frase.", "O contra-argumento trabalha para você."], ["Uso história e me perco nela", "Vira aula de História.", "Uma linha para ontem, duas para hoje.", "O passado explica o presente sem tomar o lugar dele."]],
+ repare:"A técnica deste parágrafo é a comparação no tempo: “na primeira semana” e “seis meses mais tarde”. Só com isso o texto já mostra o abandono.",
+ autores:[{"a": "Norma Valencio", "b": "Pesquisadora da sociologia dos desastres", "r": "No abrigo, a família perde a privacidade e espera uma casa sempre adiada.", "img": "/aula/i/valencio.webp"}],
+ jogo:[["“A encosta que era mata virou bairro sem planejamento, e o bairro virou risco.”", "História", "Ontem e hoje na mesma frase."], ["“Sem drenagem, a chuva vira enxurrada. Sem casa segura, a enxurrada vira luto.”", "Ação e reação", "Uma coisa puxa a outra."], ["“É verdade que ninguém controla a chuva. O lugar da casa, porém, foi decisão de alguém.”", "Contra-argumento", "Aceita e responde."], ["“Os desastres são muito tristes.”", "Sem técnica", "Comove e não prova."]],
+ tarefa:"Escreva a mesma ideia quatro vezes: a cidade só se lembra do morro quando chove. Use uma técnica em cada frase e marque a que ficou mais forte.",
+ paragrafo:[["k", "Entretanto, embora a prevenção de desastres naturais já esteja prevista em lei, as populações vulneráveis do Brasil sofrem mais e demoram mais a se reerguer."], ["v", "De fato, na primeira semana depois do temporal, chegam doações, câmeras e promessas. Seis meses mais tarde, uma família ainda dorme no ginásio, atrás de um lençol pendurado, à espera da casa nova."], ["a", "O lençol no lugar da parede retrata o abandono estudado por Norma Valencio, pesquisadora da sociologia dos desastres, pois, no abrigo, a família perde a privacidade e espera uma moradia sempre adiada."], ["g", "Assim, a chuva dura uma noite, e o desastre continua por anos na vida de quem já tinha menos."]]};

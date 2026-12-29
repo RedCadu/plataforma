@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 18. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:18,
+ titulo:"Tudo ligado à ideia central",
+ frase:"Uma frase pode ser <b>verdadeira</b>, <b>bonita</b> e <b>fora do lugar</b>. O Tópico 1 cobra o lugar.",
+ arte:"Um guarda-chuva que se abre sobre a folha de redação a cada etapa, com tudo embaixo dele",
+ fim:"Tudo cabe na ideia central.",
+ ver:["O que é desenvolvimento pertinente", "O teste da ideia central: o que acontece se eu cortar a frase?", "Como o fechamento lembra ao leitor qual era o tema"],
+ numeros:[["1.000", "pontos é a nota máxima, em cinco tópicos de 200.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["15 a 30", "linhas na prova presencial. Fora disso, a nota é zero.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["100", "é a nota final de quem foge do tema. Os outros tópicos nem são lidos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Mesma regra", "na 3ª etapa do PASSE, com os mesmos cinco tópicos.", "Critérios de redação do PASSE, 3ª etapa, 2027"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"Para se ter segurança, vale qualquer esforço?",
+ temaFrase:"Para se ter <b>segurança</b>, vale <b>qualquer esforço</b>?",
+ lentes:["“Qualquer” é a palavra perigosa. Ela pergunta pelo limite.", "O dono da padaria que paga a taxa e não pode reclamar.", "Medo do assalto e, depois, medo de quem prometeu proteger."],
+ lados:["Segurança é direito de todos", "Um esforço sem limite pode custar a liberdade"],
+ caminhos:[["Falo de violência em geral", "Conto crimes e esqueço o “qualquer esforço”.", "Depois de cada frase, pergunte: isso ajuda a responder até onde vale?", "O texto não sai do trilho."], ["Gosto de uma frase que não serve", "Tenho pena de cortar.", "Tire a frase e releia. Se nada mudou, ela não fazia falta.", "Você ganha linhas para o argumento."], ["Meu fim não lembra o tema", "Fecho com outra ideia.", "Repita no fim a palavra-chave: segurança, medo ou esforço.", "O corretor termina dentro do tema."]],
+ repare:"Cada frase responde ao “qualquer”: a proteção, a taxa, o gás, a proibição de reclamar. O preço sobe a cada passo, e o verde diz onde ele chega, na liberdade.",
+ autores:[{"a": "Bruno Paes Manso", "b": "A República das Milícias", "r": "O morador aceita a proteção porque não tem outra e acaba preso a ela.", "img": "/aula/i/manso.webp"}],
+ jogo:[["“A primeira taxa comprou sossego. A segunda comprou silêncio.”", "Pertinente", "Mostra o limite do esforço."], ["“A violência existe em todos os países.”", "Verdade fora do lugar", "Não responde à pergunta."], ["“Quem abre mão de reclamar já pagou caro demais.”", "Pertinente", "Toma posição sobre o “qualquer”."], ["“A polícia usa uniforme e viatura.”", "Sobra", "Corte e veja: nada muda."]],
+ tarefa:"Escolha um parágrafo seu e corte uma frase por vez. Se o texto continuar igual, deixe a frase fora. Conte quantas ficaram.",
+ paragrafo:[["k", "Entretanto, embora a segurança seja um direito, o medo leva a sociedade a aceitar qualquer esforço e a pagar caro por ele."], ["v", "De fato, em um bairro sem policiamento, um grupo armado promete proteger o comércio. No primeiro mês, os assaltos diminuem. No segundo, o dono da padaria descobre a taxa obrigatória, o gás mais caro e a proibição de reclamar."], ["a", "A taxa cobrada do padeiro repete a história contada por Bruno Paes Manso, em “A República das Milícias”, pois o morador aceita a proteção por falta de alternativa e fica preso a ela."], ["g", "Assim, a segurança comprada com liberdade não elimina o medo, apenas muda o endereço dele."]]};

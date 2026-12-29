@@ -1,0 +1,22 @@
+/* UFGD · Aula 16. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFGD",
+ n:16,
+ titulo:"Desenvolvimento, lado 1: reconheça antes de discordar",
+ frase:"O lado 1 mostra que você <b>ouviu quem pensa diferente</b>. É ele que dá <b>força ao lado 2</b>.",
+ arte:"Um telefone de latas sobre a folha de redação em que o recado avança pelo barbante a cada etapa",
+ fim:"O recado chegou inteiro.",
+ ver:["O que colocar no primeiro desenvolvimento", "Como reconhecer uma razão sem abandonar a sua tese", "A cena que faz o leitor entender o outro lado"],
+ numeros:[["10", "pontos é a nota máxima, em quatro competências de 2,5.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["15 a 30", "linhas. Fora disso, a nota é zero.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["4", "competências: escrita formal, tema com autoria, estrutura com plano de texto e coesão.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["Nível 5", "da competência 3 só vem com argumento e contra-argumento usados de forma crítica.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"]],
+ videos:["metade"],
+ tema:null,
+ temaTitulo:"A “lógica do condomínio”: o espaço público está em declínio?",
+ temaFrase:"A “<b>lógica do condomínio</b>”: o <b>espaço público</b> está em <b>declínio</b>?",
+ lentes:["A frase traz uma causa, o condomínio, e pergunta por um efeito, o declínio da praça.", "As crianças que deixam de brincar na praça depois das cinco.", "Medo, sensação de proteção e perda do que era de todos."],
+ lados:["O medo é real, e o muro acalma", "A praça vazia aumenta o medo"],
+ caminhos:[["Pulo o outro lado", "Já começo atacando.", "Dê um parágrafo a quem mora no condomínio. Por que essa pessoa escolheu o muro?", "A banca vê o contra-argumento usado de forma crítica."], ["Defendo o lado 1 demais", "No fim, pareço concordar com ele.", "Feche o parágrafo com um “mas” que prepara o próximo.", "A sua posição continua no comando."], ["Invento um lado fraco", "“Alguns acham o muro bonito.”", "Escolha a melhor razão do outro lado, e não a pior.", "Responder ao argumento forte vale mais."]],
+ repare:"O lado 1 deste tema cabe em três palavras do preto: “alivie o medo”. No texto inteiro, elas viram um parágrafo, com a cena de quem dorme melhor atrás da guarita.",
+ autores:[{"a": "Marcelo Lopes de Souza", "b": "Fobópole", "r": "O medo esvazia a rua, e a rua vazia dá mais medo.", "img": "/aula/i/lopes.webp"}],
+ jogo:[["“Quem já foi assaltado na calçada não precisa de estatística para querer um portão.”", "Reconhece", "Uma razão forte, em imagem."], ["“Todo mundo que mora em condomínio é egoísta.”", "Ataca", "Julga a pessoa e foge da ideia."], ["“O portão, contudo, protege a casa e abandona a rua.”", "Prepara o lado 2", "É a frase de passagem."], ["“Cada um mora onde quiser.”", "Encerra a conversa", "Não argumenta."]],
+ tarefa:"Escreva um parágrafo defendendo quem você não apoia neste tema. Se alguém desse lado disser “é isso mesmo”, você conseguiu.",
+ paragrafo:[["k", "Entretanto, embora o muro alivie o medo, a lógica do condomínio acelera o declínio do espaço público."], ["v", "De fato, dentro do residencial, há quadra, parque e guarita. Do lado de fora, a praça perde a iluminação, o banco quebra, e as crianças do bairro param de brincar ali depois das cinco."], ["a", "A praça escura do outro lado do muro exemplifica a cidade do medo descrita por Marcelo Lopes de Souza, em “Fobópole”, na qual os espaços públicos ficam anêmicos, abandonados por quem poderia defendê-los."], ["g", "Assim, cada família compra uma segurança particular, a rua perde os olhos de quem passava, e a cidade inteira fica mais perigosa."]]};

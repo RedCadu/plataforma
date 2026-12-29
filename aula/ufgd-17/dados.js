@@ -1,0 +1,22 @@
+/* UFGD · Aula 17. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFGD",
+ n:17,
+ titulo:"Desenvolvimento, lado 2: a resposta que sustenta a tese",
+ frase:"Depois de ouvir o outro lado, <b>responda</b>. O lado 2 é onde a sua <b>tese mora</b>.",
+ arte:"Uma mesa de pingue-pongue sobre a folha de redação em que a bola passa de um lado ao outro a cada etapa",
+ fim:"Boa resposta, ponto seu.",
+ ver:["Como responder ao lado 1 usando uma palavra dele", "Como trazer o autor para dentro da cena", "O contra-argumento que leva ao nível 5"],
+ numeros:[["10", "pontos é a nota máxima, em quatro competências de 2,5.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["15 a 30", "linhas. Fora disso, a nota é zero.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["4", "competências: escrita formal, tema com autoria, estrutura com plano de texto e coesão.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["Nível 5", "da competência 3 só vem com argumento e contra-argumento usados de forma crítica.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"]],
+ videos:["citou"],
+ tema:null,
+ temaTitulo:"O papel da solidariedade na reconstrução de laços comunitários em tempos de crise",
+ temaFrase:"O papel da <b>solidariedade</b> na <b>reconstrução de laços comunitários</b> em <b>tempos de crise</b>",
+ lentes:["“Reconstrução” é a palavra que manda. Doar é o começo. Reconstruir leva tempo.", "A vizinha sem casa que divide o arroz com a família do lado.", "Gratidão no primeiro mês e esquecimento no terceiro."],
+ lados:["A tragédia move o país inteiro", "A ajuda termina com a notícia"],
+ caminhos:[["Meu lado 2 ignora o lado 1", "Parecem duas redações.", "Comece o lado 2 com uma palavra do lado 1: a doação, a câmera, o caminhão.", "A resposta fica clara."], ["Respondo com raiva", "“As pessoas são falsas.”", "Critique o jeito de ajudar, e não quem ajudou.", "O argumento convence sem ofender."], ["Jogo o autor no fim", "Ele aparece e some.", "Mostre o que a cena e a obra têm em comum antes de dizer o nome.", "O autor entra pela porta certa."]],
+ repare:"O preto já traz os dois lados: a crise desperta a solidariedade, mas a reconstrução para. O resto do parágrafo só trabalha para o segundo.",
+ autores:[{"a": "João Cabral de Melo Neto", "b": "Morte e Vida Severina", "r": "Vizinhos quase sem nada levam presentes ao menino que nasceu no mangue.", "img": "/aula/i/mangue.webp"}],
+ jogo:[["“O mesmo caminhão que trouxe a doação não volta para levar os móveis.”", "Responde", "Usa a palavra do lado 1."], ["“As pessoas só ajudam para aparecer.”", "Acusa", "Não prova e afasta o leitor."], ["“A doação mata a fome da semana, e o vizinho segura o resto do ano.”", "Responde", "Reconhece e vai além."], ["“Já o futebol une o povo brasileiro.”", "Mudou de assunto", "Não há resposta aqui."]],
+ tarefa:"Escreva o lado 1 em duas linhas: a tragédia une as pessoas. Agora escreva o lado 2, em mais duas linhas, começando pela palavra “união”.",
+ paragrafo:[["k", "Entretanto, embora as crises despertem a solidariedade, a reconstrução de laços comunitários para quando a ajuda termina junto com a notícia."], ["v", "De fato, no mês da enchente, chegam roupas, água e voluntários de vários estados. Quando as câmeras vão embora, uma vizinha, também sem casa, continua a dividir o arroz com a família do lado."], ["a", "O arroz dividido entre duas pobrezas lembra “Morte e Vida Severina”, de João Cabral de Melo Neto, na cena em que os vizinhos, quase sem nada, levam presentes simples ao menino recém-nascido no mangue."], ["g", "Assim, a comunidade se mede menos pela doação da primeira semana e mais por quem permanece depois dela."]]};

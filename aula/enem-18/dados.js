@@ -1,0 +1,22 @@
+/* ENEM · Aula 18. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:18,
+ titulo:"Estrutura argumentativa, parte 2: o miolo que explica",
+ frase:"Entre a placa e o fechamento mora a <b>explicação</b>. É ali que o parágrafo <b>ganha ou perde a nota</b>.",
+ arte:"Um planeta em corte sobre a folha de redação, com mais uma camada à mostra a cada etapa, até o centro",
+ fim:"Você chegou ao centro da questão.",
+ ver:["As três partes do parágrafo: ideia, prova e explicação", "Por que o exemplo não fala sozinho", "Como ligar o autor à cena com um verbo exato"],
+ numeros:[["1.000", "pontos é a nota máxima, somando cinco competências de 200.", "Cartilha do ENEM 2026, do Inep"], ["5", "competências, e só a última pede proposta de intervenção.", "Cartilha do ENEM 2026, do Inep"], ["30", "linhas é o limite da folha.", "Cartilha do ENEM 2026, do Inep"], ["7", "linhas ou menos zeram a redação.", "Cartilha do ENEM 2026, do Inep"]],
+ videos:["citou"],
+ tema:null,
+ temaTitulo:"O papel da ciência e da tecnologia no combate às desigualdades sociais",
+ temaFrase:"O papel da <b>ciência e da tecnologia</b> no combate às <b>desigualdades sociais</b>",
+ lentes:["A ciência tem um papel, e o tema quer saber se ela cumpre esse papel.", "A família do assentamento que perde a horta por falta de uma bomba de água.", "Admiração pelo drone e revolta diante da horta seca."],
+ lados:["A tecnologia já resolve problemas enormes", "Ela chega primeiro a quem menos precisa"],
+ caminhos:[["Dou o exemplo e vou embora", "A cena fica sem explicação.", "Depois da cena, responda: por que isso acontece?", "O corretor vê raciocínio, e não só relato."], ["Uso sempre “segundo o autor”", "A ligação é fraca.", "Troque por um verbo que diga a relação: confirma, contraria, denuncia, explica.", "O repertório passa a trabalhar."], ["Explico repetindo", "A segunda frase diz o que a primeira disse.", "Acrescente uma causa que ainda não apareceu.", "O parágrafo anda."]],
+ repare:"O azul começa pela cena, “a horta seca ao lado do drone”, usa o verbo “atualiza” e só então traz Josué de Castro. A ordem é cena, verbo, autor, explicação.",
+ autores:[{"a": "Josué de Castro", "b": "Geografia da Fome", "r": "A falta de comida vem da forma desigual de dividir a terra e a técnica.", "img": "/tema/65/i/josue.webp"}],
+ jogo:[["“O drone voa sobre a lavoura.”", "Exemplo sem explicação", "O que ele prova?"], ["“O drone chegou antes da bomba de água porque a pesquisa segue o dinheiro.”", "Explicação", "Diz a causa."], ["“O autor diz que isso é um problema.”", "Ligação fraca", "Isso o quê?"], ["“A cena confirma a tese de Josué de Castro, pois a fome nasce da divisão, e não da falta.”", "Ligação forte", "Verbo exato e motivo."]],
+ tarefa:"Pegue um parágrafo seu e pinte só a explicação. Se a cor ocupar menos de duas linhas, escreva mais uma frase com “porque”.",
+ paragrafo:[["k", "Entretanto, embora a ciência e a tecnologia batam recordes no campo, o combate às desigualdades sociais não acompanha a colheita."], ["v", "De fato, um drone mede a umidade de cada metro da lavoura, e a máquina planta sem motorista. A poucos quilômetros dali, uma família do assentamento perde a horta por falta de uma bomba de água."], ["a", "A horta seca ao lado do drone atualiza a tese de Josué de Castro, em “Geografia da Fome”, pois a falta de comida não vem da natureza, e sim da forma desigual de dividir a terra e a técnica."], ["g", "Assim, a invenção só vence a desigualdade quando chega primeiro a quem mais precisa dela."]]};

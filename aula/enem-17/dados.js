@@ -1,0 +1,22 @@
+/* ENEM · Aula 17. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:17,
+ titulo:"Estrutura argumentativa, parte 1: a frase que abre o parágrafo",
+ frase:"A primeira frase do parágrafo é uma <b>placa</b>. Ela diz <b>para onde</b> as outras vão.",
+ arte:"Um farol sobre a folha de redação, montado a cada etapa, até a luz alcançar a página",
+ fim:"A sua tese ilumina o caminho.",
+ ver:["O que é um tópico frasal e o que ele promete", "Como ligar a placa à tese da introdução", "Três placas que não levam a lugar nenhum"],
+ numeros:[["1.000", "pontos é a nota máxima, somando cinco competências de 200.", "Cartilha do ENEM 2026, do Inep"], ["5", "competências, e só a última pede proposta de intervenção.", "Cartilha do ENEM 2026, do Inep"], ["30", "linhas é o limite da folha.", "Cartilha do ENEM 2026, do Inep"], ["7", "linhas ou menos zeram a redação.", "Cartilha do ENEM 2026, do Inep"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"A garantia da permanência escolar como ferramenta de transformação social",
+ temaFrase:"A <b>garantia</b> da <b>permanência escolar</b> como <b>ferramenta de transformação social</b>",
+ lentes:["Matrícula é entrar. Permanência é ficar. O tema fala de ficar.", "O jovem que some em agosto e vira a palavra “desistente” na ficha.", "Vergonha de ter saído e sensação de que a escola não era para ele."],
+ lados:["Quase todos conseguem entrar na escola", "A escola que recebe nem sempre é feita para o aluno ficar"],
+ caminhos:[["Minha primeira frase é uma cena", "O leitor não sabe a ideia.", "Escreva a ideia antes da cena, em uma linha.", "A cena passa a provar algo já dito."], ["Minha primeira frase é geral demais", "“A educação é a base de tudo.”", "Troque por uma parte da sua tese: a falta de professor, o prédio, o horário.", "O parágrafo fica com um assunto só."], ["Coloco duas ideias na placa", "O parágrafo se divide.", "Uma ideia por placa. A outra vai para o segundo desenvolvimento.", "Cada parágrafo cumpre a própria promessa."]],
+ repare:"A placa é o preto: “a própria escola ainda afasta muitos jovens pobres”. Tudo o que vem depois, o ventilador, a cadeira vazia, a ficha, cabe nessa frase.",
+ autores:[{"a": "Darcy Ribeiro", "b": "Antropólogo e educador", "r": "Para ele, a crise da educação no Brasil não é uma crise, é um projeto.", "img": "/aula/i/darcy2.webp"}],
+ jogo:[["“A escola perde o aluno quando perde o professor.”", "Placa boa", "Uma ideia, um caminho."], ["“A educação é muito importante para o futuro do país.”", "Placa sem direção", "Cabe em qualquer redação."], ["“Um jovem acordou cedo e pegou o ônibus.”", "Cena sem placa", "E daí? Para onde o texto vai?"], ["“Faltam professores, livros, merenda, transporte e segurança.”", "Placa cheia", "São cinco parágrafos em uma frase."]],
+ tarefa:"Escreva só as placas da sua próxima redação, uma para cada desenvolvimento. Leia as duas depois da tese. Se as três frases conversarem, o texto está de pé.",
+ paragrafo:[["k", "Entretanto, embora a permanência escolar seja uma ferramenta de transformação social, a própria escola ainda afasta muitos jovens pobres."], ["v", "De fato, em um colégio de periferia, a aula de Química não tem laboratório, o ventilador não funciona, e falta professor. Em agosto, metade das cadeiras está vazia, e a secretaria anota apenas “desistente”."], ["a", "As cadeiras vazias dão razão a Darcy Ribeiro, para quem a crise da educação brasileira não é uma crise, e sim um projeto, pois nada no prédio foi pensado para o aluno ficar."], ["g", "Assim, a palavra “desistente” culpa o jovem por um abandono começado muito antes, por quem deveria garantir a permanência."]]};

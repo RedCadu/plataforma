@@ -1,0 +1,22 @@
+/* UEMS · Aula 18. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:18,
+ titulo:"Cada frase puxa para o tema, cada exemplo puxa para cá",
+ frase:"O exemplo do estado só vale se <b>responder à pergunta do tema</b>.",
+ arte:"Um poço sobre a folha de redação em que o balde sobe a cada etapa, até trazer água",
+ fim:"A ideia veio do fundo.",
+ ver:["O teste da ideia central aplicado ao exemplo local", "Como usar um dado do estado sem virar lista de números", "Como falar de política sem falar de partido"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:["metade"],
+ tema:null,
+ temaTitulo:"Como combater a desigualdade de gênero na política?",
+ temaFrase:"<b>Como combater</b> a <b>desigualdade de gênero</b> na <b>política</b>?",
+ lentes:["O tema pergunta “como”. Mostrar o problema é metade do caminho.", "A líder de bairro que desiste da candidatura na hora do jantar.", "Vontade de participar, cansaço e culpa por deixar a casa."],
+ lados:["A lei já garante espaço para candidaturas de mulheres", "O tempo de quem cuida da casa continua curto"],
+ caminhos:[["Só dou número", "Digo quantas são e paro.", "Em 2026, duas mulheres foram eleitas para as 24 vagas da Assembleia de Mato Grosso do Sul. Escreva a frase que explica por quê.", "O dado vira argumento."], ["Tomo partido", "Elogio ou ataco quem está no cargo.", "Fale do caminho até o cargo: reunião à noite, dinheiro de campanha, filhos.", "O texto fica justo e serve a qualquer leitor."], ["Esqueço o “como”", "Reclamo do começo ao fim.", "Coloque a resposta na tese: dividir a casa para dividir o poder.", "Você responde ao que foi perguntado."]],
+ repare:"A cena não tem número e explica o número. A reunião “às oito da noite, na hora do jantar” mostra por que tantas candidaturas morrem antes do registro.",
+ autores:[{"a": "Flávia Biroli", "b": "Gênero e Desigualdades", "r": "A divisão injusta do trabalho em casa tira da mulher o tempo da política.", "img": "/aula/i/biroli.webp"}],
+ jogo:[["“Das 24 cadeiras da Assembleia do estado, duas ficaram com mulheres em 2026.”", "Dado", "Agora falta explicar."], ["“A cadeira do plenário fica mais longe de quem ainda precisa arrumar as da cozinha.”", "Explicação", "Responde ao porquê com imagem."], ["“Mulher governa melhor.”", "Troca um rótulo por outro", "Não combate a desigualdade."], ["“Divida o jantar, e a reunião terá mais gente.”", "Responde ao “como”", "A ideia cabe em uma linha."]],
+ tarefa:"Procure um número sobre o seu município e escreva, embaixo dele, uma cena de quatro linhas que explique esse número. Guarde a fonte.",
+ paragrafo:[["k", "Entretanto, embora a cota garanta candidaturas, a desigualdade de gênero na política também nasce dentro de casa."], ["v", "De fato, uma líder de bairro recebe o convite para disputar a eleição. As reuniões do partido começam às oito da noite, na hora do jantar, do banho e da lição dos filhos, e ela desiste antes do registro."], ["a", "A desistência na hora do jantar comprova a tese de Flávia Biroli, em “Gênero e Desigualdades”, pois a divisão injusta do trabalho doméstico toma o tempo das mulheres e restringe a participação política delas."], ["g", "Assim, combater a desigualdade exige cadeiras no plenário e, ao mesmo tempo, uma divisão justa das tarefas na cozinha."]]};

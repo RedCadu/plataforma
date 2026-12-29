@@ -1,0 +1,22 @@
+/* UEMS · Aula 16. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:16,
+ titulo:"Adequação ao tema: do assunto geral ao fato daqui",
+ frase:"Falar do planeta é <b>fácil e raso</b>. Falar da <b>fumaça que entrou na sua casa</b> é argumento.",
+ arte:"Discos empilhados sobre a folha de redação que vão do planeta até uma casa, um a cada etapa",
+ fim:"Do mundo até a sua rua.",
+ ver:["A diferença entre tocar no tema e desenvolver o tema", "Como trazer o Pantanal sem repetir notícia", "Como fugir do senso comum em tema de meio ambiente"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:["metade"],
+ tema:null,
+ temaTitulo:"A proteção da saúde pública no contexto da emergência climática global",
+ temaFrase:"A <b>proteção da saúde pública</b> no contexto da <b>emergência climática global</b>",
+ lentes:["O centro é a saúde. O clima é o contexto, e não o assunto principal.", "A avó de Corumbá que fecha a janela no auge da seca e continua a tossir.", "Medo por quem é pequeno, cansaço de cada temporada de fogo."],
+ lados:["O país tem um sistema público de saúde", "A fumaça e a enchente chegam antes do posto"],
+ caminhos:[["Escrevo sobre o clima e esqueço a saúde", "Explico o efeito estufa.", "Ponha uma pessoa doente no parágrafo e explique o clima a partir dela.", "Você fica dentro do tema."], ["Digo “devemos preservar”", "É conselho, e não ideia.", "Mostre o que acontece na sala de espera do posto em agosto.", "O leitor vê, e você não precisa mandar."], ["Cito a queimada como notícia", "Dou a data e a área.", "Conte o efeito: a criança que falta à escola por causa da tosse.", "O fato vira argumento."]],
+ repare:"A cena é de enchente. Em Mato Grosso do Sul, troque a água pela fumaça: um estudo mostrou que as internações por problema respiratório aumentam nos meses de seca em cidades do Pantanal, como Corumbá.",
+ autores:[{"a": "Sergio Arouca", "b": "Sanitarista, um dos nomes da reforma sanitária brasileira", "r": "Saúde não é só não estar doente. É ter casa, água e ar que não adoecem.", "img": "/aula/i/arouca.webp"}],
+ jogo:[["“O aquecimento global é um problema mundial.”", "Raso", "Verdade que todos já sabem."], ["“Em Corumbá, a seca entra pela janela em forma de fumaça.”", "Dentro do tema", "Clima e saúde na mesma imagem."], ["“O remédio trata a tosse, e o fogo volta no ano seguinte.”", "Ideia própria", "Mostra o limite da solução comum."], ["“As geleiras estão derretendo.”", "Longe", "Onde está a saúde de alguém?"]],
+ tarefa:"Escreva três frases sobre a fumaça: uma na escola, uma no posto e uma no quarto de uma criança. Escolha a mais forte para abrir o parágrafo.",
+ paragrafo:[["k", "Entretanto, embora o Brasil tenha um sistema público de saúde, a emergência climática espalha doenças com mais força nos bairros pobres."], ["v", "De fato, depois da chuva forte, a água do esgoto entra em uma casa de dois cômodos. A mãe limpa o chão sem botas, o caçula brinca no quintal alagado, e, na semana seguinte, os dois chegam com febre ao posto."], ["a", "A febre vinda da enchente dá sentido à lição do sanitarista Sergio Arouca, para quem saúde não é apenas ausência de doença, pois uma moradia ruim deixa de proteger a família das agressões do ambiente."], ["g", "Assim, a proteção da saúde pública começa antes do remédio, com casa segura, água limpa e rua drenada."]]};

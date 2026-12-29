@@ -1,0 +1,22 @@
+/* UEMS · Aula 17. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:17,
+ titulo:"O tema inteiro, com um pé no estado",
+ frase:"Primeiro <b>todas as peças do tema</b>. Depois, o <b>exemplo daqui</b> para cada uma.",
+ arte:"Um compasso sobre a folha de redação que desenha mais um pedaço do círculo a cada etapa",
+ fim:"O círculo fechou em volta do tema.",
+ ver:["Como dividir a frase-tema em peças", "Como escolher um exemplo do estado para cada peça", "Como não deixar o exemplo engolir o tema"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:["metade"],
+ tema:null,
+ temaTitulo:"A sustentabilidade como vetor estratégico para o desenvolvimento econômico brasileiro",
+ temaFrase:"A <b>sustentabilidade</b> como <b>vetor estratégico</b> para o <b>desenvolvimento econômico</b> brasileiro",
+ lentes:["“Vetor” é força que empurra em uma direção. A sustentabilidade aparece como motor, e não como enfeite.", "O pantaneiro que cria gado há gerações e o consumidor que paga pelo selo verde.", "Confiança no rótulo e raiva de quem descobre o engano."],
+ lados:["Preservar pode dar dinheiro, como mostra o turismo de natureza em Bonito", "Muita empresa só pinta a embalagem de verde"],
+ caminhos:[["Falo de natureza e esqueço a economia", "A metade do tema some.", "Pergunte quem ganha e quem perde dinheiro em cada exemplo.", "As duas metades aparecem."], ["Não entendi “vetor”", "Pulo a palavra.", "Troque no rascunho por “motor”. Se a frase fizer sentido, você entendeu.", "A palavra difícil deixa de assustar."], ["Meu exemplo é só bonito", "Falo da arara e do rio.", "Diga o que o rio limpo paga: o guia, a pousada, o restaurante.", "A paisagem vira argumento."]],
+ repare:"O verde fecha com as duas metades: “o consumidor paga pela embalagem, e o país perde a riqueza guardada na mata em pé”. Há natureza e há dinheiro na mesma frase.",
+ autores:[{"a": "Ailton Krenak", "b": "Ideias para Adiar o Fim do Mundo", "r": "Muitas vezes a palavra “sustentável” serve para continuar explorando.", "img": "/tema/3/i/krenak.webp"}],
+ jogo:[["“Em Bonito, a água clara é paisagem para o turista e salário para o guia.”", "As duas metades", "Natureza e economia juntas."], ["“O Pantanal é a coisa mais linda do mundo.”", "Só paisagem", "Cadê o desenvolvimento?"], ["“O rótulo verde custa pouco. A mata em pé rende por muito tempo.”", "As duas metades", "E ainda traz uma crítica."], ["“A economia brasileira precisa crescer.”", "Só dinheiro", "Falta a sustentabilidade."]],
+ tarefa:"Monte uma tabela de duas colunas: na primeira, um lugar do estado; na segunda, o que ele ganha quando a natureza está de pé. Três linhas bastam.",
+ paragrafo:[["k", "Entretanto, embora a sustentabilidade possa ser um vetor do desenvolvimento econômico brasileiro, a maquiagem verde ainda trava o caminho."], ["v", "De fato, uma empresa troca o plástico por papel reciclado, estampa uma folha no rótulo e anuncia respeito à floresta. O óleo usado no produto vem de uma área desmatada no mesmo ano."], ["a", "A folha no rótulo é um exemplo do mito da sustentabilidade denunciado por Ailton Krenak, em “Ideias para Adiar o Fim do Mundo”, pois serve para justificar a exploração da natureza, e não para interrompê-la."], ["g", "Assim, o consumidor paga pela embalagem, e o país perde a riqueza guardada na mata em pé."]]};
