@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 8. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:8,
+ titulo:"Tópico 3 na prática: a tese que nasce da causa",
+ frase:"Diga a <b>causa</b> na tese. O desenvolvimento só tem três trabalhos: <b>apoiar</b>, <b>reafirmar</b> ou <b>contrastar</b>.",
+ arte:"Um corte da terra sobre a folha de redação em que as raízes crescem a cada etapa, até nascer a flor",
+ fim:"A sua tese tem raiz.",
+ ver:["Como escrever uma tese baseada em causa", "O que é apoiar, reafirmar e contrastar", "Como o contraste ajuda sem mudar o seu lado"],
+ numeros:[["1.000", "pontos é a nota máxima, em cinco tópicos de 200.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["15 a 30", "linhas na prova presencial. Fora disso, a nota é zero.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["100", "é a nota final de quem foge do tema. Os outros tópicos nem são lidos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Mesma regra", "na 3ª etapa do PASSE, com os mesmos cinco tópicos.", "Critérios de redação do PASSE, 3ª etapa, 2027"]],
+ videos:[],
+ tema:68,
+ temaTitulo:"Cirurgias plásticas entre jovens: autonomia sobre o corpo ou pressão estética?",
+ temaFrase:"<b>Cirurgias plásticas</b> entre <b>jovens</b>: <b>autonomia sobre o corpo</b> ou <b>pressão estética</b>?",
+ lentes:["O “ou” pede escolha, e o melhor texto mostra que os dois se misturam.", "A adolescente que quer o nariz do filtro.", "Comparação, vergonha e vontade de se reconhecer."],
+ lados:["O jovem tem direito sobre o próprio corpo", "A comparação decide antes dele"],
+ caminhos:[["A tese só repete a pergunta", "Escrevo que há autonomia e há pressão.", "Complete: “o jovem busca a cirurgia porque…”. A causa é a sua tese.", "O corretor sabe o que você defende."], ["O contraste me trai", "Defendo a autonomia com tanta força que mudo de lado.", "Dê ao outro lado uma frase com “embora” e volte logo à causa.", "O contraste passa a servir à tese."], ["Os parágrafos não apoiam nada", "Trazem dados soltos sobre cirurgia.", "Escreva ao lado de cada frase uma letra: A de apoia, R de reafirma, C de contrasta. Sem letra, risque.", "Só fica o que trabalha."]],
+ repare:"O “embora” do preto faz o contraste e reconhece o direito sobre o corpo. O vermelho e o azul apoiam a causa, a comparação com o filtro. O verde reafirma: a decisão “nasce da comparação”.",
+ autores:[{"a": "Jurandir Freire Costa", "b": "O Vestígio e a Aura", "r": "O corpo virou o centro da identidade, e a pessoa passa a medir o próprio valor pela imagem.", "img": "/tema/67/i/jurandir.webp"}],
+ jogo:[["“Cada um faz o que quer com o corpo, embora a escolha já venha pronta do filtro.”", "Contrasta", "Concede um pedaço e volta à tese."], ["“Diante do espelho, ela pede o nariz da tela.”", "Apoia", "A cena prova a causa."], ["“A decisão parece livre, mas nasce da comparação.”", "Reafirma", "A causa voltou com outras palavras."], ["“O Brasil tem muitos cirurgiões.”", "Nenhum", "Risque."]],
+ tarefa:"Marque A, R ou C em cada frase do seu último desenvolvimento. Conte quantas ficaram sem letra e reescreva uma delas.",
+ paragrafo:[["k", "Entretanto, embora cada pessoa tenha direito sobre o próprio corpo, a pressão estética conduz muitos jovens à cirurgia plástica."], ["v", "De fato, uma adolescente usa todos os dias um filtro capaz de afinar o nariz e aumentar a boca. Diante do espelho, estranha o próprio rosto e pede de aniversário o nariz da tela."], ["a", "O estranhamento diante do espelho confirma a análise de Jurandir Freire Costa, em “O Vestígio e a Aura”, sobre o corpo transformado em centro da identidade, pois a jovem mede o próprio valor pela imagem."], ["g", "Assim, a decisão parece livre, mas nasce da comparação, e a autonomia se reduz a escolher a data da cirurgia."]]};

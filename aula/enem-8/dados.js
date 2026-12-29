@@ -1,0 +1,22 @@
+/* ENEM · Aula 8. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:8,
+ titulo:"Do painel ao projeto de texto",
+ frase:"O projeto de texto cabe em <b>quatro linhas</b>: tese, primeiro lado, segundo lado e proposta.",
+ arte:"Um painel de cortiça sobre a folha de redação que ganha uma nota a cada etapa, ligadas por um fio até o projeto",
+ fim:"O painel virou projeto.",
+ ver:["Como passar das palavras do painel para um projeto", "Onde entra o repertório, e onde ele atrapalha", "O teste final antes de pegar a caneta"],
+ numeros:[["1.000", "pontos é a nota máxima, somando cinco competências de 200.", "Cartilha do ENEM 2026, do Inep"], ["5", "competências, e só a última pede proposta de intervenção.", "Cartilha do ENEM 2026, do Inep"], ["30", "linhas é o limite da folha.", "Cartilha do ENEM 2026, do Inep"], ["7", "linhas ou menos zeram a redação.", "Cartilha do ENEM 2026, do Inep"]],
+ videos:["quem"],
+ tema:46,
+ temaTitulo:"Caminhos para ampliar o apoio aos agricultores familiares na garantia da segurança alimentar no Brasil",
+ temaFrase:"<b>Caminhos</b> para <b>ampliar o apoio</b> aos <b>agricultores familiares</b> na garantia da <b>segurança alimentar</b> no Brasil",
+ lentes:["O tema quer caminhos de apoio. A segurança alimentar é o motivo desse apoio.", "O produtor de mandioca que planta metade da área por falta de empréstimo.", "Orgulho da terra e medo de perder a safra."],
+ lados:["A compra pública já apoia o pequeno", "O crédito ainda para na porta do banco"],
+ caminhos:[["Escolho o autor primeiro", "Tenho a citação e procuro onde encaixar.", "Escreva o projeto sem nome nenhum. Só depois pergunte quem explica aquela ideia.", "O autor passa a trabalhar para você."], ["A proposta não combina", "Os parágrafos falam de crédito, e a proposta fala de campanha.", "Copie o problema do segundo lado para a linha da proposta e resolva exatamente aquilo.", "A última competência fecha com o argumento."], ["Gasto tempo demais", "O rascunho leva metade da prova.", "Quatro linhas e nada mais. Se passar disso, você já está escrevendo o texto.", "Sobra tempo para revisar."]],
+ repare:"Dá para refazer o projeto lendo o parágrafo. Problema: o crédito não chega. Cena: a garantia maior do que o sítio. Quem explica: Raymundo Faoro. Consequência: a falta no prato.",
+ autores:[{"a": "Raymundo Faoro", "b": "Os Donos do Poder", "r": "O Estado brasileiro se formou servindo a quem já estava perto do poder. O pequeno fica na fila.", "img": "/tema/46/i/faoro.webp"}],
+ jogo:[["Tese: o pequeno já vende para a escola, mas não consegue crédito para plantar.", "Pronta", "Os dois lados em uma linha."], ["Primeiro lado: “falar da agricultura”.", "Vaga", "Diga o que já funciona."], ["Segundo lado: o banco pede garantia maior do que o sítio.", "Pronta", "Já é cena e já é problema."], ["Proposta: campanha sobre alimentação saudável.", "Não combina", "O problema era o crédito. Resolva o crédito."]],
+ tarefa:"Faça quatro projetos de quatro linhas, um para cada tema das aulas cinco, seis, sete e oito. Não escreva nenhum texto. Mande para a correção só os projetos.",
+ paragrafo:[["k", "Entretanto, embora existam programas de apoio, o crédito ainda não alcança boa parte dos agricultores familiares do Brasil."], ["v", "De fato, um produtor de mandioca viaja até a cidade, entrega os documentos e ouve o pedido de uma garantia superior ao valor do sítio. Sem o empréstimo, planta metade da área."], ["a", "A porta fechada no banco reflete a formação do Estado brasileiro descrita por Raymundo Faoro, em “Os Donos do Poder”, no qual os benefícios públicos favorecem quem já está perto do poder."], ["g", "Assim, a ajuda para no caminho, a lavoura diminui, e a falta aparece no prato de quem compra na feira."]]};

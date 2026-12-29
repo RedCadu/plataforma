@@ -1,0 +1,22 @@
+/* UEMS · Aula 8. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:8,
+ titulo:"A prova de 2025: impacto tem ganhador e tem quem espera",
+ frase:"“Impactos” no plural pede <b>mais de um lado</b>. Mostre quem ganha e quem ainda não sabe o que vai ser.",
+ arte:"Uma pedra que cai na água sobre a folha de redação e forma mais uma onda a cada etapa, até alcançar todas as casas",
+ fim:"Você viu até onde a onda chega.",
+ ver:["Como tratar um tema de obra e progresso sem virar propaganda", "Como usar uma mudança antiga para explicar a nova", "Como escolher a cena que ninguém escolheu"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"Os impactos da Rota Bioceânica em Mato Grosso do Sul (prova da UEMS, vestibular 2025)",
+ temaFrase:"Os <b>impactos</b> da <b>Rota Bioceânica</b> em <b>Mato Grosso do Sul</b>",
+ lentes:["A rota é o assunto. O centro são os impactos no estado.", "O barqueiro de Porto Murtinho que sempre atravessou gente.", "Esperança no progresso e medo de ficar na margem."],
+ lados:["A rota aproxima o estado do Pacífico e traz movimento", "Quem vive do rio pode perder o ofício"],
+ caminhos:[["O texto vira propaganda", "Só falo de progresso e de exportação.", "Pergunte quem trabalha hoje no lugar por onde a obra passa.", "Aparece o segundo lado, com gente dentro."], ["Uso as ideias da coletânea", "Repito os exemplos que a prova deu.", "Troque a personagem. Se a prova falou de um trabalhador, escolha outro.", "Você foge do desconto por paráfrase."], ["Falo do futuro como certeza", "Escrevo que a ponte vai acabar com tudo.", "Use “corre o risco de”, “pode”, “tende a”.", "A previsão fica honesta, e a tese fica de pé."]],
+ repare:"O azul não muda de assunto, ele volta no tempo. O barco e o trem já tinham vivido no estado o que o barco e a ponte vivem agora.",
+ autores:[{"a": "Paulo Roberto Cimó Queiroz", "b": "Uma Ferrovia entre Dois Mundos", "r": "O trem acelerou o comércio do sul do antigo Mato Grosso, e o transporte pelo rio perdeu força.", "img": "/aula/i/queiroz.webp"}],
+ jogo:[["“A rota vai trazer desenvolvimento.”", "Propaganda", "Para quem? Como?"], ["“O dono da pousada contrata mais gente, e o barqueiro procura outro trabalho.”", "Impactos", "Dois lados na mesma cidade."], ["“O caminho até o Chile é longo.”", "Mapa", "Informação sem impacto."], ["“A ponte pode levar o turista direto para o outro lado, sem parar na cidade.”", "Impacto", "Boa hipótese, com o cuidado do “pode”."]],
+ tarefa:"Escolha uma obra da sua cidade e escreva duas frases: uma para quem ganhou com ela e outra para quem ficou esperando.",
+ paragrafo:[["k", "Entretanto, embora a Rota Bioceânica aproxime Mato Grosso do Sul do Pacífico, os impactos da obra podem deixar para trás os trabalhadores da beira do rio."], ["v", "De fato, em Porto Murtinho, um barqueiro criou os filhos com o transporte de passageiros para o Paraguai. Com a ponte, a viagem cabe em poucos minutos de carro, e o barco corre o risco de ficar na margem."], ["a", "O risco do barqueiro repete uma mudança estudada pelo historiador Paulo Roberto Cimó Queiroz, em “Uma Ferrovia entre Dois Mundos”, pois a chegada do trem também acelerou o comércio do sul do antigo Mato Grosso e enfraqueceu o transporte pelo rio."], ["g", "Assim, o progresso passa sobre a ponte, e quem conhecia o rio precisa de outro ofício antes de perder o antigo."]]};

@@ -1,0 +1,22 @@
+/* UFGD · Aula 8. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFGD",
+ n:8,
+ titulo:"Da lista ao repertório: ideia, palavra, pessoa",
+ frase:"Primeiro a <b>ideia</b>, depois a <b>palavra</b>, por último <b>quem explica</b>. Nunca ao contrário.",
+ arte:"Bonecas de encaixe sobre a folha de redação: de dentro de cada uma sai outra a cada etapa",
+ fim:"De uma ideia saiu um repertório.",
+ ver:["O caminho da lista de ideias até o repertório", "Como escolher entre dois repertórios", "Como a personagem de um livro vira argumento"],
+ numeros:[["10", "pontos é a nota máxima, em quatro competências de 2,5.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["15 a 30", "linhas. Fora disso, a nota é zero.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["4", "competências: escrita formal, tema com autoria, estrutura com plano de texto e coesão.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["Nível 5", "da competência 3 só vem com argumento e contra-argumento usados de forma crítica.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"Adultização das crianças: regulamentar as redes é a solução?",
+ temaFrase:"<b>Adultização</b> das crianças: <b>regulamentar as redes</b> é a <b>solução</b>?",
+ lentes:["A pergunta pede posição: a lei resolve, resolve em parte ou não resolve?", "A menina que não corre no recreio para não desmanchar o cabelo.", "Vontade de crescer, medo de perder seguidores, falta de escuta."],
+ lados:["A regra tira o conteúdo do ar", "A regra não substitui a presença da família"],
+ caminhos:[["Começo pelo autor", "Decorei um nome e ponho em todo texto.", "Escreva a ideia em uma palavra: “escuta”. Agora pergunte quem falou disso.", "O repertório chega sob medida."], ["Só lembro de filme estrangeiro", "A cabeça vai direto para a mesma série de sempre.", "Pense no livro que você leu na escola, na música da sua cidade, na história da sua família.", "O texto deixa de parecer modelo."], ["Conto o livro inteiro", "O resumo toma o parágrafo.", "Uma linha basta: quem é a personagem e o que ela sente.", "Sobra espaço para o seu argumento."]],
+ repare:"Veja a ordem ao contrário. Pessoa: Lygia Bojunga. Palavra: escuta. Ideia: falta aos adultos ouvir a criança. O azul só funciona porque a cena do recreio preparou a palavra.",
+ autores:[{"a": "Lygia Bojunga", "b": "A Bolsa Amarela", "r": "Raquel quer crescer depressa por achar que ninguém ouve uma criança.", "img": "/aula/i/bojunga.webp"}],
+ jogo:[["ideia: a criança virou produto → palavra: consumo", "Primeiro passo", "Agora procure quem fala de consumo na infância."], ["“Como dizia um grande filósofo, a infância é sagrada.”", "Falso repertório", "Sem nome e sem ideia, ninguém confere."], ["“Raquel, de ‘A Bolsa Amarela’, também tinha pressa de crescer.”", "Repertório", "Nome, obra e ligação com a cena."], ["“O livro foi escrito por uma autora brasileira muito premiada.”", "Enfeite", "Verdade, mas não ajuda a tese."]],
+ tarefa:"Monte três linhas do seu caderno de repertório neste molde: ideia, palavra, pessoa. Use só brasileiros.",
+ paragrafo:[["k", "Entretanto, embora regulamentar as redes seja um passo necessário, a lei sozinha não impede a adultização das crianças."], ["v", "De fato, uma menina de nove anos grava vídeos de maquiagem, cumpre horário de publicação e chora quando perde seguidores. No recreio, ela não corre com as colegas, para não desmanchar o cabelo."], ["a", "O recreio parado lembra Raquel, de “A Bolsa Amarela”, de Lygia Bojunga, menina com vontade de crescer depressa por achar a criança pouco ouvida, pois, nos dois casos, falta aos adultos escutar a infância."], ["g", "Assim, a regra tira o vídeo do ar, mas só uma família atenta devolve à criança a brincadeira roubada."]]};
