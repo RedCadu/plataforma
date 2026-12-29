@@ -1,0 +1,22 @@
+/* UEMS · Aula 45. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:45,
+ titulo:"A vírgula e o nome do lugar",
+ frase:"Dourados, <b>vírgula</b>, Mato Grosso do Sul. O lugar no começo da frase <b>também pede a sua</b>.",
+ arte:"Uma placa de estrada, Dourados, MS, que recebe as vírgulas, sobre a folha de redação",
+ fim:"As vírgulas acharam o endereço.",
+ ver:["A vírgula entre cidade e estado", "A vírgula depois do lugar e do tempo que abrem a frase", "A explicação entre duas vírgulas"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:["virgula"],
+ tema:null,
+ temaTitulo:"Os motivos da evasão e do abandono escolar (prova da UFRGS, 2026)",
+ temaFrase:"Os <b>motivos</b> da <b>evasão</b> e do <b>abandono escolar</b>",
+ lentes:["Motivos está no plural. Dinheiro é um. Vergonha, distância e tédio também são.", "O rapaz que faltou uma semana na colheita e não soube voltar.", "Medo de estar atrasado e alívio de não ser cobrado."],
+ lados:["Menos alunos abandonam a escola no estado", "Muitos já tinham saído antes disso"],
+ caminhos:[["Esqueço a vírgula do lugar", "“Em Mato Grosso do Sul o abandono caiu.”", "Lugar que abre a frase pede vírgula: “Em Mato Grosso do Sul, o abandono caiu.”", "A frase fica clara."], ["Abro a explicação e não fecho", "“Naviraí, no sul do estado recebeu a escola.”", "Duas vírgulas: uma antes, outra depois.", "O leitor não tropeça."], ["Ponho vírgula antes do verbo", "“O aluno do interior, desistiu.”", "Tire. O lugar faz parte do sujeito.", "O erro mais grave some."]],
+ repare:"Veja as vírgulas do vermelho: “Na volta, encontra” e “na segunda-feira seguinte, desce”. O tempo abriu a frase, e a vírgula avisou. No verde, nenhuma separa o sujeito do verbo.",
+ autores:[{"a": "Maria Helena Souza Patto", "b": "A Produção do Fracasso Escolar", "r": "O aluno não fracassa sozinho. A escola e a sociedade ajudam a produzir a desistência.", "img": "/aula/i/patto.webp"}],
+ jogo:[["“Em 2025, o abandono no ensino médio público do estado foi de 0,9%.”", "Certo", "O tempo abriu a frase."], ["“Três em cada dez jovens de 20 a 22 anos do estado, não concluíram o ensino médio.”", "Errado", "Tire a vírgula antes de “não”."], ["“Corumbá, na fronteira com a Bolívia, tem escolas bilíngues.”", "Vírgulas certas", "Mas confira a informação antes de usar."], ["“Dourados Mato Grosso do Sul.”", "Falta uma", "Dourados, Mato Grosso do Sul."]],
+ tarefa:"Escreva cinco frases sobre cinco cidades do estado, cada uma com o lugar em uma posição diferente: começo, meio e fim. Coloque só as vírgulas que você sabe explicar.",
+ paragrafo:[["k", "Entretanto, embora a falta de dinheiro pese, os motivos da evasão e do abandono escolar incluem também a sensação de não fazer falta a ninguém."], ["v", "De fato, um rapaz falta uma semana para ajudar o tio na colheita. Na volta, encontra a matéria adiante, ouve do professor uma piada sobre as férias, senta no fundo e, na segunda-feira seguinte, desce do ônibus dois pontos antes da escola."], ["a", "A culpa colocada no rapaz é o engano apontado por Maria Helena Souza Patto, em “A Produção do Fracasso Escolar”, para quem o fracasso não nasce no aluno, e sim em uma escola e em uma sociedade despreparadas para ele."], ["g", "Assim, o abandono começou antes da saída, no dia em que a cadeira vazia não levou ninguém a perguntar por ele."]]};

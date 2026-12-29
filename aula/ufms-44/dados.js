@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 44. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:44,
+ titulo:"Descubra o seu erro de estimação",
+ frase:"Todo mundo tem <b>um erro que volta</b>. Quem conhece o seu <b>já ganhou metade</b> do Tópico 5.",
+ arte:"Um erro com olhos, em forma de X, que ganha uma coleira e aprende a obedecer, sobre a folha de redação",
+ fim:"Seu erro já tem coleira.",
+ ver:["O que o Tópico 5 mede", "Os quatro níveis, do erro frequente ao engano raro", "Como fazer o caderno de erros"],
+ numeros:[["200", "pontos é o valor do Tópico 5, norma padrão.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["4", "níveis: 50, 100, 150 e 200 pontos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível IV", "aceita engano mínimo ou nenhum.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível III", "é o lugar de quem tem bom domínio e erra de vez em quando.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"Saúde mental e bem-estar das gerações futuras",
+ temaFrase:"<b>Saúde mental</b> e <b>bem-estar</b> das <b>gerações futuras</b>",
+ lentes:["“Futuras” não é daqui a cem anos. É a criança de sete anos que já não dorme.", "O balanço vazio na praça e três telas ligadas no quarto.", "Cansaço sem motivo e dificuldade de ficar quieto."],
+ lados:["Fala-se mais em saúde mental", "Brinca-se menos na rua"],
+ caminhos:[["Não sei qual é o meu erro", "Só sei que perco ponto.", "Olhe três redações corrigidas e conte: vírgula, acento, concordância, crase. O campeão é ele.", "Você sabe o que caçar."], ["Sei qual é, mas ele volta", "Corrijo na hora e esqueço.", "Escreva dez frases certas com ele no caderno. Uma por dia.", "A mão aprende."], ["Tento decorar a gramática inteira", "E desisto na página três.", "Uma regra por semana, só a do seu erro.", "Em dois meses, são oito erros a menos."]],
+ repare:"Procure aqui três pontos em que muita gente erra: “se fale mais”, com o verbo na forma certa depois de “embora”; “crianças cada vez mais ansiosas”, com tudo no plural; “está vazio”, com acento.",
+ autores:[{"a": "Daniel Becker", "b": "Pediatra carioca", "r": "Criança precisa de rua, natureza e brincadeira livre. A tela não ocupa esse lugar.", "img": "/aula/i/balanco.webp"}],
+ jogo:[["“Fazem dez anos que a praça fechou.”", "Errado", "Faz dez anos."], ["“Os pais tem medo da rua.”", "Errado", "Os pais têm, com acento."], ["“Haviam crianças na praça.”", "Errado", "Havia crianças."], ["“A criança, brinca pouco.”", "Errado", "Sem vírgula entre sujeito e verbo."]],
+ tarefa:"Abra um caderno de erros hoje. Anote os três que mais aparecem, com a frase errada, a frase certa e a data. Leia a lista antes de cada redação.",
+ paragrafo:[["k", "Entretanto, embora se fale mais em saúde mental, o bem-estar das gerações futuras está em risco antes mesmo da adolescência."], ["v", "De fato, um menino de sete anos passa a tarde no quarto, com três telas ligadas e a janela fechada. Na praça em frente, o balanço está vazio, e, à noite, ele não consegue dormir."], ["a", "O balanço vazio preocupa o pediatra Daniel Becker, defensor da brincadeira livre e do contato com a natureza, pois a infância confinada produz crianças cada vez mais ansiosas."], ["g", "Assim, cuidar das gerações futuras depende menos de um novo remédio e mais de uma tarde na rua com os amigos."]]};

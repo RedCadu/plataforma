@@ -1,0 +1,22 @@
+/* UEMS · Aula 44. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:44,
+ titulo:"O erro que veio do jeito de falar",
+ frase:"A fala da gente é <b>bonita na roda</b> e <b>tropeça na folha</b>. Saiba <b>a hora de cada uma</b>.",
+ arte:"Um chinelo no tapete da conversa e um sapato no tapete da prova, sobre a folha de redação",
+ fim:"Cada fala no seu tapete.",
+ ver:["Os erros que nascem da fala", "Como fazer a lista dos seus", "Por que respeitar a fala e cuidar da escrita não brigam"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"Ressurreição digital: ajuda terapêutica ou alienação?",
+ temaFrase:"<b>Ressurreição digital</b>: <b>ajuda terapêutica</b> ou <b>alienação</b>?",
+ lentes:["Terapêutica é o que ajuda a curar. Alienação é ficar fora da realidade. A mesma voz pode fazer as duas coisas.", "O rapaz que conversa com a voz da mãe e adia a visita ao cemitério.", "Saudade que quer resposta."],
+ lados:["Ouvir de novo consola", "Ouvir sempre pode impedir a despedida"],
+ caminhos:[["Escrevo como falo", "“Pra”, “tá”, “a gente vamos”.", "Leia em voz de jornal. O que soar estranho no jornal, troque.", "A escrita fica formal sem ficar dura."], ["Troco “mais” por “mas”", "Na fala, soam iguais.", "Se der para trocar por “porém”, é “mas”.", "Um erro muito comum some."], ["Junto o que é separado", "“Agente”, “derrepente”, “concerteza”.", "Anote os seus no caderno: a gente, de repente, com certeza.", "Cada palavra volta para o lugar."]],
+ repare:"O parágrafo diz “conversar todos os dias com uma cópia”, e não “ficar falando com um negócio”. A segunda serve na roda de tereré. A primeira serve na prova.",
+ autores:[{"a": "Carlos Drummond de Andrade", "b": "Ausência", "r": "No poema, quem falta passa a morar dentro de quem ficou. Não precisa de imitação.", "img": "/aula/i/ausencia.webp"}],
+ jogo:[["“Ele sente saudade, mais não visita.”", "Errado", "Mas não visita."], ["“Derrepente, a voz respondeu.”", "Errado", "De repente."], ["“Pra ele, a mãe tava ali.”", "Fala", "Na folha: para ele, a mãe estava ali."], ["“Com certeza, a máquina repete.”", "Certo", "Duas palavras."]],
+ tarefa:"Grave um áudio de um minuto contando o que você pensa do tema. Escreva do jeito que falou. Depois passe para a escrita da prova e conte quantas palavras mudaram.",
+ paragrafo:[["k", "Entretanto, embora a ressurreição digital pareça uma ajuda terapêutica, conversar todos os dias com uma cópia pode levar à alienação."], ["v", "De fato, um rapaz paga por um programa com a voz da mãe e conversa com ela todas as noites. A máquina diz frases nunca ditas, e ele adia, mais uma vez, a visita ao cemitério."], ["a", "A visita adiada se afasta do poema “Ausência”, de Carlos Drummond de Andrade, no qual a pessoa perdida passa a existir dentro de quem ficou, pois a saudade verdadeira não precisa de imitação."], ["g", "Assim, a tecnologia prende o filho a um som, e só o tempo devolve a mãe, já transformada em lembrança."]]};

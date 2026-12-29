@@ -1,0 +1,22 @@
+/* ENEM · Aula 44. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:44,
+ titulo:"Estrutura sem fórmula: quatro perguntas no lugar do modelo",
+ frase:"Troque a fórmula por <b>quatro perguntas</b>. A ordem fica, e <b>as palavras são suas</b>.",
+ arte:"Uma pipa montada em quatro partes que sai voando no final, sobre a folha de redação",
+ fim:"As quatro perguntas voaram.",
+ ver:["Por que a frase decorada atrapalha", "As quatro perguntas de uma redação", "Como o segundo desenvolvimento pode ser um contraponto"],
+ numeros:[["1.000", "pontos é a nota máxima, somando cinco competências de 200.", "Cartilha do ENEM 2026, do Inep"], ["5", "competências, e só a última pede proposta de intervenção.", "Cartilha do ENEM 2026, do Inep"], ["30", "linhas é o limite da folha.", "Cartilha do ENEM 2026, do Inep"], ["7", "linhas ou menos zeram a redação.", "Cartilha do ENEM 2026, do Inep"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"Movimento imigratório para o Brasil no século XXI (prova do ENEM, 2012)",
+ temaFrase:"<b>Movimento imigratório</b> para o <b>Brasil</b> no <b>século XXI</b>",
+ lentes:["Imigratório é quem chega. O recorte é o século XXI: haitianos, venezuelanos, bolivianos, e não só italianos e japoneses.", "O engenheiro venezuelano que carrega caixas em um mercado.", "Saudade, esperança e medo de não ser aceito."],
+ lados:["O Brasil se orgulha de ter sido feito por imigrantes", "O imigrante de hoje ainda ouve “volte para a sua terra”"],
+ caminhos:[["Começo sempre com a mesma frase", "“É de suma importância…”", "Responda à primeira pergunta: o que está acontecendo? Comece pela resposta.", "A sua introdução deixa de ser de todos."], ["Meus desenvolvimentos são iguais", "Causa 1 e causa 2.", "Responda: por que acontece? E depois: quem perde com isso?", "Cada parágrafo tem um trabalho."], ["Minha conclusão não combina", "Colo uma proposta pronta.", "Responda: quem pode mudar o que eu mostrei?", "A proposta nasce do texto."]],
+ repare:"O parágrafo responde a uma pergunta só: quem perde com isso? Perde o engenheiro e perde o país. Não há frase de modelo, e a estrutura está inteira.",
+ autores:[{"a": "Zélia Gattai", "b": "Anarquistas, Graças a Deus", "r": "Memórias de uma família de imigrantes italianos em São Paulo, com trabalho, sonho e saudade.", "img": "/aula/i/zelia.webp"}],
+ jogo:[["O que está acontecendo?", "Introdução", "Apresenta e toma posição."], ["Por que acontece?", "Desenvolvimento 1", "Traz a causa."], ["Quem perde com isso?", "Desenvolvimento 2", "Traz a consequência."], ["Quem pode mudar?", "Conclusão", "Vira proposta."]],
+ tarefa:"Responda às quatro perguntas sobre este tema, uma frase para cada. Leia as quatro em sequência. Você acabou de fazer uma estrutura sem decorar nada.",
+ paragrafo:[["k", "Entretanto, embora o país tenha sido formado por quem veio de longe, o movimento imigratório para o Brasil no século XXI ainda encontra a porta meio fechada."], ["v", "De fato, um engenheiro venezuelano carrega caixas no depósito de um mercado, com o diploma guardado na gaveta, à espera do reconhecimento. No refeitório, um colega faz piada do sotaque dele e, no mesmo almoço, conta com orgulho a chegada do bisavô italiano."], ["a", "O orgulho pelo bisavô faria mais sentido depois da leitura de “Anarquistas, Graças a Deus”, de Zélia Gattai, com a vida difícil e alegre de uma família de italianos em São Paulo, também estranhada no começo."], ["g", "Assim, a piada esquece a própria origem, e o país perde um engenheiro para ganhar mais um carregador."]]};

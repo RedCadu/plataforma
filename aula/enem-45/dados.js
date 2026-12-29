@@ -1,0 +1,22 @@
+/* ENEM · Aula 45. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:45,
+ titulo:"Repertório original: ande dois passos além do primeiro nome",
+ frase:"O primeiro nome que vem à cabeça <b>também veio à cabeça de todo mundo</b>.",
+ arte:"Uma pessoa que passa da placa onde todos param e chega a um baú aberto, sobre a folha de redação",
+ fim:"Dois passos além de todo mundo.",
+ ver:["A técnica dos dois passos", "Onde achar repertório que ninguém usa: música, cordel, novela, cidade, família", "O caderno de repertório"],
+ numeros:[["200", "pontos é o valor da competência 2, a do tema e do repertório.", "Cartilha do ENEM 2026, do Inep"], ["Topo", "pede repertório produtivo, ligado ao tema e usado na discussão.", "Matriz de correção da redação do ENEM, Inep"], ["30", "linhas é o limite da folha.", "Cartilha do ENEM 2026, do Inep"], ["5", "competências somam a nota. Uma sozinha não salva nem derruba o texto.", "Cartilha do ENEM 2026, do Inep"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"Viver em rede no século XXI: os limites entre o público e o privado (prova do ENEM, 2011)",
+ temaFrase:"<b>Viver em rede</b> no século XXI: os <b>limites</b> entre o <b>público</b> e o <b>privado</b>",
+ lentes:["Limite é a fronteira. O tema quer saber onde ela está hoje, e quem a apagou.", "A moça que soube do próprio fim de namoro pela atualização de um perfil.", "Vontade de ser visto e arrependimento depois de publicar."],
+ lados:["Dividir a vida aproxima", "Mostrar tudo deixa a pessoa sem lugar para descansar dos outros"],
+ caminhos:[["Meu repertório é igual ao da turma", "Todos usam o mesmo filme.", "Passo um: escreva o primeiro nome. Passo dois: escreva o segundo. Use o terceiro.", "O corretor acorda."], ["Não conheço ninguém diferente", "Só o que está no resumo.", "Pense no que você já viveu: uma novela, uma canção da sua mãe, uma exposição, um cordel.", "O repertório vem da sua vida."], ["Tenho medo de não ser aceito", "Será que música vale?", "Vale quando você explica a ideia e liga ao tema.", "Você escolhe sem medo."]],
+ repare:"O primeiro nome para este tema costuma ser um livro sobre vigilância. O segundo, um filme. Paula Sibilia é o terceiro, e fala exatamente da intimidade mostrada.",
+ autores:[{"a": "Paula Sibilia", "b": "O Show do Eu", "r": "Antropóloga e professora da UFF: nas redes, a vida íntima vira espetáculo para ser visto.", "img": "/aula/i/sibilia.webp"}],
+ jogo:[["O filósofo que todos citam", "Primeiro passo", "O corretor já leu hoje."], ["A série famosa sobre tecnologia", "Segundo passo", "Melhor, mas ainda comum."], ["Uma pesquisadora que estudou exatamente isso", "Terceiro passo", "Encaixe perfeito."], ["A novela que a sua avó acompanhava", "Terceiro passo", "Original, se você explicar."]],
+ tarefa:"Escolha três temas antigos. Para cada um, escreva os três primeiros nomes que vierem. Risque os dois primeiros e procure uma informação segura sobre o terceiro.",
+ paragrafo:[["k", "Entretanto, embora viver em rede aproxime as pessoas no século XXI, os limites entre o público e o privado somem quando a vida só parece valer depois de publicada."], ["v", "De fato, em um jantar de aniversário, a comida esfria enquanto o casal procura o melhor ângulo para a foto. A legenda fala de um amor sem fim, os dois sorriem para a tela e, depois do envio, voltam a jantar em silêncio."], ["a", "O sorriso com hora marcada é o assunto de Paula Sibilia, em “O Show do Eu”, antropóloga para quem a intimidade virou espetáculo, montado para parecer e ser visto."], ["g", "Assim, o público recebe a festa pronta, e o privado fica com o silêncio e o prato frio."]]};

@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 45. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:45,
+ titulo:"A vírgula em três decisões",
+ frase:"Vírgula não é <b>pausa para respirar</b>. É <b>placa de trânsito</b>.",
+ arte:"Um semáforo que acende uma luz a cada decisão sobre a vírgula, sobre a folha de redação",
+ fim:"Três decisões, e a vírgula parou no lugar.",
+ ver:["A vírgula proibida: entre sujeito e verbo", "A vírgula obrigatória: o que veio para o começo", "A vírgula em par: o que pode sair da frase"],
+ numeros:[["200", "pontos é o valor do Tópico 5, norma padrão.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["4", "níveis: 50, 100, 150 e 200 pontos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível IV", "aceita engano mínimo ou nenhum.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível III", "é o lugar de quem tem bom domínio e erra de vez em quando.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"]],
+ videos:["virgula"],
+ tema:null,
+ temaTitulo:"O corpo perfeito é saúde ou é prisão?",
+ temaFrase:"O <b>corpo perfeito</b> é <b>saúde</b> ou é <b>prisão</b>?",
+ lentes:["Pergunta curta, com duas saídas. Você pode responder que começa como saúde e vira prisão.", "O estudante que recusa o bolo de aniversário da irmã.", "Orgulho no espelho e medo diante do prato."],
+ lados:["O exercício faz bem", "A cobrança faz mal"],
+ caminhos:[["Ponho vírgula onde respiro", "“O corpo perfeito, virou prisão.”", "Ache o sujeito e o verbo. Entre os dois, nada.", "O erro mais grave some."], ["Esqueço a vírgula no começo", "“Hoje em dia o jovem se compara.”", "Tempo, lugar ou motivo no começo da frase pedem vírgula quando são longos.", "A frase fica clara."], ["Abro e não fecho", "“O jovem, cansado de treinar recusa o bolo.”", "Se dá para tirar o trecho, ele fica entre duas vírgulas.", "A placa funciona nos dois sentidos."]],
+ repare:"Confira as placas do verde: “Assim, o espelho aprova, o exame reprova, e o jovem…”. A primeira separa o conectivo. As outras separam três ações. Nenhuma separa quem faz do que faz.",
+ autores:[{"a": "Denise Bernuzzi de Sant’Anna", "b": "Historiadora do corpo e da beleza", "r": "Ao longo do tempo, o peso passou a classificar as pessoas.", "img": "/aula/i/santanna.webp"}],
+ jogo:[["“O estudante, pesa a comida.”", "Proibida", "Separou o sujeito do verbo."], ["“No aniversário da irmã, ele recusou o bolo.”", "Obrigatória", "O lugar veio para o começo."], ["“A mãe, assustada, marcou a consulta.”", "Em par", "“Assustada” pode sair."], ["“Ele treina muito, mas come pouco.”", "Obrigatória", "Antes do “mas”, vai vírgula."]],
+ tarefa:"Tire todas as vírgulas de um parágrafo seu e coloque de novo, uma a uma, dizendo em voz alta o motivo. Vírgula sem motivo não volta.",
+ paragrafo:[["k", "Entretanto, embora o exercício faça bem à saúde, a busca do corpo perfeito transforma o cuidado em prisão."], ["v", "De fato, um estudante treina duas vezes por dia, pesa a comida e recusa o bolo de aniversário da irmã. O exame aponta anemia, a mãe se assusta, mas os elogios na academia aumentam a cada semana."], ["a", "O elogio ao corpo doente ilustra a pesquisa da historiadora Denise Bernuzzi de Sant’Anna, para quem o peso passou a classificar as pessoas e a prometer sucesso e felicidade, à custa de medo diante do prato."], ["g", "Assim, o espelho aprova, o exame reprova, e o jovem continua a confiar no espelho."]]};
