@@ -1,0 +1,22 @@
+/* UEMS · Aula 4. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:4,
+ titulo:"Análise temática: a expressão pequena que manda no tema",
+ frase:"Em tema regional, a resposta costuma estar em uma <b>expressão pequena</b>. Aqui, é <b>“em função de”</b>.",
+ arte:"Uma engrenagem laranja e pequena que faz girar outra maior a cada etapa, sobre a folha de redação",
+ fim:"A expressão pequena moveu tudo.",
+ ver:["Como achar a expressão que decide o tema", "Como separar o que muda no estado de quem sente a mudança", "Um projeto de texto com fatos de Mato Grosso do Sul"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:["metade", "isso"],
+ tema:59,
+ temaTitulo:"A reorganização da infraestrutura sul-mato-grossense em função da indústria de celulose e seus impactos para a população",
+ temaFrase:"A <b>reorganização da infraestrutura</b> sul-mato-grossense <b>em função da indústria de celulose</b> e seus <b>impactos para a população</b>",
+ lentes:["“Em função de” diz para quem a estrada foi feita. O tema pergunta o que sobra para o morador.", "A família antiga da cidade pequena, o operário longe de casa, o pequeno agricultor.", "Justiça na divisão dos benefícios."],
+ lados:["A celulose trouxe emprego e qualificação ao leste do estado", "A infraestrutura atende primeiro à fábrica"],
+ caminhos:[["Escrevo contra ou a favor da fábrica", "O texto vira torcida.", "Troque “é bom” e “é ruim” por “quem ganhou” e “quem ficou esperando”.", "O texto discute os impactos, como a frase pede."], ["Esqueço a população", "Falo de rodovia, porto e exportação.", "Depois de cada obra, escreva o que mudou no aluguel, no posto de saúde ou na escola.", "A segunda metade do tema entra no texto."], ["Uso exemplo de outro lugar", "Cito uma grande cidade.", "Situe a cena no leste do estado, em uma cidade pequena.", "O tema regional é respondido aqui, e não longe daqui."]],
+ repare:"Siga a ordem do preto: “primeiro à fábrica e só depois à população”. É a expressão “em função de” escrita com outras palavras.",
+ autores:[{"a": "Jaime Lerner", "b": "Acupuntura Urbana", "r": "A cidade melhora com cuidado preciso nos pontos que mais doem, como o posto e a moradia.", "img": "/tema/59/i/lerner.webp"}],
+ jogo:[["“A celulose é importante para a economia.”", "Conserte", "Falta a infraestrutura e falta a população."], ["“A estrada recebe asfalto para as carretas, e o posto continua com o mesmo médico.”", "No tema", "Obra, prioridade e morador na mesma frase."], ["“O eucalipto é uma árvore de origem australiana.”", "Fora", "Informação sem ligação com o pedido."], ["“O aluguel sobe com a chegada dos operários, e a família antiga se muda.”", "No tema", "É impacto, com gente dentro."]],
+ tarefa:"Copie a frase-tema da crise climática no Pantanal e circule a menor palavra que muda o sentido dela. Escreva em uma linha o que essa palavra obriga você a responder.",
+ paragrafo:[["k", "Entretanto, embora a celulose gere empregos, a infraestrutura do leste sul-mato-grossense atende primeiro à fábrica e só depois à população."], ["v", "De fato, em uma cidade pequena, a estrada recebe asfalto para as carretas, mas o posto de saúde continua com o mesmo médico. Com a chegada dos operários, o aluguel sobe, e a família antiga muda para longe."], ["a", "A dor da cidade, concentrada no posto e na moradia, pede o cuidado defendido por Jaime Lerner, em “Acupuntura Urbana”, com intervenções precisas nos pontos mais frágeis."], ["g", "Assim, sem esse cuidado, a riqueza passa pela estrada, e o morador do leste assiste ao progresso da janela."]]};

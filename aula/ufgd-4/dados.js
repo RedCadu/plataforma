@@ -1,0 +1,22 @@
+/* UFGD · Aula 4. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFGD",
+ n:4,
+ titulo:"Plano de texto: a conclusão conversa com o começo",
+ frase:"O corretor da terceira competência procura <b>um plano</b>. Ele aparece quando o fim <b>responde ao começo</b>.",
+ arte:"Um arco de pedras sobre a folha de redação, que cresce dos dois lados a cada etapa até a pedra laranja unir o começo e o fim",
+ fim:"O começo e o fim se encontraram.",
+ ver:["O que é um plano de texto evidente", "Por que a conclusão solta segura a nota no nível do meio", "Onde cada argumento é anunciado e onde ele é cumprido"],
+ numeros:[["10", "pontos é a nota máxima, em quatro competências de 2,5.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["15 a 30", "linhas. Fora disso, a nota é zero.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["4", "competências: escrita formal, tema com autoria, estrutura com plano de texto e coesão.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["Nível 5", "da competência 3 só vem com argumento e contra-argumento usados de forma crítica.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"]],
+ videos:[],
+ tema:53,
+ temaTitulo:"A doação de sangue e de órgãos no Brasil: entre a solidariedade e a desinformação",
+ temaFrase:"A <b>doação de sangue e de órgãos</b> no Brasil: <b>entre</b> a <b>solidariedade</b> e a <b>desinformação</b>",
+ lentes:["O “entre” põe o tema no meio de dois lados. O plano precisa dos dois.", "O paciente na fila, a família no corredor do hospital e quem depende de uma bolsa de sangue.", "Solidariedade, confiança e vida."],
+ lados:["A doação já nasce da solidariedade", "O boato ainda cala a família"],
+ caminhos:[["Não anuncio os argumentos", "A introdução termina sem dizer aonde vou.", "Coloque na tese um pedaço de cada desenvolvimento, na ordem em que eles vão aparecer.", "O plano fica à mostra desde a primeira parte."], ["A conclusão repete a introdução", "Troco duas palavras e copio a tese.", "Retome a ideia e acrescente o ganho: o que muda quando o boato perde força?", "O fim avança em vez de voltar."], ["A conclusão traz assunto novo", "Lembro de um argumento bom na última linha.", "Guarde a ideia nova para outra redação. No fecho, só entra o que já foi defendido.", "O texto termina inteiro, sem promessa aberta."]],
+ repare:"O preto promete falar de desinformação. O verde cumpre: “a dúvida silencia a solidariedade”. As duas palavras do tema se encontram na última frase do parágrafo.",
+ autores:[{"a": "Marilena Chauí", "b": "Convite à Filosofia", "r": "O boato do corredor é senso comum, feito de medo e de crença nunca verificada.", "img": "/tema/7/i/chaui.webp"}],
+ jogo:[["A tese fala de solidariedade e de boato, e os dois desenvolvimentos seguem essa ordem", "Plano à mostra", "O corretor acompanha sem esforço."], ["“Portanto, doar é um gesto bonito.”", "Solta", "Esqueceu o boato, metade do tema."], ["“Com a conversa em casa antes da hora difícil, o boato perde a vez, e a solidariedade responde primeiro.”", "Conversa com o começo", "Os dois lados voltam, e o texto avança."], ["“Além disso, o hospital também precisa de mais leitos.”", "Assunto novo", "Na conclusão, não cabe argumento inédito."]],
+ tarefa:"Leia só a primeira e a última frase da sua redação, uma depois da outra. Se parecerem de textos diferentes, reescreva a última.",
+ paragrafo:[["k", "Entretanto, embora o país tenha um sistema público de transplantes, a desinformação ainda impede muitas doações no Brasil."], ["v", "De fato, no corredor do hospital, a família recebe a notícia da morte encefálica e ouve o pedido da equipe. Alguém lembra um áudio do celular sobre um suposto paciente acordado depois do diagnóstico, e a resposta é não."], ["a", "O boato repetido no corredor é um exemplo do senso comum analisado por Marilena Chauí, em “Convite à Filosofia”, formado por medo do desconhecido e por crenças nunca verificadas."], ["g", "Assim, a dúvida silencia a solidariedade, e um órgão capaz de salvar outra vida deixa de chegar a quem espera."]]};

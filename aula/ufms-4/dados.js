@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 4. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:4,
+ titulo:"Análise temática: o projeto de texto antes da folha",
+ frase:"Primeiro ache a <b>palavra que manda</b>. Depois dê <b>um lado</b> a cada desenvolvimento.",
+ arte:"Um móbile sobre a folha de redação que ganha uma peça a cada etapa, até os dois lados ficarem em equilíbrio",
+ fim:"O seu projeto está em equilíbrio.",
+ ver:["Como separar o assunto do recorte", "Como transformar o recorte em dois desenvolvimentos", "Um projeto de texto que cabe em três linhas"],
+ numeros:[["1.000", "pontos é a nota máxima, em cinco tópicos de 200.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["15 a 30", "linhas na prova presencial. Fora disso, a nota é zero.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["100", "é a nota final de quem foge do tema. Os outros tópicos nem são lidos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Mesma regra", "na 3ª etapa do PASSE, com os mesmos cinco tópicos.", "Critérios de redação do PASSE, 3ª etapa, 2027"]],
+ videos:[],
+ tema:69,
+ temaTitulo:"Os impactos dos algoritmos no comportamento de consumo dos brasileiros",
+ temaFrase:"Os <b>impactos</b> dos <b>algoritmos</b> no <b>comportamento de consumo</b> dos brasileiros",
+ lentes:["Algoritmo é o assunto. Comportamento de consumo é o recorte.", "A família no limite do cartão, o jovem sem educação financeira, a artesã com vitrine nova.", "Autocontrole e a diferença entre desejo e necessidade."],
+ lados:["A compra ficou mais fácil, e o pequeno vendedor ganhou vitrine", "O impulso, a dívida e o descarte cresceram junto"],
+ caminhos:[["Escrevo só sobre tecnologia", "Explico o que é algoritmo e paro.", "Depois de cada frase sobre a tela, escreva o que muda na hora de comprar.", "O recorte aparece, e o primeiro tópico fica protegido."], ["Os dois desenvolvimentos dizem o mesmo", "Critico duas vezes a propaganda.", "Escreva ao lado do primeiro “o que melhorou” e ao lado do segundo “o que ainda falta”.", "Cada parágrafo ganha uma função."], ["Começo sem projeto", "Vou descobrindo a ideia enquanto escrevo.", "Três linhas no rascunho: a tese, o primeiro lado, o segundo lado.", "O texto não muda de rumo no meio."]],
+ repare:"O preto já traz a palavra que manda, “consumo”, e o jeito dele, “por impulso”. Todo o resto do parágrafo explica essa palavra.",
+ autores:[{"a": "Marilena Chauí", "b": "O que é Ideologia", "r": "O interesse da empresa passa a parecer uma vontade natural de quem compra.", "img": "/tema/61/i/cristal.webp"}],
+ jogo:[["“Os algoritmos são regras de programação.”", "Só o assunto", "Falta o consumo."], ["“O aviso de última unidade apressa a compra.”", "No recorte", "Liga a tela ao comportamento."], ["“O brasileiro está endividado.”", "Metade", "Falta dizer o que o algoritmo tem com isso."], ["“A artesã do interior vende para longe, e a família compra sem pensar.”", "Projeto pronto", "Um lado para cada desenvolvimento."]],
+ tarefa:"Faça o projeto de três linhas para o tema da solidão entre os hiperconectados: a tese, o que melhorou e o que ainda falta. Só depois abra a folha.",
+ paragrafo:[["k", "Entretanto, embora a internet tenha facilitado a compra, os algoritmos estimulam um consumo por impulso entre os brasileiros."], ["v", "De fato, basta pesquisar um tênis para o produto surgir em todas as telas, com frete grátis e aviso de última unidade. A pessoa compra em três cliques, parcela em dez vezes e só percebe a dívida na fatura."], ["a", "Esse desejo criado pelo anúncio e vivido como escolha própria ilustra o conceito de ideologia de Marilena Chauí, em “O que é Ideologia”, pois o interesse da empresa passa a parecer uma vontade natural do consumidor."], ["g", "Assim, o brasileiro acredita decidir sozinho, mas o algoritmo escolhe o produto, e a família paga a conta."]]};

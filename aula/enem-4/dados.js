@@ -1,0 +1,22 @@
+/* ENEM · Aula 4. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:4,
+ titulo:"O papel do pedido: onde a frase-tema aparece no texto",
+ frase:"A frase-tema entra inteira <b>uma vez</b> e volta <b>em pedaços</b> até a proposta.",
+ arte:"Cinco folhas em pé sobre a redação, atravessadas por uma fita laranja que alcança mais uma a cada etapa e volta ao começo em laço",
+ fim:"A frase-tema costurou o texto inteiro.",
+ ver:["Em que lugares do texto o pedido da banca precisa aparecer", "Como retomar o tema sem copiar a frase inteira", "Por que a proposta responde ao mesmo pedido da introdução"],
+ numeros:[["1.000", "pontos é a nota máxima, somando cinco competências de 200.", "Cartilha do ENEM 2026, do Inep"], ["5", "competências, e só a última pede proposta de intervenção.", "Cartilha do ENEM 2026, do Inep"], ["30", "linhas é o limite da folha.", "Cartilha do ENEM 2026, do Inep"], ["7", "linhas ou menos zeram a redação.", "Cartilha do ENEM 2026, do Inep"]],
+ videos:["metade"],
+ tema:42,
+ temaTitulo:"A democratização do acesso à leitura entre jovens de baixa renda no Brasil",
+ temaFrase:"A <b>democratização</b> do <b>acesso à leitura</b> entre <b>jovens de baixa renda</b> no Brasil",
+ lentes:["“Democratização” manda na frase. Ela pergunta como o livro chega a quem não tem.", "O jovem da periferia, sem estante em casa e sem biblioteca no bairro.", "Imaginação, liberdade para pensar e cidadania."],
+ lados:["A leitura já é tratada como direito", "O livro continua longe de quem não pode comprar"],
+ caminhos:[["Repito a frase inteira", "Copio a frase-tema em todos os parágrafos.", "Escreva a frase completa na tese e traga só um pedaço dela em cada parágrafo seguinte.", "O tema fica visível, e a repetição some."], ["Esqueço o tema no meio", "O segundo desenvolvimento fala da escola em geral.", "Confira se cada tópico frasal tem ao menos uma palavra-chave do tema.", "O corretor não precisa adivinhar a ligação."], ["A proposta foge", "Termino com uma campanha sobre educação.", "Pergunte se a ação leva o livro até o jovem. Se não levar, troque.", "A quinta competência fecha o que a introdução abriu."]],
+ repare:"O preto traz “jovens de baixa renda” e “Brasil”. O verde traz “leitura” e “privilégio”, o contrário de “democratização”. O pedido está todo ali, e a frase-tema não foi copiada.",
+ autores:[{"a": "Anísio Teixeira", "b": "Educação Não É Privilégio", "r": "A escola pública deve ao filho do trabalhador a mesma formação do filho do rico. Sem livro, a dívida continua.", "img": "/tema/41/i/anisio.webp"}],
+ jogo:[["A frase-tema completa na última linha da introdução", "Certo", "É o lugar dela, dentro da tese."], ["A mesma frase no começo dos dois desenvolvimentos e da conclusão", "Excesso", "Retome em partes, com outras palavras."], ["“Sem biblioteca por perto, o jovem da periferia não cria o hábito de ler.”", "Certo", "O pedido voltou sem ser copiado."], ["“A educação é a base de tudo.”", "Fora", "Nenhuma palavra do tema ficou na frase."]],
+ tarefa:"Pegue a sua última redação e pinte cada palavra que veio da frase-tema. Se algum parágrafo ficar sem cor, reescreva o tópico frasal dele.",
+ paragrafo:[["k", "Entretanto, embora a Constituição garanta o acesso à cultura, o livro ainda não chega aos jovens de baixa renda no Brasil."], ["v", "De fato, na periferia, a livraria fica longe, e o preço do livro disputa espaço com a conta do mercado. Na escola, muitas vezes, a biblioteca não existe ou vira depósito de carteiras."], ["a", "Essa escola sem livros contraria a defesa de Anísio Teixeira, em “Educação Não É Privilégio”, de um ensino público completo, capaz de oferecer ao filho do trabalhador a mesma formação do filho do rico."], ["g", "Assim, sem biblioteca em casa nem na escola, o jovem de baixa renda continua longe da leitura, e o livro permanece um privilégio."]]};

@@ -1,0 +1,22 @@
+/* Uni-RV · Aula 4. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"Uni-RV",
+ n:4,
+ titulo:"O título: quase meio ponto em uma linha",
+ frase:"Na Uni-RV, o título é <b>obrigação que vale nota</b>. Ele mostra a tese antes do texto.",
+ arte:"Um letreiro sobre a folha de redação que acende mais lâmpadas a cada etapa, até o título brilhar inteiro",
+ fim:"O seu título está aceso.",
+ ver:["O que é um título adequado", "Três jeitos de criar um título a partir do seu próprio parágrafo", "Os títulos que servem para qualquer texto, e por isso não servem"],
+ numeros:[["0,4", "ponto é o valor do título, na parte de estrutura.", "Edital 11/2026, Medicina 2027/1 da Uni-RV, Anexo III"], ["4", "pontos somam os aspectos estruturais: título, coesão, vocabulário, coerência e argumentação.", "Edital 11/2026, Medicina 2027/1 da Uni-RV, Anexo III"], ["0,3", "ponto vem da adequação ao tema, na apresentação do texto.", "Edital 11/2026, Medicina 2027/1 da Uni-RV, Anexo III"], ["20 a 25", "linhas. Com menos de 20, o texto é anulado.", "Edital 11/2026, Medicina 2027/1 da Uni-RV, Anexo III"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"Entre o teclado e o papel: os impactos do desaparecimento da escrita à mão na formação humana e educacional (tema A de Medicina 2026/2)",
+ temaFrase:"Entre o teclado e o papel: os <b>impactos</b> do <b>desaparecimento da escrita à mão</b> na <b>formação humana e educacional</b>",
+ lentes:["A frase já afirma que a escrita à mão desaparece. O pedido são os impactos.", "O estudante que só digita e a família que guarda cartas e cadernos.", "Memória, paciência e ligação com quem veio antes."],
+ lados:["O teclado agiliza o estudo e o trabalho", "Sem a letra, parte da memória fica ilegível"],
+ caminhos:[["Escrevo o título primeiro", "Travo na linha de cima e perco tempo.", "Deixe a linha em branco e volte quando o texto acabar. A melhor imagem já estará escrita.", "O título nasce do texto e combina com ele."], ["Copio o tema", "Uso a frase da prova como título.", "Pegue uma imagem do seu vermelho ou uma palavra do seu verde.", "O corretor lê uma ideia sua."], ["O título é vago", "Ponho “Desafios da atualidade”.", "Pergunte se ele serviria para outro tema. Se servir, troque.", "Os quatro décimos ficam mais perto."]],
+ repare:"O título está escondido no parágrafo. “O caderno que ninguém lê” sai do vermelho, cabe em uma linha e já anuncia a perda defendida no verde.",
+ autores:[{"a": "O caderno da bisavó", "b": "Cena da vida real", "r": "Uma cena conhecida sustenta o argumento sem autor, sem obra e sem perder ponto.", "img": "/aula/i/caderno.webp"}],
+ jogo:[["“O caderno que ninguém lê”", "Bom título", "Imagem do texto, com a tese dentro."], ["“A escrita à mão”", "Assunto", "Diz o tema e não diz a sua ideia."], ["“Os desafios do mundo moderno”", "Serve para tudo", "Troque."], ["“Entre o teclado e o papel”", "Cópia", "É a frase da prova."]],
+ tarefa:"Pegue três redações antigas e dê a cada uma um título tirado de uma imagem do próprio texto. Peça para alguém adivinhar o assunto só pelo título.",
+ paragrafo:[["k", "Entretanto, embora o teclado agilize os estudos, o desaparecimento da escrita à mão prejudica a formação humana e educacional dos jovens."], ["v", "De fato, uma família guarda o caderno de receitas da bisavó, com letra miúda, manchas de óleo e recados na margem. Os bisnetos, acostumados à tela, não conseguem ler uma linha sequer."], ["a", "O caderno fechado para os mais novos mostra uma perda de memória, e não apenas de caligrafia, pois cartas, diários e documentos antigos também passam a depender de um tradutor."], ["g", "Assim, o estudante escreve mais depressa, mas perde contato com a história da família, e a formação fica pela metade."]]};
