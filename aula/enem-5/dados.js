@@ -1,0 +1,22 @@
+/* ENEM · Aula 5. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:5,
+ titulo:"Painel de leituras: três palavras para cada texto",
+ frase:"Leia cada texto motivador e fique só com <b>três palavras</b>. O resto é da prova, e não seu.",
+ arte:"Um espremedor de laranja sobre a folha de redação, que enche mais o copo a cada etapa",
+ fim:"De cada texto, só o suco.",
+ ver:["Como achar a mensagem central de um texto motivador", "O verbo que resume cada um: define, mostra, compara, explica", "O painel pronto do tema das apostas"],
+ numeros:[["1.000", "pontos é a nota máxima, somando cinco competências de 200.", "Cartilha do ENEM 2026, do Inep"], ["5", "competências, e só a última pede proposta de intervenção.", "Cartilha do ENEM 2026, do Inep"], ["30", "linhas é o limite da folha.", "Cartilha do ENEM 2026, do Inep"], ["7", "linhas ou menos zeram a redação.", "Cartilha do ENEM 2026, do Inep"]],
+ videos:["metade"],
+ tema:43,
+ temaTitulo:"Os impactos das apostas on-line na segurança financeira das famílias de baixa renda no Brasil",
+ temaFrase:"Os <b>impactos</b> das <b>apostas on-line</b> na <b>segurança financeira</b> das <b>famílias de baixa renda</b> no Brasil",
+ lentes:["A aposta é o assunto. O centro é a segurança financeira.", "A família que separa o dinheiro da feira e o perde na tela.", "Segurança, autonomia e vergonha de contar a dívida em casa."],
+ lados:["Já existem regras para a propaganda e para o jogo", "A promessa de dinheiro rápido atinge quem tem menos"],
+ caminhos:[["Leio tudo e não guardo nada", "Chego ao fim do quinto texto sem lembrar do primeiro.", "Pare depois de cada texto e escreva um verbo e três palavras ao lado dele.", "No fim, o painel cabe em cinco linhas."], ["Marco o texto inteiro", "Sublinho quase todas as frases.", "Sublinhe no máximo três palavras. Se uma sair e o sentido ficar, ela não era chave.", "Sobra o que importa."], ["Copio o número", "A frase da prova entra na minha redação.", "Feche a prova e escreva a ideia com as palavras do seu painel.", "A linha é sua e conta no total."]],
+ repare:"Compare com o painel. O influenciador e a promessa estavam na prova. A feira, a conta de luz e os autores do azul vieram de fora.",
+ autores:[{"a": "Roberto DaMatta e Elena Soárez", "b": "Águias, Burros e Borboletas", "r": "O jogo promete dinheiro e também uma nova posição social.", "img": "/aula/i/damatta.webp"}],
+ jogo:[["Texto I: na aposta de quota fixa, a pessoa sabe na hora quanto pode ganhar.", "Define", "Quota fixa, jogo, plataforma."], ["Texto II: em três anos, o gasto saiu do quase zero.", "Mostra", "Gasto, dívida, baixa renda."], ["Texto III: a aposta pesa mais na dívida do que os juros.", "Compara", "Endividamento, juros, crise."], ["Texto IV: quem não vê melhora aposta na sorte.", "Explica", "Renda rápida, influenciador, promessa."]],
+ tarefa:"Falta o Texto V deste tema. Leia, escolha um verbo e escreva três palavras. Depois compare as cinco linhas e diga em uma frase o que elas têm em comum.",
+ paragrafo:[["k", "Entretanto, embora a lei proíba a propaganda enganosa, as apostas on-line ainda comprometem a segurança financeira das famílias de baixa renda."], ["v", "De fato, na tela, um influenciador exibe carro novo e promete dinheiro rápido. Do outro lado, um pai endividado aposta o valor da feira para tentar pagar a conta de luz."], ["a", "A esperança de virar a vida em uma rodada confirma a análise de Roberto DaMatta e Elena Soárez, em “Águias, Burros e Borboletas”, sobre o jogo do bicho, pois a aposta promete dinheiro e uma nova posição social."], ["g", "Assim, o sonho termina em dívida, e a família perde a pouca segurança conquistada com o trabalho."]]};

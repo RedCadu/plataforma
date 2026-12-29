@@ -1,0 +1,22 @@
+/* UFGD · Aula 5. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFGD",
+ n:5,
+ titulo:"Coesão: cada frase puxa a seguinte",
+ frase:"Conectivo ajuda. Quem costura mesmo é a <b>palavra que volta</b> na frase de baixo.",
+ arte:"Um zíper sobre a folha de redação que se fecha um pouco a cada etapa, até unir os dois lados",
+ fim:"As suas frases fecharam juntas.",
+ ver:["As duas costuras que a banca procura: retomar e avançar", "Como trocar “isso” por um nome", "Um parágrafo em que cada cor começa pelo fim da anterior"],
+ numeros:[["10", "pontos é a nota máxima, em quatro competências de 2,5.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["15 a 30", "linhas. Fora disso, a nota é zero.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["4", "competências: escrita formal, tema com autoria, estrutura com plano de texto e coesão.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["Nível 5", "da competência 3 só vem com argumento e contra-argumento usados de forma crítica.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"]],
+ videos:["isso", "ademais"],
+ tema:54,
+ temaTitulo:"A valorização do professor diante da presença da inteligência artificial na sala de aula",
+ temaFrase:"A <b>valorização do professor</b> diante da presença da <b>inteligência artificial</b> na <b>sala de aula</b>",
+ lentes:["O assunto é o professor. A máquina é o cenário.", "O professor de três escolas e o aluno que copia sem ler.", "Reconhecimento, autonomia e gosto de pensar."],
+ lados:["A ferramenta pode devolver tempo a quem ensina", "O professor ainda trabalha sem o valor devido"],
+ caminhos:[["Uso “isso” o tempo todo", "O corretor não sabe do que estou falando.", "Troque “isso” por um nome que resuma a frase anterior: “a cópia”, “o silêncio”, “a pressa”.", "A frase se explica sozinha."], ["Repito a mesma palavra", "“Professor” aparece em toda linha.", "Alterne: quem ensina, o educador, o profissional, ele.", "A leitura corre, e a ideia continua."], ["Encho de conectivos", "Toda frase começa com “ademais” ou “outrossim”.", "Tire o conectivo e leia. Se a ligação sumir, o problema era a ideia, e não a palavra.", "O conectivo passa a dizer algo."]],
+ repare:"O vermelho termina sem tempo “de perguntar”. O azul começa por “a pergunta engolida pela pressa”. É a mesma palavra, já com outra função.",
+ autores:[{"a": "Rubem Alves", "b": "O Desejo de Ensinar e a Arte de Aprender", "r": "A escola entrega a resposta antes da pergunta, e a máquina faz o mesmo.", "img": "/aula/i/rubem.webp"}],
+ jogo:[["“O aluno copia a resposta. Isso é ruim.”", "Conserte", "Isso o quê? A cópia, a pressa ou a resposta?"], ["“O aluno copia a resposta. A cópia esconde a dúvida.”", "Costurado", "A palavra voltou como nome e avançou."], ["“O professor corrige à noite. Ademais, a tecnologia é útil.”", "Colado", "O conectivo não liga nada. Mudou de assunto."], ["“O professor corrige à noite. O cansaço da madrugada aparece na aula.”", "Costurado", "Uma frase explica a outra sem conectivo."]],
+ tarefa:"Risque todos os “isso”, “isto” e “esse fato” da sua última redação e troque cada um por um nome. Onde você não souber qual nome pôr, faltava clareza.",
+ paragrafo:[["k", "Entretanto, embora a inteligência artificial ajude a preparar aulas, o professor brasileiro ainda trabalha sem o reconhecimento necessário para conduzir o uso dela."], ["v", "De fato, o aluno pede o texto à máquina, copia a resposta e entrega o trabalho sem ler. Com quarenta redações na mesa, o professor não tem tempo de perguntar de onde saiu a ideia."], ["a", "A pergunta engolida pela pressa confirma a crítica de Rubem Alves, em “O Desejo de Ensinar e a Arte de Aprender”, ao ensino da resposta antes da pergunta, pois o texto chega pronto antes de qualquer dúvida."], ["g", "Assim, sem tempo e sem valorização para quem ensina, a tecnologia entra na sala, e o pensamento sai."]]};

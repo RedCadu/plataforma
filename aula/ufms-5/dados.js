@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 5. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:5,
+ titulo:"Tema que pergunta “como”: a resposta vai na tese",
+ frase:"A banca pergunta <b>como combater</b>. Responda com uma <b>ideia</b>, e não com uma lista de ministérios.",
+ arte:"Um labirinto sobre a folha de redação, com um caminho laranja que avança a cada etapa até a saída",
+ fim:"A sua tese achou o caminho.",
+ ver:["A diferença entre apontar um caminho e fazer proposta de intervenção", "Como responder à pergunta já na introdução", "Como transformar o caminho em argumento"],
+ numeros:[["1.000", "pontos é a nota máxima, em cinco tópicos de 200.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["15 a 30", "linhas na prova presencial. Fora disso, a nota é zero.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["100", "é a nota final de quem foge do tema. Os outros tópicos nem são lidos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Mesma regra", "na 3ª etapa do PASSE, com os mesmos cinco tópicos.", "Critérios de redação do PASSE, 3ª etapa, 2027"]],
+ videos:[],
+ tema:65,
+ temaTitulo:"Como combater o consumo de ultraprocessados na alimentação dos brasileiros?",
+ temaFrase:"<b>Como combater</b> o consumo de <b>ultraprocessados</b> na alimentação dos <b>brasileiros</b>?",
+ lentes:["A banca já sabe que faz mal. Ela quer saber como o prato muda.", "A mãe que escolhe o pacote mais barato e o trabalhador que come no ônibus.", "Cuidado com a saúde e memória da comida de casa."],
+ lados:["A merenda escolar já mostra um caminho", "A desigualdade enche o carrinho de pacotes"],
+ caminhos:[["Explico por que faz mal", "Gasto o texto com doenças.", "Use uma frase para o dano e o resto para o caminho.", "A pergunta da banca recebe resposta."], ["Escrevo proposta do ENEM", "Agente, ação, meio, finalidade e detalhe.", "Diga qual mudança resolve o problema e prove que ela funciona.", "O caminho vira argumento, como a FAPEC corrige."], ["Culpo quem come", "O texto manda a família ter força de vontade.", "Pergunte o que há para comprar perto da casa dela.", "A análise fica social, e não vira bronca."]],
+ repare:"A resposta está no verde: “levar comida de verdade ao alcance do bolso”. É um caminho, defendido com uma razão, sem agente e sem projeto.",
+ autores:[{"a": "Josué de Castro", "b": "Geografia da Fome", "r": "Comer mal não nasce da vontade da família, e sim da desigualdade.", "img": "/tema/65/i/josue.webp"}],
+ jogo:[["“O Ministério da Saúde deve criar campanhas nas escolas, por meio de verbas.”", "ENEM", "É proposta de intervenção. Aqui não soma nada."], ["“Combater o pacote começa por levar a feira ao bairro.”", "Resposta", "Diz como e pode ser defendida."], ["“Os ultraprocessados causam doenças.”", "Metade", "Diz o dano e não responde ao “como”."], ["“A merenda com fruta e verdura mostra que a mudança é possível.”", "Argumento", "Prova o caminho com um caso real."]],
+ tarefa:"Transforme em resposta de uma linha a pergunta “Como superar a solidão entre os hiperconectados?”. Não use governo, escola nem mídia como sujeito.",
+ paragrafo:[["k", "Entretanto, embora a merenda escolar já limite os ultraprocessados, a desigualdade ainda leva muitos brasileiros a uma alimentação pobre em nutrientes."], ["v", "De fato, em bairros sem feira, a fruta fica longe e cara, e o biscoito recheado está em qualquer esquina. No fim do mês, a mãe escolhe o pacote capaz de encher mais barrigas."], ["a", "A escolha imposta pelo preço atualiza a denúncia de Josué de Castro, em “Geografia da Fome”, pois a má alimentação não nasce da vontade da família, e sim da desigualdade."], ["g", "Assim, combater os ultraprocessados significa levar comida de verdade ao alcance do bolso, antes de cobrar disciplina de quem não tem opção."]]};

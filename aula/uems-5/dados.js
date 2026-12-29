@@ -1,0 +1,22 @@
+/* UEMS · Aula 5. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:5,
+ titulo:"Tema do país com endereço daqui",
+ frase:"O assunto é nacional. A <b>cena</b> precisa acontecer em <b>Mato Grosso do Sul</b>.",
+ arte:"Uma encomenda em uma esteira, que ganha fita, etiqueta e selo a cada etapa até chegar a uma casa",
+ fim:"O tema chegou ao endereço daqui.",
+ ver:["Como trazer um assunto do Brasil para o estado", "A palavra “reflexos” e o que ela cobra", "Como tratar de política sem escolher partido"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:[],
+ tema:60,
+ temaTitulo:"Os reflexos da polarização política na convivência escolar em Mato Grosso do Sul",
+ temaFrase:"Os <b>reflexos</b> da <b>polarização política</b> na <b>convivência escolar</b> em <b>Mato Grosso do Sul</b>",
+ lentes:["“Reflexos” pede o que chega à sala. A briga nasce fora dela.", "O aluno que pensa diferente da turma e o professor com medo de tocar no assunto.", "Respeito, escuta e coragem para mudar de ideia."],
+ lados:["A escola tem a missão de ensinar o diálogo", "A polarização já separa a turma"],
+ caminhos:[["Escrevo sobre a eleição", "O texto fala de candidatos e esquece a escola.", "Troque a urna pela carteira: quem deixou de sentar com quem?", "A cena fica dentro do tema."], ["Defendo um lado", "Uso a redação para dar a minha opinião política.", "Critique o jeito de discutir, e não o partido de quem discute.", "O texto fica justo, e o corretor avalia o argumento."], ["Não digo onde", "A escola do texto poderia ficar em qualquer estado.", "Dê nome à cidade ou situe a turma no estado logo no tópico frasal.", "O recorte regional fica respondido."]],
+ repare:"O estado aparece no preto e volta no verde, em “o estudante sul-mato-grossense”. Entre os dois, a cena mostra o reflexo: metade da turma muda de carteira.",
+ autores:[{"a": "Sérgio Buarque de Holanda", "b": "Raízes do Brasil", "r": "O homem cordial age pela emoção até no debate público, e a crítica vira ofensa.", "img": "/tema/56/i/sergio.webp"}],
+ jogo:[["“O Brasil está dividido.”", "Conserte", "Falta a escola e falta o estado."], ["“Em uma escola de Dourados, o grupo de História se desfez depois de uma discussão.”", "Reflexo daqui", "Lugar, cena e efeito."], ["“O partido tal é o culpado.”", "Risque", "Escolheu lado e perdeu o tema."], ["“O professor muda de assunto para evitar briga.”", "Reflexo", "Bom. Acrescente onde acontece."]],
+ tarefa:"Escolha um tema nacional da sua lista e escreva a primeira frase do parágrafo com uma cidade do estado dentro dela. Se a frase continuar verdadeira, o tema já é daqui.",
+ paragrafo:[["k", "Entretanto, embora a escola tenha a missão de ensinar o diálogo, a polarização política já desgasta a convivência entre estudantes de Mato Grosso do Sul."], ["v", "De fato, em um trabalho de História, um aluno critica um governo, e o colega responde com um apelido. No dia seguinte, o grupo se separa, e metade da turma muda de carteira."], ["a", "A crítica recebida como ofensa pessoal revela o traço descrito por Sérgio Buarque de Holanda, em “Raízes do Brasil”, do homem cordial, guiado pela emoção até nos assuntos públicos."], ["g", "Assim, a sala de aula perde o debate, ganha uma fronteira, e o estudante sul-mato-grossense deixa de aprender a conviver com quem discorda."]]};
