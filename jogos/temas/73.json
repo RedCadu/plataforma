@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 40",
+ "titulo": [
+  "Cidadania",
+  "socioambiental"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "As palavras-chave",
+   "Responsabilidade e desafios. O tema pede o dever com o futuro e o que atrapalha esse dever.",
+   "O texto precisa das duas ideias."
+  ],
+  [
+   "Ailton Krenak",
+   "Em Ideias para Adiar o Fim do Mundo, critica quem consome a Terra sem limite.",
+   "Introdução: a Terra não é estoque de uma geração."
+  ],
+  [
+   "A Floresta da Tijuca",
+   "No Império, a mata derrubada pelo café foi replantada para o Rio de Janeiro recuperar a água.",
+   "Introdução: um cuidado que atravessou gerações."
+  ],
+  [
+   "Educação ambiental",
+   "A Política Nacional de Educação Ambiental garante esse aprendizado a todos.",
+   "Lado 1: cuidar da natureza também se aprende."
+  ],
+  [
+   "José Lutzenberger",
+   "Em Fim do Futuro?, critica o progresso guiado só pelo lucro.",
+   "Lado 2, caminho A: lucro de hoje."
+  ],
+  [
+   "Milton Santos",
+   "Em O Espaço do Cidadão, mostra o consumidor no lugar do cidadão.",
+   "Lado 2, caminho B: compra não é cidadania."
+  ],
+  [
+   "Raymundo Faoro",
+   "Em Os Donos do Poder, mostra o bem público usado por interesses privados.",
+   "Lado 2, caminho C: a floresta de todos nas mãos de poucos."
+  ],
+  [
+   "Quem é mais afetado",
+   "Crianças, jovens e quem ainda nem nasceu.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "O artigo 225, o relatório Nosso Futuro Comum e Hans Jonas já estão na prova.",
+   "Use um repertório seu."
+  ],
+  [
+   "Fecho",
+   "Na EsPCEx, feche com um dever ligado à tese: deixar a mata de pé para quem vem depois.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "GERAÇÃO",
+  "CIDADANIA",
+  "HERANÇA",
+  "PRUDÊNCIA",
+  "PRESERVAÇÃO",
+  "FUTURO",
+  "NASCENTE",
+  "COMPROMISSO",
+  "FLORESTA"
+ ],
+ "quiz": [
+  [
+   "O que “intergeracional” quer dizer?",
+   [
+    "Entre países",
+    "Entre gerações",
+    "Entre empresas"
+   ],
+   1,
+   "O tema pede o dever de uma geração com as próximas."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "O relatório Nosso Futuro Comum",
+    "A Floresta da Tijuca",
+    "O Espaço do Cidadão"
+   ],
+   0,
+   "Ele vem no texto 2. Traga algo seu."
+  ],
+  [
+   "Você escolheu “lucro de hoje”. Qual autor combina?",
+   [
+    "Milton Santos",
+    "Raymundo Faoro",
+    "José Lutzenberger"
+   ],
+   2,
+   "Ele critica o progresso que trata a natureza só como lucro."
+  ],
+  [
+   "Qual frase fala de cidadania, e não só de consumo?",
+   [
+    "Vou comprar a garrafa da moda",
+    "O bairro cobrou a limpeza do córrego",
+    "O produto verde está em promoção"
+   ],
+   1,
+   "Cidadão participa e cobra. Consumidor só compra."
+  ],
+  [
+   "Qual fecho combina com a EsPCEx?",
+   [
+    "Preservar é deixar de pé, hoje, a sombra de quem ainda vai nascer",
+    "O Ministério deve lançar uma campanha, por meio da TV, para todos",
+    "Cada um deve fazer a sua parte"
+   ],
+   0,
+   "Retoma o dever entre gerações, sem a proposta do ENEM."
+  ]
+ ]
+}

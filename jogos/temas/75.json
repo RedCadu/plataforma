@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 42",
+ "titulo": [
+  "Trabalho e",
+  "automação"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "As palavras-chave",
+   "Valorização e desafios. O tema pede o valor do trabalho humano e o que ameaça a dignidade dele.",
+   "O texto precisa das duas ideias."
+  ],
+  [
+   "Tempos Modernos",
+   "No filme de Charles Chaplin, o operário é engolido pelas engrenagens da fábrica.",
+   "Introdução: antes a esteira, agora o algoritmo."
+  ],
+  [
+   "O Operário em Construção",
+   "No poema de Vinicius de Moraes, o trabalhador descobre o valor das próprias mãos.",
+   "Introdução: a obra existe por causa de alguém."
+  ],
+  [
+   "Lei da Aprendizagem",
+   "Une o primeiro emprego do jovem a um curso de formação.",
+   "Lado 1: trabalhar e aprender já andam juntos."
+  ],
+  [
+   "Milton Santos",
+   "Em Por uma Outra Globalização, critica a técnica usada só a favor do dinheiro.",
+   "Lado 2, caminho A: troca sem preparo."
+  ],
+  [
+   "Ricardo Antunes",
+   "Em O Privilégio da Servidão, mostra o trabalho precário da era digital.",
+   "Lado 2, caminho B: chefe sem rosto."
+  ],
+  [
+   "Anísio Teixeira",
+   "Em Educação Não É Privilégio, defende a escola pública de qualidade para todos.",
+   "Lado 2, caminho C: formação para poucos."
+  ],
+  [
+   "Quem é mais afetado",
+   "Quem faz tarefas repetitivas e quem teve menos estudo.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Exposto à inteligência artificial não é o mesmo que demitido.",
+   "Leia o número com atenção antes de usar."
+  ],
+  [
+   "Fecho",
+   "Na EsPCEx, feche com um valor ligado à tese: preparar a pessoa antes de trocar a máquina.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "DIGNIDADE",
+  "AUTOMAÇÃO",
+  "TRABALHO",
+  "MÁQUINA",
+  "FORMAÇÃO",
+  "SUSTENTO",
+  "TÉCNICA",
+  "PROFISSÃO",
+  "ALGORITMO"
+ ],
+ "quiz": [
+  [
+   "O que este tema pede?",
+   [
+    "A história das máquinas",
+    "O valor do trabalho humano diante da automação",
+    "Uma lista de profissões do futuro"
+   ],
+   1,
+   "As palavras que mandam são valorização e desafios."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "O conceito de trabalho decente da OIT",
+    "Tempos Modernos",
+    "A Lei da Aprendizagem"
+   ],
+   0,
+   "Ele vem no texto 3. Traga algo seu."
+  ],
+  [
+   "Você escolheu “chefe sem rosto”. Qual autor combina?",
+   [
+    "Anísio Teixeira",
+    "Vinicius de Moraes",
+    "Ricardo Antunes"
+   ],
+   2,
+   "Ele mostra o trabalho precário da era digital."
+  ],
+  [
+   "Qual frase tem equilíbrio?",
+   [
+    "A tecnologia ajuda quando o trabalhador é preparado",
+    "A máquina vai acabar com todos os empregos",
+    "Quem perdeu a vaga não quis estudar"
+   ],
+   0,
+   "As outras duas exageram ou culpam o trabalhador."
+  ],
+  [
+   "Qual fecho combina com a EsPCEx?",
+   [
+    "O Congresso deve aprovar uma lei, por meio de votação, até o fim do ano",
+    "É preciso pensar no futuro",
+    "A máquina pode ocupar o posto, mas a dignidade continua sendo de quem trabalha"
+   ],
+   2,
+   "Termina em um valor ligado à tese, sem a proposta do ENEM."
+  ]
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 39",
+ "titulo": [
+  "Empatia e",
+  "algoritmos"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Desafios. O tema pede o que atrapalha a convivência e a empatia na internet.",
+   "Não basta dizer que a rede é ruim."
+  ],
+  [
+   "Esaú e Jacó",
+   "No romance de Machado de Assis, os gêmeos Pedro e Paulo brigam por tudo, até por política.",
+   "Introdução: dois perfis que nunca concordam."
+  ],
+  [
+   "Ensaio sobre a Cegueira",
+   "Em José Saramago, uma cegueira coletiva revela a falta de cuidado com o outro.",
+   "Introdução: a tela também deixa de mostrar a pessoa."
+  ],
+  [
+   "Marco Civil da Internet",
+   "A lei põe a pluralidade e a diversidade entre os fundamentos da rede.",
+   "Lado 1: a internet já nasce para opiniões diferentes."
+  ],
+  [
+   "Leandro Karnal",
+   "Em Todos Contra Todos, analisa o hábito de ver o ódio só no outro.",
+   "Lado 2, caminho A: ódio com plateia."
+  ],
+  [
+   "Muniz Sodré",
+   "Em A Sociedade Incivil, analisa como a lógica das redes enfraquece o debate público.",
+   "Lado 2, caminho B: praça sem regra."
+  ],
+  [
+   "Djamila Ribeiro",
+   "Em O que é Lugar de Fala?, defende a voz de grupos silenciados.",
+   "Lado 2, caminho C: vozes caladas."
+  ],
+  [
+   "Quem é mais afetado",
+   "Famílias divididas e grupos que são alvo de ataques na rede.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Atacar um partido ou um político repete a polarização criticada pelo tema.",
+   "A banca avalia o seu respeito ao outro."
+  ],
+  [
+   "Fecho",
+   "Na EsPCEx, feche com um valor ligado à tese: conversar antes de responder.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "EMPATIA",
+  "CONVIVÊNCIA",
+  "DIÁLOGO",
+  "RESPEITO",
+  "DIVERGÊNCIA",
+  "INTOLERÂNCIA",
+  "ESCUTA",
+  "ALTERIDADE",
+  "DEBATE"
+ ],
+ "quiz": [
+  [
+   "Qual palavra manda nesta frase-tema?",
+   [
+    "Desafios",
+    "Era",
+    "Digital"
+   ],
+   0,
+   "Ela pede os problemas que atrapalham a convivência e a empatia."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "Esaú e Jacó",
+    "O estudo do MIT sobre notícias falsas",
+    "O Marco Civil da Internet"
+   ],
+   1,
+   "Ele vem no texto 2. Traga algo seu."
+  ],
+  [
+   "Você escolheu ódio com plateia. Qual autor combina?",
+   [
+    "Djamila Ribeiro",
+    "José Saramago",
+    "Leandro Karnal"
+   ],
+   2,
+   "Ele mostra como é cômodo ver o ódio só no outro."
+  ],
+  [
+   "Qual frase tem o tom certo para a prova?",
+   [
+    "Quem pensa diferente de mim é ignorante",
+    "A discordância faz parte da democracia e pede respeito",
+    "O melhor é sair de todas as redes"
+   ],
+   1,
+   "Ela defende a convivência sem atacar ninguém."
+  ],
+  [
+   "Qual fecho combina com a EsPCEx?",
+   [
+    "O Ministério deve criar um aplicativo, por meio de verbas, para vigiar as redes",
+    "É preciso conscientizar a sociedade",
+    "O país só volta a conversar quando o respeito vier antes da resposta"
+   ],
+   2,
+   "Retoma a tese e termina em um valor, sem a proposta do ENEM."
+  ]
+ ]
+}

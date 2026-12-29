@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 41",
+ "titulo": [
+  "Disciplina e",
+  "constância"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Valor. O tema pede por que a disciplina e a constância importam na formação.",
+   "Mostre o que a pessoa ganha com elas."
+  ],
+  [
+   "Ulisses e as sereias",
+   "Na Odisseia, o herói se prende ao mastro para não desviar da rota.",
+   "Introdução: resistir ao prazer do momento."
+  ],
+  [
+   "Cora Coralina",
+   "A poeta doceira de Goiás publicou o primeiro livro aos 75 anos.",
+   "Introdução: constância por décadas."
+  ],
+  [
+   "Lei de Diretrizes e Bases",
+   "Exige presença mínima nas aulas para o aluno ser aprovado.",
+   "Lado 1: a escola já valoriza a constância."
+  ],
+  [
+   "Maria Rita Kehl",
+   "Em O Tempo e o Cão, analisa uma sociedade acelerada, sem paciência para a espera.",
+   "Lado 2, caminho A: tudo para agora."
+  ],
+  [
+   "Paulo Freire",
+   "Em Pedagogia da Autonomia, une autoridade e liberdade na disciplina.",
+   "Lado 2, caminho B: regra com sentido."
+  ],
+  [
+   "Jessé Souza",
+   "Em A Ralé Brasileira, mostra que a desigualdade limita o aprendizado da disciplina.",
+   "Lado 2, caminho C: esforço sem apoio."
+  ],
+  [
+   "Quem é mais afetado",
+   "Jovens em formação, sobretudo quem estuda sem apoio.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Dizer que só não vence quem não quer ignora a desigualdade.",
+   "O caminho C mostra o outro lado."
+  ],
+  [
+   "Fecho",
+   "Na EsPCEx, feche com um valor ligado à tese: um passo por dia.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "DISCIPLINA",
+  "CONSTÂNCIA",
+  "PACIÊNCIA",
+  "ESFORÇO",
+  "ROTINA",
+  "CARÁTER",
+  "PRESSA",
+  "TREINO",
+  "AUTONOMIA"
+ ],
+ "quiz": [
+  [
+   "Qual palavra manda nesta frase-tema?",
+   [
+    "Sociedade",
+    "Indivíduo",
+    "Valor"
+   ],
+   2,
+   "Ela pede a importância da disciplina e da constância."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "A modernidade líquida de Bauman",
+    "O canto das sereias",
+    "A história de Cora Coralina"
+   ],
+   0,
+   "Ela vem no texto 3. Traga algo seu."
+  ],
+  [
+   "Você escolheu “tudo para agora”. Qual autor combina?",
+   [
+    "Jessé Souza",
+    "Maria Rita Kehl",
+    "Paulo Freire"
+   ],
+   1,
+   "Ela analisa uma sociedade sem paciência para a espera."
+  ],
+  [
+   "Qual exemplo mostra constância?",
+   [
+    "Virar a noite antes da prova",
+    "Comprar todo o material no primeiro dia",
+    "Estudar um pouco todos os dias"
+   ],
+   2,
+   "Constância é repetir, e não começar com força e parar."
+  ],
+  [
+   "Qual fecho combina com a EsPCEx?",
+   [
+    "O governo deve distribuir agendas, por meio das escolas, para todos",
+    "Em tempos de pressa, forma-se quem aceita recomeçar todos os dias",
+    "A disciplina é muito importante"
+   ],
+   1,
+   "Retoma o valor da constância, sem a proposta do ENEM."
+  ]
+ ]
+}
