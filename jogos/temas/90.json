@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 60",
+ "titulo": [
+  "Neurodivergentes",
+  "no trabalho"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Desafio. O tema pede os obstáculos da inclusão no trabalho.",
+   "Entrar, ficar e crescer: três momentos diferentes."
+  ],
+  [
+   "O Alienista",
+   "No conto de Machado de Assis, Simão Bacamarte interna quem foge do seu padrão de normal.",
+   "Introdução: a diferença tratada como problema."
+  ],
+  [
+   "Tempos Modernos",
+   "No filme de Charles Chaplin, o operário precisa seguir o ritmo da máquina.",
+   "Introdução: um só jeito de trabalhar."
+  ],
+  [
+   "Lei Brasileira de Inclusão",
+   "Garante trabalho em ambiente acessível e inclusivo.",
+   "Lado 1: o direito já existe."
+  ],
+  [
+   "Erving Goffman",
+   "Em Estigma, mostra um único traço que passa a definir a pessoa inteira.",
+   "Lado 2, caminho A: entrevista que elimina."
+  ],
+  [
+   "Debora Diniz",
+   "Em O que é Deficiência, mostra a barreira criada pela sociedade.",
+   "Lado 2, caminho B: escritório de um jeito só."
+  ],
+  [
+   "Gilberto Dimenstein",
+   "Em O Cidadão de Papel, mostra direitos que não chegam à vida.",
+   "Lado 2, caminho C: vaga sem carreira."
+  ],
+  [
+   "Quem é mais afetado",
+   "Adultos autistas, com TDAH ou com dislexia, muitos sem diagnóstico.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Neurodivergência não é doença, e nem todo autista é gênio.",
+   "Fuja dos dois rótulos."
+  ],
+  [
+   "Fecho",
+   "Na UFGD, feche com um caminho ligado à sua tese: uma seleção que olhe para o trabalho, e não para o olhar.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "INCLUSÃO",
+  "ESTIGMA",
+  "AUTONOMIA",
+  "TALENTO",
+  "ADAPTAÇÃO",
+  "CARREIRA",
+  "ACOLHIMENTO",
+  "BARREIRA",
+  "DIFERENÇA"
+ ],
+ "quiz": [
+  [
+   "Qual palavra manda nesta frase-tema?",
+   [
+    "Mercado",
+    "Desafio",
+    "Pessoas"
+   ],
+   1,
+   "Ela pede os obstáculos da inclusão no trabalho."
+  ],
+  [
+   "Você escolheu a entrevista que elimina. Qual autor combina?",
+   [
+    "Charles Chaplin",
+    "Gilberto Dimenstein",
+    "Erving Goffman"
+   ],
+   2,
+   "Ele mostra o traço que esconde as outras qualidades."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "A Lei Berenice Piana",
+    "A Lei Brasileira de Inclusão",
+    "O Alienista"
+   ],
+   0,
+   "Ela vem no texto 3. Traga algo seu."
+  ],
+  [
+   "Qual frase repete um rótulo?",
+   [
+    "O barulho do escritório esgota o funcionário",
+    "Todo autista é um gênio dos números",
+    "A chefia despreparada trava a promoção"
+   ],
+   1,
+   "O elogio exagerado também é preconceito: cada pessoa é uma."
+  ],
+  [
+   "Qual fecho combina com a UFGD?",
+   [
+    "O governo deve criar uma lei, por meio do Congresso, para abrir vagas",
+    "É preciso ter mais empatia com o próximo",
+    "A inclusão só começa quando a empresa avalia o trabalho, e não o jeito de olhar"
+   ],
+   2,
+   "Pede uma saída ligada à tese, sem montar a proposta do ENEM."
+  ]
+ ]
+}

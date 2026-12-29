@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 61",
+ "titulo": [
+  "Oceanos",
+  "em risco"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Preservação. O tema pede o cuidado com o mar em conflito com a economia.",
+   "O texto precisa dos dois: mar e dinheiro."
+  ],
+  [
+   "Ulisses e as sereias",
+   "No mito grego, o herói se amarra ao mastro para não perder o rumo.",
+   "Introdução: o lucro rápido também seduz."
+  ],
+  [
+   "Canções Praieiras",
+   "Dorival Caymmi canta o pescador que vive do mar e conhece a sua força.",
+   "Introdução: o mar também é sustento."
+  ],
+  [
+   "Constituição Federal",
+   "Trata a Zona Costeira como patrimônio nacional.",
+   "Lado 1: a proteção já está na lei."
+  ],
+  [
+   "José Lutzenberger",
+   "Em Fim do Futuro?, critica o crescimento sem limite.",
+   "Lado 2, caminho A: lucro sem limite."
+  ],
+  [
+   "Zygmunt Bauman",
+   "Em Vida para Consumo, descreve a pressa de comprar e descartar.",
+   "Lado 2, caminho B: mar de descartáveis."
+  ],
+  [
+   "Nêgo Bispo",
+   "Em A Terra Dá, a Terra Quer, defende o saber de quem convive com a natureza.",
+   "Lado 2, caminho C: pescador fora da conversa."
+  ],
+  [
+   "Quem é mais afetado",
+   "Pescadores artesanais, moradores do litoral e a vida marinha.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Falar só de lixo na praia deixa metade do tema de fora.",
+   "A frase pede a exploração econômica: pesca, petróleo, portos."
+  ],
+  [
+   "Fecho",
+   "Na UFGD, feche com um caminho ligado à sua tese: pescar com limite para o mar não acabar.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "OCEANO",
+  "PESCADOR",
+  "PLÁSTICO",
+  "LITORAL",
+  "EQUILÍBRIO",
+  "PETRÓLEO",
+  "RECIFE",
+  "LIMITE",
+  "EXPLORAÇÃO"
+ ],
+ "quiz": [
+  [
+   "Qual palavra manda nesta frase-tema?",
+   [
+    "Preservação",
+    "Econômica",
+    "Diante"
+   ],
+   0,
+   "Ela pede o cuidado com o mar diante da economia."
+  ],
+  [
+   "Você escolheu o lucro sem limite. Qual autor combina?",
+   [
+    "Dorival Caymmi",
+    "José Lutzenberger",
+    "Nêgo Bispo"
+   ],
+   1,
+   "Ele critica o crescimento sem limite sobre a natureza."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "Canções Praieiras",
+    "Vida para Consumo",
+    "O Tratado do Alto-Mar"
+   ],
+   2,
+   "Ele vem no texto 2. Traga algo seu."
+  ],
+  [
+   "Qual frase deixa a economia de fora?",
+   [
+    "O barco industrial captura mais do que o mar repõe",
+    "O mar é bonito e precisa de carinho",
+    "O porto novo expulsa a vila de pescadores"
+   ],
+   1,
+   "O tema pede o conflito com a exploração econômica."
+  ],
+  [
+   "Qual fecho combina com a UFGD?",
+   [
+    "A Marinha deve criar um projeto, por meio de verbas, para limpar as praias",
+    "O mar só vai sustentar os filhos do pescador quando a pesca aceitar um limite",
+    "É preciso cuidar do planeta"
+   ],
+   1,
+   "Pede uma saída ligada à tese, sem montar a proposta do ENEM."
+  ]
+ ]
+}

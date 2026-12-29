@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 57",
+ "titulo": [
+  "Desertificação",
+  "e água"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Impacto. O tema pede os efeitos da terra seca na vida das pessoas.",
+   "Fale de gente, e não só de clima."
+  ],
+  [
+   "Vidas Secas",
+   "No romance de Graciliano Ramos, a família de Fabiano anda pelo sertão em fuga da seca.",
+   "Introdução: sem água, não há parada."
+  ],
+  [
+   "O Quinze",
+   "No romance de Rachel de Queiroz, Chico Bento parte a pé com a família na seca de 1915.",
+   "Introdução: a terra sem água expulsa."
+  ],
+  [
+   "Política Nacional de Combate à Desertificação",
+   "Prevê prevenir a degradação da terra e reduzir os efeitos da seca.",
+   "Lado 1: o cuidado já está na lei."
+  ],
+  [
+   "Euclides da Cunha",
+   "Em Os Sertões, aponta o homem como um fazedor de desertos.",
+   "Lado 2, caminho A: terra gasta pelo homem."
+  ],
+  [
+   "Josué de Castro",
+   "Em Geografia da Fome, mostra que a fome vem também da desigualdade.",
+   "Lado 2, caminho B: roça perdida, prato vazio."
+  ],
+  [
+   "Raymundo Faoro",
+   "Em Os Donos do Poder, mostra um Estado a serviço de grupos privilegiados.",
+   "Lado 2, caminho C: água para poucos."
+  ],
+  [
+   "Quem é mais afetado",
+   "Agricultores familiares e moradores do Semiárido.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Seca e desertificação não são a mesma coisa.",
+   "A seca passa; a desertificação é a terra que se degrada."
+  ],
+  [
+   "Fecho",
+   "Na UFGD, feche com um caminho ligado à sua tese: manter a Caatinga de pé para a água ficar.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "CAATINGA",
+  "CISTERNA",
+  "SEMIÁRIDO",
+  "ESCASSEZ",
+  "EROSÃO",
+  "COLHEITA",
+  "MIGRAÇÃO",
+  "REPLANTIO",
+  "ARIDEZ"
+ ],
+ "quiz": [
+  [
+   "Qual palavra manda nesta frase-tema?",
+   [
+    "Água",
+    "Brasileiras",
+    "Impacto"
+   ],
+   2,
+   "Ela pede os efeitos na vida das pessoas."
+  ],
+  [
+   "Você escolheu a terra gasta pelo homem. Qual autor combina?",
+   [
+    "Raymundo Faoro",
+    "Euclides da Cunha",
+    "Josué de Castro"
+   ],
+   1,
+   "Ele chama o homem de fazedor de desertos."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "A transposição do rio São Francisco",
+    "O Quinze",
+    "Os Sertões"
+   ],
+   0,
+   "Ela vem no texto 3. Traga algo seu."
+  ],
+  [
+   "Qual frase confunde o tema?",
+   [
+    "A terra sem mata perde a água e o solo",
+    "Desertificação é o mesmo que ficar um mês sem chuva",
+    "A família deixa o campo quando o poço seca"
+   ],
+   1,
+   "A desertificação é a degradação da terra, e não uma seca passageira."
+  ],
+  [
+   "Qual fecho combina com a UFGD?",
+   [
+    "A água só vai ficar no sertão quando a Caatinga também ficar de pé",
+    "O governo deve criar um projeto, por meio de verbas, para acabar com a seca",
+    "É preciso que todos economizem água"
+   ],
+   0,
+   "Pede uma saída ligada à tese, sem montar a proposta do ENEM."
+  ]
+ ]
+}

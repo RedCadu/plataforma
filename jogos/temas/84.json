@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 54",
+ "titulo": [
+  "Ciência e",
+  "política"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Como. O tema pede a explicação do caminho entre a pesquisa e a decisão.",
+   "Mostre um caso em que ela foi ouvida e outro em que foi ignorada."
+  ],
+  [
+   "O julgamento de Galileu",
+   "A Igreja obrigou o cientista a negar que a Terra gira em torno do Sol.",
+   "Introdução: o poder que teme o conhecimento."
+  ],
+  [
+   "Admirável Mundo Novo",
+   "No romance de Aldous Huxley, o governo usa a ciência para controlar as pessoas.",
+   "Introdução: conhecimento sem ética também domina."
+  ],
+  [
+   "Lei Antifumo",
+   "Proíbe o fumo em ambientes coletivos fechados em todo o país.",
+   "Lado 1: a pesquisa sobre o dano virou regra."
+  ],
+  [
+   "Raymundo Faoro",
+   "Em Os Donos do Poder, mostra um grupo que usa o Estado em benefício próprio.",
+   "Lado 2, caminho A: laudo na gaveta."
+  ],
+  [
+   "Marilena Chauí",
+   "Em Convite à Filosofia, separa o senso comum do conhecimento científico.",
+   "Lado 2, caminho B: o “eu acho” no lugar da pesquisa."
+  ],
+  [
+   "Milton Santos",
+   "Em Por uma Outra Globalização, critica a ciência que serve só ao mercado.",
+   "Lado 2, caminho C: pesquisa que só segue o lucro."
+  ],
+  [
+   "Quem é mais afetado",
+   "A população que depende de decisões públicas bem informadas.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Falar só de invenções e de tecnologia esquece metade do tema.",
+   "A frase liga a ciência ao poder político."
+  ],
+  [
+   "Fecho",
+   "Na UFGD, feche com um caminho ligado à sua tese: o laudo na mesa, à vista de todos.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "CIÊNCIA",
+  "POLÍTICA",
+  "PESQUISA",
+  "EVIDÊNCIA",
+  "DECISÃO",
+  "GOVERNO",
+  "VACINA",
+  "INTERESSE",
+  "CONFIANÇA"
+ ],
+ "quiz": [
+  [
+   "Você escolheu laudo na gaveta. Qual autor combina?",
+   [
+    "Aldous Huxley",
+    "Milton Santos",
+    "Raymundo Faoro"
+   ],
+   2,
+   "Ele mostra um grupo que usa o Estado em benefício próprio."
+  ],
+  [
+   "O que o “como” da frase-tema pede?",
+   [
+    "A explicação do caminho da pesquisa até a decisão",
+    "Uma lista de cientistas famosos",
+    "A data das descobertas"
+   ],
+   0,
+   "É preciso explicar a influência, e não só citá-la."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "A Lei Antifumo",
+    "A frase “saber é poder”",
+    "O julgamento de Galileu"
+   ],
+   1,
+   "Ela vem no texto 1. Traga algo seu."
+  ],
+  [
+   "Qual frase esquece metade do tema?",
+   [
+    "O laudo ficou na gaveta do prefeito",
+    "O celular ficou mais rápido neste ano",
+    "A pesquisa sobre o cigarro mudou a lei"
+   ],
+   1,
+   "Ela fala de tecnologia, e não de decisão política."
+  ],
+  [
+   "Qual fecho combina com a UFGD?",
+   [
+    "É preciso valorizar a ciência",
+    "O Ministério da Ciência deve criar um comitê, por meio de portaria, com reuniões mensais",
+    "A política só decide bem quando o laudo sai da gaveta e fica à vista de todos"
+   ],
+   2,
+   "Pede uma saída ligada à tese, sem montar a proposta do ENEM."
+  ]
+ ]
+}

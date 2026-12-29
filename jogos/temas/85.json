@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 55",
+ "titulo": [
+  "Laços de",
+  "solidariedade"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Papel. O tema pede a função da solidariedade: o que ela reconstrói.",
+   "Fale dos laços, e não só das doações."
+  ],
+  [
+   "Ensaio sobre a Cegueira",
+   "No romance de José Saramago, uma mulher que enxerga guia um grupo de cegos.",
+   "Introdução: cuidar do outro na crise."
+  ],
+  [
+   "Becos da Memória",
+   "Conceição Evaristo conta a vida dos moradores de uma favela em demolição.",
+   "Introdução: perder a casa é perder os vizinhos."
+  ],
+  [
+   "Lei do Voluntariado",
+   "Reconhece e organiza o trabalho feito sem pagamento em favor da comunidade.",
+   "Lado 1: ajudar já tem reconhecimento."
+  ],
+  [
+   "Sérgio Buarque de Holanda",
+   "Em Raízes do Brasil, mostra a solidariedade presa à família e aos amigos.",
+   "Lado 2, caminho A: ajuda só para os conhecidos."
+  ],
+  [
+   "Gilberto Dimenstein",
+   "Em O Cidadão de Papel, há direitos escritos que não chegam à vida.",
+   "Lado 2, caminho B: doação no lugar do direito."
+  ],
+  [
+   "Christian Dunker",
+   "Critica a vida em condomínio, que usa o muro para afastar as diferenças.",
+   "Lado 2, caminho C: muros entre vizinhos."
+  ],
+  [
+   "Quem é mais afetado",
+   "Famílias atingidas por enchentes, fome ou desemprego e quem vive isolado.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Escrever só sobre doação de comida e roupa esquece metade do tema.",
+   "A frase fala de reconstruir laços comunitários."
+  ],
+  [
+   "Fecho",
+   "Na UFGD, feche com um caminho ligado à sua tese: vizinho com nome antes da emergência.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "VIZINHO",
+  "EMPATIA",
+  "LAÇOS",
+  "COMUNIDADE",
+  "CUIDADO",
+  "DOAÇÃO",
+  "VOLUNTÁRIO",
+  "CONFIANÇA",
+  "PARTILHA"
+ ],
+ "quiz": [
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "A campanha de Betinho contra a fome",
+    "Becos da Memória",
+    "A Lei do Voluntariado"
+   ],
+   0,
+   "Ela vem no texto 3. Traga algo seu."
+  ],
+  [
+   "O que a palavra “papel” pede?",
+   [
+    "O preço das doações",
+    "A história das enchentes",
+    "A função da solidariedade"
+   ],
+   2,
+   "Mostre o que ela reconstrói na comunidade."
+  ],
+  [
+   "Você escolheu muros entre vizinhos. Qual autor combina?",
+   [
+    "José Saramago",
+    "Christian Dunker",
+    "Gilberto Dimenstein"
+   ],
+   1,
+   "Ele critica a vida em condomínio, que afasta as diferenças."
+  ],
+  [
+   "Qual frase esquece metade do tema?",
+   [
+    "Os vizinhos passaram a se chamar pelo nome",
+    "A horta do bairro voltou a reunir as famílias",
+    "As pessoas doaram muitas roupas"
+   ],
+   2,
+   "Falta dizer o que a ajuda reconstruiu entre as pessoas."
+  ],
+  [
+   "Qual fecho combina com a UFGD?",
+   [
+    "A Defesa Civil deve criar um cadastro, por meio de aplicativo, com visitas mensais",
+    "A comunidade só se refaz quando o vizinho tem nome antes da emergência",
+    "É preciso ter mais amor ao próximo"
+   ],
+   1,
+   "Pede uma saída ligada à tese, sem montar a proposta do ENEM."
+  ]
+ ]
+}

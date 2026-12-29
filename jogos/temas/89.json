@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 59",
+ "titulo": [
+  "Cultura",
+  "periférica"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Papel. O tema pede a função das periferias na cultura de hoje.",
+   "Mostre a periferia como autora, e não como vítima."
+  ],
+  [
+   "Quarto de Despejo",
+   "Carolina Maria de Jesus transformou em livro o diário escrito na favela do Canindé.",
+   "Introdução: a periferia escreve a própria história."
+  ],
+  [
+   "AmarElo: É Tudo pra Ontem",
+   "No documentário, Emicida leva o rap ao Theatro Municipal de São Paulo.",
+   "Introdução: o palco central também é da periferia."
+  ],
+  [
+   "Lei Cultura Viva",
+   "Reconhece e apoia grupos comunitários, os Pontos de Cultura.",
+   "Lado 1: o apoio já existe."
+  ],
+  [
+   "Antonio Candido",
+   "Em O Direito à Literatura, trata a arte como necessidade de todos.",
+   "Lado 2, caminho A: talento sem palco."
+  ],
+  [
+   "David Harvey",
+   "Em Cidades Rebeldes, mostra a cultura de um lugar transformada em fonte de renda.",
+   "Lado 2, caminho B: lucro longe do bairro."
+  ],
+  [
+   "Lélia Gonzalez",
+   "Chama de pretuguês a fala marcada pelas línguas africanas e denuncia o desprezo por ela.",
+   "Lado 2, caminho C: arte chamada de menor."
+  ],
+  [
+   "Quem é mais afetado",
+   "Jovens artistas, coletivos e moradores de bairros afastados.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Escrever que se deve “levar cultura à periferia” contraria a frase-tema.",
+   "A periferia já produz cultura: falta estrutura."
+  ],
+  [
+   "Fecho",
+   "Na UFGD, feche com um caminho ligado à sua tese: palco, livro e estúdio perto de casa.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "PERIFERIA",
+  "SARAU",
+  "COLETIVO",
+  "PALCO",
+  "AUTORIA",
+  "GRAFITE",
+  "POESIA",
+  "TERRITÓRIO",
+  "EXPRESSÃO"
+ ],
+ "quiz": [
+  [
+   "Qual palavra manda nesta frase-tema?",
+   [
+    "Urbanas",
+    "Contemporânea",
+    "Papel"
+   ],
+   2,
+   "Ela pede a função das periferias na cultura de hoje."
+  ],
+  [
+   "Você escolheu o lucro longe do bairro. Qual autor combina?",
+   [
+    "David Harvey",
+    "Antonio Candido",
+    "Carolina Maria de Jesus"
+   ],
+   0,
+   "Ele mostra a cultura local transformada em fonte de renda."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "Quarto de Despejo",
+    "O sarau da Cooperifa",
+    "AmarElo"
+   ],
+   1,
+   "Ele vem no texto 2. Traga algo seu."
+  ],
+  [
+   "Qual frase contraria o tema?",
+   [
+    "O verso da laje muda a literatura do país",
+    "O jovem cria sem ter onde se apresentar",
+    "É preciso levar cultura a quem não tem nenhuma"
+   ],
+   2,
+   "A periferia já produz cultura: a frase-tema parte disso."
+  ],
+  [
+   "Qual fecho combina com a UFGD?",
+   [
+    "A cidade só vai ouvir a periferia inteira quando o palco também ficar no bairro",
+    "O Ministério da Cultura deve criar editais, por meio de verbas, para os artistas",
+    "É preciso valorizar a cultura"
+   ],
+   0,
+   "Pede uma saída ligada à tese, sem montar a proposta do ENEM."
+  ]
+ ]
+}

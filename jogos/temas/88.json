@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 58",
+ "titulo": [
+  "Línguas",
+  "indígenas"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Valorização. O tema pede o reconhecimento das línguas indígenas como um bem do país.",
+   "Não basta contar: é preciso usar e respeitar."
+  ],
+  [
+   "Policarpo Quaresma",
+   "No romance de Lima Barreto, ele pede o tupi como língua oficial e vira piada.",
+   "Introdução: o país ainda ri do que deveria valorizar."
+  ],
+  [
+   "O Diretório dos Índios",
+   "No Brasil colônia, a norma obrigou o uso do português nas povoações indígenas.",
+   "Introdução: o silêncio começou com uma lei."
+  ],
+  [
+   "Inventário Nacional da Diversidade Linguística",
+   "Registra as línguas faladas no país como referência cultural.",
+   "Lado 1: o reconhecimento já existe."
+  ],
+  [
+   "Ailton Krenak",
+   "Critica uma civilização que oferece a todos a mesma língua.",
+   "Lado 2, caminho A: vergonha de falar."
+  ],
+  [
+   "Ecléa Bosi",
+   "Em Memória e Sociedade, mostra os velhos como guardiões da memória.",
+   "Lado 2, caminho B: só os avós falam."
+  ],
+  [
+   "Marilena Chauí",
+   "Em Brasil: Mito Fundador, critica a imagem de um país sem conflitos.",
+   "Lado 2, caminho C: país de uma língua só."
+  ],
+  [
+   "Quem é mais afetado",
+   "Povos indígenas, em especial os jovens e os anciãos.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Escrever “dialeto indígena” diminui o que se quer valorizar.",
+   "São línguas completas, com gramática e história."
+  ],
+  [
+   "Fecho",
+   "Na UFGD, feche com um caminho ligado à sua tese: a língua ouvida com respeito também na cidade.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "IDIOMA",
+  "MEMÓRIA",
+  "ANCIÃO",
+  "ALDEIA",
+  "IDENTIDADE",
+  "PATRIMÔNIO",
+  "TRADIÇÃO",
+  "BILÍNGUE",
+  "RESPEITO"
+ ],
+ "quiz": [
+  [
+   "Qual palavra manda nesta frase-tema?",
+   [
+    "Imaterial",
+    "Valorização",
+    "Brasil"
+   ],
+   1,
+   "Ela pede o reconhecimento das línguas indígenas."
+  ],
+  [
+   "Você escolheu só os avós falam. Qual autora combina?",
+   [
+    "Ecléa Bosi",
+    "Marilena Chauí",
+    "Conceição Evaristo"
+   ],
+   0,
+   "Ela mostra os velhos como guardiões da memória."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "Triste Fim de Policarpo Quaresma",
+    "O Diretório dos Índios",
+    "A Década Internacional das Línguas Indígenas"
+   ],
+   2,
+   "Ela vem no texto 2. Traga algo seu."
+  ],
+  [
+   "Qual frase repete um preconceito?",
+   [
+    "Cada língua guarda um jeito de ver o mundo",
+    "Os indígenas falam dialetos simples",
+    "A escola indígena ensina em duas línguas"
+   ],
+   1,
+   "São línguas completas, e não dialetos simples."
+  ],
+  [
+   "Qual fecho combina com a UFGD?",
+   [
+    "A Funai deve criar uma campanha, por meio de cartilhas, para ensinar o tupi",
+    "É preciso conscientizar a sociedade",
+    "A língua só será patrimônio de fato quando puder ser falada sem medo na cidade"
+   ],
+   2,
+   "Pede uma saída ligada à tese, sem montar a proposta do ENEM."
+  ]
+ ]
+}

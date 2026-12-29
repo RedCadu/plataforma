@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 56",
+ "titulo": [
+  "Ciência e",
+  "desigualdade"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Papel. O tema pede a função da ciência e da tecnologia contra a desigualdade.",
+   "Diga o que elas fazem e o que ainda falta."
+  ],
+  [
+   "Admirável Mundo Novo",
+   "No romance de Aldous Huxley, a ciência divide as pessoas em castas.",
+   "Introdução: sem justiça, a técnica separa."
+  ],
+  [
+   "A Revolta da Vacina",
+   "Em 1904, moradores do Rio reagiram à vacinação imposta com pouca explicação.",
+   "Introdução: a ciência precisa de diálogo."
+  ],
+  [
+   "Constituição Federal",
+   "O Estado deve promover a ciência e voltar a pesquisa aos problemas brasileiros.",
+   "Lado 1: a missão já está na lei."
+  ],
+  [
+   "Milton Santos",
+   "Em Por uma Outra Globalização, critica a técnica a serviço do dinheiro.",
+   "Lado 2, caminho A: conexão pela metade."
+  ],
+  [
+   "Anísio Teixeira",
+   "Em Educação Não É Privilégio, defende a escola pública como direito de todos.",
+   "Lado 2, caminho B: laboratório distante."
+  ],
+  [
+   "Paulo Freire",
+   "Em Extensão ou Comunicação?, critica o técnico que não dialoga com o povo.",
+   "Lado 2, caminho C: solução sem escuta."
+  ],
+  [
+   "Quem é mais afetado",
+   "Estudantes de escola pública, moradores da zona rural e idosos.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Escrever só sobre os perigos do celular foge do tema.",
+   "A frase pede ciência e tecnologia contra a desigualdade."
+  ],
+  [
+   "Fecho",
+   "Na UFGD, feche com um caminho ligado à sua tese: levar a conexão primeiro a quem mais precisa.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "PESQUISA",
+  "INOVAÇÃO",
+  "INCLUSÃO",
+  "ACESSO",
+  "CONEXÃO",
+  "VACINA",
+  "LABORATÓRIO",
+  "DIÁLOGO",
+  "JUSTIÇA"
+ ],
+ "quiz": [
+  [
+   "Qual palavra manda nesta frase-tema?",
+   [
+    "Papel",
+    "Sociais",
+    "Tecnologia"
+   ],
+   0,
+   "Ela pede a função da ciência e da tecnologia contra a desigualdade."
+  ],
+  [
+   "Você escolheu a solução sem escuta. Qual autor combina?",
+   [
+    "Milton Santos",
+    "Aldous Huxley",
+    "Paulo Freire"
+   ],
+   2,
+   "Ele critica a técnica entregue pronta, sem diálogo."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "A Revolta da Vacina",
+    "A pesquisa que tornou o Cerrado produtivo",
+    "Admirável Mundo Novo"
+   ],
+   1,
+   "Ela vem no texto 1. Traga algo seu."
+  ],
+  [
+   "Qual frase foge do tema?",
+   [
+    "O celular faz mal para a visão dos jovens",
+    "O idoso perde o serviço quando tudo vira aplicativo",
+    "A escola sem laboratório afasta o jovem da pesquisa"
+   ],
+   0,
+   "Ela fala de tecnologia, mas esquece a desigualdade."
+  ],
+  [
+   "Qual fecho combina com a UFGD?",
+   [
+    "O Ministério deve criar um programa, por meio de verbas, para conectar o país",
+    "É preciso conscientizar a população",
+    "A ciência só vai reduzir a distância quando chegar primeiro a quem ficou para trás"
+   ],
+   2,
+   "Pede uma saída ligada à tese, sem montar a proposta do ENEM."
+  ]
+ ]
+}
