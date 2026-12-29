@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 10. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:10,
+ titulo:"Argumentar é administrar as partes",
+ frase:"Escolha o <b>esquema</b> antes de escrever: causa, comparação, exemplo ou contraste. Depois <b>não troque</b> no meio.",
+ arte:"Uma mesa de som sobre a folha de redação em que um controle é ajustado a cada etapa, até o som sair",
+ fim:"As partes tocam juntas.",
+ ver:["Quatro esquemas para montar um argumento", "As marcas que mostram a sua posição sem “eu acho”", "Como saber se o esquema combina com o tema"],
+ numeros:[["1.000", "pontos é a nota máxima, em cinco tópicos de 200.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["15 a 30", "linhas na prova presencial. Fora disso, a nota é zero.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["100", "é a nota final de quem foge do tema. Os outros tópicos nem são lidos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Mesma regra", "na 3ª etapa do PASSE, com os mesmos cinco tópicos.", "Critérios de redação do PASSE, 3ª etapa, 2027"]],
+ videos:["isso"],
+ tema:70,
+ temaTitulo:"Como combater a disseminação de desinformação na sociedade brasileira?",
+ temaFrase:"<b>Como combater</b> a <b>disseminação de desinformação</b> na sociedade brasileira?",
+ lentes:["“Como combater” quer resposta. “Disseminação” é o espalhar, e não só o mentir.", "O tio que lê o título e encaminha para três grupos.", "Vontade de avisar, orgulho de ter razão, preguiça de conferir."],
+ lados:["Consultar a informação nunca foi tão fácil", "O hábito de repassar é mais rápido"],
+ caminhos:[["Misturo esquemas", "Começo com causa e termino com comparação.", "Escreva na margem do rascunho uma palavra só: causa, comparação, exemplo ou contraste.", "O parágrafo anda em linha reta."], ["Apareço demais", "Uso “eu acho” e “na minha opinião”.", "Troque por palavras que julgam: “apenas”, “ainda”, “sequer”, “de forma apressada”.", "A sua voz fica, e o “eu” some."], ["Apareço de menos", "O texto parece notícia.", "Procure uma frase sem julgamento nenhum e ponha nela um “ainda” ou um “apenas”.", "O corretor enxerga autoria."]],
+ repare:"O esquema aqui é o da causa: a mentira se espalha porque agrada. A palavra “alarmante”, no vermelho, e a expressão “gesto automático”, no verde, já julgam, sem precisar de “eu acho”.",
+ autores:[{"a": "Muniz Sodré", "b": "autor de A Sociedade Incivil, em entrevista", "r": "O público prefere a notícia que confirma o que ele já queria ouvir.", "img": "/tema/62/i/sodre.webp"}],
+ jogo:[["“A mentira se espalha porque agrada.”", "Causa", "Procure o porquê e fique nele."], ["“O boato corre como fofoca de vizinho, só que sem muro.”", "Comparação", "Boa, se o parágrafo continuar nela."], ["“O tio encaminha para três grupos e vai dormir.”", "Exemplo", "Precisa de uma explicação depois."], ["“Eu acho isso muito errado.”", "Marca fraca", "Tire o “eu acho” e diga o que está errado."]],
+ tarefa:"Escreva a mesma ideia em quatro esquemas, uma frase para cada. Escolha a mais forte e escreva o parágrafo só com ela.",
+ paragrafo:[["k", "Entretanto, embora a lei facilite a consulta a dados públicos, o hábito de compartilhar sem conferir mantém viva a desinformação no Brasil."], ["v", "De fato, uma manchete alarmante chega ao grupo da família no fim da noite. O tio lê o título, concorda, encaminha para outros três grupos e vai dormir. A notícia era falsa."], ["a", "A concordância imediata do tio ilustra a crítica feita em entrevista por Muniz Sodré, autor de “A Sociedade Incivil”, a um público disposto a trocar a verdade pela própria satisfação."], ["g", "Assim, combater a desinformação exige interromper o gesto automático, com uma educação capaz de ensinar a duvidar também da notícia agradável."]]};

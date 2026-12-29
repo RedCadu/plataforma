@@ -1,0 +1,22 @@
+/* UFGD · Aula 10. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFGD",
+ n:10,
+ titulo:"O desenvolvimento: opinião, fato e informação",
+ frase:"<b>Opinião</b> é o que você acha. <b>Fato</b> é o que aconteceu. <b>Informação</b> é o que explica. Um parágrafo precisa dos três.",
+ arte:"Um sorvete sobre a folha de redação que ganha uma bola a cada etapa, até a cobertura e a cereja",
+ fim:"Opinião, fato e informação, na medida.",
+ ver:["Como separar opinião, fato e informação", "Em que ordem os três convencem mais", "Como usar um contra-argumento, exigência da nota mais alta"],
+ numeros:[["10", "pontos é a nota máxima, em quatro competências de 2,5.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["15 a 30", "linhas. Fora disso, a nota é zero.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["4", "competências: escrita formal, tema com autoria, estrutura com plano de texto e coesão.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["Nível 5", "da competência 3 só vem com argumento e contra-argumento usados de forma crítica.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"Solidariedade em tempos de indiferença: ainda nos importamos com o outro?",
+ temaFrase:"<b>Solidariedade</b> em tempos de <b>indiferença</b>: ainda <b>nos importamos</b> com o outro?",
+ lentes:["A pergunta pede medida: nos importamos sempre, às vezes ou só de longe?", "O homem que separa os restos de comida na saída do restaurante.", "Pena, medo, pressa e a vergonha de ter desviado."],
+ lados:["Nas grandes tragédias, o país se une", "No dia comum, a miséria vira paisagem"],
+ caminhos:[["Só tenho opinião", "O parágrafo diz “é triste” de quatro jeitos.", "Depois da opinião, escreva “um dia” e conte o que aconteceu.", "A cena faz o leitor concordar sozinho."], ["Só tenho fato", "Conto o caso e paro.", "Pergunte por que aquilo aconteceu e traga alguém que explique.", "O caso vira argumento."], ["Tenho medo do outro lado", "Acho que o contra-argumento enfraquece.", "Reconheça o outro lado em meia frase, com “embora”, e siga.", "A competência 3 pede exatamente isso."]],
+ repare:"Opinião no preto, fato no vermelho, informação no azul. O contra-argumento está escondido no começo: “embora grandes tragédias ainda despertem solidariedade”.",
+ autores:[{"a": "Manuel Bandeira", "b": "O Bicho", "r": "O animal que procura comida no lixo, no último verso, é um homem.", "img": "/tema/206/i/bandeira.webp"}],
+ jogo:[["“A sociedade está cada vez mais fria.”", "Opinião", "Pode ficar, se vier prova depois."], ["“Um homem abre os sacos de lixo na porta do restaurante.”", "Fato", "Dá para ver."], ["“No poema, o susto vem na última linha: o bicho era um homem.”", "Informação", "Explica o que a cena significa."], ["“Todos deveriam ser melhores.”", "Conselho", "Não é nenhum dos três."]],
+ tarefa:"Pinte um desenvolvimento seu com três cores: opinião, fato e informação. A cor que faltar é o que você precisa treinar.",
+ paragrafo:[["k", "Entretanto, embora grandes tragédias ainda despertem solidariedade, a miséria de todos os dias encontra apenas indiferença."], ["v", "De fato, na saída de um restaurante, um homem abre os sacos de lixo e separa os restos de comida. Os clientes desviam, uma mulher aperta a bolsa, o segurança se aproxima, e a conversa sobre a sobremesa continua."], ["a", "O homem junto ao lixo é o mesmo do poema “O Bicho”, de Manuel Bandeira, no qual o susto maior vem na última linha, pois o animal faminto no pátio era uma pessoa."], ["g", "Assim, a indiferença termina quando alguém para, olha e volta a enxergar ali um semelhante."]]};

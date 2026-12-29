@@ -1,0 +1,22 @@
+/* UEMS · Aula 10. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:10,
+ titulo:"O argumento que usa o lugar como prova",
+ frase:"Bonito não é <b>enfeite</b>. Se o lugar prova a sua ideia, ele é <b>argumento</b>.",
+ arte:"Um pote de vidro que ganha uma camada de terra a cada etapa, até nascer um ipê laranja",
+ fim:"O lugar virou prova.",
+ ver:["Os quatro esquemas da argumentação com exemplos do estado", "Como transformar paisagem em prova", "As palavras que mostram posição sem “eu acho”"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:["citou"],
+ tema:null,
+ temaTitulo:"O turismo sustentável como alternativa de desenvolvimento econômico no Brasil",
+ temaFrase:"O <b>turismo sustentável</b> como <b>alternativa de desenvolvimento econômico</b> no Brasil",
+ lentes:["Sustentável é a condição. Sem ela, o turismo gasta o que vende.", "O guia que fica sem passeio porque a trilha virou lama.", "Encantamento de quem chega e preocupação de quem fica."],
+ lados:["A paisagem conservada gera renda por muitos anos", "A paisagem lotada dura uma temporada"],
+ caminhos:[["Escrevo um folheto", "Só descrevo água cristalina e peixe colorido.", "Depois de cada beleza, escreva quem vive dela.", "A descrição vira argumento econômico."], ["Só critico o turista", "O texto fica contra o turismo.", "Mostre o exemplo que dá certo: em Bonito, os passeios têm limite de visitantes por dia.", "Você prova que a alternativa existe."], ["Uso dado que não tenho", "Invento porcentagem.", "Troque o número por uma cena: a trilha, o barranco, o guia parado.", "Ninguém contesta o que consegue ver."]],
+ repare:"O esquema é o do contraste: a cachoeira cheia de gente e, na semana seguinte, vazia de trabalho. Troque a cachoeira por um rio do nosso estado, e o texto passa a falar daqui.",
+ autores:[{"a": "Aziz Ab’Sáber", "b": "Os Domínios de Natureza no Brasil", "r": "A paisagem é uma herança, e cada povo responde pelo uso dela.", "img": "/aula/i/absaber.webp"}],
+ jogo:[["“Bonito é lindo.”", "Enfeite", "Verdade, mas não prova."], ["“Em Bonito, o limite de visitantes mantém o rio limpo e o guia empregado.”", "Argumento", "O lugar virou prova."], ["“O turismo cresce porque o mundo procura natureza.”", "Causa", "Bom começo. Falta a cena."], ["“O turista sempre destrói tudo.”", "Exagero", "“Sempre” e “tudo” derrubam a frase."]],
+ tarefa:"Escolha um lugar do estado que você conhece e escreva quatro frases: uma de causa, uma de comparação, uma de exemplo e uma de contraste.",
+ paragrafo:[["k", "Entretanto, embora o turismo sustentável seja uma alternativa de desenvolvimento econômico no Brasil, muitos destinos ainda vendem a paisagem até gastá-la."], ["v", "De fato, no feriado, uma cachoeira prevista para cem visitantes recebe quinhentos. O barranco cede, a trilha vira lama, e, na semana seguinte, o guia local fica sem passeio e sem renda."], ["a", "O barranco caído contraria a lição do geógrafo Aziz Ab’Sáber, em “Os Domínios de Natureza no Brasil”, para quem a paisagem é sempre uma herança, pois cada povo responde pelo uso do lugar recebido."], ["g", "Assim, o limite de visitantes não prejudica o turismo, e sim garante a existência da cachoeira no próximo verão."]]};

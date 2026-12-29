@@ -1,0 +1,22 @@
+/* ENEM · Aula 10. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:10,
+ titulo:"Introdução, parte 1: tema, recorte e objetivo",
+ frase:"Tese sem recorte é <b>opinião solta</b>. Diga de quem você fala, onde e <b>qual é o problema</b>.",
+ arte:"Uma luneta sobre a folha de redação que se alonga a cada etapa, até enxergar a estrela",
+ fim:"O seu objetivo entrou em foco.",
+ ver:["Os três elementos da introdução: tema, delimitação e objetivo", "Como a tese já traz as palavras-chave dos dois desenvolvimentos", "O que tirar da introdução sem dó"],
+ numeros:[["1.000", "pontos é a nota máxima, somando cinco competências de 200.", "Cartilha do ENEM 2026, do Inep"], ["5", "competências, e só a última pede proposta de intervenção.", "Cartilha do ENEM 2026, do Inep"], ["30", "linhas é o limite da folha.", "Cartilha do ENEM 2026, do Inep"], ["7", "linhas ou menos zeram a redação.", "Cartilha do ENEM 2026, do Inep"]],
+ videos:["metade"],
+ tema:48,
+ temaTitulo:"Caminhos para ampliar a mobilidade urbana acessível para pessoas com deficiência no Brasil",
+ temaFrase:"<b>Caminhos</b> para <b>ampliar a mobilidade urbana acessível</b> para <b>pessoas com deficiência</b> no Brasil",
+ lentes:["Acessível é a palavra que manda. O tema não é trânsito, é quem consegue circular.", "A moça na cadeira de rodas que parou a duas quadras de casa.", "Raiva da calçada, cansaço e desejo de ir sozinha."],
+ lados:["A lei já exige rampas e ônibus adaptados", "O caminho continua interrompido na rua"],
+ caminhos:[["Falo do trânsito inteiro", "O texto vira tema de carro e engarrafamento.", "Escreva a tese com a expressão “pessoa com deficiência” dentro dela.", "O recorte segura você até o fim."], ["Minha tese é uma lista", "Ponho quatro problemas na mesma frase.", "Escolha dois. Cada um será um desenvolvimento, na mesma ordem.", "O projeto de texto aparece."], ["Não sei qual é o meu objetivo", "Escrevo e descubro no final.", "Complete no rascunho: “quero provar que…”. Depois apague essa parte e deixe o resto.", "Você escreve com direção."]],
+ repare:"Imagine a tese que anuncia este parágrafo: “a lei existe, mas a rua ainda barra”. As duas palavras-chave, lei e rua, estão no preto e no vermelho.",
+ autores:[{"a": "Raquel Rolnik", "b": "O que é Cidade", "r": "A cidade separa áreas nobres e marginais, e a rua também decide quem chega.", "img": "/tema/36/i/cidade.webp"}],
+ jogo:[["“A mobilidade é importante para todos.”", "Sem recorte", "Faltou dizer de quem você fala."], ["“A pessoa com deficiência ainda encontra a cidade fechada, na calçada e no ônibus.”", "Tese pronta", "Tem recorte e dois argumentos."], ["“O trânsito das capitais é caótico.”", "Outro tema", "Perdeu a palavra “acessível”."], ["“Quero provar que a lei não chegou à rua.”", "Objetivo", "Fica no rascunho. Na folha, só a segunda metade."]],
+ tarefa:"Escreva só a tese de três temas das aulas anteriores. Sublinhe em cada uma as duas palavras que virariam os desenvolvimentos.",
+ paragrafo:[["k", "Entretanto, embora a Constituição exija a adaptação das ruas e do transporte, a cidade brasileira ainda barra a pessoa com deficiência."], ["v", "De fato, uma moça na cadeira de rodas sai para uma entrevista de emprego. A calçada acaba em um buraco, o ônibus passa com o elevador quebrado, e, no fim da tarde, ela continua a duas quadras de casa."], ["a", "O trajeto interrompido repete a separação estudada por Raquel Rolnik, em “O que é Cidade”, entre áreas nobres e áreas marginais, pois a rua também decide quem chega ao trabalho e quem fica no caminho."], ["g", "Assim, cada obstáculo retira da pessoa com deficiência muito mais do que o caminho, pois leva embora a vaga, o salário e a autonomia."]]};
