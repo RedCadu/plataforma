@@ -1,0 +1,22 @@
+/* UEMS · Aula 23. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:23,
+ titulo:"Fundamento com sotaque: o exemplo que o corretor reconhece",
+ frase:"Fundamentar é mostrar <b>por que você pensa assim</b>. O estado está cheio de <b>porquês</b>.",
+ arte:"Uma viola caipira que ganha uma parte a cada etapa, até tocar, ao lado de um chapéu de palha",
+ fim:"O seu exemplo tem sotaque.",
+ ver:["Como usar um grupo real do estado como fundamento", "Como explicar sem precisar de número", "Como fechar com a ideia, e não com o elogio"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"O voluntariado e o espírito público como pilares da cidadania ativa",
+ temaFrase:"O <b>voluntariado</b> e o <b>espírito público</b> como <b>pilares da cidadania ativa</b>",
+ lentes:["Pilar segura o teto. O tema diz que, sem voluntariado e espírito público, a cidadania cai.", "A vizinha treinada que ensina o soro caseiro, e o ribeirinho que aprende a apagar fogo.", "Confiança em quem é do lugar e orgulho de ser útil."],
+ lados:["O voluntário resolve o que ainda não chegou", "Ele não pode substituir o que é dever do Estado"],
+ caminhos:[["Só elogio o voluntário", "“São verdadeiros heróis.”", "Conte o que ele faz numa terça-feira comum.", "O exemplo fundamenta, em vez de aplaudir."], ["Não conheço nenhum caso daqui", "Só lembro de campanha de Natal.", "Há brigadas comunitárias no Pantanal: moradores treinados que previnem e combatem o fogo no próprio lugar onde vivem.", "O seu exemplo é do estado."], ["Esqueço o outro lado", "Parece que tudo se resolve com boa vontade.", "Escreva uma frase sobre o limite: a brigada não dispensa o caminhão.", "O argumento fica maduro."]],
+ repare:"O fundamento está no azul: a pessoa da comunidade “aprende, visita e multiplica o cuidado”. Troque o soro pelo abafador de fogo, e a mesma lógica explica a brigada do Pantanal.",
+ autores:[{"a": "Zilda Arns", "b": "Médica, criadora da Pastoral da Criança", "r": "Quem é da comunidade aprende, visita e multiplica o cuidado.", "img": "/aula/i/zilda.webp"}],
+ jogo:[["“O ribeirinho conhece o vento antes do satélite.”", "Fundamento", "Explica por que a brigada local funciona."], ["“Os voluntários são anjos na terra.”", "Elogio", "Bonito e sem motivo."], ["“A brigada segura o fogo. O Estado precisa segurar a brigada.”", "Os dois lados", "Reconhece e cobra."], ["“Todos deveriam ser voluntários.”", "Conselho", "Falta dizer por quê."]],
+ tarefa:"Descubra um grupo voluntário da sua cidade. Escreva o que ele faz em três linhas, sem nenhum elogio. Se o leitor admirar o grupo assim mesmo, você fundamentou.",
+ paragrafo:[["k", "Entretanto, embora o voluntariado receba elogios, o espírito público ainda não sustenta, no dia a dia, a cidadania ativa."], ["v", "De fato, uma mãe jovem não sabe por qual motivo o filho perde peso. No posto, a consulta dura cinco minutos, e a dúvida só acaba quando uma vizinha treinada ensina a preparar o soro caseiro."], ["a", "A vizinha com o soro na mão representa o método da médica Zilda Arns, criadora da Pastoral da Criança, pois a pessoa da própria comunidade aprende, visita e multiplica o cuidado entre as famílias."], ["g", "Assim, um gesto simples, repetido por muita gente, salva mais vidas do que um grande discurso sobre solidariedade."]]};

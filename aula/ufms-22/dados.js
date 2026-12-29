@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 22. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:22,
+ titulo:"O paralelo que mantém o equilíbrio",
+ frase:"Paralelo é uma <b>linha que acompanha a outra</b>. Se uma some, <b>o texto entorta</b>.",
+ arte:"Uma escada sobre a folha de redação que ganha degraus a cada etapa, até alguém alcançar a estrela",
+ fim:"As duas linhas subiram juntas.",
+ ver:["Como colocar passado e presente em paralelo", "Como dividir as linhas entre os dois lados do tema", "Como usar uma canção antiga em um tema de hoje"],
+ numeros:[["1.000", "pontos é a nota máxima, em cinco tópicos de 200.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["15 a 30", "linhas na prova presencial. Fora disso, a nota é zero.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["100", "é a nota final de quem foge do tema. Os outros tópicos nem são lidos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Mesma regra", "na 3ª etapa do PASSE, com os mesmos cinco tópicos.", "Critérios de redação do PASSE, 3ª etapa, 2027"]],
+ videos:["citou"],
+ tema:null,
+ temaTitulo:"Informação em excesso: estamos mais conscientes ou mais confusos?",
+ temaFrase:"<b>Informação em excesso</b>: estamos mais <b>conscientes</b> ou mais <b>confusos</b>?",
+ lentes:["A pergunta traz “ou”, mas pede medida: consciente de quê, confuso por quê?", "A professora que viu quatro notícias antes do café e não explica nenhuma à noite.", "Ansiedade, sensação de saber tudo e vergonha de não saber explicar."],
+ lados:["Nunca foi tão fácil saber", "Nunca foi tão difícil entender"],
+ caminhos:[["Escrevo oito linhas de um lado e duas do outro", "O texto pende.", "Conte as linhas de cada lado no rascunho. A diferença não deve passar de duas ou três.", "A adequação fica equilibrada."], ["Meu paralelo não encosta no tema", "Falo da banca de jornal e fico nela.", "Feche a comparação na mesma frase: a banca ontem, a tela hoje.", "O passado serve ao presente."], ["Acho que música não é repertório", "Só uso livro.", "Canção vale, desde que você diga a ideia dela.", "O seu texto fica com cara de Brasil."]],
+ repare:"A canção é de 1967, e a pergunta “quem lê tanta notícia?” parece escrita hoje. O paralelo funciona porque a banca e o celular fazem a mesma coisa com o leitor.",
+ autores:[{"a": "Caetano Veloso", "b": "Alegria, Alegria", "r": "O jovem passa pela banca e pergunta quem lê tanta notícia.", "img": "/aula/i/caetano.webp"}],
+ jogo:[["“Ontem, a banca cansava os olhos. Hoje, a banca cabe no bolso e não fecha.”", "Paralelo", "As duas linhas andam juntas."], ["“Em 1967, havia festivais de música na televisão.”", "Só ontem", "Falta o hoje."], ["“Informação é água: pouca mata de sede, e muita afoga.”", "Comparação equilibrada", "Os dois lados em uma frase."], ["“A internet é boa e ruim.”", "Equilíbrio falso", "Não diz por quê."]],
+ tarefa:"Escolha uma canção brasileira que os seus avós ouviam. Escreva uma linha sobre o que ela dizia na época e outra sobre o que ela diz hoje.",
+ paragrafo:[["k", "Entretanto, embora o acesso às notícias seja uma conquista, a informação em excesso deixa o leitor mais confuso do que consciente."], ["v", "De fato, antes do café, uma professora já viu uma guerra, uma receita, um crime e uma promoção de sapatos. No fim do dia, não consegue explicar nenhuma das notícias aos alunos."], ["a", "As manchetes esquecidas antes da noite dão novo sentido à canção “Alegria, Alegria”, de Caetano Veloso, na qual um jovem passa pela banca e pergunta “quem lê tanta notícia?”, pois ver muito não é o mesmo de compreender."], ["g", "Assim, a tela cheia deixa a cabeça vazia, e escolher o bom texto passa a ser tão importante quanto lê-lo."]]};

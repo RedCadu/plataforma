@@ -1,0 +1,22 @@
+/* ENEM · Aula 24. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:24,
+ titulo:"Análise de desfecho, parte 2: caça aos cinco elementos",
+ frase:"Leia a proposta com uma <b>caneta na mão</b>. Se você não consegue <b>marcar cinco coisas</b>, o corretor também não.",
+ arte:"Um pote de vidro sobre a folha de redação que recebe um vaga-lume a cada etapa",
+ fim:"Os cinco estão no pote.",
+ ver:["Como numerar os cinco elementos em uma proposta pronta", "A mesma proposta, antes e depois", "Como retomar o começo do texto na última linha"],
+ numeros:[["200", "pontos é o valor da competência 5, a da proposta.", "Cartilha do ENEM 2026, do Inep"], ["5", "elementos: agente, ação, meio, finalidade e detalhamento.", "Cartilha do ENEM 2026, do Inep"], ["Zero", "só na competência 5 para a proposta que fere os direitos humanos. As outras quatro continuam valendo.", "Cartilha do ENEM 2026, do Inep"], ["30", "linhas é o limite da folha. Guarde seis ou sete para a proposta.", "Cartilha do ENEM 2026, do Inep; a reserva de linhas é sugestão nossa"]],
+ videos:["quem"],
+ tema:null,
+ temaTitulo:"Caminhos para alinhar o avanço biotecnológico aos princípios éticos na sociedade contemporânea",
+ temaFrase:"<b>Caminhos</b> para alinhar o <b>avanço biotecnológico</b> aos <b>princípios éticos</b> na sociedade contemporânea",
+ lentes:["“Alinhar” é pôr lado a lado. Ninguém quer parar a ciência, e sim caminhar com ela.", "A criança com doença rara que espera por um tratamento que já existe.", "Esperança dos pais e medo de um mundo em que se escolhe gente em catálogo."],
+ lados:["A biotecnologia salva vidas", "Sem regra justa, o preço escolhe quem se salva"],
+ caminhos:[["Marco só três elementos", "Faltam o meio e o detalhe.", "Procure “por meio de” para achar o meio. Se não houver, escreva. O detalhe explica um dos outros quatro.", "A proposta fica completa."], ["Tenho duas propostas pela metade", "Dois agentes, nenhum completo.", "Uma proposta com os cinco elementos vale mais do que duas sem meio.", "Você economiza linhas e ganha nota."], ["Termino de repente", "A última linha é a finalidade.", "Se sobrar uma linha, volte à imagem do começo.", "O texto fecha onde abriu."]],
+ repare:"A cena tem uma fila e um catálogo. A proposta boa mexe nos dois: regra para quem oferece o catálogo e acesso para quem está na fila. Confira se a sua faz isso.",
+ autores:[{"a": "Mayana Zatz", "b": "GenÉtica", "r": "A geneticista mostra escolhas que os nossos avós nunca precisaram fazer.", "img": "/aula/i/zatz.webp"}],
+ jogo:[["Antes: “O governo deve investir na saúde para melhorar a situação.”", "Dois elementos e meio", "Tem agente e ação vaga. A finalidade não diz nada."], ["Depois: “O Ministério da Saúde deve ampliar o acesso a tratamentos genéticos na rede pública…”", "Agente e ação", "A ação mexe na fila mostrada no texto."], ["Depois: “…por meio de convênios com universidades federais, que já pesquisam doenças raras,…”", "Meio e detalhamento", "O detalhe explica com quem."], ["Depois: “…a fim de que o preço deixe de decidir quem recebe a cura.”", "Finalidade", "Devolve a ideia do desenvolvimento."]],
+ tarefa:"Pegue três propostas suas e numere os elementos de 1 a 5 na margem. Reescreva a que tiver menos números. Mostre as duas versões a alguém e pergunte qual parece possível.",
+ paragrafo:[["k", "Entretanto, embora o avanço biotecnológico possa salvar vidas, a falta de princípios éticos abre espaço para a seleção de pessoas na sociedade contemporânea."], ["v", "De fato, enquanto casais ricos sonham em escolher a cor dos olhos e o talento esportivo do futuro bebê, uma criança com doença rara espera na fila por um tratamento já existente."], ["a", "O filho escolhido em catálogo é um dos dilemas levantados pela geneticista Mayana Zatz, em “GenÉtica”, livro sobre escolhas desconhecidas por nossos avós e sobre os limites do uso da informação genética."], ["g", "Assim, sem regras justas, a ciência capaz de curar passa a separar, e o preço decide quem nasce com vantagem."]]};

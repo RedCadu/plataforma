@@ -1,0 +1,22 @@
+/* UEMS · Aula 24. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:24,
+ titulo:"Do quarto de casa ao mundo: o tema que cresce",
+ frase:"Comece <b>na rua do artista</b> e termine <b>no Brasil inteiro</b>. O tema cresce, e o estado vai junto.",
+ arte:"Um quarto de tijolos onde alguém canta, e a música chega mais longe a cada etapa, até o mundo",
+ fim:"Do seu quarto para o mundo.",
+ ver:["Como fazer o exemplo do estado crescer ao longo do texto", "Como falar de cultura sem fazer propaganda", "Revisão das aulas 16 a 24 com exemplos de Mato Grosso do Sul"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"O papel das periferias urbanas na produção cultural contemporânea",
+ temaFrase:"O papel das <b>periferias urbanas</b> na <b>produção cultural contemporânea</b>",
+ lentes:["O tema fala de papel, isto é, de função: a periferia produz, e não só consome.", "Os jovens que gravam no quarto e veem a música tocar em festas onde não entram.", "Orgulho, vontade de ser ouvido e raiva da porta fechada."],
+ lados:["A arte da periferia toca no país inteiro", "O artista ainda é barrado na porta"],
+ caminhos:[["Só conheço exemplo do Rio e de São Paulo", "O estado não aparece.", "Os Brô MC’s, das aldeias da Reserva de Dourados, fazem rap em guarani e em português.", "Você tem um exemplo daqui, atual e forte."], ["Cito o grupo e paro", "Fica curiosidade.", "Diga o que a escolha da língua prova: cantar em guarani é dizer que ela está viva.", "O exemplo vira argumento."], ["O texto não cresce", "Falo do grupo do começo ao fim.", "Da aldeia para a cidade, da cidade para o país. Um parágrafo para cada passo.", "O tema fica do tamanho certo."]],
+ repare:"O parágrafo sai de um quarto “de uma casa sem reboco” e chega a “festas caras”. Com os Brô MC’s, o caminho é parecido: da aldeia para o palco de um grande festival.",
+ autores:[{"a": "Ferréz", "b": "Escritor do Capão Redondo", "r": "A literatura marginal entra sem pedir licença e não espera o centro aprovar.", "img": "/aula/i/ferrez.webp"}],
+ jogo:[["“O rap em guarani nasceu na aldeia e atravessou a rodovia.”", "Cresce", "Sai do lugar e avança."], ["“Dourados tem muitos artistas talentosos.”", "Parado", "Qual? O que ele prova?"], ["“Quem canta na própria língua não pede tradução, pede respeito.”", "Ideia própria", "Serve de tese."], ["“A cultura é a alma de um povo.”", "Frase feita", "Já veio pronta."]],
+ tarefa:"Procure uma música de alguém da sua cidade. Escreva três frases: onde ela nasceu, até onde chegou e o que ela mostra sobre o Brasil.",
+ paragrafo:[["k", "Entretanto, embora as periferias urbanas sustentem boa parte da produção cultural contemporânea, o reconhecimento costuma ficar do outro lado da ponte."], ["v", "De fato, um grupo de jovens escreve, grava e canta no quarto de uma casa sem reboco. A música vira moda em festas caras, e a polícia encerra o baile da rua onde ela nasceu."], ["a", "O baile encerrado na rua de origem explica a postura do escritor Ferréz, do Capão Redondo, defensor de uma literatura marginal capaz de entrar sem pedir licença, pois a periferia não espera ser legitimada pelo centro."], ["g", "Assim, valorizar a arte da quebrada exige aplaudir a obra e respeitar também o endereço do artista."]]};

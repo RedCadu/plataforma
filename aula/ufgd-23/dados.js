@@ -1,0 +1,22 @@
+/* UFGD · Aula 23. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFGD",
+ n:23,
+ titulo:"Análise de redação: o segundo desenvolvimento e a virada",
+ frase:"O segundo desenvolvimento precisa trazer <b>uma ideia que o leitor ainda não tinha</b>.",
+ arte:"Um livro cuja página vira a cada etapa, até uma cidade de papel se levantar",
+ fim:"A virada trouxe uma ideia nova.",
+ ver:["Como ampliar o tema sem sair dele", "Como sair da cena e chegar à estrutura do problema", "O texto quase inteiro, conferido em três perguntas"],
+ numeros:[["10", "pontos é a nota máxima, em quatro competências de 2,5.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["15 a 30", "linhas. Fora disso, a nota é zero.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["4", "competências: escrita formal, tema com autoria, estrutura com plano de texto e coesão.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["Nível 5", "da competência 3 só vem com argumento e contra-argumento usados de forma crítica.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"Racismo ambiental: quem paga a conta da crise climática?",
+ temaFrase:"<b>Racismo ambiental</b>: <b>quem paga a conta</b> da <b>crise climática</b>?",
+ lentes:["O nome já traz a tese: o desastre escolhe endereço, e o endereço tem cor.", "A família negra da beira do córrego que perde a casa e é mandada para longe.", "Injustiça, saudade do lugar e cansaço de recomeçar."],
+ lados:["A chuva cai sobre a cidade inteira", "A limpeza chega primeiro ao bairro nobre"],
+ caminhos:[["Meu segundo parágrafo repete o primeiro", "Troco a cena e mantenho a ideia.", "No primeiro, fale do dia da enchente. No segundo, fale do ano seguinte.", "O texto avança."], ["Não sei explicar “racismo ambiental”", "Uso o termo e sigo.", "Explique em uma frase: o dano da natureza pesa mais sobre quem já era discriminado.", "A banca vê que você domina a palavra."], ["Paro na cena", "Não digo o que ela mostra sobre o país.", "Depois da cena, escreva uma frase com “cidade”, “lei” ou “costume”.", "O particular vira estrutura."]],
+ repare:"A virada está na frase “é transferida para longe do trabalho e da escola”. A água já foi embora, e o problema acabou de começar.",
+ autores:[{"a": "Conceição Evaristo", "b": "Becos da Memória", "r": "Os moradores são expulsos do único lugar que reconhecem como casa.", "img": "/tema/10/i/becos.webp"}],
+ jogo:[["“A enchente levou os móveis. A prefeitura levou o endereço.”", "Virada", "O segundo dano é novo."], ["“A chuva causa muitos estragos.”", "Repete", "O primeiro parágrafo já disse."], ["“Morar perto do córrego nunca foi escolha. Foi o que sobrou.”", "Estrutura", "Sai da cena e explica o país."], ["“O racismo também existe no futebol.”", "Sai do tema", "É verdade, mas de outra redação."]],
+ tarefa:"Pegue uma redação sua e responda: o que o leitor aprende no segundo desenvolvimento que ele não sabia no primeiro? Se a resposta for “nada”, reescreva só esse parágrafo.",
+ paragrafo:[["k", "Entretanto, embora a crise climática atinja o país inteiro, a conta do racismo ambiental fica com os moradores negros da periferia, donos de menos recursos para recomeçar."], ["v", "De fato, depois da enchente, o bairro nobre recebe a limpeza no dia seguinte. Na beira do córrego, uma família negra perde o colchão e a geladeira e é transferida para longe do trabalho e da escola."], ["a", "A mudança forçada repete a dor narrada por Conceição Evaristo, em “Becos da Memória”, na qual os moradores de uma favela são expulsos do único lugar reconhecido por eles como casa."], ["g", "Assim, quem menos contribuiu para o desastre paga duas vezes, com os móveis levados pela água e com o endereço apagado do mapa."]]};

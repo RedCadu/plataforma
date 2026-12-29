@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 24. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:24,
+ titulo:"A progressão do tema, do primeiro ao último parágrafo",
+ frase:"O tema precisa <b>crescer</b> dentro do texto. Se ele chega ao fim <b>do mesmo tamanho</b>, faltou andar.",
+ arte:"Um girassol que cresce a cada etapa ao lado de uma régua, sobre a folha de redação",
+ fim:"O tema cresceu com você.",
+ ver:["O que é progressão temática", "Como fazer o tema avançar a cada parágrafo", "Revisão do Tópico 1: as aulas 16 a 24 em cinco perguntas"],
+ numeros:[["1.000", "pontos é a nota máxima, em cinco tópicos de 200.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["15 a 30", "linhas na prova presencial. Fora disso, a nota é zero.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["100", "é a nota final de quem foge do tema. Os outros tópicos nem são lidos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Mesma regra", "na 3ª etapa do PASSE, com os mesmos cinco tópicos.", "Critérios de redação do PASSE, 3ª etapa, 2027"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"As redes sociais favorecem ou prejudicam o hábito da leitura?",
+ temaFrase:"As <b>redes sociais</b> <b>favorecem ou prejudicam</b> o <b>hábito da leitura</b>?",
+ lentes:["A palavra “hábito” é a chave. Ler uma frase é uma coisa, e ter o hábito de ler é outra.", "A estudante que salva vinte indicações e para na terceira página.", "Entusiasmo na compra, culpa pelo livro parado."],
+ lados:["Os vídeos sobre livros trouxeram leitores novos", "A notificação interrompe o silêncio que o livro pede"],
+ caminhos:[["Meu tema fica parado", "Todo parágrafo diz que a rede atrapalha.", "Dê um passo por parágrafo: a rede apresenta o livro, a rede interrompe, o hábito se perde.", "O leitor sente que está indo a algum lugar."], ["Respondo “os dois” e não avanço", "Favorece e prejudica, fim.", "Diga em que momento favorece e em que momento prejudica.", "A resposta ganha tempo e ordem."], ["Meu final é igual ao começo", "Repito a tese.", "Volte à tese com o que o texto descobriu no caminho.", "O fim fica maior do que o início."]],
+ repare:"O tema cresce em três passos: a capa, a terceira página, a estante. No fim, já não se fala de rede, e sim de silêncio. O assunto é o mesmo, e a ideia ficou maior.",
+ autores:[{"a": "Clarice Lispector", "b": "A Hora da Estrela", "r": "Macabéa ouve muita informação no rádio e entende pouca.", "img": "/tema/4/i/clarice.webp"}],
+ jogo:[["“O tema inteiro aparece?”", "Aula 17", "Conte as peças da frase."], ["“A ideia foge do senso comum?”", "Aulas 16 e 21", "Risque a primeira que veio à cabeça."], ["“Comparação e paralelo encostam no tema?”", "Aulas 19 e 22", "Se não encostam, corte."], ["“Há um detalhe que o leitor não esquece?”", "Aula 20", "Uma cena, um gesto."]],
+ tarefa:"Faça as quatro perguntas do jogo a uma redação sua e junte a quinta: “o tema cresceu do começo ao fim?”. Reescreva só o parágrafo com a pior resposta.",
+ paragrafo:[["k", "Entretanto, embora os vídeos sobre livros atraiam novos leitores, as redes sociais prejudicam o hábito da leitura longa."], ["v", "De fato, uma estudante salva vinte indicações em uma tarde, decora a frase mais bonita de cada obra e compra um romance. Na terceira página, o celular vibra, e o livro volta para a estante."], ["a", "As frases soltas na memória lembram Macabéa, protagonista de “A Hora da Estrela”, de Clarice Lispector, ouvinte fiel das curiosidades do rádio, pois as duas recebem muita informação e compreendem pouco."], ["g", "Assim, a rede aproxima a jovem da capa e a afasta do livro, porque o hábito de ler exige o silêncio negado pela notificação."]]};

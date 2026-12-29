@@ -1,0 +1,22 @@
+/* UEMS · Aula 22. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:22,
+ titulo:"Ontem e hoje na mesma fronteira",
+ frase:"O estado que tem <b>fronteira</b> tem também <b>um paralelo pronto</b>: o que muda de um lado para o outro da rua.",
+ arte:"Um carro de boi e uma caminhonete dos dois lados de um marco de fronteira, coloridos a cada etapa",
+ fim:"Ontem e hoje conversam no seu texto.",
+ ver:["Como usar a fronteira como paralelo", "Como juntar um livro antigo a um problema de agora", "Como falar de saúde sem dar receita"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:["citou"],
+ tema:null,
+ temaTitulo:"As implicações da automedicação na cultura do brasileiro",
+ temaFrase:"As <b>implicações</b> da <b>automedicação</b> na <b>cultura do brasileiro</b>",
+ lentes:["“Implicação” é consequência. “Cultura” diz que virou costume.", "O pedreiro que repete o comprimido por três meses para não faltar ao serviço.", "Pressa de melhorar, confiança no conselho do vizinho e medo do médico."],
+ lados:["A dor de quem trabalha não espera a consulta", "O remédio sem orientação troca uma dor por outra"],
+ caminhos:[["Dou conselho de saúde", "“Tome só o que o médico mandar.”", "Mostre o costume e explique de onde ele vem: a fila, a falta de tempo, a propaganda.", "Você argumenta, em vez de dar bronca."], ["Não vejo nada do estado", "O tema parece nacional.", "Pense na fronteira com o Paraguai: remédio aprovado de um lado pode ser proibido do outro. É o caso das canetas para emagrecer sem registro na Anvisa.", "O exemplo é daqui e é atual."], ["Uso o livro como enfeite", "Digo só que Machado escreveu.", "Conte a promessa do emplasto em uma linha e ligue ao anúncio do celular.", "O paralelo aparece."]],
+ repare:"O emplasto de Brás Cubas queria curar tudo e dar fama ao inventor. Troque o emplasto pela caneta que atravessa a fronteira, e o livro antigo explica a notícia da semana.",
+ autores:[{"a": "Machado de Assis", "b": "Memórias Póstumas de Brás Cubas", "r": "O emplasto prometia curar a tristeza de todos e, de quebra, dar fama ao dono.", "img": "/tema/183/i/emplasto.webp"}],
+ jogo:[["“Brás Cubas sonhou com o emplasto. O celular entrega o emplasto em casa.”", "Paralelo", "Ontem e hoje na mesma ideia."], ["“Atravessar a rua em Ponta Porã muda o país, a língua e a regra do remédio.”", "Paralelo daqui", "A fronteira vira argumento."], ["“Machado de Assis é o maior escritor do Brasil.”", "Elogio", "Não fala de remédio."], ["“Todo mundo toma remédio por conta própria.”", "Exagero", "Prefira “muita gente”."]],
+ tarefa:"Pergunte em casa qual remédio nunca falta na gaveta e quem ensinou a usar. Escreva três linhas sobre esse costume, sem dizer se é certo ou errado.",
+ paragrafo:[["k", "Entretanto, embora a farmácia peça receita para muitos produtos, a automedicação continua presente na cultura do brasileiro."], ["v", "De fato, um pedreiro com dor nas costas toma o comprimido indicado por um influenciador e repete a dose por três meses. A dor passa, o trabalho continua, e o rim começa a falhar."], ["a", "O comprimido milagroso é parente do emplasto de “Memórias Póstumas de Brás Cubas”, de Machado de Assis, remédio criado para curar qualquer melancolia, mas movido pelo desejo de lucro e de fama do inventor."], ["g", "Assim, a promessa de alívio rápido enriquece quem anuncia e apresenta a conta ao corpo de quem acreditou."]]};

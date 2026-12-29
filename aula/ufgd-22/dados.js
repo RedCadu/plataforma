@@ -1,0 +1,22 @@
+/* UFGD · Aula 22. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFGD",
+ n:22,
+ titulo:"Análise de redação: o primeiro desenvolvimento por dentro",
+ frase:"Um bom parágrafo resiste à pergunta <b>“por que esta frase está aqui?”</b> do começo ao fim.",
+ arte:"Um relógio aberto sobre a folha de redação que ganha uma engrenagem a cada etapa, até andar",
+ fim:"Cada peça tem uma função.",
+ ver:["Como conferir se o parágrafo cumpre o que a introdução prometeu", "Como achar a frase que explica e a frase que só enfeita", "Como tratar um direito sem defender o abuso dele"],
+ numeros:[["10", "pontos é a nota máxima, em quatro competências de 2,5.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["15 a 30", "linhas. Fora disso, a nota é zero.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["4", "competências: escrita formal, tema com autoria, estrutura com plano de texto e coesão.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["Nível 5", "da competência 3 só vem com argumento e contra-argumento usados de forma crítica.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"]],
+ videos:["isso"],
+ tema:null,
+ temaTitulo:"Liberdade de expressão: direito fundamental ou risco à propagação da desinformação?",
+ temaFrase:"<b>Liberdade de expressão</b>: <b>direito fundamental</b> ou risco à <b>propagação da desinformação</b>?",
+ lentes:["A palavra “ou” assusta, mas o texto pode ficar com os dois: o direito e o cuidado.", "A eleitora idosa que chega ao portão fechado por causa de um áudio falso.", "Indignação, vergonha de ter acreditado e desconfiança."],
+ lados:["Falar é direito de todos", "A mentira fabricada tira do outro o direito de escolher"],
+ caminhos:[["Meu parágrafo não cumpre a promessa", "A introdução falou de eleição, e ele fala de fofoca.", "Copie a tese no alto da folha antes de escrever cada parágrafo.", "O texto não perde o caminho."], ["Pareço defender a censura", "Escrevo “é preciso proibir”.", "Separe opinião de mentira: uma se discute, a outra se confere.", "A sua posição fica justa."], ["Tenho uma frase bonita sem função", "Não quero cortar.", "Leia o parágrafo sem ela. Se o sentido continuar, ela sai.", "Sobram linhas para explicar."]],
+ repare:"Pergunte a cada frase do vermelho por que ela está ali. O áudio é a causa, os grupos são o caminho, e o portão fechado é a consequência. Nenhuma sobra.",
+ autores:[{"a": "Eugênio Bucci", "b": "Existe Democracia sem Verdade Factual?", "r": "Só é livre a opinião que nasce de um fato verdadeiro.", "img": "/aula/i/bucci.webp"}],
+ jogo:[["“O áudio não discutiu com a eleitora. Ele fechou o portão.”", "Explica", "Diferencia opinião de mentira."], ["“A comunicação é essencial desde a antiguidade.”", "Enfeita", "Tire, e nada muda."], ["“Quem mente sobre o dia do voto não opina, apenas engana.”", "Explica", "Cumpre a promessa da tese."], ["“Por isso, as redes devem ser proibidas.”", "Exagera", "Troca um direito por outro problema."]],
+ tarefa:"Escolha o seu melhor desenvolvimento. Escreva a pergunta “por que esta frase está aqui?” ao lado de cada linha e responda em até cinco palavras.",
+ paragrafo:[["k", "Entretanto, embora a liberdade de expressão seja um direito fundamental, a propagação da desinformação coloca em risco a própria democracia."], ["v", "De fato, um áudio anônimo afirma ter mudado o dia da votação. A notícia falsa corre pelos grupos do bairro, e uma eleitora idosa chega à escola quando os portões já estão fechados."], ["a", "O voto perdido pelo áudio comprova a tese de Eugênio Bucci, em “Existe Democracia sem Verdade Factual?”, pois a opinião só é livre quando nasce de um fato verdadeiro."], ["g", "Assim, combater a mentira fabricada não cala o cidadão, e sim devolve a ele o direito de decidir com base na realidade."]]};

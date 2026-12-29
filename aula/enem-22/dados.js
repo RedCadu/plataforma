@@ -1,0 +1,22 @@
+/* ENEM · Aula 22. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:22,
+ titulo:"O que é desenvolver um texto, parte 3: a informação que você traz de fora",
+ frase:"A prova dá os textos de apoio. O <b>repertório</b> é o que <b>só você trouxe</b> para a sala.",
+ arte:"Uma mochila sobre a folha de redação que recebe um objeto a cada etapa: livro, tinta, microfone e cinema",
+ fim:"O que você trouxe fez diferença.",
+ ver:["O que conta como informação de fora: livro, lei, história, música, ciência", "Como montar a sua lista com autores brasileiros", "Como fechar o trio: opinião, fato e informação"],
+ numeros:[["1.000", "pontos é a nota máxima, somando cinco competências de 200.", "Cartilha do ENEM 2026, do Inep"], ["5", "competências, e só a última pede proposta de intervenção.", "Cartilha do ENEM 2026, do Inep"], ["30", "linhas é o limite da folha.", "Cartilha do ENEM 2026, do Inep"], ["7", "linhas ou menos zeram a redação.", "Cartilha do ENEM 2026, do Inep"]],
+ videos:["citou"],
+ tema:null,
+ temaTitulo:"A importância da divulgação científica para o enfrentamento de crises na sociedade",
+ temaFrase:"A importância da <b>divulgação científica</b> para o <b>enfrentamento de crises</b> na sociedade",
+ lentes:["Não é a ciência em si. É a ciência explicada a quem não é cientista.", "A avó que lê o alerta, não entende e deixa o neto brincar na fumaça.", "Confusão, medo e vergonha de perguntar."],
+ lados:["A pesquisa produz respostas", "A linguagem difícil deixa a resposta na gaveta"],
+ caminhos:[["Só lembro do que está na coletânea", "Repito o texto de apoio.", "Pergunte: que aula, música ou notícia me lembra isso? Uma basta.", "A competência 2 enxerga o seu repertório."], ["Sei o nome e não sei a ideia", "Escrevo “segundo José Reis” e paro.", "Decore ideia, e não nome. Uma frase simples por autor.", "Você nunca cita no escuro."], ["Uso o mesmo autor em tudo", "Ele entra à força.", "Tenha seis autores, um para cada área: escola, saúde, cidade, natureza, trabalho e preconceito.", "O repertório combina com o tema."]],
+ repare:"Procure o trio. Opinião: a divulgação “não alcança boa parte da sociedade”. Fato: a avó e o boletim. Informação: José Reis. Se faltasse um, o parágrafo ficaria manco.",
+ autores:[{"a": "José Reis", "b": "Cientista e jornalista", "r": "Pioneiro da divulgação científica no Brasil, passou a vida explicando ciência a quem não era especialista.", "img": "/aula/i/josereis.webp"}],
+ jogo:[["“José Reis explicava a ciência no jornal, para o leitor comum.”", "Informação", "Você trouxe de fora."], ["“A avó leu ‘material particulado’ e achou que não era com ela.”", "Fato", "A cena prova."], ["“Ciência que ninguém entende protege só quem escreveu.”", "Opinião", "É a sua tese."], ["“Conforme o Texto II, a ciência é importante.”", "Coletânea", "A banca já tem esse texto."]],
+ tarefa:"Monte a sua lista de seis: um autor ou artista brasileiro para cada área. Ao lado de cada nome, escreva a ideia em uma frase que você diria a um amigo.",
+ paragrafo:[["k", "Entretanto, embora a pesquisa produza respostas, a divulgação científica ainda não alcança boa parte da sociedade no enfrentamento de crises."], ["v", "De fato, na seca, um boletim técnico alerta para a umidade crítica e o material particulado no ar. A avó lê, não entende e deixa o neto com asma jogar bola sob a fumaça da queimada."], ["a", "O alerta sem tradução mostra a importância do trabalho de José Reis, cientista e jornalista, pioneiro da divulgação científica no Brasil, dedicado a explicar a ciência para quem não era especialista."], ["g", "Assim, o conhecimento capaz de proteger o menino existia, mas parou na linguagem, e a crise chegou primeiro."]]};

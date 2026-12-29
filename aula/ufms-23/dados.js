@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 23. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:23,
+ titulo:"O ponto de vista com fundamento",
+ frase:"Ponto de vista sem fundamento é <b>grito</b>. Com fundamento, é <b>conversa que convence</b>.",
+ arte:"Um mirante montado a cada etapa sobre a folha de redação, da base até a vista",
+ fim:"O seu ponto de vista tem alicerce.",
+ ver:["O que é fundamentar: dar um motivo que se sustenta", "Como uma analogia pode ser o fundamento", "Como responder a uma pergunta de sim ou não"],
+ numeros:[["1.000", "pontos é a nota máxima, em cinco tópicos de 200.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["15 a 30", "linhas na prova presencial. Fora disso, a nota é zero.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["100", "é a nota final de quem foge do tema. Os outros tópicos nem são lidos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Mesma regra", "na 3ª etapa do PASSE, com os mesmos cinco tópicos.", "Critérios de redação do PASSE, 3ª etapa, 2027"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"É possível separar a vida profissional da vida pessoal na atualidade?",
+ temaFrase:"É <b>possível separar</b> a <b>vida profissional</b> da <b>vida pessoal</b> na atualidade?",
+ lentes:["Pergunta de sim ou não pede resposta com condição: sim, desde que…; não, enquanto…", "A mãe que responde ao chefe com uma mão e corta a comida da filha com a outra.", "Culpa com o trabalho, culpa com a filha e sono."],
+ lados:["A lei limita a jornada", "O telefone não conhece horário"],
+ caminhos:[["Respondo “depende” e paro", "Fico no meio.", "Complete: depende de quê? Escreva a condição na tese.", "O “depende” vira posição."], ["Minha opinião é forte e sem motivo", "“É um absurdo.”", "Troque o adjetivo por um motivo: a hora extra que ninguém paga.", "O leitor concorda por conta própria."], ["Minha analogia é bonita e solta", "Digo que a vida é uma balança.", "Use a imagem para explicar: em um prato, o salário; no outro, a filha que dormiu esperando.", "A analogia vira prova."]],
+ repare:"A resposta do texto não é “sim” nem “não”. É “parece impossível para muitos”, com o motivo: falta “o direito de não responder”. Isso é ponto de vista com fundamento.",
+ autores:[{"a": "Ailton Krenak", "b": "A Vida Não É Útil", "r": "A vida não precisa provar utilidade o tempo todo. Nem o jantar.", "img": "/tema/7/i/krenak2.webp"}],
+ jogo:[["“Trabalhar em casa é um absurdo.”", "Grito", "Qual é o motivo?"], ["“O escritório já não tem parede. Por isso, também não tem hora de fechar.”", "Fundamento por analogia", "A imagem explica a causa."], ["“Sim, é possível.”", "Resposta sem fundamento", "Complete com “desde que”."], ["“A separação só existe para quem pode desligar o telefone sem medo.”", "Ponto de vista fundamentado", "Tem posição e condição."]],
+ tarefa:"Responda ao tema três vezes: “sim, desde que…”, “não, enquanto…” e “só para quem…”. A mais difícil de escrever costuma ser a melhor.",
+ paragrafo:[["k", "Entretanto, embora a lei limite a jornada, a vida profissional ainda invade a pessoal, e a separação entre as duas parece impossível para muitos trabalhadores."], ["v", "De fato, durante o jantar, o telefone da mãe acende com o nome do chefe. Ela responde com uma das mãos, corta a comida da filha com a outra e, ao terminar, encontra a menina adormecida no sofá."], ["a", "O jantar atravessado pela mensagem ilustra a crítica de Ailton Krenak, em “A Vida Não é Útil”, à existência medida pela utilidade, pois até o tempo da filha precisa dar lugar à produção."], ["g", "Assim, a casa vira extensão do escritório, e separar as duas vidas depende de devolver ao trabalhador o direito de não responder."]]};

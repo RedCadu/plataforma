@@ -1,0 +1,22 @@
+/* ENEM · Aula 23. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:23,
+ titulo:"O desfecho do ENEM e suas funções",
+ frase:"A proposta não inventa um mundo novo. Ela <b>resolve o que o seu texto mostrou</b>, com <b>nome e endereço</b>.",
+ arte:"Uma caixa de correio sobre a folha de redação que recebe uma carta a cada etapa",
+ fim:"A sua proposta tem nome e endereço.",
+ ver:["Os cinco elementos: agente, ação, meio, finalidade e detalhamento", "A pergunta que acha cada um deles", "Como a proposta responde aos dois desenvolvimentos"],
+ numeros:[["200", "pontos é o valor da competência 5, a da proposta.", "Cartilha do ENEM 2026, do Inep"], ["5", "elementos: agente, ação, meio, finalidade e detalhamento.", "Cartilha do ENEM 2026, do Inep"], ["Zero", "só na competência 5 para a proposta que fere os direitos humanos. As outras quatro continuam valendo.", "Cartilha do ENEM 2026, do Inep"], ["30", "linhas é o limite da folha. Guarde seis ou sete para a proposta.", "Cartilha do ENEM 2026, do Inep; a reserva de linhas é sugestão nossa"]],
+ videos:["quem"],
+ tema:null,
+ temaTitulo:"A promoção de hábitos alimentares saudáveis na prevenção de doenças crônicas no Brasil",
+ temaFrase:"A <b>promoção de hábitos alimentares saudáveis</b> na <b>prevenção de doenças crônicas</b> no Brasil",
+ lentes:["Promover é tornar possível. O texto vai propor acesso, e não bronca.", "A diarista hipertensa que devolve a verdura no caixa.", "Vergonha no caixa e culpa por alimentar os filhos com o que dá."],
+ lados:["Todos já ouviram que verdura faz bem", "A verdura não cabe na conta de muitos"],
+ caminhos:[["Escrevo “o governo deve conscientizar”", "Falta quase tudo.", "Pergunte cinco vezes: quem? faz o quê? como? para quê? qual é o detalhe?", "Os cinco elementos aparecem."], ["Minha proposta não tem a ver com o texto", "Falei de preço e propus palestra.", "Releia o fim de cada desenvolvimento. A ação precisa mexer naquela causa.", "O projeto de texto fecha."], ["Não sei o que é detalhamento", "Esqueço sempre.", "Escolha um dos quatro e explique mais: quem é o agente, onde acontece, com que material.", "O quinto elemento entra em meia linha."]],
+ repare:"O parágrafo aponta a causa: o preço. Então a proposta precisa baixar o preço ou aproximar a feira. Se ela falasse só de campanha, a diarista continuaria no caixa.",
+ autores:[{"a": "Carolina Maria de Jesus", "b": "Quarto de Despejo", "r": "O custo de vida decide, a cada dia, o que os filhos vão comer.", "img": "/tema/8/i/carolina.webp"}],
+ jogo:[["“O Ministério do Desenvolvimento e Assistência Social, responsável pelo combate à fome,…”", "Agente e detalhamento", "Quem faz, com uma explicação sobre quem é."], ["“…deve abrir feiras de baixo custo nos bairros mais pobres…”", "Ação", "Mexe na causa mostrada, o preço."], ["“…por meio da compra direta de pequenos produtores da região…”", "Meio", "Responde ao “como”."], ["“…a fim de que a verdura receitada no posto também caiba no carrinho.”", "Finalidade", "Volta à cena do texto."]],
+ tarefa:"Copie as quatro partes do jogo em um período só. Depois troque a ação por outra que também resolva o preço e veja quais partes precisam mudar junto.",
+ paragrafo:[["k", "Entretanto, embora hábitos alimentares saudáveis previnam doenças crônicas, comer bem continua a ser privilégio no Brasil."], ["v", "De fato, no mercado, uma diarista hipertensa segura a orientação do médico em uma das mãos e as moedas na outra. A verdura não cabe na conta, e o macarrão instantâneo, cheio de sal, alimenta os três filhos."], ["a", "A escolha feita pelas moedas repete a rotina de Carolina Maria de Jesus, em “Quarto de Despejo”, na qual o custo de vida decide, a cada dia, a comida dos filhos da escritora."], ["g", "Assim, a prevenção receitada no consultório se perde no caixa, e a doença crônica se instala onde falta dinheiro para evitá-la."]]};
