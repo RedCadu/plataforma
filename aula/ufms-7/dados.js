@@ -2,7 +2,7 @@
 window.AULA={
  curso:"UFMS e PASSE",
  n:7,
- titulo:"Tópico 3 na prática: a tese que vira causa e consequência",
+ titulo:"A tese que vira causa e consequência",
  frase:"Texto consistente é aquele em que cada argumento <b>explica a tese</b>, e não outro assunto.",
  arte:"Uma fileira de peças em pé sobre a folha de redação, em que cada uma empurra a seguinte a cada etapa",
  fim:"Uma ideia empurrou a outra.",

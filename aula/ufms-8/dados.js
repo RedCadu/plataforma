@@ -2,7 +2,7 @@
 window.AULA={
  curso:"UFMS e PASSE",
  n:8,
- titulo:"Tópico 3 na prática: a tese que nasce da causa",
+ titulo:"A tese que nasce da causa",
  frase:"Diga a <b>causa</b> na tese. O desenvolvimento só tem três trabalhos: <b>apoiar</b>, <b>reafirmar</b> ou <b>contrastar</b>.",
  arte:"Um corte da terra sobre a folha de redação em que as raízes crescem a cada etapa, até nascer a flor",
  fim:"A sua tese tem raiz.",

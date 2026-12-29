@@ -2,7 +2,7 @@
 window.AULA={
  curso:"UFMS e PASSE",
  n:9,
- titulo:"Tópico 3: cada parte no seu lugar",
+ titulo:"Cada parte no seu lugar",
  frase:"Introdução <b>promete</b>, desenvolvimento <b>cumpre</b>, desfecho <b>fecha</b>. O corretor precisa ver as três sem procurar.",
  arte:"Um estojo sobre a folha de redação com um lugar para cada objeto, preenchido um a um a cada etapa",
  fim:"Tudo no seu lugar.",

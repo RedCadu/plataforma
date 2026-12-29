@@ -2,7 +2,7 @@
 window.AULA={
  curso:"UFMS e PASSE",
  n:11,
- titulo:"Tópico 3: o argumento que nasce da tese",
+ titulo:"O argumento que nasce da tese",
  frase:"Tire a tese. Se o argumento <b>continua de pé sozinho</b>, ele não era daquela tese.",
  arte:"Cinco velas sobre a folha de redação, acesas uma pela outra a cada etapa",
  fim:"Uma ideia acendeu a outra.",

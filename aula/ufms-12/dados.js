@@ -2,7 +2,7 @@
 window.AULA={
  curso:"UFMS e PASSE",
  n:12,
- titulo:"Tópico 3: o texto que anda em linha reta",
+ titulo:"O texto que anda em linha reta",
  frase:"Cada frase precisa <b>pegar algo da anterior</b> e <b>dar um passo</b>. Se só repete, parou. Se pula, perdeu.",
  arte:"Uma bola de boliche que avança em linha reta a cada etapa, sobre a folha de redação, até derrubar os pinos",
  fim:"Linha reta até o fim.",
