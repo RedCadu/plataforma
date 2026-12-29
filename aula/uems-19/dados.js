@@ -1,0 +1,22 @@
+/* UEMS · Aula 19. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:19,
+ titulo:"Compare o mundo com o que aconteceu aqui",
+ frase:"O exemplo de longe <b>apresenta o tema</b>. O de perto <b>convence</b>.",
+ arte:"Um avião de papel que voa do globo até uma casa, um trecho a cada etapa, sobre a folha de redação",
+ fim:"O mundo pousou aqui.",
+ ver:["Como comparar um fato do país com um fato do estado", "Como não deixar a data virar o assunto", "Como avançar depois da comparação"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:["metade"],
+ tema:null,
+ temaTitulo:"COP 30: hipocrisia ou oportunidade?",
+ temaFrase:"<b>COP 30</b>: <b>hipocrisia</b> ou <b>oportunidade</b>?",
+ lentes:["O “ou” pede posição. E a posição pode ser uma condição: oportunidade, se a promessa sair do palco.", "O ribeirinho que ouve no rádio a promessa e vê a fumaça na outra margem.", "Esperança, desconfiança e cansaço de discurso."],
+ lados:["O encontro colocou a floresta no centro da conversa", "A distância entre a fala e a prática continua grande"],
+ caminhos:[["Só sei falar de Belém", "O estado não entra.", "Lembre: em março de 2026, Campo Grande recebeu a COP15 das espécies migratórias, com o Pantanal na pauta.", "Você compara dois encontros e sai do óbvio."], ["Encho o texto de siglas", "O leitor se perde.", "Explique uma vez, em quatro palavras, e use “o encontro” no resto.", "A leitura fica leve."], ["Fico em cima do muro", "“Tem lados bons e ruins.”", "Diga qual pesa mais hoje e o que faria a balança virar.", "A tese responde ao “ou”."]],
+ repare:"A cena tem uma comparação pronta: o que se ouve “no rádio” e o que se vê “da canoa”. Leve o mesmo olhar para o rio Paraguai, e o parágrafo passa a ser daqui.",
+ autores:[{"a": "Carlos Nobre", "b": "Climatologista brasileiro", "r": "A Amazônia está perto de um ponto em que não se recupera sozinha.", "img": "/aula/i/nobre.webp"}],
+ jogo:[["“A ave que saiu daqui não leu o acordo. Ela só procura a lagoa no lugar de sempre.”", "Compara e avança", "Do papel para o Pantanal."], ["“A COP 30 foi em Belém, em 2025.”", "Informa", "E o que isso prova?"], ["“Toda conferência é inútil.”", "Exagero", "Um só exemplo contrário derruba a frase."], ["“O encontro foi oportunidade no palco. Falta ser oportunidade na margem.”", "Toma posição", "Responde ao “ou” com condição."]],
+ tarefa:"Escreva duas frases sobre o Pantanal: uma com o que foi prometido e outra com o que se vê. Junte as duas com “enquanto”.",
+ paragrafo:[["k", "Entretanto, embora a conferência de Belém tenha sido uma oportunidade histórica, a distância entre o discurso e a prática dá motivo para falar em hipocrisia."], ["v", "De fato, durante o encontro, um ribeirinho ouviu no rádio promessas de proteger a floresta. Da canoa, ele via a fumaça de uma queimada na outra margem e contava mais um mês de rio baixo."], ["a", "A fumaça na outra margem reforça o alerta do climatologista Carlos Nobre, para quem a Amazônia está muito perto de um ponto sem retorno, no qual a floresta deixaria de se recuperar sozinha."], ["g", "Assim, o encontro só terá valido a pena se a promessa feita no palco chegar à margem do rio antes do fogo."]]};

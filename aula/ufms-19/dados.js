@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 19. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:19,
+ titulo:"A comparação que explica o tema",
+ frase:"Comparar é colocar <b>duas coisas lado a lado</b> para que o leitor <b>enxergue uma delas melhor</b>.",
+ arte:"Uma balança sobre a folha de redação que recebe um peso a cada etapa, até ficar equilibrada",
+ fim:"A comparação ficou justa.",
+ ver:["Quando a comparação ajuda e quando desvia", "Como criar um vínculo claro entre a comparação e o tema", "Como avançar depois de comparar"],
+ numeros:[["1.000", "pontos é a nota máxima, em cinco tópicos de 200.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["15 a 30", "linhas na prova presencial. Fora disso, a nota é zero.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["100", "é a nota final de quem foge do tema. Os outros tópicos nem são lidos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Mesma regra", "na 3ª etapa do PASSE, com os mesmos cinco tópicos.", "Critérios de redação do PASSE, 3ª etapa, 2027"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"A inteligência artificial pode nos tornar menos humanos?",
+ temaFrase:"A <b>inteligência artificial</b> pode nos <b>tornar menos humanos</b>?",
+ lentes:["O verbo “tornar” fala de nós, e não da máquina. O tema é a pessoa que usa.", "O funcionário demitido por uma mensagem que ninguém leu antes de enviar.", "Frieza, alívio de quem manda e humilhação de quem recebe."],
+ lados:["A máquina ajuda a diagnosticar e a traduzir", "A pressa deixa a máquina falar no nosso lugar"],
+ caminhos:[["Comparo coisas que não combinam", "“A inteligência artificial é como um avião.”", "Pergunte o que as duas têm em comum. Se precisar de três linhas para explicar, troque.", "O leitor entende na primeira leitura."], ["Comparo e não volto ao tema", "Fico falando da carta e do telégrafo.", "Depois da comparação, a frase seguinte precisa ter a palavra do tema.", "O texto não sai do centro."], ["Só sei comparar com filme", "O robô do cinema aparece sempre.", "Compare com coisa de casa: a carta escrita à mão, o bilhete na geladeira.", "A ideia parece sua, porque é."]],
+ repare:"Há uma comparação escondida no azul: a máquina “calcula a próxima palavra”, e o sentido “vem de quem lê”. De um lado, conta. Do outro, gente.",
+ autores:[{"a": "Graça Nunes", "b": "Pesquisadora da USP em língua e computação", "r": "A máquina calcula a próxima palavra. Quem dá sentido é a pessoa.", "img": "/aula/i/grace.webp"}],
+ jogo:[["“A carta demorava, mas a mão tremia junto com a notícia.”", "Comparação que serve", "Mostra o que a mensagem pronta perdeu."], ["“A máquina é como o Sol, como o mar e como o vento.”", "Comparação que desvia", "Bonita e sem ligação."], ["“Antes, o chefe chamava à sala. Agora, o aviso chega pelo celular, com assinatura de ninguém.”", "Compara e avança", "Do ontem para o tema."], ["“Os robôs vão dominar o mundo.”", "Filme", "O tema fala de nós."]],
+ tarefa:"Complete três vezes: “Pedir desculpas pela inteligência artificial é como…”. Fique com a comparação que você explicaria a uma criança sem perder a força.",
+ paragrafo:[["k", "Entretanto, embora a inteligência artificial ajude a diagnosticar e a traduzir, a pressa em obedecer a ela pode tornar as pessoas menos humanas."], ["v", "De fato, uma gestora de recursos humanos pede ao programa uma mensagem de demissão. O texto sai gentil e correto, ela envia sem ler, e o funcionário descobre pelo celular o fim de vinte anos de trabalho."], ["a", "A gentileza sem ninguém por trás comprova o alerta da pesquisadora Graça Nunes, da Universidade de São Paulo, pois a máquina apenas calcula a próxima palavra, e o sentido vem de quem lê."], ["g", "Assim, o risco não está em uma máquina com sentimentos, e sim em uma pessoa disposta a dispensar os próprios."]]};

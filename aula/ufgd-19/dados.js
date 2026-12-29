@@ -1,0 +1,22 @@
+/* UFGD · Aula 19. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFGD",
+ n:19,
+ titulo:"O desfecho, parte 2: amarre os dois lados",
+ frase:"O desfecho junta <b>o lado 1 e o lado 2</b> e mostra <b>o valor que estava em jogo</b>.",
+ arte:"Duas partes unidas por um cadarço que sobe um cruzamento a cada etapa, até o laço",
+ fim:"Os dois lados estão amarrados.",
+ ver:["Como resumir os dois lados sem repetir as frases", "Como fechar com um valor humano, e não com uma ordem", "Quantas linhas guardar para o último parágrafo"],
+ numeros:[["10", "pontos é a nota máxima, em quatro competências de 2,5.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["15 a 30", "linhas. Fora disso, a nota é zero.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["4", "competências: escrita formal, tema com autoria, estrutura com plano de texto e coesão.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["Nível 5", "da competência 3 só vem com argumento e contra-argumento usados de forma crítica.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"A responsabilidade intergeracional e os desafios da cidadania socioambiental na preservação do futuro",
+ temaFrase:"A <b>responsabilidade intergeracional</b> e os desafios da <b>cidadania socioambiental</b> na <b>preservação do futuro</b>",
+ lentes:["“Intergeracional” quer dizer entre gerações: quem veio antes, quem está aqui, quem ainda vai nascer.", "O avô e o neto diante do córrego sujo.", "Saudade, vergonha e vontade de deixar algo melhor."],
+ lados:["A Constituição já faz da natureza um dever de todos", "A escolha de hoje raramente pensa em quem vem depois"],
+ caminhos:[["Meu final só repete", "Copio a tese com outras palavras.", "Escreva uma frase para cada lado e uma terceira que junte as duas.", "O fim traz algo que o começo ainda não tinha."], ["Meu final manda", "“O governo deve, a escola deve, todos devem.”", "Troque a ordem por um valor: herança, cuidado, confiança.", "O texto termina como a UFGD pede, sem proposta."], ["Fico sem linhas", "Fecho em uma linha e meia.", "Reserve quatro linhas no rascunho antes de começar a passar a limpo.", "O desfecho respira."]],
+ repare:"O verde serve de desfecho para a redação inteira: junta quem usa a natureza “como dono” e quem cuida dela “como herança”. São os dois lados em uma frase.",
+ autores:[{"a": "José Lutzenberger", "b": "Ambientalista gaúcho", "r": "O conforto de hoje não pode ser pago por quem ainda vai nascer.", "img": "/tema/59/i/lutz.webp"}],
+ jogo:[["“Entre a lei escrita e o rio sujo, sobra ao neto a conta do avô.”", "Amarra", "Os dois lados e a imagem do começo."], ["“Conclui-se que a natureza é importante.”", "Repete", "O leitor já sabia."], ["“O governo deve fiscalizar as fábricas por meio de multas.”", "Proposta", "A UFGD não pede."], ["“Cuidar do córrego é a forma mais simples de conversar com quem ainda não nasceu.”", "Valor", "Fecha com sentido, e não com ordem."]],
+ tarefa:"Escreva o desfecho antes do resto da redação. Três frases: uma para cada lado e uma que junte os dois. Depois escreva o texto que merece esse fim.",
+ paragrafo:[["k", "Entretanto, embora a proteção da natureza já seja dever de todos na Constituição, a responsabilidade com as próximas gerações ainda pesa pouco nas escolhas do presente."], ["v", "De fato, um avô mostra ao neto o córrego onde aprendeu a nadar. A água escura corre entre garrafas e espuma, uma fábrica funciona na margem, e o menino pergunta se o rio sempre teve cheiro ruim."], ["a", "O rio perdido entre o avô e o neto é o desastre temido pelo ambientalista gaúcho José Lutzenberger, para quem o bem-estar de hoje não pode ser pago pelas gerações futuras."], ["g", "Assim, a cidadania socioambiental começa quando alguém deixa de usar a natureza como dono e passa a cuidar dela como herança."]]};

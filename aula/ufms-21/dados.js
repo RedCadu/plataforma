@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 21. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:21,
+ titulo:"A voz de autoridade e o risco do senso comum",
+ frase:"Autor famoso <b>não salva</b> ideia comum. Ele só ajuda quando <b>explica o que você mostrou</b>.",
+ arte:"Um microfone antigo sobre a folha de redação que ganha uma peça a cada etapa, até soar",
+ fim:"Agora a sua voz tem autoridade.",
+ ver:["O que é voz de autoridade e quando ela soma", "Como reconhecer o senso comum escondido em frase bonita", "Como ligar o argumento à tese com um motivo"],
+ numeros:[["1.000", "pontos é a nota máxima, em cinco tópicos de 200.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["15 a 30", "linhas na prova presencial. Fora disso, a nota é zero.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["100", "é a nota final de quem foge do tema. Os outros tópicos nem são lidos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Mesma regra", "na 3ª etapa do PASSE, com os mesmos cinco tópicos.", "Critérios de redação do PASSE, 3ª etapa, 2027"]],
+ videos:["citou"],
+ tema:null,
+ temaTitulo:"“Tudo bem não estar bem?”: a tristeza em tempos de felicidade compulsória",
+ temaFrase:"“<b>Tudo bem não estar bem?</b>”: a <b>tristeza</b> em tempos de <b>felicidade compulsória</b>",
+ lentes:["“Compulsória” é obrigatória. A pergunta entre aspas imita o que se ouve por aí.", "A mulher enlutada que sorri na foto e chora no banheiro.", "Luto, vergonha de estar triste e medo de estragar a festa."],
+ lados:["Hoje se fala mais sobre emoções", "A pessoa triste ainda precisa pedir licença"],
+ caminhos:[["Cito autor para impressionar", "Ele não explica nada.", "Tire o nome e leia. Se a frase continuar igual, o autor não fazia falta.", "Você só usa repertório que trabalha."], ["Caio no senso comum", "“As redes sociais mostram só o lado bom.”", "Todos escrevem isso. Procure um lugar menos óbvio: o trabalho, a festa, o cartaz.", "A ideia volta a ser sua."], ["Trato tristeza como doença", "Falo só de remédio e diagnóstico.", "O tema fala do direito de ficar triste. Fique nele.", "Você não troca de assunto."]],
+ repare:"O cartaz diz “sorria, você é capaz”. Ninguém precisou explicar o que é felicidade compulsória. A cena mostrou, e o samba veio explicar por que ela machuca.",
+ autores:[{"a": "Vinicius de Moraes e Baden Powell", "b": "Samba da Bênção", "r": "Sem um pouco de tristeza, não há samba.", "img": "/tema/196/i/vinicius.webp"}],
+ jogo:[["“Como diz o ditado, depois da tempestade vem a bonança.”", "Senso comum", "É o cartaz de novo."], ["“O samba pede tristeza para ser bonito. A empresa pede sorriso para a foto.”", "Autoridade que trabalha", "A canção explica a cena."], ["“Segundo um grande poeta, a vida é bela.”", "Autor de enfeite", "Quem? E daí?"], ["“Quem proíbe a tristeza também proíbe o consolo.”", "Ideia própria", "Vai além do óbvio."]],
+ tarefa:"Pegue o repertório que você mais usa. Escreva ao lado dele três temas em que ele serve e três em que ele só enfeita. Respeite a lista no dia da prova.",
+ paragrafo:[["k", "Entretanto, embora se fale mais sobre emoções, a tristeza continua sem lugar em tempos de felicidade compulsória."], ["v", "De fato, no trabalho, uma mulher enlutada recebe um cartaz com a frase “sorria, você é capaz” e o convite para a festa da equipe. Ela vai, tira a foto ao lado do bolo, elogia a música e chora no banheiro."], ["a", "O choro escondido contraria o “Samba da Bênção”, de Vinicius de Moraes e Baden Powell, no qual a beleza da canção precisa de um bocado de tristeza, pois a dor também faz parte de quem sente."], ["g", "Assim, dizer a verdade sobre um dia ruim não é fraqueza, mas a primeira forma de pedir companhia."]]};

@@ -1,0 +1,22 @@
+/* UEMS · Aula 21. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:21,
+ titulo:"Quem fala por aqui: a voz que explica o problema",
+ frase:"Autoridade não é só <b>quem escreveu livro</b>. É também <b>quem viveu a fila</b>, quando o texto sabe ouvir.",
+ arte:"Um rádio sobre a folha de redação que ganha uma peça a cada etapa, até tocar",
+ fim:"A voz daqui está no ar.",
+ ver:["Como juntar a voz do especialista e a voz de quem espera", "Como usar a distância do estado como argumento", "Como evitar a frase que todo mundo já escreveu sobre saúde"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"A mercantilização da saúde e os dilemas da equidade no acesso a tratamentos médicos",
+ temaFrase:"A <b>mercantilização da saúde</b> e os dilemas da <b>equidade no acesso</b> a <b>tratamentos médicos</b>",
+ lentes:["Mercantilizar é transformar em produto. Equidade é dar mais a quem precisa de mais.", "O paciente do interior que viaja de madrugada para uma consulta em Campo Grande.", "Medo do diagnóstico, cansaço da estrada e sensação de valer menos."],
+ lados:["O país tem um sistema público para todos", "Quem paga é atendido antes"],
+ caminhos:[["Só digo que a saúde é um caos", "É a frase de todos.", "Mostre a distância: quantas horas de estrada separam a cidade pequena do especialista?", "O argumento fica daqui."], ["Misturo SUS com plano", "Não sei quem faz o quê.", "Uma linha para cada um: a rede pública atende a todos, e o plano atende a quem paga.", "O dilema aparece."], ["Cito o especialista e esqueço o paciente", "O texto fica frio.", "Primeiro a pessoa na estrada. Depois o estudioso que explica a estrada.", "As duas vozes se somam."]],
+ repare:"São dois pacientes, um pedido de exame e duas esperas. A comparação diz “equidade” sem usar a palavra. No nosso estado, acrescente a estrada, e o parágrafo cresce.",
+ autores:[{"a": "Jairnilson Paim", "b": "Sanitarista, estudioso do SUS", "r": "Quando falta recurso na rede pública, o particular parece a única saída.", "img": "/aula/i/paim.webp"}],
+ jogo:[["“A saúde pública no Brasil é um caos.”", "Senso comum", "Cabe em qualquer redação."], ["“Entre a cidade pequena e o especialista há uma estrada, e nem todos têm carro.”", "Voz daqui", "Distância vira argumento."], ["“O exame é o mesmo. O calendário, não.”", "Ideia própria", "Resume a equidade em duas frases."], ["“Todo médico só pensa em dinheiro.”", "Acusação", "Generaliza e perde a razão."]],
+ tarefa:"Pergunte a alguém da sua família quanto tempo esperou por uma consulta e até onde precisou ir. Escreva a resposta em três linhas, sem o nome da pessoa.",
+ paragrafo:[["k", "Entretanto, embora o país tenha um sistema público e universal, a mercantilização da saúde cria dilemas de equidade no acesso a tratamentos médicos."], ["v", "De fato, dois pacientes recebem o mesmo pedido de exame. Quem tem plano marca para a quinta-feira, e quem depende da rede pública entra em uma fila de oito meses, com o nódulo no mesmo lugar."], ["a", "A espera de oito meses reforça o alerta do sanitarista Jairnilson Paim, estudioso do SUS, pois a falta de recursos na rede pública faz a compra de um serviço particular parecer a única saída."], ["g", "Assim, a doença é igual para os dois, mas a chance de cura passa a depender do bolso."]]};

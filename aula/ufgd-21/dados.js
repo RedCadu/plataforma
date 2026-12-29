@@ -1,0 +1,22 @@
+/* UFGD · Aula 21. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFGD",
+ n:21,
+ titulo:"Análise de redação: a introdução que já é um projeto",
+ frase:"A introdução de um bom texto funciona como <b>mapa</b>. Quem lê <b>sabe aonde vai chegar</b>.",
+ arte:"Um mapa que se desenrola a cada etapa sobre a folha de redação, até mostrar o ponto de chegada",
+ fim:"O leitor já sabe aonde você vai.",
+ ver:["Como tirar o projeto de texto de dentro de uma introdução", "Como abrir um tema duro sem frase feita", "Como tratar do racismo com precisão e respeito"],
+ numeros:[["10", "pontos é a nota máxima, em quatro competências de 2,5.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["15 a 30", "linhas. Fora disso, a nota é zero.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["4", "competências: escrita formal, tema com autoria, estrutura com plano de texto e coesão.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["Nível 5", "da competência 3 só vem com argumento e contra-argumento usados de forma crítica.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"]],
+ videos:["metade"],
+ tema:null,
+ temaTitulo:"A persistência do preconceito racial: sistema arraigado na cultura de uma sociedade contraditória (tema de treino do curso)",
+ temaFrase:"A <b>persistência</b> do <b>preconceito racial</b>: sistema <b>arraigado na cultura</b> de uma <b>sociedade contraditória</b>",
+ lentes:["“Persistência” diz que já devia ter acabado. “Contraditória” diz que o país nega o que faz.", "O jovem negro seguido pelo segurança enquanto escolhe um tênis.", "Humilhação, raiva contida e cansaço de provar inocência."],
+ lados:["O país se orgulha da mistura e pune o racismo na lei", "O preconceito continua no gesto que ninguém assume"],
+ caminhos:[["Fico só na escravidão", "O texto para no passado.", "Uma linha para a origem e o resto para hoje: a loja, a vaga, a piada.", "“Persistência” é respondida."], ["Uso palavras que ferem", "Repito a ofensa para mostrar.", "Descreva o gesto, e não o insulto. O leitor entende.", "A denúncia fica forte e respeitosa."], ["Não acho a contradição", "Só digo que existe racismo.", "Procure o discurso bonito e o gesto feio na mesma cena.", "A palavra mais difícil do tema aparece."]],
+ repare:"As quatro peças do tema estão no preto: persistência, preconceito racial, cultura arraigada e sociedade contraditória. A cena só precisa mostrar a contradição, e ela está no sorriso.",
+ autores:[{"a": "Abdias Nascimento", "b": "O Genocídio do Negro Brasileiro", "r": "A democracia racial é uma fachada que esconde o racismo de todo dia.", "img": "/aula/i/abdias.webp"}],
+ jogo:[["“O Brasil gosta de se ver misturado e não gosta de ver quem fica de fora da foto.”", "Mapa", "Já promete os dois lados."], ["“O racismo é um assunto muito delicado.”", "Rodeio", "Diga o que ele faz."], ["“A lei pune o insulto, e o costume protege o olhar.”", "Projeto em uma frase", "Lado 1 e lado 2."], ["“Hoje em dia o preconceito quase não existe.”", "Nega o tema", "A frase-tema afirma que ele persiste."]],
+ tarefa:"Leia a introdução de um colega e, sem ler o resto, escreva em duas linhas o que você acha que vem depois. Mostre a ele. Se você errar, a introdução precisa de ajuste.",
+ paragrafo:[["k", "Entretanto, embora o país se orgulhe da mistura, a persistência do preconceito racial revela uma cultura arraigada e uma sociedade contraditória."], ["v", "De fato, um jovem negro escolhe o tênis para o primeiro dia de emprego, e o segurança passa a segui-lo entre as prateleiras. No caixa, a atendente sorri e garante não ver cor em ninguém."], ["a", "O sorriso ao lado da vigilância é a contradição denunciada por Abdias Nascimento, em “O Genocídio do Negro Brasileiro”, para quem a democracia racial é uma fachada, capaz de esconder o racismo e de calar quem o sofre."], ["g", "Assim, o preconceito persiste menos pelo insulto declarado e mais pela gentileza de quem jura não enxergar a diferença."]]};

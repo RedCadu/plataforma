@@ -1,0 +1,22 @@
+/* ENEM · Aula 20. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:20,
+ titulo:"O que é desenvolver um texto, parte 1: a sua opinião",
+ frase:"Desenvolver começa pela <b>opinião</b>. Sem ela, os dados e os autores <b>não sabem o que fazer</b>.",
+ arte:"Um megafone sobre a folha de redação que ganha mais uma onda de som a cada etapa",
+ fim:"A sua opinião chegou primeiro.",
+ ver:["Os três conteúdos de um desenvolvimento: opinião, fato e informação", "Como transformar opinião em frase impessoal", "Como saber se a opinião é forte o bastante"],
+ numeros:[["1.000", "pontos é a nota máxima, somando cinco competências de 200.", "Cartilha do ENEM 2026, do Inep"], ["5", "competências, e só a última pede proposta de intervenção.", "Cartilha do ENEM 2026, do Inep"], ["30", "linhas é o limite da folha.", "Cartilha do ENEM 2026, do Inep"], ["7", "linhas ou menos zeram a redação.", "Cartilha do ENEM 2026, do Inep"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"O valor do serviço voluntário e do compromisso cívico na formação do cidadão",
+ temaFrase:"O valor do <b>serviço voluntário</b> e do <b>compromisso cívico</b> na <b>formação do cidadão</b>",
+ lentes:["Voluntário é quem ajuda. Compromisso cívico é quem continua. O tema junta os dois para falar de formação.", "A família que volta a pedir ajuda em março, quando ninguém mais lembra.", "Alegria de doar, vontade de aparecer e esquecimento."],
+ lados:["O brasileiro se move diante da tragédia", "A ajuda de um dia não forma um cidadão"],
+ caminhos:[["Não tenho opinião sobre isso", "O tema não me toca.", "Pense em uma vez em que você ajudou. Você voltou lá? A resposta é a sua opinião.", "O texto nasce de algo verdadeiro."], ["Minha opinião é igual à de todos", "“Ajudar é importante.”", "Acrescente uma condição: ajudar é pouco quando…", "A frase deixa de ser óbvia."], ["Escrevo em primeira pessoa", "“Na minha opinião…”", "Apague essas palavras e veja que a frase continua de pé.", "A opinião fica, e o “eu” sai."]],
+ repare:"O verde é pura opinião, sem “eu acho”: “a doação de um dia alivia a fome, e o compromisso de um ano inteiro forma um cidadão”. Alguém pode discordar, e é por isso que ela vale.",
+ autores:[{"a": "Herbert de Souza, o Betinho", "b": "Sociólogo, criador da Ação da Cidadania", "r": "Solidariedade é dever de todo dia, e não campanha de Natal.", "img": "/tema/189/i/betinho.webp"}],
+ jogo:[["“Ajudar uma vez alivia. Ajudar sempre educa.”", "Opinião forte", "Curta, e dá para discutir."], ["“Eu acho muito bonito ser voluntário.”", "Opinião frouxa", "Tire o “eu acho” e diga por quê."], ["“A Ação da Cidadania se organizou em comitês de bairro.”", "Informação", "Prova algo, mas ainda não opina."], ["“Quem doa e fotografa ensina a fotografar.”", "Opinião forte", "Tem crítica e tem imagem."]],
+ tarefa:"Escreva cinco opiniões sobre o tema em cinco minutos, sem parar. Risque as que o seu colega também escreveria. A que sobrar é a sua tese.",
+ paragrafo:[["k", "Entretanto, embora o brasileiro se mova diante de grandes tragédias, o serviço voluntário e o compromisso cívico ainda ocupam pouco espaço na formação do cidadão."], ["v", "De fato, no Natal, uma turma arrecada alimentos, tira fotos com as caixas e recebe elogios da escola. Em março, a mesma família volta a pedir ajuda, e ninguém da turma lembra o endereço."], ["a", "O endereço esquecido mostra a diferença entre a campanha e o projeto do sociólogo Betinho, criador da Ação da Cidadania, movimento organizado em comitês de bairro para tratar a solidariedade como dever permanente."], ["g", "Assim, a doação de um dia alivia a fome, e o compromisso de um ano inteiro forma um cidadão."]]};

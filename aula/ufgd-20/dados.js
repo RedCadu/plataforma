@@ -1,0 +1,22 @@
+/* UFGD · Aula 20. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFGD",
+ n:20,
+ titulo:"Análise de redação: a prova de 2023",
+ frase:"Analisar uma redação é perguntar, a cada frase: <b>o que ela faz aqui?</b>",
+ arte:"Uma luminária que se ergue a cada etapa e acende as linhas da folha de redação",
+ fim:"Linha por linha, nada ficou no escuro.",
+ ver:["Como ler um tema longo e cheio de palavras abstratas", "O que observar em uma redação feita na prova", "Como trocar “democracia” e “dignidade” por gente"],
+ numeros:[["10", "pontos é a nota máxima, em quatro competências de 2,5.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["15 a 30", "linhas. Fora disso, a nota é zero.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["4", "competências: escrita formal, tema com autoria, estrutura com plano de texto e coesão.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["Nível 5", "da competência 3 só vem com argumento e contra-argumento usados de forma crítica.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"]],
+ videos:["metade", "isso"],
+ tema:null,
+ temaTitulo:"Democracia e cidadania, institutos complementares para a promoção da justiça social e consolidação da dignidade humana (prova da UFGD, 2023)",
+ temaFrase:"<b>Democracia e cidadania</b>, institutos <b>complementares</b> para a promoção da <b>justiça social</b> e consolidação da <b>dignidade humana</b>",
+ lentes:["“Complementares” é a palavra que organiza tudo: uma não funciona sem a outra.", "A faxineira que agradece a água como se fosse presente.", "Gratidão fora do lugar, humilhação e vontade de participar."],
+ lados:["O voto e a Constituição garantem a democracia no papel", "O direito recebido como favor enfraquece o cidadão"],
+ caminhos:[["O tema é abstrato demais", "Não sei por onde começar.", "Procure uma cena em que alguém precise pedir o que já é direito: a água, a vaga, a consulta.", "A ideia grande ganha corpo."], ["Só falo de democracia", "A cidadania some.", "Uma linha para cada uma: o voto é democracia; cobrar depois do voto é cidadania.", "Você mostra por que elas se completam."], ["Uso a prova para atacar político", "O texto vira briga.", "Critique o costume, e não a pessoa: o favor, o apadrinhamento, a promessa.", "O argumento vale para qualquer governo."]],
+ repare:"O tema tem quatro ideias abstratas, e todas aparecem: democracia, cidadania, justiça social e dignidade. O que segura as quatro é uma coisa simples, a torneira.",
+ autores:[{"a": "José Murilo de Carvalho", "b": "Cidadania no Brasil", "r": "No Brasil, muitos direitos sociais chegaram antes da liberdade política e foram vistos como favor.", "img": "/aula/i/murilo.webp"}],
+ jogo:[["“A democracia e a cidadania são conceitos fundamentais.”", "O que ela faz?", "Nada. Pode sair."], ["“Quem vota e não cobra entrega metade do que tem.”", "Tese", "Liga as duas ideias do tema."], ["“A torneira aberta virou dívida.”", "Prova", "A cena vira argumento em cinco palavras."], ["“Portanto, dignidade é não precisar agradecer pelo básico.”", "Desfecho", "Fecha com valor."]],
+ tarefa:"Pegue uma redação sua já corrigida. Ao lado de cada frase, escreva um verbo: apresenta, defende, prova, explica, fecha. Reescreva as que ficaram sem verbo.",
+ paragrafo:[["k", "Entretanto, embora a democracia garanta o voto, a cidadania capaz de promover justiça social e dignidade humana ainda falta a muitos brasileiros."], ["v", "De fato, uma faxineira pede a ligação de água para a rua e ouve do vereador a promessa de um favor. Ela agradece, leva a notícia às vizinhas e, na eleição seguinte, sente a obrigação de retribuir."], ["a", "O direito recebido como presente confirma a análise do historiador José Murilo de Carvalho, em “Cidadania no Brasil”, pois boa parte dos direitos sociais do país veio de cima, em tempo de ditadura, e ensinou o povo a esperar mais do Estado e a participar menos."], ["g", "Assim, a democracia só consolida a dignidade no dia em que a torneira aberta deixa de valer um voto e passa a ser apenas um direito cumprido."]]};

@@ -1,0 +1,22 @@
+/* UEMS · Aula 20. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:20,
+ titulo:"Uma porta pequena, uma rua conhecida",
+ frase:"Quem escreve sobre <b>a própria rua</b> não precisa <b>imitar ninguém</b>.",
+ arte:"Uma rua de casinhas sobre a folha de redação que acende mais uma a cada etapa",
+ fim:"A rua que você conhece virou argumento.",
+ ver:["Como começar por um detalhe do lugar onde você mora", "Como levar o detalhe até o Brasil da frase-tema", "O que fazer quando o tema não cita o estado"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"A necessidade de se estabelecer o consumo sustentável no Brasil",
+ temaFrase:"A <b>necessidade</b> de se <b>estabelecer</b> o <b>consumo sustentável</b> no Brasil",
+ lentes:["“Estabelecer” é tornar regra, e não campanha. O tema quer hábito.", "A blusa usada uma vez que termina na mão da catadora.", "Prazer da compra, culpa pequena e cansaço de quem separa o lixo dos outros."],
+ lados:["Muita gente já sabe separar o lixo", "A compra continua mais rápida do que o cuidado"],
+ caminhos:[["Escrevo sobre o planeta", "Não aparece nenhuma pessoa.", "Comece pelo saco preto na calçada da sua rua. Quem abre? O que encontra?", "O problema ganha rosto."], ["O tema não fala do estado", "Acho que não posso falar.", "Pode. O tema diz “no Brasil”, e a sua cidade fica nele.", "O exemplo fica verdadeiro."], ["Termino em “cada um deve fazer a sua parte”", "É frase pronta.", "Diga qual é a primeira parte: não comprar.", "O fim traz uma ideia."]],
+ repare:"Repare no caminho da blusa: loja, armário, saco preto, mão da catadora. O detalhe anda pela cidade inteira e leva o leitor junto.",
+ autores:[{"a": "Marcos Prado", "b": "Estamira", "r": "A catadora vê no lixo os valores que a sociedade jogou fora.", "img": "/aula/i/estamira.webp"}],
+ jogo:[["“Na minha rua, o caminhão passa às sete. A catadora passa às seis.”", "Porta pequena", "Uma cena de bairro com ideia dentro. Na folha, troque “minha” pelo nome da cidade."], ["“O consumo é um problema mundial.”", "Porta grande demais", "O leitor não sabe por onde entrar."], ["“O lixo tem endereço. A culpa, não.”", "Ideia própria", "Curta e discutível."], ["“Devemos reciclar.”", "Conselho", "E o que vem antes do lixo?"]],
+ tarefa:"Fique cinco minutos olhando o lixo de uma casa, a sua ou a da escola. Anote três coisas que ainda serviam. Uma delas abre a sua redação.",
+ paragrafo:[["k", "Entretanto, embora a reciclagem seja conhecida, estabelecer o consumo sustentável no Brasil ainda esbarra na cultura do descarte."], ["v", "De fato, uma loja troca a coleção toda semana e queima o preço no domingo. A blusa usada uma vez vai para o saco preto, junto com a etiqueta, e termina na mão de uma catadora."], ["a", "A blusa quase nova no aterro dá força à personagem de “Estamira”, documentário de Marcos Prado sobre uma catadora do Rio de Janeiro, para quem o verdadeiro lixo são os valores falidos da sociedade."], ["g", "Assim, separar o plástico do papel é o segundo passo, porque o primeiro acontece antes, na hora de não comprar."]]};

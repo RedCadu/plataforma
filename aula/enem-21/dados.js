@@ -1,0 +1,22 @@
+/* ENEM · Aula 21. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:21,
+ titulo:"O que é desenvolver um texto, parte 2: o fato que segura a opinião",
+ frase:"Opinião sem fato é <b>palpite</b>. Fato sem opinião é <b>notícia</b>. A redação precisa dos <b>dois juntos</b>.",
+ arte:"Um balão preso à folha de redação por mais uma corda a cada etapa",
+ fim:"A opinião voa, e o fato segura.",
+ ver:["O que conta como fato em uma redação", "Como usar uma cena quando você não tem número", "Como ligar o fato à opinião na mesma frase"],
+ numeros:[["1.000", "pontos é a nota máxima, somando cinco competências de 200.", "Cartilha do ENEM 2026, do Inep"], ["5", "competências, e só a última pede proposta de intervenção.", "Cartilha do ENEM 2026, do Inep"], ["30", "linhas é o limite da folha.", "Cartilha do ENEM 2026, do Inep"], ["7", "linhas ou menos zeram a redação.", "Cartilha do ENEM 2026, do Inep"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"O papel das bibliotecas e espaços de leitura na formação crítica da juventude",
+ temaFrase:"O papel das <b>bibliotecas</b> e <b>espaços de leitura</b> na <b>formação crítica</b> da <b>juventude</b>",
+ lentes:["Formação crítica é aprender a perguntar. O tema quer o papel do lugar, e não só do livro.", "O menino que chega depois da aula e encontra a porta fechada.", "Curiosidade que esfria e abandono."],
+ lados:["O celular oferece milhões de textos", "Ninguém ali ajuda a escolher o próximo"],
+ caminhos:[["Não sei nenhum número", "Acho que não tenho fato.", "Conte uma cena comum e verdadeira: biblioteca que abre três tardes, livro em caixa.", "A cena vale como prova."], ["Uso número que não lembro direito", "Escrevo “cerca de 80%”.", "Na dúvida, tire o número. Use “boa parte” ou “muitas escolas”.", "Você não corre o risco de inventar."], ["O fato fica sozinho", "Conto e mudo de frase.", "Junte com “e, por isso” no rascunho. Depois troque por algo melhor.", "O fato trabalha para a opinião."]],
+ repare:"O vermelho é só fato: três tardes por semana, goteira, caixa, porta fechada. A opinião aparece no verde. Cada um no seu lugar, e os dois ligados pela porta.",
+ autores:[{"a": "Castro Alves", "b": "O Livro e a América", "r": "O poeta sonha com livros espalhados à mão cheia, para fazer o povo pensar.", "img": "/aula/i/castro.webp"}],
+ jogo:[["“A biblioteca abre três tardes por semana.”", "Fato", "Ainda falta dizer o que ele prova."], ["“A leitura transforma vidas.”", "Opinião sem fato", "Mostre uma vida."], ["“O aluno que só tem a tarde livre encontra a porta fechada, e a pergunta volta para casa sem resposta.”", "Fato e opinião", "Os dois na mesma frase."], ["“Pesquisas indicam que 97% dos jovens não leem.”", "Número sem dono", "Quem disse? Se não sabe, não use."]],
+ tarefa:"Escolha uma opinião sua sobre a escola. Escreva três fatos que você viu, com hora e lugar. Junte o melhor deles à opinião em uma frase só.",
+ paragrafo:[["k", "Entretanto, embora o celular ofereça milhões de textos, as bibliotecas e os espaços de leitura fazem falta na formação crítica da juventude."], ["v", "De fato, a biblioteca do bairro abre só três tardes por semana, com goteira no teto e livros amarrados em caixas. Um menino chega depois da aula, encontra a porta fechada e volta para casa."], ["a", "A porta fechada ao menino apaga o sonho de Castro Alves, no poema “O Livro e a América”, de espalhar livros à mão cheia e fazer o povo pensar, pois quem não encontra a estante perde também a pergunta."], ["g", "Assim, cada biblioteca vazia deixa um leitor sozinho diante da tela, sem ninguém para indicar a próxima página."]]};

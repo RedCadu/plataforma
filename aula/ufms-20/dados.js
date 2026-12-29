@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 20. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:20,
+ titulo:"A abordagem específica do tema",
+ frase:"Tema grande pede <b>porta pequena</b>. Entre por <b>um detalhe</b> e chegue ao todo.",
+ arte:"Um prédio grande sobre a folha de redação e uma pessoa que chega mais perto da porta certa a cada etapa",
+ fim:"O tema é grande, a sua porta é uma só.",
+ ver:["A diferença entre tratar do tema e tratar de um ângulo dele", "Como escolher o detalhe que representa o problema", "Como voltar do detalhe para a pergunta do tema"],
+ numeros:[["1.000", "pontos é a nota máxima, em cinco tópicos de 200.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["15 a 30", "linhas na prova presencial. Fora disso, a nota é zero.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["100", "é a nota final de quem foge do tema. Os outros tópicos nem são lidos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Mesma regra", "na 3ª etapa do PASSE, com os mesmos cinco tópicos.", "Critérios de redação do PASSE, 3ª etapa, 2027"]],
+ videos:["citou"],
+ tema:null,
+ temaTitulo:"Entre likes e aplausos: a fama virou o maior valor social?",
+ temaFrase:"Entre <b>likes</b> e <b>aplausos</b>: a <b>fama</b> virou o <b>maior valor social</b>?",
+ lentes:["“Virou” indica mudança, e “maior” pede comparação com outros valores.", "O jovem que repete o abraço no asilo porque a gravação ficou escura.", "Vaidade, vontade de ser visto e vergonha quando a câmera desliga."],
+ lados:["A internet revela talento de quem não teria palco", "O aplauso passou a valer mais do que o motivo dele"],
+ caminhos:[["Falo de fama em geral", "Cito influenciador, jogador e cantor.", "Fique com uma cena só e descreva um gesto: o abraço repetido.", "O leitor enxerga e não esquece."], ["Meu detalhe é pequeno demais", "Paro no abraço.", "Depois da cena, responda: o que esse gesto diz sobre todos nós?", "O particular vira geral."], ["Esqueço a palavra “valor”", "Escrevo só sobre rede social.", "Diga qual valor perdeu lugar: a coragem, o cuidado, a verdade.", "A pergunta do tema é respondida."]],
+ repare:"O texto poderia ter dito “muitos influenciadores fingem”. Preferiu um abraço repetido “porque a primeira gravação ficou escura”. O detalhe acusa sozinho.",
+ autores:[{"a": "Machado de Assis", "b": "Teoria do Medalhão", "r": "O pai ensina ao filho que aparecer vale mais do que pensar.", "img": "/aula/i/medalhao.webp"}],
+ jogo:[["“Os famosos têm muitos seguidores.”", "Geral", "Todos sabem."], ["“O abraço foi gravado duas vezes, e nenhum dos dois foi dado.”", "Específico", "Uma cena e uma ideia."], ["“A fama sempre existiu, dos reis aos artistas.”", "Longe da pergunta", "O tema fala do que mudou."], ["“Quando o gesto precisa de plateia, o cuidado já saiu de cena.”", "Volta ao todo", "Do detalhe ao valor."]],
+ tarefa:"Escolha uma foto do seu celular que foi repetida até ficar boa. Conte a primeira tentativa em duas linhas. Aí pode estar o seu melhor argumento sobre a fama.",
+ paragrafo:[["k", "Entretanto, embora a internet revele talentos, a fama virou um valor social capaz de trocar o conteúdo pelo aplauso."], ["v", "De fato, um jovem visita um asilo, distribui abraços e pede para repetir a cena, porque a primeira gravação ficou escura. Os likes chegam aos milhares, o jovem agradece aos seguidores e não guarda o nome de nenhum morador."], ["a", "O abraço repetido para a câmera segue o conselho do pai em “Teoria do Medalhão”, de Machado de Assis, no qual o filho aprende a cuidar da publicidade e a evitar ideias próprias."], ["g", "Assim, a curtida mede quem foi visto, mas não diz se havia ali alguma coisa para ver."]]};

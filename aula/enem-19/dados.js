@@ -1,0 +1,22 @@
+/* ENEM · Aula 19. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:19,
+ titulo:"Estrutura argumentativa, parte 3: o fecho que devolve à tese",
+ frase:"O último período do parágrafo <b>responde ao primeiro</b>. Se ele abre outra porta, <b>o parágrafo não acabou</b>.",
+ arte:"Um colar em um busto escuro que ganha contas a cada etapa, até fechar com uma estrela",
+ fim:"A última conta encontrou a primeira.",
+ ver:["O que o fecho do parágrafo precisa fazer", "Como ligar o fecho do primeiro desenvolvimento ao começo do segundo", "A redação inteira em quatro duplas de frases"],
+ numeros:[["1.000", "pontos é a nota máxima, somando cinco competências de 200.", "Cartilha do ENEM 2026, do Inep"], ["5", "competências, e só a última pede proposta de intervenção.", "Cartilha do ENEM 2026, do Inep"], ["30", "linhas é o limite da folha.", "Cartilha do ENEM 2026, do Inep"], ["7", "linhas ou menos zeram a redação.", "Cartilha do ENEM 2026, do Inep"]],
+ videos:["isso"],
+ tema:null,
+ temaTitulo:"O desafio da inclusão de pessoas neurodivergentes no mercado de trabalho",
+ temaFrase:"O <b>desafio da inclusão</b> de <b>pessoas neurodivergentes</b> no <b>mercado de trabalho</b>",
+ lentes:["Inclusão é mais do que contratação. O tema quer saber o que acontece depois da assinatura.", "O analista autista em uma sala com vinte telefones e luz forte.", "Frustração de quem sabe fazer o trabalho e não consegue naquele barulho."],
+ lados:["A lei já reserva vagas", "A empresa contrata e não muda a sala"],
+ caminhos:[["Termino com outro assunto", "A última frase abre um tema novo.", "Releia a placa do parágrafo e feche com a mesma ideia, mais pesada.", "O parágrafo fica redondo."], ["Termino com frase de efeito vazia", "“E isso precisa mudar.”", "Diga quem perde o quê se nada mudar.", "O fecho vira argumento."], ["Não sei passar ao segundo desenvolvimento", "Começo com “além disso”.", "Comece com o que faltou: se o primeiro falou da sala, o segundo fala do colega.", "O texto anda, e o conectivo fica fácil."]],
+ repare:"A placa diz que a inclusão “termina na assinatura do contrato”. O fecho responde: a empresa “perde o talento contratado”. O contrato está nas duas pontas.",
+ autores:[{"a": "Romeu Sassaki", "b": "Inclusão", "r": "É a sociedade que precisa se adaptar às pessoas, e não o contrário.", "img": "/aula/i/sassaki.webp"}],
+ jogo:[["“Assim, a empresa paga pelo talento e desperdiça o talento.”", "Fecha", "Volta à ideia da abertura."], ["“Dessa forma, a escola também tem problemas.”", "Abre outra porta", "A escola não estava no parágrafo."], ["“Portanto, isso precisa mudar urgentemente.”", "Vazio", "Isso o quê? Mudar para quê?"], ["“O barulho da sala passa, então, a escolher quem fica.”", "Fecha", "Transforma a cena em ideia."]],
+ tarefa:"Copie só a primeira e a última frase de cada parágrafo da sua redação. Leia as quatro duplas em sequência. Elas precisam contar o texto inteiro.",
+ paragrafo:[["k", "Entretanto, embora a lei reserve vagas, a inclusão de pessoas neurodivergentes no mercado de trabalho ainda termina na assinatura do contrato."], ["v", "De fato, um analista autista, rápido com números, é colocado em uma sala com vinte telefones e luz forte. As instruções chegam aos gritos, ele erra, e o chefe conclui pela falta de perfil."], ["a", "O erro provocado pelo barulho dá razão a Romeu Sassaki, em “Inclusão”, para quem a sociedade deve se adaptar às pessoas, pois um fone de ouvido e uma ordem escrita resolveriam o problema."], ["g", "Assim, a empresa perde o talento contratado e culpa o funcionário por uma barreira criada por ela."]]};
