@@ -1,0 +1,22 @@
+/* UEMS · Aula 34. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:34,
+ titulo:"“E daí?”, perguntou o corretor daqui",
+ frase:"Exemplo do estado sem explicação é <b>cartão-postal</b>. O corretor <b>vira e procura a mensagem</b>.",
+ arte:"Um cartão-postal que vira e recebe o recado escrito, sobre a folha de redação",
+ fim:"O postal ganhou o seu recado.",
+ ver:["Como tirar a mensagem de um exemplo local", "O passo que falta depois do nome do lugar", "Como tratar criança e família sem acusar"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:["isso"],
+ tema:null,
+ temaTitulo:"Os influenciadores mirins e a cultura de likes: a linha tênue entre entretenimento e estímulo ao consumismo (prova da UFGD, 2021)",
+ temaFrase:"Os <b>influenciadores mirins</b> e a <b>cultura de likes</b>: a <b>linha tênue</b> entre <b>entretenimento</b> e <b>estímulo ao consumismo</b>",
+ lentes:["Linha tênue é linha fina: a brincadeira vira trabalho sem ninguém perceber a hora.", "O menino do laço que regrava a mesma queda sete vezes.", "Alegria de aparecer e cansaço de não poder errar."],
+ lados:["Mostrar talento diverte e anima", "A marca entra, e a brincadeira ganha horário"],
+ caminhos:[["Cito o lugar e paro", "“Em Camapuã, há laçadores mirins.”", "E daí? “O menino que laçava por gosto agora laça para vender bota.”", "O cartão ganha mensagem."], ["Acuso os pais", "“São irresponsáveis.”", "Mostre a pressão: o contrato, a conta do mês, o elogio.", "O texto fica justo."], ["Digo que internet faz mal", "É pouco.", "Mostre a linha: em que minuto a brincadeira virou serviço?", "Você responde ao tema."]],
+ repare:"O laço comprido é daqui. E daí? Daí que a sétima repetição mostra a linha tênue: a primeira foi diversão, a última foi propaganda. O exemplo trouxe a mensagem.",
+ autores:[{"a": "ECA Digital", "b": "Lei 15.211, de 2025", "r": "Desde março de 2026, conteúdo pago com criança precisa de autorização da Justiça.", "img": "/tema/22/i/ecadigital.webp"}],
+ jogo:[["“O laço comprido é tradição no estado.”", "Cartão-postal", "E daí?"], ["“O menino errou a laçada, e o vídeo foi apagado.”", "Com mensagem", "Criança já não pode errar."], ["“Bonito tem águas claras.”", "Cartão-postal", "O que isso prova?"], ["“A loja escolheu a cor da bota e a frase do menino.”", "Com mensagem", "Mostra quem manda."]],
+ tarefa:"Escolha uma festa ou um esporte da sua cidade. Escreva o que ele era antes das redes e o que virou depois. Termine respondendo “e daí?” em uma linha.",
+ paragrafo:[["k", "Entretanto, embora o vídeo comece como brincadeira, a cultura de likes empurra os influenciadores mirins para o outro lado da linha, onde o entretenimento vira estímulo ao consumismo."], ["v", "De fato, um menino de nove anos do interior do estado fica famoso com um vídeo de laço comprido. Uma loja manda botas, chapéu e um texto para decorar, e ele repete a mesma laçada sete vezes, até a etiqueta aparecer."], ["a", "A sétima laçada já não é brincadeira para o ECA Digital, lei federal com a exigência de autorização de um juiz para conteúdo pago ou impulsionado com a imagem de crianças."], ["g", "Assim, o laço prendeu o bezerro, a loja prendeu o público, e alguém precisa lembrar ao menino a hora do recreio."]]};

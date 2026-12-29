@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 36. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:36,
+ titulo:"O texto é uma conversa entre frases",
+ frase:"Cada frase <b>responde à anterior</b>. Se uma fala sozinha, <b>a conversa acabou</b>.",
+ arte:"Duas pessoas que conversam, com um balão novo a cada etapa, sobre a folha de redação",
+ fim:"Uma frase respondeu à outra.",
+ ver:["A diferença entre coesão e coerência", "Os quatro níveis do Tópico 4", "Como ouvir a conversa entre as suas frases"],
+ numeros:[["200", "pontos é o valor do Tópico 4, coesão e coerência.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["4", "níveis: 50, 100, 150 e 200 pontos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível IV", "pede partes bem articuladas, com nenhum ou quase nenhum engano.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível II", "é onde fica quem erra o conectivo com frequência.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"]],
+ videos:["ademais"],
+ tema:null,
+ temaTitulo:"O diálogo e a satisfação pessoal",
+ temaFrase:"O <b>diálogo</b> e a <b>satisfação pessoal</b>",
+ lentes:["O tema liga duas coisas: conversar e sentir-se bem. A pergunta escondida é: por que falar com o outro faz bem?", "O amigo que conta que perdeu o emprego, e a mesa muda de assunto.", "Alívio de ser ouvido e solidão de falar para ninguém."],
+ lados:["Todos têm o que dizer", "Poucos param para ouvir"],
+ caminhos:[["Minhas frases não se ouvem", "Uma fala de escola, a outra de praia.", "Escreva entre elas a pergunta que a segunda responde. Não há pergunta? Troque a frase.", "Nasce a coesão."], ["As frases se ligam, mas o sentido falha", "“Ele estava triste, por isso riu muito.”", "Leia só o sentido. Se não acontece na vida, explique ou corrija.", "Nasce a coerência."], ["Uso conectivo onde não há ligação", "A palavra tenta fazer o trabalho sozinha.", "Tire o conectivo. Se a ligação sumir, ela nunca existiu.", "Você conserta a ideia, e não a palavra."]],
+ repare:"Na mesa do vermelho, ninguém responde a ninguém. No seu texto, isso não pode acontecer: cada cor responde à anterior. A mesa falha, e o parágrafo funciona.",
+ autores:[{"a": "Graciliano Ramos", "b": "Vidas Secas", "r": "Na família de Fabiano, cada um fala para si. A cena mostra como é a vida sem resposta.", "img": "/tema/2/i/graciliano.webp"}],
+ jogo:[["“O amigo contou a notícia. Ninguém perguntou nada.”", "Conversam", "A segunda responde à primeira."], ["“O amigo contou a notícia. O céu estava azul.”", "Não conversam", "O que o céu faz aqui?"], ["“Portanto, o diálogo é bom, visto que é ruim.”", "Falha de coerência", "O sentido briga."], ["“Falou muito e não disse o principal.”", "Conversam", "Uma ideia completa a outra."]],
+ tarefa:"Copie um parágrafo seu com uma linha em branco entre as frases. Escreva em cada linha a pergunta que a próxima frase responde. Linha vazia é o lugar do conserto.",
+ paragrafo:[["k", "Entretanto, embora o diálogo traga satisfação pessoal, a troca verdadeira se torna rara em um tempo de muitas falas e pouca escuta."], ["v", "De fato, em uma mesa de lanchonete, quatro amigos falam ao mesmo tempo, cada um sobre o próprio vídeo. Um deles conta a perda do emprego, e o assunto muda antes do fim da frase."], ["a", "A notícia sem resposta repete uma cena de “Vidas Secas”, de Graciliano Ramos, na qual a família de Fabiano conversa em casa com frases soltas, sem ninguém prestar atenção às palavras do outro."], ["g", "Assim, o amigo volta para casa ainda mais só, pois a satisfação do diálogo não está em falar, e sim em ser ouvido."]]};

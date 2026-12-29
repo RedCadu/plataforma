@@ -1,0 +1,22 @@
+/* UEMS · Aula 38. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:38,
+ titulo:"“Embora” no chão da fábrica",
+ frase:"Reconheça <b>o que há de bom</b> com “embora”. Depois mostre <b>o que ninguém quis ver</b>.",
+ arte:"Uma fábrica que acende a cada etapa até as camisetas saírem na esteira, sobre a folha de redação",
+ fim:"O que nasceu aqui explica muita coisa.",
+ ver:["Como o “embora” deixa a crítica mais justa", "O verbo que muda depois dele", "Como criticar uma empresa ou um governo sem xingar"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:["ademais"],
+ tema:null,
+ temaTitulo:"A ética da inteligência emocional nas relações de trabalho contemporâneas",
+ temaFrase:"A <b>ética da inteligência emocional</b> nas <b>relações de trabalho</b> contemporâneas",
+ lentes:["Inteligência emocional é saber lidar com o que se sente. Ética é usar isso para o bem do outro também.", "A funcionária da limpeza que dá boa-tarde e ninguém responde.", "Humilhação pequena, repetida todos os dias."],
+ lados:["A empresa faz palestra sobre empatia", "O corredor continua sem bom-dia"],
+ caminhos:[["A minha crítica parece briga", "“As empresas são hipócritas.”", "Comece por “embora a empresa ofereça palestra,”. Depois mostre a cena.", "A crítica fica mais forte porque é justa."], ["Erro o verbo", "“Embora o frigorífico oferece.”", "Embora ofereça, embora pague, embora tenha.", "O Tópico 5 agradece."], ["Uso “embora” e “mas” juntos", "“Embora pague bem, mas trata mal.”", "Um só. Com “embora”, a segunda parte vem direto.", "A frase fica limpa."]],
+ repare:"A cena acontece em um escritório, mas podia ser no refeitório de um frigorífico do estado ou na portaria de um hotel de Bonito. O uniforme muda, e o silêncio é o mesmo.",
+ autores:[{"a": "Fernando Braga da Costa", "b": "Homens Invisíveis", "r": "O psicólogo trabalhou como gari na universidade e descobriu que o uniforme apagava o rosto dele.", "img": "/aula/i/uniforme.webp"}],
+ jogo:[["“Embora ofereça curso, a empresa não ouve a copeira.”", "Certo", "Reconhece e critica."], ["“Embora a fábrica tem refeitório, falta tempo.”", "Errado", "Embora tenha."], ["“Embora seja cansativo, mas ela gosta.”", "Errado", "Tire o “mas”."], ["“Ainda que o salário chegue em dia, falta respeito.”", "Certo", "“Ainda que” faz o mesmo serviço."]],
+ tarefa:"Escreva três críticas a algo da sua cidade, todas começando com “embora” e uma qualidade verdadeira. Leia para alguém que gosta do lugar. Se a pessoa concordar, funcionou.",
+ paragrafo:[["k", "Entretanto, embora a inteligência emocional apareça em cursos e anúncios de vaga, falta ética nas relações de trabalho contemporâneas."], ["v", "De fato, no fim da reunião sobre empatia, os diretores deixam copos e papéis na mesa. A funcionária da limpeza entra, dá boa-tarde, e a conversa continua como se a sala estivesse vazia."], ["a", "O boa-tarde sem resposta é a invisibilidade estudada pelo psicólogo Fernando Braga da Costa, autor de “Homens Invisíveis”, após anos de trabalho como gari na universidade, pois o uniforme apaga a pessoa."], ["g", "Assim, a emoção bem administrada vale pouco quando só reconhece quem ocupa o mesmo cargo."]]};

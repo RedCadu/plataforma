@@ -1,0 +1,22 @@
+/* ENEM · Aula 34. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:34,
+ titulo:"Competência 5: quatro jeitos de detalhar",
+ frase:"O quinto elemento é o que mais falta. <b>Detalhar</b> é responder a <b>mais uma pergunta</b>.",
+ arte:"Um barco à vela que ganha detalhes a cada etapa, sobre a folha de redação",
+ fim:"Agora dá para ver o barco.",
+ ver:["O que é detalhamento e onde ele pode entrar", "Quatro perguntas que criam detalhe", "Como não repetir a finalidade com outras palavras"],
+ numeros:[["200", "pontos é o valor da competência 5, a da proposta.", "Cartilha do ENEM 2026, do Inep"], ["5", "elementos: agente, ação, meio, finalidade e detalhamento.", "Cartilha do ENEM 2026, do Inep"], ["Zero", "só na competência 5 para a proposta que fere os direitos humanos. As outras quatro continuam valendo.", "Cartilha do ENEM 2026, do Inep"], ["30", "linhas é o limite da folha. Guarde seis ou sete para a proposta.", "Cartilha do ENEM 2026, do Inep; a reserva de linhas é sugestão nossa"]],
+ videos:["quem"],
+ tema:null,
+ temaTitulo:"A persistência da violência contra a mulher na sociedade brasileira (prova do ENEM, 2015)",
+ temaFrase:"A <b>persistência</b> da <b>violência contra a mulher</b> na <b>sociedade brasileira</b>",
+ lentes:["“Persistência” é a palavra da prova: há lei, há delegacia, e a violência continua. Por quê?", "A vizinha que aumenta a televisão para não ouvir.", "Medo de quem apanha e culpa de quem escuta."],
+ lados:["O país tem uma das leis mais conhecidas do mundo", "O socorro ainda chega depois do segundo grito"],
+ caminhos:[["Escrevo os quatro elementos e paro", "Falta o detalhe.", "Escolha o agente e responda: o que ele tem de especial? “O Ministério das Mulheres, responsável por essa política,”.", "O quinto elemento está pronto."], ["Meu detalhe repete a finalidade", "“Para diminuir a violência, a fim de reduzi-la.”", "Detalhe o meio: em que horário, em que lugar, com quem?", "A informação é nova."], ["Detalho tudo", "A proposta toma dez linhas.", "Um detalhe basta. Use onde ele ajuda a enxergar a ação.", "Sobra folha para o resto."]],
+ repare:"O parágrafo entrega o detalhe da proposta de presente: a demora de quinta a segunda. A ação pode ser “medida protetiva no mesmo dia, inclusive no fim de semana”. O detalhe veio da cena.",
+ autores:[{"a": "Maria da Penha", "b": "Sobrevivi, Posso Contar", "r": "Ela esperou 19 anos e 6 meses para ver o agressor preso. A lei de 2006 leva o seu nome.", "img": "/tema/21/i/penha.webp"}],
+ jogo:[["“O Ministério das Mulheres, responsável por essa política,”", "Detalha o agente", "Diz quem ele é."], ["“com plantão também aos sábados e domingos”", "Detalha o meio", "Diz quando."], ["“para que a vítima não volte sozinha para casa”", "Finalidade", "É objetivo, e não detalhe."], ["“de forma eficaz e eficiente”", "Enfeite", "Não acrescenta nada."]],
+ tarefa:"Pegue uma proposta sua e escreva quatro versões dela, cada uma com um detalhe diferente: quem, como, onde e quando. Leia para alguém e pergunte em qual delas a pessoa enxergou a cena.",
+ paragrafo:[["k", "Entretanto, embora o país tenha uma lei reconhecida, a violência contra a mulher persiste na sociedade brasileira porque a ajuda demora mais do que a agressão."], ["v", "De fato, uma vendedora registra a ocorrência na quinta, espera a medida protetiva na sexta e encontra o ex-marido no ponto de ônibus na segunda. O vizinho ouve o pedido de socorro e aumenta a televisão."], ["a", "A demora marca também a história de Maria da Penha, autora de “Sobrevivi, Posso Contar”, farmacêutica atingida por um tiro do marido e obrigada a esperar quase vinte anos até vê-lo preso."], ["g", "Assim, a violência persiste na distância entre o grito e a porta aberta, e cada dia de espera fica do lado do agressor."]]};

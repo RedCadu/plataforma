@@ -1,0 +1,22 @@
+/* ENEM · Aula 35. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:35,
+ titulo:"Inteligência artificial no estudo: peça perguntas, não respostas",
+ frase:"A ferramenta que <b>responde por você</b> atrapalha. A que <b>pergunta para você</b> ensina.",
+ arte:"Um robô que levanta uma placa com uma pergunta, sobre a folha de redação",
+ fim:"A pergunta continua sendo sua.",
+ ver:["O que é inteligência artificial, em uma frase simples", "Como transformar a ferramenta em alguém que pergunta", "O que nunca deixar por conta dela"],
+ numeros:[["Você comanda", "e ela executa. Quem aprende é você.", "Slides do Cadu, módulo 1"], ["Ela erra", "e erra com voz de certeza. Confira todo autor, data e número.", "Orientação do curso"], ["Zero IA", "na hora da prova. O que ela escreveu não entra na sala com você.", "Orientação do curso"], ["5", "competências para usar como régua quando pedir ajuda.", "Cartilha do ENEM 2026, do Inep"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"Inteligência artificial: aliada ou ameaça à aprendizagem dos estudantes?",
+ temaFrase:"<b>Inteligência artificial</b>: <b>aliada</b> ou <b>ameaça</b> à <b>aprendizagem</b> dos estudantes?",
+ lentes:["A pergunta traz “ou”, mas a resposta boa depende do uso: quem faz o esforço, o aluno ou a máquina?", "O aluno que copia a resolução e trava na prova com o mesmo exercício.", "Alívio na hora da tarefa e pânico na hora da prova."],
+ lados:["Ela tira dúvida às onze da noite", "Ela também tira de você a parte difícil, que é a que ensina"],
+ caminhos:[["Peço a redação pronta", "E mudo três palavras.", "Escreva primeiro. Depois peça: “faça cinco perguntas que meu texto não responde”.", "O texto continua seu e melhora."], ["Acredito em tudo que ela diz", "Ela inventou uma citação, e eu usei.", "Procure o autor e a obra em outro lugar. Não achou? Não use.", "O seu repertório fica seguro."], ["Tenho medo de usar", "Acho que é errado.", "Use como professora: peça explicação simples, exemplo e exercício. Nunca o texto.", "Você ganha ajuda sem perder autoria."]],
+ repare:"Leia o verde: a ferramenta entrega a resposta e leva embora o raciocínio. É a tese inteira em uma linha, e ela serve de aviso para o seu próprio estudo.",
+ autores:[{"a": "Miguel Nicolelis", "b": "Neurocientista brasileiro", "r": "O cérebro se adapta ao que faz todo dia. Se só copia, treina copiar.", "img": "/tema/187/i/nicolelis.webp"}],
+ jogo:[["“Escreva uma redação sobre este tema.”", "Pedido que atrapalha", "Ela treina, e você não."], ["“Leia a minha tese e me faça três perguntas difíceis.”", "Pedido que ensina", "Quem responde é você."], ["“Me dê uma citação bonita.”", "Pedido perigoso", "Ela pode inventar."], ["“Explique vírgula depois do sujeito com exemplos do meu texto.”", "Pedido que ensina", "Usa o seu erro como aula."]],
+ tarefa:"Escreva uma tese sobre o tema. Peça à ferramenta cinco perguntas sobre ela e responda a todas à mão, sem copiar nada. Reescreva a tese depois das respostas.",
+ paragrafo:[["k", "Entretanto, embora a inteligência artificial possa tirar dúvidas, o uso dela ameaça a aprendizagem quando substitui o esforço dos estudantes."], ["v", "De fato, diante de um problema de Matemática, um aluno fotografa a questão e copia a resolução em segundos. Na prova, sem o celular, lê o mesmo enunciado e não sabe por onde começar."], ["a", "O branco na hora da prova mostra o risco descrito pelo neurocientista Miguel Nicolelis, para quem o cérebro se adapta ao contexto e pode reduzir a própria capacidade ao nível dos sistemas digitais."], ["g", "Assim, a ferramenta entrega a resposta e leva embora o raciocínio, justamente a parte da tarefa capaz de ensinar."]]};

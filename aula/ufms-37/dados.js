@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 37. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:37,
+ titulo:"Chame a mesma coisa por outros nomes",
+ frase:"Repetir a palavra cansa. <b>Trocar por um nome novo</b> liga a frase e <b>ainda informa</b>.",
+ arte:"Um camaleão que muda de cor a cada etapa e continua o mesmo bicho, sobre a folha de redação",
+ fim:"Outro nome, a mesma coisa.",
+ ver:["Três trocas: sinônimo, nome geral e apagamento", "Como a troca acrescenta uma informação", "Quando repetir é melhor"],
+ numeros:[["200", "pontos é o valor do Tópico 4, coesão e coerência.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["4", "níveis: 50, 100, 150 e 200 pontos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível IV", "pede partes bem articuladas, com nenhum ou quase nenhum engano.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível II", "é onde fica quem erra o conectivo com frequência.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"Dilemas éticos envolvidos na utilização de ferramentas de inteligência artificial pelas pessoas em tarefas cotidianas (prova da UFMS, vestibular 2027)",
+ temaFrase:"<b>Dilemas éticos</b> envolvidos na utilização de ferramentas de <b>inteligência artificial</b> pelas pessoas em <b>tarefas cotidianas</b>",
+ lentes:["Dilema é escolha difícil, com perda dos dois lados. O tema fala do dia a dia, e não de robô gigante.", "O neto que pede à máquina a mensagem de pêsames para o amigo.", "Alívio de não errar e incômodo de não ter sentido."],
+ lados:["A ferramenta ajuda quem tem dificuldade", "Algumas palavras só valem se forem suas"],
+ caminhos:[["Repito “inteligência artificial” seis vezes", "A palavra ocupa o texto.", "Alterne: ferramenta, programa, máquina, assistente. Uma delas por frase.", "O texto fica leve."], ["Troco e ninguém entende", "“O mecanismo”, “o artefato”.", "Use um nome que o leitor ligue na hora ao primeiro.", "A ligação não se perde."], ["Tenho medo de apagar a palavra", "E repito o sujeito em toda frase.", "Se o sujeito é o mesmo, tire: “O neto digitou. Leu. Mudou uma palavra.”.", "A frase anda sozinha."]],
+ repare:"Siga as trocas: inteligência artificial, máquina, programa, tecnologia, ferramenta. Cinco nomes para a mesma coisa, e em nenhum momento o leitor se perde.",
+ autores:[{"a": "Dora Kaufman", "b": "Desmistificando a Inteligência Artificial", "r": "Professora da PUC-SP, estuda os efeitos éticos e sociais da inteligência artificial em linguagem simples.", "img": "/aula/i/kaufman.webp"}],
+ jogo:[["“O rapaz enviou o texto. O jovem não contou a verdade.”", "Sinônimo", "Rapaz e jovem são a mesma pessoa."], ["“Pediu três linhas ao programa. A ferramenta respondeu.”", "Nome geral", "Liga e varia."], ["“Digitou, leu e enviou.”", "Apagamento", "O sujeito nem precisou aparecer."], ["“O aparato tecnológico supracitado…”", "Troca ruim", "Ninguém fala assim."]],
+ tarefa:"Escolha a palavra que você mais repete na última redação. Escreva cinco nomes para ela. Troque três repetições e leia em voz alta.",
+ paragrafo:[["k", "Entretanto, embora a inteligência artificial poupe tempo em tarefas cotidianas, o uso dela traz dilemas éticos quando a pessoa entrega à máquina também o próprio afeto."], ["v", "De fato, um rapaz recebe a notícia da morte do pai de um amigo e não sabe o que escrever. Pede três linhas a um programa, troca o nome no começo, envia, e o amigo responde ter chorado com a mensagem mais bonita do dia."], ["a", "A mensagem emprestada ilustra a preocupação de Dora Kaufman, em “Desmistificando a Inteligência Artificial”, com os efeitos éticos de uma tecnologia já misturada à vida comum."], ["g", "Assim, a ferramenta acertou todas as palavras, e o rapaz ficou com o dilema de contar ou não a quem pertenciam."]]};

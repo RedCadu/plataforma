@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 34. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:34,
+ titulo:"A pergunta “e daí?”",
+ frase:"Depois de cada informação, o leitor pergunta <b>“e daí?”</b>. Responda <b>antes que ele desista</b>.",
+ arte:"Uma pista de bolinha em que cada pergunta leva à seguinte, sobre a folha de redação",
+ fim:"A pergunta levou você até o fim.",
+ ver:["Como transformar informação em defesa", "A pergunta que revela a frase sem função", "Quantas vezes perguntar em um parágrafo"],
+ numeros:[["200", "pontos é o valor do Tópico 2, organização e progressão textual.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["4", "níveis: 50, 100, 150 e 200 pontos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível IV", "pede informações e argumentos escolhidos e organizados em defesa da sua posição.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível II", "é o teto de quem se contradiz ou só usa os argumentos da proposta.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"]],
+ videos:["isso"],
+ tema:null,
+ temaTitulo:"Riscos dos jogos eletrônicos de azar entre menores de idade",
+ temaFrase:"<b>Riscos</b> dos <b>jogos eletrônicos de azar</b> entre <b>menores de idade</b>",
+ lentes:["O tema fala de menores de idade: a lei já proíbe. Então, por que eles jogam?", "O menino com o nome da casa de apostas no peito da camisa.", "Emoção de ganhar uma vez e segredo depois de perder."],
+ lados:["A lei protege no papel", "A camisa do time anuncia todos os domingos"],
+ caminhos:[["Dou o dado e mudo de assunto", "O leitor fica sem resposta.", "Escreva depois do dado: “isso importa porque…”. No texto final, apague essa ponte e deixe a resposta.", "A informação defende a tese."], ["Respondo com outra informação", "E o leitor pergunta de novo.", "Responda com consequência: o que acontece com alguém por causa disso?", "O raciocínio fecha."], ["Pergunto demais", "O parágrafo não acaba.", "Duas vezes por parágrafo é o bastante.", "Sobra espaço para o segundo argumento."]],
+ repare:"A camisa tem o nome de uma casa de apostas. E daí? O menino faz propaganda do que lhe faz mal. E daí? A proibição da lei perde para o domingo de futebol. Duas perguntas, um argumento.",
+ autores:[{"a": "Carlos Drummond de Andrade", "b": "Eu, Etiqueta", "r": "No poema, a pessoa veste tantas marcas que vira um cartaz que anda.", "img": "/aula/i/etiqueta.webp"}],
+ jogo:[["“O time tem patrocínio de aposta.”", "E daí?", "Falta a consequência."], ["“O menino aprende que apostar faz parte do jogo.”", "Respondeu", "Mostra o efeito."], ["“O celular do pai tem o aplicativo instalado.”", "E daí?", "Falta ligar ao menor."], ["“A senha do pai é o aniversário do filho.”", "Respondeu", "A proibição caiu em seis números."]],
+ tarefa:"Leia um parágrafo seu em voz alta e pergunte “e daí?” depois de cada ponto. Escreva a resposta na margem. As melhores respostas viram frases do texto.",
+ paragrafo:[["k", "Entretanto, embora a lei proíba a participação de menores de idade, os jogos eletrônicos de azar continuam ao alcance dos adolescentes, divulgados como diversão nas redes sociais."], ["v", "De fato, um menino de doze anos vai ao estádio com a camisa antiga do irmão e o nome de uma casa de apostas no peito. Na semana seguinte, pega o celular do pai e testa a sorte em um site ilegal."], ["a", "O peito transformado em cartaz atualiza o poema “Eu, Etiqueta”, de Carlos Drummond de Andrade, sobre a pessoa reduzida a anúncio ambulante, pois o menino divulga, sem perceber, o risco oferecido a ele."], ["g", "Assim, a marca continua no peito e na tela, e a proibição da lei perde força a cada gol."]]};

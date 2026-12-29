@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 38. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:38,
+ titulo:"Embora, mas, entretanto",
+ frase:"Os três dizem <b>“há outro lado”</b>. A diferença está em <b>qual lado fica maior</b>.",
+ arte:"Uma moeda que gira e mostra o sol de um lado e a lua do outro, sobre a folha de redação",
+ fim:"Os dois lados na mesma frase.",
+ ver:["O que o “embora” faz com a primeira parte da frase", "A vírgula do “entretanto” e do “mas”", "O modo do verbo depois do “embora”"],
+ numeros:[["200", "pontos é o valor do Tópico 4, coesão e coerência.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["4", "níveis: 50, 100, 150 e 200 pontos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível IV", "pede partes bem articuladas, com nenhum ou quase nenhum engano.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível II", "é onde fica quem erra o conectivo com frequência.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"]],
+ videos:["virgula", "ademais"],
+ tema:null,
+ temaTitulo:"A busca pela perfeição estética e os limites dos procedimentos",
+ temaFrase:"A <b>busca pela perfeição estética</b> e os <b>limites</b> dos <b>procedimentos</b>",
+ lentes:["Limite é a palavra que decide. O tema não proíbe a vaidade: pergunta onde ela deve parar.", "A jovem que fez o lábio, o queixo e o nariz em três anos.", "Insatisfação que volta uma semana depois do elogio."],
+ lados:["Cuidar da aparência pode fazer bem", "A busca sem fim adoece e empobrece"],
+ caminhos:[["Escrevo “embora é”", "O ouvido estranha.", "Depois de “embora”, o verbo muda: embora seja, embora tenha, embora faça.", "Um erro comum sai do texto."], ["Começo a frase com “embora” e paro", "“Embora a beleza importe.”", "“Embora” pede companhia: falta dizer o lado principal.", "A frase fica inteira."], ["Uso “mas” em toda virada", "O texto soluça.", "Alterne: mas, no entanto, embora, ainda que, apesar de.", "A oposição varia, e a nota agradece."]],
+ repare:"No preto, há dois sinais de oposição, “Entretanto” e “embora”. O primeiro se opõe ao parágrafo anterior. O segundo diminui o lado que você só reconhece. Cada um tem o seu serviço.",
+ autores:[{"a": "Mirian Goldenberg", "b": "O Corpo como Capital", "r": "No Brasil, o corpo trabalhado virou uma espécie de riqueza que se mostra e se cobra.", "img": "/aula/i/mirian.webp"}],
+ jogo:[["“Embora cuidar de si seja um direito, a sala sem alvará é um risco.”", "Certo", "O lado maior é o risco."], ["“Embora a jovem é bonita, ela sofre.”", "Errado", "Embora seja."], ["“A cirurgia acabou, mas a insatisfação continuou.”", "Certo", "Vírgula antes do “mas”."], ["“Entretanto a clínica fechou.”", "Falta a vírgula", "Entretanto, a clínica fechou."]],
+ tarefa:"Escreva a mesma ideia três vezes: com “mas”, com “embora” e com “apesar de”. Sublinhe o lado que ficou maior em cada uma. Escolha a que diz o que você pensa.",
+ paragrafo:[["k", "Entretanto, embora cuidar da aparência seja um direito, a busca pela perfeição estética ultrapassa os limites da segurança quando os procedimentos não têm fim."], ["v", "De fato, uma jovem preenche os lábios aos dezenove anos, o queixo aos vinte e o nariz aos vinte e um. Para pagar a próxima sessão, escolhe uma sala sem médico nem alvará, pela metade do preço."], ["a", "O dinheiro gasto no próprio rosto ilustra a tese da antropóloga Mirian Goldenberg, em “O Corpo como Capital”, pois, no Brasil, o corpo trabalhado funciona como riqueza e promessa de ascensão social."], ["g", "Assim, a jovem investe a saúde para valorizar a imagem, e o limite só aparece quando o corpo adoece."]]};

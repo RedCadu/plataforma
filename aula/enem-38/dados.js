@@ -1,0 +1,22 @@
+/* ENEM · Aula 38. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:38,
+ titulo:"Constância: o menor passo possível",
+ frase:"Ninguém falta ao compromisso de <b>dez minutos</b>. Comece por um <b>pequeno demais para adiar</b>.",
+ arte:"Um caracol que avança um pouco a cada etapa até a bandeira, sobre a folha de redação",
+ fim:"Devagar também chega.",
+ ver:["Por que a vontade falha e a rotina não", "Como começar com um passo pequeno", "Como voltar depois de parar"],
+ numeros:[["30 min", "por dia rendem mais do que seis horas só no domingo.", "Slides do Cadu, módulo 1"], ["Mesma hora", "e mesmo lugar ajudam o hábito a pegar.", "Slides do Cadu, módulo 1"], ["1 parágrafo", "por dia já é treino. Em cinco dias, há um texto inteiro.", "Orientação do curso"], ["0", "cobrança por um dia perdido. O problema é perder dois seguidos.", "Orientação do curso"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"O imediatismo de prazeres no mundo digital e suas consequências",
+ temaFrase:"O <b>imediatismo de prazeres</b> no <b>mundo digital</b> e suas <b>consequências</b>",
+ lentes:["Imediatismo é querer agora. O tema pede as consequências, ou seja, o que acontece depois.", "O rapaz que começou violão, inglês e corrida e não terminou nenhum.", "Prazer rápido, tédio com o que demora e frustração no fim do ano."],
+ lados:["O vídeo curto diverte e descansa", "O que importa na vida leva mais de um minuto"],
+ caminhos:[["Espero a vontade chegar", "Ela não vem.", "Prenda o estudo a algo que já acontece: depois do café, um parágrafo.", "Você não depende do humor."], ["Quero voltar com tudo", "Marco cinco horas.", "Volte com dez minutos. No terceiro dia, aumente.", "A volta não assusta."], ["Pego o celular “só um minuto”", "Passa uma hora.", "Deixe em outro cômodo até o parágrafo acabar.", "O minuto volta a ter um minuto."]],
+ repare:"A lista janeiro, fevereiro, março mostra o imediatismo pelo tempo. O leitor percebe a consequência antes de você dizer a palavra.",
+ autores:[{"a": "Machado de Assis", "b": "Memórias Póstumas de Brás Cubas", "r": "Brás Cubas teve muitos planos e nenhum resultado. Nem o emplasto saiu do papel.", "img": "/tema/183/i/emplasto.webp"}],
+ jogo:[["“Vou estudar quando estiver inspirado.”", "Vontade", "Ela falha na primeira chuva."], ["“Depois do almoço, uma introdução.”", "Rotina", "Tem hora e tamanho."], ["“Perdi ontem, então a semana acabou.”", "Armadilha", "Um dia não apaga os outros."], ["“Hoje só reli um parágrafo.”", "Rotina", "O fio não se quebrou."]],
+ tarefa:"Por sete dias, escreva uma única frase boa sobre um tema, sempre na mesma hora. Marque um X no calendário. No oitavo dia, junte as melhores em um parágrafo.",
+ paragrafo:[["k", "Entretanto, embora o desenho das redes explique parte do problema, o imediatismo de prazeres no mundo digital traz consequências graves para os projetos de vida."], ["v", "De fato, um rapaz começa o violão em janeiro, o inglês em fevereiro e a corrida em março. Cada atividade dura até a primeira dificuldade, e a noite termina na rolagem dos vídeos, com prazer garantido a cada segundo."], ["a", "A coleção de começos aproxima o rapaz do narrador de “Memórias Póstumas de Brás Cubas”, de Machado de Assis, homem de muitos caprichos, sem êxito em nenhum projeto, nem mesmo no sonhado emplasto."], ["g", "Assim, o prazer imediato cobra a conta no futuro, quando sobra um histórico de vídeos no lugar de uma história."]]};

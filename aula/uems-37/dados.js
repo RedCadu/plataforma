@@ -1,0 +1,22 @@
+/* UEMS · Aula 37. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:37,
+ titulo:"Muitos nomes para a mesma coisa: a língua daqui",
+ frase:"Quem mora na fronteira já <b>troca de palavra sem perder a conversa</b>. Faça isso no texto.",
+ arte:"Uma mandioca que ganha uma etiqueta a cada nome: mandioca, aipim, macaxeira, sobre a folha de redação",
+ fim:"Três nomes, a mesma raiz.",
+ ver:["Como retomar uma pessoa ou um lugar com outro nome", "O que cada nome novo acrescenta", "Quando a palavra da terra pode entrar na redação"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"A língua e seus usos nas interações sociais (prova da UFGD, 2020)",
+ temaFrase:"A <b>língua</b> e seus <b>usos</b> nas <b>interações sociais</b>",
+ lentes:["O tema não é gramática. É o que acontece entre as pessoas quando alguém abre a boca.", "A moça que esconde o sotaque na entrevista de emprego.", "Orgulho em casa e vergonha na sala do chefe."],
+ lados:["A língua aproxima quem fala parecido", "Ela também serve para rir de quem fala diferente"],
+ caminhos:[["Repito “a língua” em toda frase", "O texto emperra.", "Alterne: fala, idioma, sotaque, conversa, palavra. Cada uma mostra um lado.", "O leitor aprende enquanto lê."], ["Quero usar palavra daqui", "Tenho medo da banca.", "Use entre aspas ou explique em meia linha: “chipa, pão de queijo da fronteira”.", "A cor local entra sem perder o tom formal."], ["Chamo a mesma pessoa de um nome só", "“A candidata, a candidata.”", "Mude pelo que ela faz: a moça, a filha de paraguaia, a futura vendedora.", "Cada nome conta uma coisa."]],
+ repare:"Conte os nomes dela: moça, filha, neta, candidata. Conte os da língua: português, guarani, espanhol, sotaque, fala, idioma, música. Nenhuma repetição cansa.",
+ autores:[{"a": "Marcos Bagno", "b": "Preconceito Linguístico", "r": "Todo falante sabe a própria língua. O preconceito mira a pessoa, e não a frase.", "img": "/aula/i/bagno.webp"}],
+ jogo:[["“A moça de Ponta Porã entrou. A candidata sentou.”", "Retomada", "O segundo nome informa a situação."], ["“Ela fala três idiomas. Esse tesouro não entrou no currículo.”", "Retomada", "“Tesouro” diz o que você pensa."], ["“A língua é a língua do povo que fala a língua.”", "Repetição", "Troque duas."], ["“O supracitado vernáculo…”", "Exagero", "Ninguém entende."]],
+ tarefa:"Escreva seis palavras que só se usam na sua região e explique cada uma em meia linha. Use duas em um parágrafo formal.",
+ paragrafo:[["k", "Entretanto, embora a língua sirva para aproximar, os usos dela nas interações sociais também decidem quem será ouvido com respeito."], ["v", "De fato, uma moça de Ponta Porã fala português com o pai, guarani com a avó e espanhol na feira. Na entrevista de emprego, em Campo Grande, o gerente sorri do sotaque, e ela responde às outras perguntas em voz baixa."], ["a", "O sorriso do gerente é o assunto de Marcos Bagno, em “Preconceito Linguístico”, pois chamar de errada a fala de alguém diz mais sobre a posição social das pessoas do que sobre o idioma."], ["g", "Assim, a candidata domina três línguas, e a vaga quase se perde por causa de uma música diferente nas palavras."]]};

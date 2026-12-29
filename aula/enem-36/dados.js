@@ -1,0 +1,22 @@
+/* ENEM · Aula 36. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:36,
+ titulo:"Sites e aplicativos: três ferramentas bastam",
+ frase:"Dez abas abertas <b>não são estudo</b>. Escolha <b>três ferramentas</b> e feche o resto.",
+ arte:"Uma caixa que se abre e mostra três ferramentas, sobre a folha de redação",
+ fim:"As três ferramentas estão com você.",
+ ver:["Como escolher uma ferramenta para cada tarefa", "Como desligar o que rouba a atenção", "O que olhar antes de aceitar a permissão de um aplicativo"],
+ numeros:[["3", "ferramentas que funcionam valem mais do que 20 aplicativos.", "Slides do Cadu, módulo 1"], ["1", "para o tempo: uma agenda, no celular ou no papel.", "Slides do Cadu, módulo 1"], ["1", "para guardar: um caderno com temas, erros e repertórios.", "Orientação do curso"], ["1", "para escrever e receber correção: a plataforma do curso.", "Orientação do curso"]],
+ videos:["metade"],
+ tema:null,
+ temaTitulo:"A segurança cibernética como desafio à soberania nacional e à proteção do cidadão",
+ temaFrase:"A <b>segurança cibernética</b> como desafio à <b>soberania nacional</b> e à <b>proteção do cidadão</b>",
+ lentes:["Soberania é o país mandar em si mesmo. Quando os dados do povo estão na mão de outros, ela enfraquece.", "A senhora que instala uma lanterna e entrega a lista de contatos.", "Confiança fácil, susto e vergonha de ter caído no golpe."],
+ lados:["O aplicativo resolve um problema em um toque", "O mesmo toque pode abrir a porta da casa"],
+ caminhos:[["Baixo tudo que indicam", "E não uso nada.", "Fique com três: uma para o tempo, uma para guardar, uma para escrever.", "Você abre o celular e sabe para onde ir."], ["Aceito toda permissão", "Nem leio.", "Pergunte: por que uma lanterna quer meus contatos? Se não fizer sentido, negue.", "Seus dados ficam com você, e o tema ganha um exemplo."], ["Estudo com aviso apitando", "Perco o fio a cada minuto.", "Ligue o modo avião por trinta minutos.", "Trinta minutos inteiros valem mais do que duas horas picadas."]],
+ repare:"A lanterna é o detalhe que ninguém espera: um aplicativo que devia iluminar entrega a pessoa no escuro. A estranheza segura o leitor até a tese.",
+ autores:[{"a": "Sérgio Amadeu da Silveira", "b": "Tudo sobre Tod@s", "r": "O dado pessoal virou mercadoria, e a privacidade atrapalha quem vive de vender informação.", "img": "/aula/i/amadeu.webp"}],
+ jogo:[["Agenda com hora de começar e de parar", "Ajuda", "Protege o seu tempo."], ["Aplicativo de calculadora que pede a sua localização", "Desconfie", "Ela não precisa saber onde você está."], ["Grupo de estudo com duzentas mensagens por dia", "Rouba atenção", "Silencie e veja uma vez por dia."], ["Caderno de erros, no papel ou no celular", "Ajuda", "É o seu professor particular."]],
+ tarefa:"Abra o celular e veja as permissões de cinco aplicativos. Tire as que não fazem sentido. Escreva um parágrafo de seis linhas contando o que você descobriu, sem usar “eu”.",
+ paragrafo:[["k", "Entretanto, embora o país já tenha uma lei de proteção de dados, a segurança cibernética ainda é frágil e expõe o cidadão e a soberania nacional."], ["v", "De fato, uma senhora instala um aplicativo de lanterna e autoriza o acesso aos contatos e à localização. Na semana seguinte, um golpista liga, sabe o nome do neto dela e pede uma transferência."], ["a", "A lanterna curiosa demais ilustra a análise de Sérgio Amadeu da Silveira, em “Tudo sobre Tod@s”, sobre o mercado de dados pessoais, pois a privacidade virou obstáculo para quem lucra com informação."], ["g", "Assim, a defesa de um país também começa no celular de cada pessoa, e quem entrega os dados sem perceber entrega um pouco do território."]]};

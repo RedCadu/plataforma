@@ -1,0 +1,22 @@
+/* UEMS · Aula 36. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:36,
+ titulo:"A roda de tereré: cada frase passa a cuia para a outra",
+ frase:"Na roda, <b>a cuia volta</b>. No parágrafo, <b>a ideia também</b>.",
+ arte:"Uma roda de tereré em que a cuia passa de mão em mão, sobre a folha de redação",
+ fim:"A cuia passou, e a conversa seguiu.",
+ ver:["Como uma frase entrega a ideia para a próxima", "O que acontece quando alguém segura a cuia", "Coesão sem conectivo"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:["ademais"],
+ tema:null,
+ temaTitulo:"Efeitos que as mudanças climáticas podem ter a longo prazo para a humanidade (prova da UFGD, 2025)",
+ temaFrase:"<b>Efeitos</b> que as <b>mudanças climáticas</b> podem ter <b>a longo prazo</b> para a <b>humanidade</b>",
+ lentes:["“A longo prazo” pede futuro. Use o que já mudou para mostrar o que ainda vai mudar.", "O barqueiro que ensina ao neto um rio que ele talvez não conheça.", "Medo de perder o lugar da infância."],
+ lados:["A natureza muda devagar", "Desta vez, o avô e o neto veem a mudança"],
+ caminhos:[["Uma frase não recebe a anterior", "Falo do rio e pulo para a geleira.", "Repita algo da frase de cima: “o rio mais raso” puxa “a água que falta”.", "A cuia passa."], ["Uma ideia fica com a cuia", "Três frases sobre o mesmo ponto.", "Depois de duas, passe adiante: o que vem por causa disso?", "O parágrafo anda."], ["Uso “além disso” para tudo", "A roda vira fila.", "Troque por uma palavra da frase anterior.", "A ligação fica natural."]],
+ repare:"Siga a cuia: rio, curva, barco, água pela canela, “a água pela canela”, floresta, avô, mapa, rio. Cada frase recebe uma palavra e entrega outra. A roda fecha onde começou.",
+ autores:[{"a": "Luciana Gatti", "b": "Pesquisadora do Inpe", "r": "Mostrou que o leste da Amazônia já solta mais gás carbônico do que guarda.", "img": "/aula/i/gattil.webp"}],
+ jogo:[["“O rio baixou. A margem que apareceu virou estrada.”", "Passou a cuia", "“Margem” veio do rio."], ["“O rio baixou. O mundo precisa de paz.”", "Segurou a cuia", "Nada foi entregue."], ["“Em 2024, a água do Pantanal ficou 61% abaixo da média histórica. A conta chega ao barqueiro.”", "Passou a cuia", "Do número à pessoa."], ["“Além disso, o clima. Além disso, a água.”", "Virou fila", "Falta ligação."]],
+ tarefa:"Escreva um parágrafo de cinco frases sobre um rio que você conhece. Circule em cada frase a palavra que veio da anterior. Frase sem círculo ficou com a cuia.",
+ paragrafo:[["k", "Entretanto, embora o calor de hoje já incomode, os efeitos das mudanças climáticas para a humanidade, a longo prazo, serão contados pela falta, e não pelo excesso."], ["v", "De fato, um barqueiro do Pantanal ensina ao neto o nome de cada curva do rio. Em duas delas, o barco encalha, os dois descem e empurram, e o avô explica, com a água pela canela, onde antes não dava pé."], ["a", "A água pela canela tem ligação com a floresta distante, pois o estudo de Luciana Gatti, pesquisadora do Inpe, mostrou uma parte da Amazônia a emitir mais gás carbônico do que absorve, por causa do desmatamento e do fogo."], ["g", "Assim, o avô entrega ao neto um mapa de memória, e o futuro dirá se ainda haverá rio para usá-lo."]]};

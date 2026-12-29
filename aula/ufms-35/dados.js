@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 35. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:35,
+ titulo:"O índice da sua redação",
+ frase:"Escreva <b>uma linha para cada parágrafo</b>. Se o índice não faz sentido, <b>o texto também não faz</b>.",
+ arte:"Um fichário que ganha uma aba a cada etapa, sobre a folha de redação",
+ fim:"O índice está pronto.",
+ ver:["Como montar o índice antes e depois de escrever", "O que o índice denuncia", "A revisão do Tópico 2 em cinco minutos"],
+ numeros:[["200", "pontos é o valor do Tópico 2, organização e progressão textual.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["4", "níveis: 50, 100, 150 e 200 pontos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível IV", "pede informações e argumentos escolhidos e organizados em defesa da sua posição.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível II", "é o teto de quem se contradiz ou só usa os argumentos da proposta.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"A cultura da paz e da não-violência como alicerce para o verdadeiro desenvolvimento (prova da UFMS, vestibular 2023)",
+ temaFrase:"A <b>cultura da paz</b> e da <b>não-violência</b> como <b>alicerce</b> para o <b>verdadeiro desenvolvimento</b>",
+ lentes:["Alicerce fica embaixo da casa. O tema diz que a paz vem antes da riqueza, e não depois.", "O prédio novo ao lado da escola que fecha cedo por causa do tiroteio.", "Medo de ficar na rua e vontade de brincar."],
+ lados:["O dinheiro pode levantar uma cidade", "Sem paz, ninguém mora nela de verdade"],
+ caminhos:[["Meu índice tem duas linhas iguais", "Os desenvolvimentos se repetem.", "Troque o assunto de um deles: de onde vem e para onde leva.", "Cada parágrafo ganha função."], ["Uma linha não conversa com a tese", "É um parágrafo perdido.", "Reescreva a linha com uma palavra da tese. Não deu? Troque o parágrafo.", "O texto volta a ser um só."], ["Não consigo resumir em uma linha", "O parágrafo fala de tudo.", "Escolha o que fica. O resto era outro texto.", "A organização aparece."]],
+ repare:"O índice deste parágrafo: “sem paz, a obra não é desenvolvimento”. Se o próximo disser “a injustiça gera violência”, a linha seguinte já está pronta, e o texto anda.",
+ autores:[{"a": "Dom Hélder Câmara", "b": "Espiral de Violência", "r": "A injustiça é a primeira violência. A revolta e a repressão vêm depois, em espiral.", "img": "/aula/i/helder.webp"}],
+ jogo:[["1. A paz vem antes. 2. A injustiça quebra a paz. 3. A escola refaz a paz. 4. Por isso, investir em gente.", "Índice bom", "Cada linha dá um passo."], ["1. A paz é boa. 2. A paz é importante. 3. A paz é necessária.", "Índice parado", "É a mesma linha três vezes."], ["1. A paz vem antes. 2. O trânsito é ruim. 3. Investir em gente.", "Índice furado", "A linha 2 se perdeu."], ["1. Muitas coisas. 2. Outras coisas.", "Sem índice", "Ainda não há plano."]],
+ tarefa:"Faça o índice das suas três últimas redações, com quatro linhas para cada. Marque a que tem o melhor caminho. Use essa ordem no próximo tema.",
+ paragrafo:[["k", "Entretanto, embora obras e lucros costumem medir o progresso, a cultura da paz e da não-violência é o alicerce do verdadeiro desenvolvimento, por garantir a vida de quem mora na cidade."], ["v", "De fato, uma prefeitura inaugura uma avenida com ciclovia, luz nova e banda de música. A duas quadras dali, a escola encerra as aulas às três da tarde, por medo dos tiros, e os alunos correm para casa sem ver a festa."], ["a", "O contraste entre a banda e a corrida dá razão a Dom Hélder Câmara, em “Espiral de Violência”, para quem a injustiça é a primeira violência, a origem de todas as outras."], ["g", "Assim, a avenida cresce para cima do problema, e o desenvolvimento só começa quando a criança puder andar nela."]]};

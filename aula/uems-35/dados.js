@@ -1,0 +1,22 @@
+/* UEMS · Aula 35. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:35,
+ titulo:"O índice com um lugar em cada linha",
+ frase:"Quatro linhas, <b>quatro passos</b>, e <b>um lugar do estado</b> para firmar cada um.",
+ arte:"Um poste que ganha uma placa a cada etapa: Pantanal, Dourados, Bonito e Corumbá, sobre a folha de redação",
+ fim:"Cada parágrafo tem a sua placa.",
+ ver:["Como planejar o texto em quatro linhas", "Como distribuir os exemplos do estado", "O que cortar quando o lugar aparece demais"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:["metade"],
+ tema:null,
+ temaTitulo:"A contribuição da inteligência artificial na contemporaneidade e os seus limites éticos (prova da UFGD, 2024)",
+ temaFrase:"A <b>contribuição da inteligência artificial</b> na contemporaneidade e os seus <b>limites éticos</b>",
+ lentes:["O tema tem dois pedidos: contribuição e limites. Quem só critica ou só elogia responde à metade.", "O rapaz parado na avenida porque a câmera o achou parecido com alguém.", "Segurança para uns e susto para outros."],
+ lados:["A máquina encontra em segundos quem a polícia procura", "Ela pode apontar para o rosto errado"],
+ caminhos:[["Não sei onde pôr o exemplo", "Coloco todos no começo.", "Escreva o índice e ponha um lugar em cada linha: a avenida, a fronteira, a escola.", "O estado aparece no texto todo."], ["O estado aparece demais", "Virou reportagem.", "Um lugar por parágrafo. O resto é ideia.", "O equilíbrio volta."], ["O meu índice não tem limite ético", "Só falo da ajuda.", "A terceira linha tem de começar com “mas quem decide quando…”.", "Você responde ao tema inteiro."]],
+ repare:"O índice da redação: 1. a máquina ajuda. 2. ajuda na fronteira e na avenida. 3. mas quem responde pelo erro? 4. a decisão final precisa ser de gente. Este parágrafo é a linha 3.",
+ autores:[{"a": "Tarcízio Silva", "b": "Racismo Algorítmico", "r": "Os programas aprendem com um mundo desigual e podem repetir a desigualdade em alta velocidade.", "img": "/aula/i/tarcizio.webp"}],
+ jogo:[["“Em dezembro de 2026, o estado começou a instalar 470 câmeras com inteligência artificial.”", "Linha 2", "Contribuição, com fato daqui."], ["“Segundo o governo, quem decide é o policial, e não o programa.”", "Linha 4", "A decisão é humana."], ["“A tecnologia é o futuro.”", "Fora do índice", "Não dá passo nenhum."], ["“E quando o rosto apontado é o errado?”", "Linha 3", "Abre o limite ético."]],
+ tarefa:"Faça o índice de uma redação sobre este tema, com um lugar do estado em cada linha. Mostre a alguém e peça que a pessoa conte o texto só com ele.",
+ paragrafo:[["k", "Entretanto, embora a contribuição da inteligência artificial seja visível na segurança e na saúde, os limites éticos aparecem quando a máquina erra e ninguém responde por ela."], ["v", "De fato, um rapaz negro volta do curso à noite, em uma avenida de Campo Grande, e é parado por dois policiais. A câmera havia indicado semelhança com um procurado, e ele mostra o documento, a mochila e o caderno antes de ouvir um pedido de desculpas."], ["a", "A semelhança apontada pela câmera é um risco discutido por Tarcízio Silva, em “Racismo Algorítmico”, para quem a máquina não nasce racista, mas pode aumentar preconceitos já existentes na sociedade."], ["g", "Assim, a tecnologia contribui para achar um rosto, e o limite ético começa na pergunta sobre quem pede desculpas ao rosto errado."]]};

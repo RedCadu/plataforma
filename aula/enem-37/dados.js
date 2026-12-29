@@ -1,0 +1,22 @@
+/* ENEM · Aula 37. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:37,
+ titulo:"O cronograma com buracos",
+ frase:"Cronograma cheio <b>quebra na terça</b>. O bom tem <b>buraco para a vida</b>.",
+ arte:"Um calendário que se enche a cada etapa e guarda espaço para o sol, o amigo e o futebol, sobre a folha de redação",
+ fim:"O plano cabe na vida.",
+ ver:["Por que o plano perfeito dura três dias", "Como montar a semana com blocos e folgas", "Como pedir ajuda da ferramenta para montar o plano"],
+ numeros:[["2", "redações por semana é um ritmo que cabe na maioria das rotinas.", "Slides do Cadu, módulo 1"], ["1", "dia leve por semana, só de revisão e descanso.", "Slides do Cadu, módulo 1"], ["Todo mês", "rever o plano e trocar o que não funcionou.", "Slides do Cadu, módulo 1"], ["30", "linhas é o que você precisa escrever em cerca de uma hora no dia.", "Cartilha do ENEM 2026, do Inep; o tempo é sugestão nossa"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"A tirania da produtividade e o tempo livre reconfigurado: a exaustão tornou-se o novo estilo de vida da sociedade contemporânea?",
+ temaFrase:"A <b>tirania da produtividade</b> e o <b>tempo livre</b> reconfigurado: a <b>exaustão</b> tornou-se o novo estilo de vida da sociedade contemporânea?",
+ lentes:["Tirania é mando sem limite. O tema diz que a produção manda até na hora de descansar.", "O rapaz que mede o próprio sono e se sente culpado no sábado.", "Culpa de parar, orgulho de estar cansado e medo de ficar para trás."],
+ lados:["Organizar o tempo dá liberdade", "Transformar tudo em meta tira o descanso"],
+ caminhos:[["Encho todos os horários", "Na terça já atrasei.", "Deixe uma hora vazia por dia. O imprevisto vai morar ali.", "O plano sobrevive à semana."], ["Marco “estudar redação”", "É vago demais.", "Escreva a tarefa: “só a introdução do tema 37”.", "Você senta e começa."], ["Mudo o plano toda segunda", "Nunca sei se deu certo.", "Mantenha quatro semanas. Só depois troque.", "Você descobre o que funciona para você."]],
+ repare:"O tema desta página é a crítica ao plano sem folga. Repare na culpa de sábado: ela mostra a tirania sem usar a palavra tirania.",
+ autores:[{"a": "Mário de Andrade", "b": "Macunaíma", "r": "O herói da preguiça se assusta em São Paulo, onde gente e máquina parecem trocar de lugar.", "img": "/aula/i/macunaima.webp"}],
+ jogo:[["Segunda: “estudar tudo”", "Não funciona", "Não diz por onde começar."], ["Segunda, 19h às 19h40: introdução do tema 37", "Funciona", "Tem hora, tamanho e tarefa."], ["Domingo: dormir até tarde e reler um texto antigo", "Funciona", "Descanso também está no plano."], ["Doze horas no sábado para compensar", "Não funciona", "Cansa rápido e não vira hábito."]],
+ tarefa:"Monte a sua semana com só quatro blocos de redação, de quarenta minutos cada, e uma hora vazia por dia. Siga por sete dias e escreva o que atrapalhou.",
+ paragrafo:[["k", "Entretanto, embora a tecnologia prometa poupar esforço, a tirania da produtividade invade o tempo livre e transforma a exaustão em estilo de vida."], ["v", "De fato, um rapaz ouve aulas na academia, responde ao chefe na fila do mercado e mede o próprio sono em um aplicativo. No sábado, sem tarefa nenhuma, sente culpa e abre o computador."], ["a", "A culpa de sábado inverte a preguiça de “Macunaíma”, de Mário de Andrade, herói confuso em uma São Paulo na qual homens e máquinas trocam de lugar, pois o rapaz também passou a funcionar por comando."], ["g", "Assim, a hora livre vira mais uma meta, e o descanso perde justamente o melhor, a falta de utilidade."]]};
