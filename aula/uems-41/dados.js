@@ -1,0 +1,22 @@
+/* UEMS · Aula 41. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:41,
+ titulo:"Ontem e hoje sem descarrilar",
+ frase:"Quem conta uma chegada mistura <b>o antes e o agora</b>. Ponha <b>placa</b> em cada mudança de tempo.",
+ arte:"Um ônibus que vai da placa ONTEM até a placa HOJE, sobre a folha de redação",
+ fim:"Você chegou a hoje sem se perder.",
+ ver:["Como contar uma história com dois tempos", "As placas: antes, naquele ano, hoje", "Como falar de quem chegou ao estado"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"O crescimento dos refugiados no mundo (prova da UFGD, 2019)",
+ temaFrase:"O <b>crescimento</b> dos <b>refugiados</b> no <b>mundo</b>",
+ lentes:["Refugiado é quem foge para não morrer. Não é turista nem quem escolheu mudar.", "A professora venezuelana que limpa um refeitório e corrige o caderno do filho à noite.", "Saudade, medo e uma coragem que ninguém vê."],
+ lados:["O mundo produz cada vez mais gente em fuga", "O lugar de chegada também muda, e pode ganhar"],
+ caminhos:[["Misturo os tempos na mesma frase", "“Ela fugiu e trabalha e chegou.”", "Uma frase para o passado, com a placa. Outra para o presente.", "O leitor acompanha a viagem."], ["Conto só a fuga", "O texto fica no passado.", "Traga para hoje: onde a pessoa está, o que faz, o que falta.", "A história vira argumento."], ["Uso “refugiado” como xingamento sem perceber", "“Eles invadiram.”", "Escreva “chegaram”, “foram recebidos”, “fugiram de”.", "O verbo certo respeita."]],
+ repare:"Veja as placas: “hoje” limpa, “antes” ensinava. O verbo muda, e o leitor sabe por quê. No azul, o romance fica no presente, porque o livro continua acontecendo.",
+ autores:[{"a": "Rachel de Queiroz", "b": "O Quinze", "r": "Na seca de 1915, Chico Bento e a família partem a pé. É uma fuga dentro do próprio país.", "img": "/tema/87/i/quinze.webp"}],
+ jogo:[["“Em 2019, 130 venezuelanos chegaram a Dourados com emprego garantido.”", "Passado com placa", "“Em 2019” avisa."], ["“Hoje, muitos filhos deles estudam nas escolas da cidade.”", "Presente com placa", "“Hoje” vira a página. Confira o dado antes de usar."], ["“Ela chega, trabalhou e sonha.”", "Descarrilou", "Escolha um tempo."], ["“Fugiram da fome e encontraram a fila.”", "No trilho", "Dois verbos no passado."]],
+ tarefa:"Converse com alguém que veio de outro lugar para a sua cidade. Escreva quatro linhas: duas no passado, duas no presente, com as placas.",
+ paragrafo:[["k", "Entretanto, embora o crescimento dos refugiados no mundo apareça nos jornais como número, cada um deles foi, antes da fuga, vizinho, aluno ou professor de alguém."], ["v", "De fato, uma professora venezuelana limpa hoje o refeitório de uma indústria em Dourados. Antes, ensinava Geografia e mostrava o Brasil no mapa aos alunos, sem imaginar a própria chegada, com uma mala e dois filhos."], ["a", "A mala da professora lembra a de Chico Bento, em “O Quinze”, romance de Rachel de Queiroz, no qual uma família deixa a própria terra a pé, expulsa pela seca, e perde pelo caminho muito mais do que o gado."], ["g", "Assim, ninguém nasce refugiado, e a cidade de chegada escolhe se vai receber mais um número ou mais uma professora."]]};

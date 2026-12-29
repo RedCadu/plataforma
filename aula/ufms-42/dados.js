@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 42. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:42,
+ titulo:"A lista precisa rimar por dentro",
+ frase:"Em uma lista, <b>todos os itens usam a mesma roupa</b>: só nomes, só verbos ou só frases.",
+ arte:"Uma caixa de lápis em que cada um volta para a posição certa, sobre a folha de redação",
+ fim:"A lista inteira na mesma posição.",
+ ver:["O que é paralelismo", "Como arrumar uma lista torta", "Os pares que andam juntos: não só… mas também, tanto… quanto"],
+ numeros:[["200", "pontos é o valor do Tópico 4, coesão e coerência.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["4", "níveis: 50, 100, 150 e 200 pontos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível IV", "pede partes bem articuladas, com nenhum ou quase nenhum engano.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível II", "é onde fica quem erra o conectivo com frequência.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"Geração Z e mercado de trabalho: quem se adapta a quem?",
+ temaFrase:"<b>Geração Z</b> e <b>mercado de trabalho</b>: quem <b>se adapta</b> a quem?",
+ lentes:["A pergunta tem dois lados e um verbo, adaptar. A resposta boa mostra o movimento dos dois.", "O jovem que pede demissão depois da primeira crítica.", "Ansiedade de crescer logo e frustração com a espera."],
+ lados:["A empresa precisa ouvir quem chega", "Quem chega precisa ficar tempo suficiente para aprender"],
+ caminhos:[["Minha lista mistura nome e verbo", "“O jovem quer salário, crescer e que o chefe escute.”", "Ponha todos iguais: salário, crescimento e escuta.", "A frase fica reta."], ["Começo “não só” e esqueço o resto", "O leitor espera.", "Complete: não só… mas também. O que vem depois dos dois tem de ser igual.", "A promessa se cumpre."], ["A minha lista tem sete itens", "Ninguém guarda.", "Três bastam. Deixe o mais forte por último.", "O leitor lembra."]],
+ repare:"No verde, veja os pares: “a empresa disposta a ouvir” e “o jovem disposto a permanecer”. As duas partes têm a mesma forma, e por isso a frase soa bem.",
+ autores:[{"a": "Mario Sergio Cortella", "b": "Por que Fazemos o que Fazemos?", "r": "Até o trabalho de que gostamos tem parte chata. O sentido ajuda a atravessar essa parte.", "img": "/tema/159/i/cortella.webp"}],
+ jogo:[["“O jovem busca respeito, flexibilidade e propósito.”", "Reta", "Três nomes."], ["“O jovem busca respeito, ser flexível e que haja propósito.”", "Torta", "Cada item com uma roupa."], ["“Não só o salário, mas também o respeito segura o funcionário.”", "Reta", "Os dois lados são nomes."], ["“Tanto a empresa erra quanto quando o jovem desiste.”", "Torta", "Tanto a empresa quanto o jovem erram."]],
+ tarefa:"Procure as listas das suas duas últimas redações. Escreva os itens um embaixo do outro. O que estiver com roupa diferente troca de roupa.",
+ paragrafo:[["k", "Entretanto, embora as empresas já revejam horários e hierarquias, a Geração Z também precisa se adaptar ao tempo do mercado de trabalho."], ["v", "De fato, um jovem entra no primeiro emprego em março, espera a promoção para junho e pede demissão em agosto, logo depois de ouvir a primeira crítica do gestor."], ["a", "A saída antes do aprendizado contraria a lição de Mario Sergio Cortella, em “Por que Fazemos o que Fazemos?”, sobre o valor do esforço, pois até o trabalho desejado exige muitas tarefas pouco agradáveis."], ["g", "Assim, a adaptação depende dos dois lados, com a empresa disposta a ouvir e o jovem disposto a permanecer até aprender."]]};

@@ -1,0 +1,22 @@
+/* ENEM · Aula 39. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:39,
+ titulo:"Montando o seu plano: um pedido com cinco informações",
+ frase:"Pedido vago recebe <b>plano de outra pessoa</b>. Diga <b>quem você é</b>, e o plano serve.",
+ arte:"Uma pizza que ganha um ingrediente a cada etapa, como no pedido ao lado, sobre a folha de redação",
+ fim:"Pedido completo: cinco informações.",
+ ver:["O diagnóstico antes do plano", "As cinco informações do pedido", "Como corrigir o plano que veio errado"],
+ numeros:[["5", "informações no pedido: tempo por dia, dias livres, dificuldade, data da prova e pausa.", "Slides do Cadu, módulo 1; a lista de cinco é nossa"], ["1", "reflexão por semana: o que funcionou, o que travou.", "Slides do Cadu, módulo 1"], ["2 h", "por dia, de segunda a sábado, é o exemplo da aula. Use o seu tempo real.", "Slides do Cadu, módulo 1"], ["Você", "decide. A ferramenta só organiza.", "Slides do Cadu, módulo 1"]],
+ videos:["quem"],
+ tema:null,
+ temaTitulo:"Tema para casa 1: Uso da inteligência artificial no trabalho: entre o aumento da produtividade e a redução dos empregos",
+ temaFrase:"<b>Uso da inteligência artificial no trabalho</b>: entre o <b>aumento da produtividade</b> e a <b>redução dos empregos</b>",
+ lentes:["A pergunta traz dois lados. A resposta forte mostra para quem é produtividade e para quem é perda.", "Duas mesas no mesmo escritório: em uma, a ferramenta ajuda; na outra, substitui.", "Entusiasmo de uns e medo de outros, na mesma sala."],
+ lados:["Quem sabe usar trabalha melhor", "Quem nunca teve acesso perde a vaga"],
+ caminhos:[["Peço “monte um cronograma”", "Vem um plano de doze horas por dia.", "Diga as cinco informações. Exemplo: “tenho uma hora e meia, de segunda a sexta, travo na conclusão, a prova é em novembro, preciso do domingo livre”.", "O plano cabe em você."], ["Não sei onde travo", "Tudo parece difícil.", "Olhe as suas três últimas notas por competência. A menor é a resposta.", "O plano ataca o ponto certo."], ["Sigo o plano mesmo quando ele falha", "Acho que o erro é meu.", "Na sexta, escreva o que não deu certo e peça para refazer só essa parte.", "O plano aprende com a sua semana."]],
+ repare:"As duas mesas do vermelho cabem em uma frase e mostram os dois lados do tema. O exemplo é simples de imaginar, por isso convence.",
+ autores:[{"a": "Milton Santos", "b": "Por uma Outra Globalização", "r": "A técnica podia servir a todos, mas costuma servir primeiro a quem já tem mais.", "img": "/tema/26/i/milton.webp"}],
+ jogo:[["“Tenho uma hora por dia.”", "Informação que ajuda", "Dá o tamanho do plano."], ["“Quero tirar mil.”", "Desejo", "É bom, mas não organiza a semana."], ["“Minha competência 5 é a mais baixa.”", "Informação que ajuda", "Diz por onde começar."], ["“Faça um plano perfeito.”", "Pedido vago", "Perfeito para quem?"]],
+ tarefa:"Responda no papel às três perguntas da aula: quanto tempo tenho por dia, o que mais me cansa e em que dias eu travo. Só depois monte o plano, com ou sem a ferramenta.",
+ paragrafo:[["k", "Entretanto, embora a inteligência artificial aumente a produtividade, o uso dela no trabalho reduz as oportunidades de quem não teve formação digital."], ["v", "De fato, no escritório, uma colega com curso e computador em casa termina em uma hora o relatório da semana. Na mesa ao lado, o auxiliar administrativo, sem nunca ter aprendido a ferramenta, vê as tarefas sumirem e, depois, o próprio cargo."], ["a", "A distância entre as duas mesas confirma a crítica de Milton Santos, em “Por uma Outra Globalização”, à técnica usada em benefício de poucos, pois a novidade favorece quem já tinha acesso e empurra os outros para a margem."], ["g", "Assim, a mesma máquina poupa o tempo de uma e elimina o emprego do outro, porque a produtividade chegou antes da formação."]]};

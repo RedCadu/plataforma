@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 39. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:39,
+ titulo:"Causa para um lado, consequência para o outro",
+ frase:"“Porque” olha <b>para trás</b>. “Por isso” olha <b>para a frente</b>. Trocar os dois <b>vira o texto do avesso</b>.",
+ arte:"Um regador que faz uma flor crescer a cada etapa, sobre a folha de redação",
+ fim:"A causa regou, a consequência floriu.",
+ ver:["Conectivos de causa e de consequência", "Como desenhar a seta do raciocínio", "Três jeitos de mostrar a causa sem repetir “porque”"],
+ numeros:[["200", "pontos é o valor do Tópico 4, coesão e coerência.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["4", "níveis: 50, 100, 150 e 200 pontos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível IV", "pede partes bem articuladas, com nenhum ou quase nenhum engano.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível II", "é onde fica quem erra o conectivo com frequência.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"Como as contribuições da ciência e da tecnologia se fazem presentes no cotidiano de todos nós (prova da UFMS, 2020)",
+ temaFrase:"Como as <b>contribuições</b> da <b>ciência e da tecnologia</b> se fazem presentes no <b>cotidiano de todos nós</b>",
+ lentes:["“Todos nós” inclui quem acha que não tem nada a ver com ciência. Mostre a ciência onde ninguém a vê.", "A dona de casa que refoga a soja sem saber do laboratório.", "Surpresa de descobrir um cientista na cozinha."],
+ lados:["A ciência está no prato, no remédio e na lâmpada", "Quem não percebe não defende"],
+ caminhos:[["Troco a causa pela consequência", "“A comida ficou barata, por isso a pesquisa deu certo.”", "Desenhe a seta: o que veio primeiro? Comece por ela.", "O raciocínio fica de pé."], ["Só conheço “porque”", "Repito cinco vezes.", "Use: já que, visto que, pois, graças a, por causa de.", "O texto varia sem perder a ligação."], ["Coloco “por isso” onde não há consequência", "Vira hábito.", "Pergunte: isso aconteceu por causa daquilo? Não? Tire.", "Sobra só a ligação verdadeira."]],
+ repare:"Siga a seta: a bactéria alimenta a planta, por isso o adubo diminui, por isso o alimento custa menos. A cena está no fim da seta. O azul volta ao começo dela.",
+ autores:[{"a": "Johanna Döbereiner", "b": "Agrônoma, pesquisadora da Embrapa", "r": "Mostrou que bactérias do solo podem alimentar a soja, e o Brasil economiza muito adubo por isso.", "img": "/aula/i/dober.webp"}],
+ jogo:[["“O adubo diminuiu porque a bactéria faz o serviço.”", "Causa", "A seta olha para trás."], ["“A bactéria faz o serviço; por isso, o adubo diminuiu.”", "Consequência", "A mesma ideia, para a frente."], ["“Choveu porque a rua está molhada.”", "Do avesso", "A rua molhou porque choveu."], ["“Graças ao desperdício, faltou comida.”", "Palavra errada", "“Graças a” é para coisa boa."]],
+ tarefa:"Escreva cinco pares de causa e consequência do seu dia. Diga cada par duas vezes, uma com a seta para trás e outra para a frente.",
+ paragrafo:[["k", "Entretanto, embora muita gente imagine a ciência longe, dentro de um laboratório, as contribuições dela se fazem presentes no cotidiano de todos nós, até na panela."], ["v", "De fato, uma cozinheira de escola prepara a proteína de soja para trezentas crianças e comenta com a colega nunca ter entendido para que serve cientista. A colega concorda, prova o tempero, e as duas servem o almoço no horário."], ["a", "O almoço de cada criança deve muito a Johanna Döbereiner, pesquisadora responsável por mostrar o valor das bactérias capazes de alimentar a soja com o nitrogênio do ar, sem a despesa do adubo químico."], ["g", "Assim, a cientista esteve na cozinha o tempo todo, e só faltava alguém apresentar as três."]]};

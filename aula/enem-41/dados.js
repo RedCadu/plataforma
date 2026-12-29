@@ -1,0 +1,22 @@
+/* ENEM · Aula 41. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:41,
+ titulo:"Os cinco pilares de um texto nota mil, e um teste para cada um",
+ frase:"Pilar não aparece na foto da casa. Mas <b>tire um</b>, e <b>o telhado cai</b>.",
+ arte:"Um templo que ganha uma coluna a cada etapa até sustentar o telhado, sobre a folha de redação",
+ fim:"As cinco colunas estão de pé.",
+ ver:["Os cinco pilares: clareza, progressão, argumento, propósito e coesão", "Um teste rápido para cada um", "Onde cada pilar aparece nas competências"],
+ numeros:[["1", "clareza: a frase se entende na primeira leitura.", "Slides do Cadu, módulo 2"], ["2", "progressão lógica e domínio do argumento.", "Slides do Cadu, módulo 2"], ["3", "propósito: o texto quer convencer alguém de algo.", "Slides do Cadu, módulo 2"], ["4", "coesão sem excesso de conectivos.", "Slides do Cadu, módulo 2"]],
+ videos:["ademais"],
+ tema:null,
+ temaTitulo:"Publicidade infantil em questão no Brasil (prova do ENEM, 2014)",
+ temaFrase:"<b>Publicidade infantil</b> <b>em questão</b> no Brasil",
+ lentes:["“Em questão” quer dizer em debate. A prova quer a sua posição, e não só a descrição do problema.", "O menino que pede o lanche por causa do brinquedo.", "Desejo da criança e culpa da mãe que diz não."],
+ lados:["Empresa tem direito de anunciar", "A criança não sabe que aquilo é um anúncio"],
+ caminhos:[["Clareza: minha frase tem quatro linhas", "Nem eu entendo.", "Leia em voz alta. Se faltar ar, corte em duas.", "O leitor não volta para reler."], ["Progressão: meu texto roda no lugar", "Repito a ideia com outra roupa.", "Escreva o que cada parágrafo traz de novo. Se não trouxer nada, troque.", "O texto anda."], ["Propósito: não sei o que quero", "Informo e informo.", "Complete: “quero que o leitor saia pensando que…”.", "Cada linha passa a ter motivo."]],
+ repare:"Teste os pilares aqui. Clareza: nenhuma frase precisa de segunda leitura. Progressão: lanche, conta, próximo pedido. Propósito: o leitor sai desconfiado da caixa. Coesão: “a caixa” volta no fim.",
+ autores:[{"a": "Código de Defesa do Consumidor", "b": "Artigo 37", "r": "É abusiva a publicidade que se aproveita da falta de julgamento e de experiência da criança.", "img": "/aula/i/cdc.webp"}],
+ jogo:[["“Se eu corto esta frase, nada muda.”", "Falta propósito", "Ela pode sair."], ["“Li uma vez e entendi.”", "Clareza", "O pilar está de pé."], ["“Ademais, outrossim, além disso, portanto.”", "Coesão em excesso", "O leitor tropeça."], ["“O segundo parágrafo mostra algo que o primeiro não mostrou.”", "Progressão", "O texto cresceu."]],
+ tarefa:"Aplique os cinco testes a uma redação sua e marque só o pilar mais fraco. Reescreva um parágrafo pensando apenas nele.",
+ paragrafo:[["k", "Entretanto, embora anunciar seja um direito das empresas, a publicidade infantil está em questão no Brasil porque fala com quem ainda não sabe se defender."], ["v", "De fato, um menino de cinco anos deixa o lanche inteiro no prato e abraça o boneco da caixa. A mãe recolhe a comida fria, paga a conta e ouve, no caminho de casa, o pedido do próximo boneco da coleção."], ["a", "O lanche intacto prova o cuidado do Código de Defesa do Consumidor, para o qual é abusiva a propaganda capaz de se aproveitar da pouca experiência e do pouco julgamento da criança."], ["g", "Assim, a caixa vendeu um brinquedo com nome de comida, e o menino aprendeu a desejar antes de aprender a escolher."]]};

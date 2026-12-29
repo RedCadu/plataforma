@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 41. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:41,
+ titulo:"O tempo do verbo é um trilho",
+ frase:"Escolha <b>um tempo</b> e siga nele. Texto que pula de ontem para hoje <b>descarrila</b>.",
+ arte:"Um bondinho que sobe pelo cabo a cada etapa até o alto do morro, sobre a folha de redação",
+ fim:"O verbo não saiu do cabo.",
+ ver:["Como manter o mesmo tempo verbal", "Quando a mudança é necessária", "O cuidado com “nós”, “você” e “a gente”"],
+ numeros:[["200", "pontos é o valor do Tópico 4, coesão e coerência.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["4", "níveis: 50, 100, 150 e 200 pontos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível IV", "pede partes bem articuladas, com nenhum ou quase nenhum engano.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível II", "é onde fica quem erra o conectivo com frequência.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"A influência das redes sociais na consolidação de identidades culturais e políticas",
+ temaFrase:"A <b>influência das redes sociais</b> na <b>consolidação</b> de <b>identidades culturais e políticas</b>",
+ lentes:["Consolidar é firmar. A rede pode ajudar uma pessoa a firmar quem ela é ou empurrá-la para o silêncio.", "A jovem que publica o cabelo da avó e apaga no dia seguinte.", "Orgulho na hora de publicar e medo na hora de ler."],
+ lados:["A rede dá palco a quem nunca teve", "A mesma rede organiza o ataque"],
+ caminhos:[["Começo no presente e termino no passado", "“Ela publica o vídeo e recebeu ofensas.”", "Escolha o presente para a cena e siga até o fim dela.", "O leitor não troca de trem."], ["Misturo “nós” com “você”", "“Nós sabemos que você deve…”", "Em dissertação, prefira a terceira pessoa. Use “nós” só na proposta ou no fecho, e uma vez.", "A voz do texto fica firme."], ["Preciso falar do passado", "Travo.", "Avise: “no século passado”, “antes da internet”. Depois volte ao presente.", "A mudança tem placa."]],
+ repare:"A cena inteira está no presente: publica, recebe, repetem, apaga. No azul, o presente continua, porque a ideia da autora vale até hoje. Um trilho só.",
+ autores:[{"a": "Djamila Ribeiro", "b": "O que é Lugar de Fala", "r": "Dar espaço a vozes que foram caladas faz bem ao debate de todos.", "img": "/tema/19/i/djamila.webp"}],
+ jogo:[["“Ela publica, lê os comentários e apagou tudo.”", "Descarrilou", "Publica, lê e apaga."], ["“Antes, a revista escolhia quem aparecia. Hoje, a rede escolhe.”", "Mudança com placa", "“Antes” e “hoje” avisam."], ["“A gente percebemos o problema.”", "Pessoa trocada", "A gente percebe, ou nós percebemos."], ["“A rede acolhe, mas também cobra.”", "No trilho", "Dois verbos no mesmo tempo."]],
+ tarefa:"Sublinhe todos os verbos de um parágrafo seu e escreva o tempo de cada um em cima. Se houver mudança sem aviso, corrija ou coloque a placa.",
+ paragrafo:[["k", "Entretanto, embora as redes sociais fortaleçam identidades culturais e políticas antes ignoradas, a mesma tela transforma diferença em alvo."], ["v", "De fato, uma jovem publica um vídeo sobre o cabelo crespo da avó e recebe mensagens de carinho do país inteiro. No dia seguinte, centenas de perfis repetem ofensas, e ela apaga a publicação."], ["a", "O vídeo apagado mostra a importância da ideia de Djamila Ribeiro, em “O que é Lugar de Fala”, de ampliar as vozes de grupos silenciados pela história, pois a ofensa em massa devolve a jovem ao silêncio."], ["g", "Assim, a rede só consolida uma identidade quando garante, além do espaço para falar, a segurança para permanecer."]]};

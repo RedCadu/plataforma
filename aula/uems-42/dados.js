@@ -1,0 +1,22 @@
+/* UEMS · Aula 42. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:42,
+ titulo:"Plantar, colher e entregar: a lista em ordem",
+ frase:"Uma lista boa tem <b>a mesma forma</b> e <b>a ordem da vida</b>.",
+ arte:"Três canteiros: plantar, colher e entregar, um de cada vez, sobre a folha de redação",
+ fim:"Plantou, colheu, entregou.",
+ ver:["Como alinhar os itens de uma lista", "Como escolher a ordem: do começo ao fim, do menor ao maior", "Como falar do campo sem repetir propaganda"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"A valorização dos trabalhadores rurais no Brasil (prova do ENEM em Belém, Ananindeua e Marituba, 2025)",
+ temaFrase:"A <b>valorização</b> dos <b>trabalhadores rurais</b> no Brasil",
+ lentes:["Trabalhador rural é gente, e não “o campo”. Pergunte quem levanta, quem planta e quem recebe.", "A agricultora que entrega a mandioca na escola do próprio neto.", "Orgulho da mão cheia de terra e mágoa de ouvir piada de roça."],
+ lados:["O campo dá comida e riqueza", "Quem trabalha nele quase nunca aparece na foto"],
+ caminhos:[["Minha lista está torta", "“Ela planta, a colheita e entregar.”", "Três verbos iguais: planta, colhe e entrega.", "A frase anda no passo da roça."], ["A ordem não faz sentido", "“Entrega, planta e acorda cedo.”", "Siga o dia: acorda, planta, colhe, entrega.", "O leitor vê a jornada."], ["Escrevo como propaganda", "“O agro é tudo.”", "Troque o setor pela pessoa: nome da função, hora de acordar, tamanho da mão.", "O tema é o trabalhador, e você ficou nele."]],
+ repare:"As listas são retas: “acorda, lava, embala e entrega” são quatro verbos na ordem do dia. “Nome, preço justo e lugar” são três nomes. Nada fica torto.",
+ autores:[{"a": "Patativa do Assaré", "b": "Cante Lá que Eu Canto Cá", "r": "Agricultor e poeta: quem fala da roça precisa conhecer a roça.", "img": "/aula/i/patativa.webp"}],
+ jogo:[["“Planta, colhe e vende.”", "Reta e em ordem", "É o caminho da comida."], ["“Quer terra, crédito e ser respeitado.”", "Torta", "Terra, crédito e respeito."], ["“Em 2026, Campo Grande comprou merenda da cooperativa de um assentamento.”", "Fato daqui", "Serve para provar que a compra pública valoriza."], ["“O homem do campo é um guerreiro.”", "Propaganda", "Elogio não paga a mandioca."]],
+ tarefa:"Descubra de onde vem um alimento da sua cozinha. Escreva o caminho dele em uma frase com cinco verbos, todos na mesma forma e na ordem certa.",
+ paragrafo:[["k", "Entretanto, embora a comida chegue à mesa todos os dias, a valorização dos trabalhadores rurais no Brasil ainda não acompanhou o tamanho do serviço deles."], ["v", "De fato, uma agricultora de um assentamento perto da capital acorda às três, lava a mandioca, embala a couve e entrega tudo na escola do bairro. No pátio, uma criança elogia o almoço, e ninguém sabe dizer a ela de onde ele veio."], ["a", "O silêncio do pátio pedia um verso de Patativa do Assaré, poeta e agricultor cearense, autor de “Cante Lá que Eu Canto Cá”, no qual só pode cantar o sertão quem viveu e trabalhou nele."], ["g", "Assim, valorizar começa por apresentar a mão ao prato, com nome, preço justo e lugar na conversa."]]};

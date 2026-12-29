@@ -1,0 +1,22 @@
+/* ENEM · Aula 43. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:43,
+ titulo:"Argumentos e repertório: define, prova ou emociona?",
+ frase:"Repertório é <b>ferramenta</b>. Antes de pegar, pergunte <b>o que você precisa fazer</b>.",
+ arte:"Três chapéus que ganham cor: o de quem define, o de quem prova e o de quem emociona, sobre a folha de redação",
+ fim:"Você já sabe qual chapéu usar.",
+ ver:["Três funções de um repertório: definir, provar e emocionar", "Como escolher pela função, e não pela fama", "Por que o repertório conta na competência 2 e o argumento na 3"],
+ numeros:[["200", "pontos da competência 2 olham para o tema e o repertório.", "Cartilha do ENEM 2026, do Inep"], ["200", "pontos da competência 3 olham para a argumentação.", "Cartilha do ENEM 2026, do Inep"], ["1", "repertório bem explicado por parágrafo basta.", "Orientação do curso"], ["0", "valor para o nome solto, sem explicação.", "Orientação do curso"]],
+ videos:["citou"],
+ tema:null,
+ temaTitulo:"O trabalho na construção da dignidade humana (prova do ENEM, 2010)",
+ temaFrase:"O <b>trabalho</b> na <b>construção</b> da <b>dignidade humana</b>",
+ lentes:["Construção é a palavra que quase todos esquecem: a dignidade se faz dia a dia, não vem pronta.", "O pai que sai de casa às seis para ninguém saber que foi demitido.", "Vergonha, orgulho ferido e vontade de ser útil."],
+ lados:["O trabalho dá nome, rotina e respeito", "O trabalho sem direito também tira a dignidade"],
+ caminhos:[["Preciso definir uma palavra", "Dignidade é o quê?", "Procure uma lei, um dicionário ou um pensador.", "O leitor sabe do que você fala."], ["Preciso provar que o problema existe", "Só tenho opinião.", "Procure um dado de fonte conhecida ou uma pesquisa.", "A opinião ganha chão."], ["Preciso que o leitor sinta", "O texto está frio.", "Procure uma canção, um livro ou um filme e conte a ideia com as suas palavras.", "O argumento fica na memória."]],
+ repare:"A canção está ali para emocionar, e não para definir. Se você precisasse definir dignidade, a Constituição serviria melhor. Função primeiro, nome depois.",
+ autores:[{"a": "Gonzaguinha", "b": "Um Homem Também Chora", "r": "A canção mostra que perder o trabalho fere a honra e o afeto, e não só o bolso.", "img": "/aula/i/gonzaga.webp"}],
+ jogo:[["Constituição: a dignidade da pessoa humana é um fundamento do país", "Define", "Dá base à palavra do tema."], ["Pesquisa do IBGE sobre desemprego", "Prova", "Mostra o tamanho."], ["Canção de Gonzaguinha", "Emociona", "Faz o leitor sentir a perda."], ["“Como dizia um grande filósofo…”", "Não faz nada", "Quem? Disse o quê?"]],
+ tarefa:"Monte três listas no caderno: repertórios que definem, que provam e que emocionam. Coloque quatro em cada uma. Antes do próximo texto, escolha a lista antes do nome.",
+ paragrafo:[["k", "Entretanto, embora a renda sustente a casa, o trabalho participa da construção da dignidade humana também por dar à pessoa um lugar no mundo."], ["v", "De fato, um pai demitido há dois meses continua a sair às seis da manhã, com a camisa passada e a marmita na bolsa. Passa o dia no banco de uma praça e volta às cinco, para os filhos não desconfiarem de nada."], ["a", "A camisa passada traduz a canção “Um Homem Também Chora”, de Gonzaguinha, sobre o homem sem emprego e ferido na própria honra, pois a falta do serviço dói além da conta por pagar."], ["g", "Assim, o desemprego tira o salário no primeiro dia e, aos poucos, a coragem de contar a verdade na mesa do jantar."]]};

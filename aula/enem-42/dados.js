@@ -1,0 +1,22 @@
+/* ENEM · Aula 42. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:42,
+ titulo:"Escrever com segurança: a palavra simples no lugar certo",
+ frase:"Palavra difícil <b>no lugar errado</b> derruba. Palavra simples <b>no lugar certo</b> impressiona.",
+ arte:"Uma pessoa que atravessa o riacho, uma pedra a cada etapa, sobre a folha de redação",
+ fim:"Cada pedra no lugar certo.",
+ ver:["As palavras que tentam enfeitar e atrapalham", "Quando usar “há” e quando usar “a”", "Crase, em um teste de cinco segundos"],
+ numeros:[["200", "pontos é o valor da competência 1, a da escrita formal.", "Cartilha do ENEM 2026, do Inep"], ["Topo", "aceita desvio só como exceção, sem repetição do mesmo erro.", "Matriz de correção da redação do ENEM, Inep"], ["30", "linhas é o limite da folha.", "Cartilha do ENEM 2026, do Inep"], ["5", "competências somam a nota. Uma sozinha não salva nem derruba o texto.", "Cartilha do ENEM 2026, do Inep"]],
+ videos:["virgula"],
+ tema:null,
+ temaTitulo:"Efeitos da implantação da Lei Seca no Brasil (prova do ENEM, 2013)",
+ temaFrase:"<b>Efeitos</b> da implantação da <b>Lei Seca</b> no Brasil",
+ lentes:["O tema pede efeitos, ou seja, o que mudou depois da lei. Não pede opinião sobre bebida.", "O amigo que avisa no grupo onde está a blitz.", "Medo da multa, e não da morte."],
+ lados:["A lei mudou o costume de muita gente", "O jeitinho ainda procura a rua sem fiscal"],
+ caminhos:[["Uso “hodiernamente” e “outrossim”", "Acho que sobe a nota.", "Troque por “hoje” e por nada. Leia as duas versões.", "A frase fica mais forte, e não mais fraca."], ["Confundo “há” com “a”", "“A dois anos” ou “há dois anos”?", "Troque por “faz”. Deu certo? É “há”. Tempo que ainda vem é “a”.", "Um erro comum some."], ["Coloco crase no susto", "Em todo “a”.", "Troque a palavra seguinte por uma masculina. Virou “ao”? Tem crase.", "Você decide em cinco segundos."]],
+ repare:"Procure uma palavra difícil neste parágrafo. Não há. “Bar”, “avenida”, “multa”, “bicicleta”: são palavras comuns no lugar exato. É isso que dá segurança.",
+ autores:[{"a": "Roberto DaMatta", "b": "Fé em Deus e Pé na Tábua", "r": "No trânsito, muita gente se sente acima da regra. A rua devia ser o lugar em que todos são iguais.", "img": "/aula/i/volante.webp"}],
+ jogo:[["“Hodiernamente, o trânsito perfaz um óbice.”", "Enfeite", "Diga: hoje, o trânsito é um problema."], ["“Há dez anos, a regra mudou.”", "Certo", "Faz dez anos."], ["“O motorista obedece à lei.”", "Certo", "Obedece ao código: tem crase."], ["“Ele começou à beber.”", "Errado", "Não há crase antes de verbo."]],
+ tarefa:"Procure na sua última redação as três palavras mais difíceis. Troque cada uma pela palavra que você usaria com a sua avó. Leia de novo e decida qual versão fica.",
+ paragrafo:[["k", "Entretanto, embora a Lei Seca tenha mudado hábitos, os efeitos dela no Brasil diminuem quando o motorista teme a multa, e não o acidente."], ["v", "De fato, um rapaz sai do bar, lê no grupo de mensagens o endereço da fiscalização e escolhe outra avenida. Chega em casa sem multa, conta a vantagem aos amigos e esquece a moça de bicicleta, obrigada a subir na calçada."], ["a", "A vantagem contada aos amigos ilustra o estudo de Roberto DaMatta, em “Fé em Deus e Pé na Tábua”, sobre o motorista brasileiro, incomodado com a regra igual para todos e certo de ser a exceção."], ["g", "Assim, a lei esvazia alguns copos, mas o respeito só começa no dia em que o motorista enxergar a bicicleta."]]};

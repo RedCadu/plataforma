@@ -1,0 +1,22 @@
+/* UEMS · Aula 43. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:43,
+ titulo:"A ponte de Porto Murtinho: ligue as duas margens",
+ frase:"A ponte precisa <b>encostar nos dois lados</b>. No texto, a primeira frase <b>segura o parágrafo de cima</b>.",
+ arte:"Uma ponte de cabos que se completa a cada etapa, sobre a folha de redação",
+ fim:"A ponte aguentou.",
+ ver:["Como construir a frase que liga dois parágrafos", "Por que a ponte precisa das duas margens", "Três começos que não são conectivos"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:["ademais"],
+ tema:null,
+ temaTitulo:"Os desafios éticos da biotecnologia: limites da ciência ou redefinição da humanidade?",
+ temaFrase:"Os <b>desafios éticos da biotecnologia</b>: <b>limites da ciência</b> ou <b>redefinição da humanidade</b>?",
+ lentes:["Biotecnologia é usar a vida para fazer técnica: vacina, semente, tratamento genético. A pergunta é quem decide e quem recebe.", "A criança que espera transfusão e a que viaja para se tratar fora.", "Esperança e sensação de injustiça."],
+ lados:["A ciência pode curar o que não tinha cura", "A cura cara escolhe quem vive melhor"],
+ caminhos:[["Minha ponte só encosta em um lado", "Fala do parágrafo novo e esquece o de cima.", "Ponha na primeira frase uma palavra de cada margem.", "O leitor atravessa."], ["Uso “em segundo lugar”", "É placa, não é ponte.", "Diga o que muda: “Se a técnica avança, a fila não anda.”", "A ligação tem ideia."], ["Os parágrafos não se encontram", "Um fala de cura, o outro de lei.", "Procure o rio que passa entre os dois. Aqui, é o acesso.", "A ponte tem onde apoiar."]],
+ repare:"As duas crianças são as duas margens. O verde faz a ponte em uma palavra: filas. O próximo parágrafo pode começar assim: “A segunda fila começa longe do hospital”.",
+ autores:[{"a": "Volnei Garrafa", "b": "Professor da UnB, estudioso da bioética", "r": "A ética da ciência em país desigual precisa perguntar primeiro: quem fica de fora?", "img": "/aula/i/garrafa.webp"}],
+ jogo:[["“A fila do hospital começa na estrada do interior.”", "Ponte", "Liga saúde e distância."], ["“Em segundo lugar, há a questão ética.”", "Placa", "Avisa e não liga."], ["“Quem mora longe do laboratório também mora longe da cura.”", "Ponte", "As duas margens estão na frase."], ["“Falando agora de outra coisa…”", "Rio sem ponte", "O leitor cai na água."]],
+ tarefa:"Escreva a última frase de um parágrafo sobre hospital e a primeira de um parágrafo sobre estrada. Use uma palavra comum às duas. Troque com um colega e tente a dele.",
+ paragrafo:[["k", "Entretanto, embora a biotecnologia prometa a cura de doenças graves, os desafios éticos crescem quando a ciência escolhe quem terá acesso ao futuro."], ["v", "De fato, duas crianças têm a mesma doença do sangue. A primeira viaja com os pais para um tratamento genético no exterior, e a segunda espera transfusão em um corredor de hospital público."], ["a", "A distância entre a viagem e o corredor é o tipo de problema priorizado pelo professor Volnei Garrafa, criador de uma bioética voltada à desigualdade dos países pobres, e não só às escolhas individuais."], ["g", "Assim, sem justiça no acesso, a técnica não redefine a humanidade, apenas divide os seres humanos em duas filas."]]};

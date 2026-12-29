@@ -1,0 +1,22 @@
+/* UEMS · Aula 39. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:39,
+ titulo:"A causa mora na fila das cinco da manhã",
+ frase:"Antes de reclamar da consequência, <b>procure a causa</b>. Ela costuma <b>acordar mais cedo</b>.",
+ arte:"O dia que amanhece a cada etapa: o posto, a fila e o galo que canta, sobre a folha de redação",
+ fim:"Quem leu consegue ver a cena.",
+ ver:["Como achar a causa de um problema do estado", "Como ligar causa e efeito com palavras variadas", "Como mostrar a culpa sem acusar uma pessoa"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"A liderança ética como resposta à crise de confiança nas instituições",
+ temaFrase:"A <b>liderança ética</b> como resposta à <b>crise de confiança nas instituições</b>",
+ lentes:["Instituição é hospital, escola, prefeitura, polícia. A confiança acaba quando a regra vale para uns.", "O senhor que chegou às cinco e viu o conhecido do diretor entrar às nove.", "Raiva calada e vontade de não acreditar em mais nada."],
+ lados:["Há quem cumpra a regra mesmo sem plateia", "Cada furo na fila ensina o contrário"],
+ caminhos:[["Descrevo a fila e não digo de onde ela vem", "Fica reclamação.", "Pergunte “por quê?” três vezes. A terceira resposta é a causa.", "O texto sai da superfície."], ["Só uso “porque”", "Repete.", "Varie: já que, uma vez que, por causa de, daí, por isso.", "O raciocínio aparece sem cansar."], ["Culpo uma pessoa", "“A culpa é do atendente.”", "Olhe para quem permite: a regra que não vale, o chefe que passa na frente.", "A causa vira social."]],
+ repare:"O verde mostra a consequência em uma linha: cada furo convence mais uma pessoa a não respeitar a fila. A causa está no telefonema. A seta vai de um para o outro.",
+ autores:[{"a": "Roberto DaMatta", "b": "Carnavais, Malandros e Heróis", "r": "A pergunta “você sabe com quem está falando?” troca a regra pelo privilégio.", "img": "/aula/i/furafila.webp"}],
+ jogo:[["“Em Campo Grande, um hospital entregou 100 senhas por dia, a partir das cinco da manhã.”", "Causa de quê?", "De quem trabalha cedo ficar sem exame."], ["“O exame é gratuito; por isso, a fila começa no escuro.”", "Consequência", "A seta está clara."], ["“O povo não confia porque não confia.”", "Roda no lugar", "Falta a causa."], ["“Uma vez que o conhecido passa na frente, a senha perde o valor.”", "Causa", "Varia o “porque”."]],
+ tarefa:"Escolha uma fila da sua cidade. Pergunte “por quê?” três vezes, escreva as três respostas e monte um parágrafo da causa para a consequência.",
+ paragrafo:[["k", "Entretanto, embora existam leis contra o abuso, a crise de confiança nas instituições cresce quando falta uma liderança ética."], ["v", "De fato, na fila de um hospital, um diretor passa à frente de todos com um telefonema. O segurança abaixa os olhos, a atendente finge não ver, e um senhor resolve não reclamar."], ["a", "O telefonema na fila é uma versão do “Você sabe com quem está falando?”, frase analisada por Roberto DaMatta, em “Carnavais, Malandros e Heróis”, usada para trocar a regra de todos pelo privilégio de alguém."], ["g", "Assim, o líder ensina pelo exemplo, e cada furo na fila convence mais uma pessoa de não valer a pena respeitá-la."]]};

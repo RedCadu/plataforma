@@ -1,0 +1,22 @@
+/* ENEM · Aula 40. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:40,
+ titulo:"O que o ENEM espera de você: leia a prova como um pedido",
+ frase:"A prova não pede um <b>gênio</b>. Pede alguém que <b>entendeu a pergunta</b> e <b>respondeu com calma</b>.",
+ arte:"Uma bandeja que se abre a cada etapa e mostra o pedido da prova, sobre a folha de redação",
+ fim:"Você leu o pedido antes de servir.",
+ ver:["O que está pedido na folha da proposta, linha por linha", "Três mitos sobre a nota mil", "O que o corretor procura em cada competência"],
+ numeros:[["1.000", "pontos é a nota máxima, somando cinco competências de 200.", "Cartilha do ENEM 2026, do Inep"], ["5", "competências, e só a última pede proposta de intervenção.", "Cartilha do ENEM 2026, do Inep"], ["30", "linhas é o limite da folha.", "Cartilha do ENEM 2026, do Inep"], ["7", "linhas ou menos zeram a redação.", "Cartilha do ENEM 2026, do Inep"]],
+ videos:["metade"],
+ tema:null,
+ temaTitulo:"A valorização do Sistema Único de Saúde (SUS) como direito universal (prova do ENEM, 2026)",
+ temaFrase:"A <b>valorização</b> do <b>Sistema Único de Saúde (SUS)</b> como <b>direito universal</b>",
+ lentes:["Universal é a palavra-chave: vale para todos, do bebê sem plano ao turista que se machuca.", "O senhor que diz nunca ter usado o SUS e mostra a carteira de vacinação.", "Raiva da fila e gratidão que quase ninguém conta."],
+ lados:["O SUS está em quase tudo: na vacina, na água, no transplante", "Quem só vê a fila não enxerga o resto"],
+ caminhos:[["Acho que preciso de palavra difícil", "Troco “uso” por “utilização”.", "Escreva como você explicaria a um adulto educado que não conhece o assunto.", "O texto fica claro, e claro é bom."], ["Acho que preciso de um filósofo por parágrafo", "E não entendo nenhum.", "Uma lei explicada ou uma cena bem contada também é repertório.", "Você escreve sobre o que sabe."], ["Acho que existe um modelo", "Decorei um.", "O corretor já leu esse modelo muitas vezes hoje. Leve o plano, e não as frases.", "O seu texto aparece na pilha."]],
+ repare:"O parágrafo não usa palavra difícil nem filósofo. Usa uma carteira de vacinação e uma lei explicada em uma linha. É o que a prova espera.",
+ autores:[{"a": "Lei 8.142, de 1990", "b": "Participação da comunidade no SUS", "r": "Os usuários ocupam metade das vagas dos conselhos de saúde. O cidadão também fiscaliza.", "img": "/aula/i/conselho.webp"}],
+ jogo:[["“Preciso citar três filósofos.”", "Mito", "Um repertório bem explicado resolve."], ["“Preciso responder a todas as palavras do tema.”", "Verdade", "É a competência 2."], ["“Letra bonita dá ponto.”", "Mito", "Ela só precisa ser legível."], ["“A proposta precisa combinar com o que eu discuti.”", "Verdade", "É a competência 5."]],
+ tarefa:"Pegue uma prova do ENEM e sublinhe tudo o que a folha pede: tipo de texto, tema, proposta, respeito aos direitos humanos. Transforme cada item em uma pergunta para fazer ao seu rascunho.",
+ paragrafo:[["k", "Entretanto, embora a Constituição trate a saúde como direito universal, a valorização do Sistema Único de Saúde depende de o brasileiro perceber quanto já precisa dele."], ["v", "De fato, um senhor afirma na sala de espera nunca ter usado o SUS, por ter plano há trinta anos. No bolso, leva a carteira de vacinação carimbada no posto do bairro, e, no almoço, comeu em um restaurante fiscalizado pela vigilância sanitária."], ["a", "O senhor ignora também o direito de opinar, já que a lei dos conselhos de saúde reserva aos usuários metade das vagas, para a população fiscalizar o serviço ao lado do governo e dos trabalhadores."], ["g", "Assim, valorizar o sistema começa por enxergá-lo no próprio braço, na marca de uma vacina gratuita."]]};

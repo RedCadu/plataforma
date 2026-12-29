@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 43. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:43,
+ titulo:"A ponte entre um parágrafo e outro",
+ frase:"A melhor ponte não é <b>“ademais”</b>. É <b>uma palavra do parágrafo de cima</b>.",
+ arte:"Um plugue e uma tomada que se aproximam a cada etapa até acender a lâmpada, sobre a folha de redação",
+ fim:"Os parágrafos se ligaram.",
+ ver:["Três pontes sem conectivo pronto", "Como fechar um parágrafo já abrindo o próximo", "O teste da ponte"],
+ numeros:[["200", "pontos é o valor do Tópico 4, coesão e coerência.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["4", "níveis: 50, 100, 150 e 200 pontos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível IV", "pede partes bem articuladas, com nenhum ou quase nenhum engano.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível II", "é onde fica quem erra o conectivo com frequência.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"]],
+ videos:["ademais"],
+ tema:null,
+ temaTitulo:"Vivemos hoje uma epidemia da solidão?",
+ temaFrase:"Vivemos hoje uma <b>epidemia da solidão</b>?",
+ lentes:["Epidemia é doença que se espalha. O tema quer saber se a solidão deixou de ser de um e passou a ser de muitos.", "A avó de vestido novo na cabeceira, e ninguém pergunta do ano dela.", "Tristeza no meio da festa."],
+ lados:["As casas têm gente", "Falta alguém interessado na resposta"],
+ caminhos:[["Começo o segundo desenvolvimento com “ademais”", "A palavra não liga nada.", "Olhe a última linha do parágrafo anterior, escolha uma palavra e comece com ela.", "A ponte nasce do texto."], ["Não acho a palavra", "Os parágrafos são de mundos diferentes.", "Use o contraste: “se em casa falta conversa, na rua falta banco”.", "Dois lugares, uma ideia."], ["A minha ponte fica longa", "Resumo o parágrafo inteiro.", "Meia linha basta: “O silêncio da mesa também mora na cidade.”", "O leitor atravessa e segue."]],
+ repare:"O verde termina em “falta de alguém interessado na resposta”. O próximo parágrafo pode começar por “a falta de interesse também aparece na rua”. A ponte já estava pronta.",
+ autores:[{"a": "Clarice Lispector", "b": "Feliz Aniversário", "r": "No conto, a família vem à festa da avó por obrigação, e ela assiste calada.", "img": "/aula/i/aniversario.webp"}],
+ jogo:[["“Ademais, a cidade também isola.”", "Ponte falsa", "A palavra não segura."], ["“O silêncio da mesa continua no elevador.”", "Ponte", "“Silêncio” veio de cima."], ["“Se a família não pergunta, a cidade nem olha.”", "Ponte", "O contraste liga os dois."], ["“Outro ponto a ser abordado é…”", "Aviso", "Diz que vem outro, e não por quê."]],
+ tarefa:"Copie a última frase do primeiro desenvolvimento e a primeira do segundo, de três redações. Reescreva o começo do segundo usando uma palavra de cima.",
+ paragrafo:[["k", "Entretanto, embora as cidades estejam cheias, a solidão se espalha hoje como epidemia até dentro das casas com muita gente."], ["v", "De fato, no aniversário da avó, os filhos chegam atrasados, tiram a foto do bolo e discutem a venda do apartamento. Ela fica na cabeceira, de vestido novo, e ninguém pergunta como foi o ano."], ["a", "A avó sozinha na cabeceira repete o conto “Feliz Aniversário”, de Clarice Lispector, no qual uma senhora de oitenta e nove anos assiste calada à própria festa, pois a família cumpre a obrigação e esquece o afeto."], ["g", "Assim, a solidão não se mede pelo número de convidados, e sim pela falta de alguém interessado na resposta."]]};

@@ -1,0 +1,22 @@
+/* UEMS · Aula 40. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:40,
+ titulo:"“Eles” quem? Dê nome aos povos",
+ frase:"“Eles” apaga. <b>Kaiowá, terena, kadiwéu</b> aparecem. O nome certo <b>é coesão e é respeito</b>.",
+ arte:"Cinco potes que se enchem, um a cada etapa, sobre a folha de redação",
+ fim:"Cada pote tem a sua função.",
+ ver:["Por que “eles” confunde e diminui", "Como retomar um povo com precisão", "Como ligar terra e clima sem se perder nos pronomes"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"A demarcação de terras indígenas no Brasil como estratégia de enfrentamento da crise climática (prova da UnB, 2024)",
+ temaFrase:"A <b>demarcação de terras indígenas</b> no Brasil como <b>estratégia</b> de enfrentamento da <b>crise climática</b>",
+ lentes:["O tema junta duas coisas que parecem separadas: demarcar e refrescar o planeta. Explique a ligação.", "A fronteira verde que se vê do avião, exatamente na linha da aldeia.", "Surpresa de quem vê o mapa pela primeira vez."],
+ lados:["Demarcar cumpre a Constituição", "Demarcar também deixa a árvore em pé"],
+ caminhos:[["Escrevo “eles precisam de terra”", "Eles quem?", "Nomeie: “os kaiowá”, “as famílias da aldeia”, “esse povo da região de Dourados”.", "O leitor sabe de quem você fala."], ["Uso “sua terra” e ninguém sabe de quem", "“O fazendeiro e o indígena disputam sua terra.”", "Diga: “a terra tradicional”, “a área da fazenda”.", "A disputa fica clara e justa."], ["Misturo terra, clima e cultura", "Os pronomes se embolam.", "Um assunto por frase, e o nome dele no começo.", "O texto respira."]],
+ repare:"Nenhum “eles” no parágrafo inteiro. A estudante, o vizinho, a aldeia, as terras indígenas, as áreas privadas: cada um tem nome, e o leitor não precisa voltar.",
+ autores:[{"a": "MapBiomas", "b": "Rede brasileira de pesquisa sobre o uso da terra", "r": "De 1985 a 2023, terras indígenas perderam cerca de 1% da vegetação nativa. Áreas privadas, 28%.", "img": "/aula/i/mapbio.webp"}],
+ jogo:[["“Eles querem voltar para lá.”", "Apaga", "Quem? Para onde?"], ["“Famílias kaiowá querem voltar para a terra dos avós.”", "Aparece", "Nome, desejo e motivo."], ["“O órgão ouviu a comunidade, e ela não respondeu.”", "Quem?", "O órgão ou a comunidade? Repita o nome."], ["“Onde a aldeia ficou, a mata também ficou.”", "Aparece", "Dois sujeitos claros."]],
+ tarefa:"Pegue um texto seu sobre um grupo de pessoas. Troque todo “eles” e “elas” por um nome. Depois devolva o pronome só onde não houver dúvida.",
+ paragrafo:[["k", "Entretanto, embora pareça assunto apenas de justiça, a demarcação de terras indígenas no Brasil é também estratégia de enfrentamento da crise climática."], ["v", "De fato, pela janela de um avião, uma estudante vê quilômetros de terra clara e, de repente, uma mancha verde com a borda reta, como se alguém tivesse passado a régua. O vizinho de poltrona aponta e diz tratar-se de uma aldeia."], ["a", "A régua aparece também nos mapas do MapBiomas, rede de pesquisa sobre o uso da terra, pois, em quase quarenta anos, as terras indígenas perderam cerca de um por cento da vegetação nativa, e as áreas privadas, mais de um quarto."], ["g", "Assim, a linha vista do alto separa duas maneiras de morar no mundo, e a sombra de um lado refresca também o outro."]]};

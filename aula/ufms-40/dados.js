@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 40. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:40,
+ titulo:"Quem é “ele”?",
+ frase:"Pronome é <b>seta</b>. Se ela aponta para <b>duas pessoas</b>, o leitor <b>escolhe a errada</b>.",
+ arte:"Uma seta que gira entre duas pessoas até apontar para uma só, sobre a folha de redação",
+ fim:"Ninguém mais pergunta quem é ele.",
+ ver:["Como o pronome sem dono confunde", "O perigo de “seu” e “sua”", "Como trocar “esse” e “isso” pela palavra exata"],
+ numeros:[["200", "pontos é o valor do Tópico 4, coesão e coerência.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["4", "níveis: 50, 100, 150 e 200 pontos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível IV", "pede partes bem articuladas, com nenhum ou quase nenhum engano.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível II", "é onde fica quem erra o conectivo com frequência.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"Tipografia étnica: entre a valorização de culturas e a reprodução de estereótipos",
+ temaFrase:"<b>Tipografia étnica</b>: entre a <b>valorização de culturas</b> e a <b>reprodução de estereótipos</b>",
+ lentes:["Tipografia é o desenho da letra. O tema pergunta se a letra “indígena” ou “japonesa” da embalagem homenageia ou reduz.", "A embalagem que usa a mesma letra torta para centenas de povos.", "Boa intenção de quem desenha e cansaço de quem se vê ali."],
+ lados:["A letra chama a atenção para uma cultura", "Ela também junta povos diferentes em um desenho só"],
+ caminhos:[["Escrevo “ele” e há dois homens na frase", "“O designer falou com o artista, e ele não gostou.”", "Repita o nome uma vez. Clareza vale mais que variedade.", "O leitor não erra a pessoa."], ["Uso “seu” e ninguém sabe de quem", "“O artista encontrou o cliente em sua loja.”", "Diga: na loja do cliente. Ou “dele”, “dela”.", "A posse fica clara."], ["Tudo vira “isso”", "“Isso causa isso.”", "Troque pela palavra que resume: essa cópia, esse descuido, a homenagem.", "A ligação ganha conteúdo."]],
+ repare:"O azul poderia dizer “isso repete o problema”. Diz “a letra igual para todos repete o problema”. A expressão aponta para a cena e ainda explica o que há de errado nela.",
+ autores:[{"a": "Daniel Munduruku", "b": "Escritor indígena", "r": "Uma palavra única para todos os povos esconde a diferença entre eles. Com a letra, acontece o mesmo.", "img": "/tema/58/i/cesto.webp"}],
+ jogo:[["“A empresa procurou a aldeia, e ela recusou.”", "Quem?", "A empresa ou a aldeia?"], ["“A empresa procurou a aldeia, e a comunidade recusou.”", "Claro", "A troca resolveu."], ["“O desenhista mostrou ao pajé o seu desenho.”", "De quem?", "Do desenhista ou do pajé?"], ["“O povo não viu a embalagem antes da venda. Esse silêncio custou caro.”", "Seta com conteúdo", "“Silêncio” resume a cena."]],
+ tarefa:"Circule todo “ele”, “ela”, “seu”, “sua”, “isso” e “esse” de uma redação. Ligue cada um ao dono com uma seta. Seta que não acha dono vira nome.",
+ paragrafo:[["k", "Entretanto, embora a intenção possa ser de homenagem, a tipografia étnica reproduz estereótipos ao resumir um povo inteiro em uma letra."], ["v", "De fato, a embalagem de um produto dito indígena usa sempre o mesmo desenho, com traços tortos e penas nas pontas. Centenas de povos, com línguas e grafismos próprios, cabem em uma única fonte, baixada de graça na internet."], ["a", "A letra igual para todos repete o problema apontado pelo escritor Daniel Munduruku na palavra “índio”, pois o termo genérico também esconde a diversidade e a riqueza dos povos originários."], ["g", "Assim, a homenagem vira caricatura, e a cultura exibida na embalagem continua desconhecida por quem compra."]]};
