@@ -1,0 +1,22 @@
+/* UFGD · Aula 7. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFGD",
+ n:7,
+ titulo:"Chuva de ideias: de um texto inteiro a três palavras",
+ frase:"Anote <b>palavra</b>, não frase. A palavra vira ideia sua, e a frase vira cópia.",
+ arte:"Um funil sobre a folha de redação que recebe muitas palavras e deixa passar só três",
+ fim:"Sobraram as três que importam.",
+ ver:["Como reduzir cada texto motivador a poucas palavras", "Como ligar as palavras com setas", "Como a chuva de ideias vira tópico frasal"],
+ numeros:[["10", "pontos é a nota máxima, em quatro competências de 2,5.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["15 a 30", "linhas. Fora disso, a nota é zero.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["4", "competências: escrita formal, tema com autoria, estrutura com plano de texto e coesão.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["Nível 5", "da competência 3 só vem com argumento e contra-argumento usados de forma crítica.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"A valorização das línguas indígenas como patrimônio cultural imaterial do Brasil",
+ temaFrase:"A <b>valorização</b> das <b>línguas indígenas</b> como <b>patrimônio cultural imaterial</b> do Brasil",
+ lentes:["“Imaterial” é a palavra que manda. Não se guarda em museu, só em quem fala.", "A avó que sabe os nomes das plantas e a neta que responde em português.", "Vergonha do sotaque, orgulho da origem e saudade."],
+ lados:["A lei já reconhece as línguas indígenas", "Cada falante calado leva um saber embora"],
+ caminhos:[["Anoto frases inteiras", "O rascunho fica igual ao texto da prova.", "No máximo três palavras por texto. Se precisar de mais, você ainda não entendeu.", "O rascunho cabe em um canto da folha."], ["Tenho palavras e não sei o que fazer", "A lista fica parada.", "Ligue duas palavras com uma seta e escreva um verbo em cima dela.", "“Língua” mais “guarda” mais “remédio” já é um argumento."], ["Uso todas as ideias", "O texto vira lista.", "Escolha duas ligações e risque o resto sem dó.", "O projeto de texto fica limpo."]],
+ repare:"O parágrafo cabe em quatro palavras: avó, planta, neta, silêncio. O verde junta as quatro: “quando a neta se cala, some junto com a palavra o conhecimento guardado sobre a planta”.",
+ autores:[{"a": "Aryon Rodrigues", "b": "Linguista brasileiro", "r": "Calculou mais de mil línguas no território na chegada dos portugueses e menos de duzentas no fim do século passado.", "img": "/aula/i/aryon.webp"}],
+ jogo:[["língua → guarda → conhecimento das plantas", "Argumento", "A seta já diz a razão."], ["“As línguas indígenas são muito importantes.”", "Vaga", "Importante por quê? Falta a segunda palavra."], ["neta → sente vergonha → responde em português", "Cena", "Pronta para o vermelho."], ["lei, escola, museu, floresta, internet, rádio", "Lista", "Sem setas. Escolha duas e ligue."]],
+ tarefa:"Pegue qualquer texto motivador antigo e escreva três palavras dele. Feche a prova. Escreva uma frase sua com as três, sem olhar.",
+ paragrafo:[["k", "Entretanto, embora a Constituição reconheça as línguas indígenas, a valorização delas como patrimônio cultural imaterial do Brasil ainda depende de poucas vozes."], ["v", "De fato, em uma aldeia, a avó chama as plantas do quintal por nomes herdados da mãe. A neta entende, mas responde em português, porque os colegas da cidade riram do sotaque dela."], ["a", "A resposta em português mostra como desaparecem línguas estudadas pelo linguista Aryon Rodrigues, para quem o território brasileiro tinha mais de mil delas na chegada dos portugueses, contra menos de duzentas no fim do século passado."], ["g", "Assim, quando a neta se cala, some junto com a palavra o conhecimento guardado sobre a planta."]]};

@@ -1,0 +1,22 @@
+/* UEMS · Aula 7. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:7,
+ titulo:"A prova de 2026: palavra difícil na frase-tema",
+ frase:"Quando a frase-tema assusta, <b>troque as palavras</b> uma por uma até ela virar pergunta de conversa.",
+ arte:"Um cadeado de letras sobre a folha de redação que acerta uma letra a cada etapa até se abrir",
+ fim:"A palavra difícil se abriu.",
+ ver:["Como traduzir uma frase-tema longa", "O que significa “aspectos identitários”", "Como falar do estado sem repetir os textos da prova"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:["metade"],
+ tema:null,
+ temaTitulo:"Os aspectos identitários da dificuldade de Mato Grosso do Sul em se firmar no imaginário do país (prova da UEMS, vestibular 2026)",
+ temaFrase:"Os <b>aspectos identitários</b> da <b>dificuldade</b> de <b>Mato Grosso do Sul</b> em se firmar no <b>imaginário do país</b>",
+ lentes:["Em palavras de conversa: por que o Brasil não sabe quem nós somos?", "A estudante de Ponta Porã que explica, mais uma vez, que não mora em Mato Grosso.", "Cansaço de se explicar e orgulho da mistura."],
+ lados:["A mistura de povos dá ao estado uma cultura rica", "O próprio estado ainda trata a marca da fronteira como erro"],
+ caminhos:[["Travo na frase-tema", "“Aspectos identitários” parece outra língua.", "Troque aos poucos: aspectos são pontos, identitários são os que dizem quem somos.", "A frase vira pergunta, e a pergunta tem resposta."], ["Escrevo sobre turismo", "Falo do Pantanal e de Bonito e paro ali.", "Volte à palavra “identitários” e fale de gente, fala, comida e costume.", "O texto responde ao que a banca pediu."], ["Só culpo os outros", "O país é que não conhece o estado.", "Olhe também para dentro: o que nós mesmos escondemos?", "O argumento fica mais forte."]],
+ repare:"A mesma marca atravessa as cores. É “mistura” no preto, vira a palavra em guarani no vermelho, aparece nos livros do azul e termina no verde como “a marca capaz de apresentá-lo ao país”.",
+ autores:[{"a": "Hélio Serejo", "b": "Escritor nascido em Nioaque", "r": "Levou para os livros a fala dos ervais, com guarani e espanhol. A mistura foi vista, muitas vezes, como desvio.", "img": "/tema/59/i/erva.webp"}],
+ jogo:[["“O estado tem belas paisagens.”", "Turismo", "Paisagem não diz quem somos."], ["“A chipa e a palavra em guarani apresentam a estudante antes do sobrenome.”", "Identidade", "É aspecto identitário em cena."], ["“Muita gente troca Campo Grande por Cuiabá.”", "Dificuldade", "Boa para o vermelho. Diga por que isso acontece."], ["“O Brasil é um país diverso.”", "Longe", "Falta Mato Grosso do Sul."]],
+ tarefa:"Pegue a frase-tema mais difícil da sua lista e escreva a mesma pergunta como se fosse um áudio para um amigo.",
+ paragrafo:[["k", "Entretanto, embora a cultura sul-mato-grossense nasça da mistura de muitos povos, o estado ainda encontra dificuldade para se firmar no imaginário do país."], ["v", "De fato, uma estudante de Ponta Porã viaja para um congresso em São Paulo, leva chipa aos colegas e mistura uma palavra em guarani à conversa. Alguém pergunta como é a vida em Cuiabá, e ela responde com um sorriso cansado."], ["a", "A fala misturada da estudante já estava nos livros de Hélio Serejo, escritor nascido em Nioaque, com palavras do guarani e do espanhol aprendidas nos ervais, mas a escrita da fronteira foi vista, muitas vezes, como desvio."], ["g", "Assim, o estado perde o nome na boca do outro porque ainda trata como erro a marca capaz de apresentá-lo ao país."]]};

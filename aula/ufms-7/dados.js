@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 7. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:7,
+ titulo:"Tópico 3 na prática: a tese que vira causa e consequência",
+ frase:"Texto consistente é aquele em que cada argumento <b>explica a tese</b>, e não outro assunto.",
+ arte:"Uma fileira de peças em pé sobre a folha de redação, em que cada uma empurra a seguinte a cada etapa",
+ fim:"Uma ideia empurrou a outra.",
+ ver:["Como ler um texto com os olhos da banca", "A relação entre a tese e os dois argumentos", "Como usar causa e consequência dentro do parágrafo"],
+ numeros:[["1.000", "pontos é a nota máxima, em cinco tópicos de 200.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["15 a 30", "linhas na prova presencial. Fora disso, a nota é zero.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["100", "é a nota final de quem foge do tema. Os outros tópicos nem são lidos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Mesma regra", "na 3ª etapa do PASSE, com os mesmos cinco tópicos.", "Critérios de redação do PASSE, 3ª etapa, 2027"]],
+ videos:[],
+ tema:67,
+ temaTitulo:"Os impactos do consumo de cigarros eletrônicos entre os jovens brasileiros",
+ temaFrase:"Os <b>impactos</b> do <b>consumo de cigarros eletrônicos</b> entre os <b>jovens</b> brasileiros",
+ lentes:["“Impactos” são consequências. A causa ajuda, mas não pode tomar o texto.", "A roda do intervalo e quem fica fora dela.", "Vontade de ser aceito."],
+ lados:["O país já sabe reduzir o cigarro", "O vape traz a nicotina de volta com cheiro de fruta"],
+ caminhos:[["Os argumentos não conversam com a tese", "A tese fala do jovem, e o parágrafo fala de contrabando.", "Leia a tese e depois só os tópicos frasais. Um precisa explicar o outro.", "A banca vê um texto só."], ["Fico na causa", "Conto por que o jovem começa e paro.", "Escreva “e por isso” depois da causa e complete a frase.", "A consequência aparece, e ela é o tema."], ["Só dou ordens", "Escrevo “o jovem não deve fumar”.", "Troque a ordem por uma cena que mostre a consequência.", "O leitor conclui sozinho."]],
+ repare:"A causa está no azul, o desejo de entrar na roda. A consequência está no verde, “leva para casa a dependência”. O preto já tinha juntado as duas pontas: o vape e a nicotina de volta na rotina.",
+ autores:[{"a": "Milton Santos", "b": "Por uma Outra Globalização", "r": "A empresa produz o consumidor antes do produto. No vape, o que se vende primeiro é a aceitação.", "img": "/tema/1/i/globo.webp"}],
+ jogo:[["“O jovem quer ser aceito.”", "Causa", "Falta dizer no que deu."], ["“Em poucas semanas, ele não passa uma aula sem o aparelho.”", "Consequência", "É o impacto pedido."], ["“A venda do aparelho é proibida.”", "Fato", "Só ajuda se você explicar por que ele continua na mochila."], ["“O aparelho tem bateria e um líquido com sabor.”", "Descrição", "Não é causa nem consequência."]],
+ tarefa:"Escreva a sua tese em um papel e os dois tópicos frasais em outro. Mostre o segundo papel a alguém e peça para adivinhar a tese.",
+ paragrafo:[["k", "Entretanto, embora o Brasil seja referência no combate ao cigarro, o consumo do vape recoloca a nicotina na rotina dos jovens."], ["v", "De fato, no intervalo da escola, o aparelho colorido passa de mão em mão, com cheiro de morango. Quem recusa fica fora da roda, e quem aceita, em poucas semanas, não passa uma aula sem ele."], ["a", "O desejo de entrar na roda ilustra a crítica de Milton Santos, em “Por uma Outra Globalização”, às empresas capazes de produzir o consumidor antes do produto, pois a indústria vende primeiro a aceitação e só depois a nicotina."], ["g", "Assim, o jovem acredita comprar um lugar na turma e leva para casa a dependência."]]};

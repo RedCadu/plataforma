@@ -1,0 +1,22 @@
+/* ENEM · Aula 7. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:7,
+ titulo:"Painel de leituras: o que a prova não contou",
+ frase:"O painel dá o <b>assunto</b>. A nota alta começa no que <b>ficou de fora</b> dele.",
+ arte:"Uma cortina sobre a folha de redação que sobe a cada etapa e mostra as pessoas que estavam atrás",
+ fim:"Você viu quem a prova não contou.",
+ ver:["Como separar o que é da prova e o que é seu", "Como tirar os dois lados do próprio painel", "A pergunta que encontra a ideia nova"],
+ numeros:[["1.000", "pontos é a nota máxima, somando cinco competências de 200.", "Cartilha do ENEM 2026, do Inep"], ["5", "competências, e só a última pede proposta de intervenção.", "Cartilha do ENEM 2026, do Inep"], ["30", "linhas é o limite da folha.", "Cartilha do ENEM 2026, do Inep"], ["7", "linhas ou menos zeram a redação.", "Cartilha do ENEM 2026, do Inep"]],
+ videos:[],
+ tema:45,
+ temaTitulo:"A garantia da proteção integral de crianças diante da hiperconectividade no Brasil",
+ temaFrase:"A <b>garantia</b> da <b>proteção integral</b> de <b>crianças</b> diante da <b>hiperconectividade</b> no Brasil",
+ lentes:["Proteção integral quer dizer por inteiro: em casa, na rua e na tela.", "A menina de oito anos que já conta seguidores.", "Direito de brincar sem plateia."],
+ lados:["A lei já protege a criança conectada", "O mercado digital ainda entra no quarto"],
+ caminhos:[["Só repito o painel", "Digo de outro jeito o que a prova já disse.", "Escreva a pergunta: “quem ganha com isso?”. Quase nunca a resposta está nos textos.", "A ideia nova aparece."], ["Ignoro o painel", "Escrevo o que já sabia e me afasto do tema.", "Use uma palavra do painel no tópico frasal e siga com a sua cena.", "Você fica no tema com voz própria."], ["Não acho os dois lados", "Os cinco textos parecem dizer o mesmo.", "Marque com um sinal de mais os que falam em avanço e com um de menos os que mostram risco.", "Os dois desenvolvimentos ficam separados."]],
+ repare:"O painel fala de lei, família e plataforma. O parágrafo acrescenta o que faltava, a empresa que lucra com a brincadeira. Está no verde: “a empresa lucra, a família se distrai”.",
+ autores:[{"a": "Estela Renner", "b": "Criança, a Alma do Negócio", "r": "No documentário, a publicidade fala com a criança como se ela fosse uma pequena consumidora.", "img": "/aula/i/renner.webp"}],
+ jogo:[["Texto II: as plataformas passam a verificar a idade e a avisar os pais.", "Avanço", "Serve ao primeiro desenvolvimento."], ["Texto III: quase um terço das crianças começou antes dos seis anos.", "Risco", "Serve ao segundo. A ideia é sua, o dado é da prova."], ["“A menina repete o nome da marca no vídeo.”", "Seu", "Cena nova. Nenhum texto contou."], ["“A família, a sociedade e o Estado devem proteger a criança.”", "Da prova", "É o Texto V. Sozinha, a frase não soma."]],
+ tarefa:"Faça duas colunas para o tema das telas: “a prova disse” e “só eu disse”. O segundo desenvolvimento precisa sair da coluna da direita.",
+ paragrafo:[["k", "Entretanto, embora a lei preveja o controle dos pais, a infância brasileira continua exposta aos interesses do mercado digital."], ["v", "De fato, uma menina de oito anos grava vídeos de maquiagem no quarto, conta os seguidores e repete o nome da marca. A família acha graça, e a brincadeira vira trabalho."], ["a", "A troca do brinquedo pelo produto já aparecia em “Criança, a Alma do Negócio”, documentário de Estela Renner, pois a publicidade se dirige à criança como a uma pequena consumidora."], ["g", "Assim, a empresa lucra, a família se distrai, e a proteção integral termina na porta do quarto."]]};
