@@ -17,6 +17,8 @@ const VIDEOS=[
   passos:[['Troque a biografia pela ideia.','O que esse autor defendia?'],['Ligue a ideia ao tema.','Escreva a ideia do autor antes da primeira linha.']]},
  {id:'ademais',p:'dev',b:4,pb:2,t:'O “ademais” não salva o seu texto',f:'Conectivo só funciona quando existe ligação entre as ideias.',o:'mochila',c:'cl',seg:73,src:'v/video3-musica.mp4',capa:'i/q3.webp',erro:'Conectivo inadequado',
   passos:[['Pergunte o que a segunda frase faz.','Ela soma, explica ou contraria a primeira?'],['Só depois escolha a palavra.','Pense na ligação antes de escrever o conectivo.']]},
- {id:'quem',p:'conc',b:5,pb:0,t:'Conscientizar quem?',f:'Sem dizer quem age, a proposta não sai do lugar.',o:'carteira',c:'gr',erro:'Ação genérica'},
- {id:'virgula',p:'todo',b:6,pb:0,t:'Respirou? Não é vírgula',f:'Vírgula não marca a sua respiração.',o:'escada',c:'la',erro:'Vírgula entre sujeito e verbo'}];
+ {id:'quem',p:'conc',b:5,pb:0,t:'Conscientizar quem?',f:'Sem dizer quem age, a proposta não sai do lugar.',o:'carteira',c:'gr',seg:74,src:'v/video6-musica.mp4',capa:'i/q6.webp',erro:'Ação genérica',
+  passos:[['Confira os cinco campos.','No ENEM: quem faz, o que faz, como faz, para quê e um detalhe.'],['Preencha o que ficou em branco.','Se falta um campo, a proposta ainda não acabou.']]},
+ {id:'virgula',p:'todo',b:6,pb:0,t:'Respirou? Não é vírgula',f:'Vírgula não marca a sua respiração.',o:'escada',c:'la',seg:71,src:'v/video5-musica.mp4',capa:'i/q5.webp',erro:'Vírgula entre sujeito e verbo',
+  passos:[['Ache o verbo e o sujeito.','Pergunte quem faz a ação. A resposta inteira é o sujeito.'],['Olhe entre os dois.','Ali, uma vírgula sozinha não entra.']]}];
 window.PP={PARTES,VIDEOS};
