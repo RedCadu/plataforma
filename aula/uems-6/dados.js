@@ -1,0 +1,22 @@
+/* UEMS · Aula 6. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:6,
+ titulo:"Adequação ao tema: uma prova de verdade, a de 2024",
+ frase:"O tema tem <b>duas pontas</b>. Quem fala só de esporte perde a outra.",
+ arte:"Um alvo sobre a folha de redação que recebe uma flecha a cada etapa, até uma acertar o centro",
+ fim:"Bem no centro do tema.",
+ ver:["Como ligar as duas pontas de uma frase-tema", "Por que medalha não é o assunto", "Um atleta do estado usado do jeito certo"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:["metade", "citou"],
+ tema:null,
+ temaTitulo:"O papel do esporte na construção de uma sociedade não capacitista",
+ temaFrase:"O papel do <b>esporte</b> na <b>construção</b> de uma <b>sociedade não capacitista</b>",
+ lentes:["O esporte é o meio. A sociedade sem preconceito é o fim.", "O aluno cego que marca os pontos e nunca joga.", "Pertencer ao time, em vez de assistir."],
+ lados:["O esporte paralímpico já mudou o olhar do país", "Na escola, muita gente ainda fica no banco"],
+ caminhos:[["Falo só de esporte", "Listo os benefícios para a saúde.", "Depois de cada frase sobre o jogo, diga o que ele muda no olhar das pessoas.", "As duas pontas do tema se encontram."], ["Uso o atleta como enfeite", "Cito a medalha e sigo em frente.", "Compare o atleta com alguém comum do seu texto e diga o que separou os dois.", "O exemplo prova uma ideia."], ["Conto história de superação", "O herói vence porque se esforçou.", "Mostre o apoio que ele teve: guia, treino, escola.", "O texto deixa de culpar quem não venceu."]],
+ repare:"Olhe a ponte entre o vermelho e o azul. “O aluno sentado” é a cena que acabou de acontecer, e é ela que dá sentido ao campeão. Os dois têm deficiência visual, e só um recebeu apoio.",
+ autores:[{"a": "Yeltsin Jacques", "b": "Corredor de Mato Grosso do Sul", "r": "Campeão paralímpico com deficiência visual, corre ao lado de um guia. O apoio faz a diferença.", "img": "/aula/i/yeltsin.webp"}],
+ jogo:[["“O esporte faz bem ao corpo e à mente.”", "Uma ponta só", "Falta o capacitismo."], ["“O colega guia o aluno cego na corrida, e a turma passa a contar com ele.”", "As duas pontas", "O esporte mudou o olhar."], ["“O brasileiro ama o futebol.”", "Fora", "Não há deficiência nem preconceito na frase."], ["“O preconceito contra a pessoa com deficiência é grave.”", "Uma ponta só", "Falta o esporte."]],
+ tarefa:"Escreva uma frase com as duas pontas do tema, sem usar as palavras “superação” e “inclusão”.",
+ paragrafo:[["k", "Entretanto, embora o esporte paralímpico brasileiro acumule medalhas, a construção de uma sociedade não capacitista ainda está longe da linha de chegada."], ["v", "De fato, em uma escola de Campo Grande, um aluno cego passa a aula de Educação Física sentado, com a tarefa de marcar os pontos. O professor acredita protegê-lo, e os colegas acham normal."], ["a", "O aluno sentado contrasta com a história do corredor Yeltsin Jacques, atleta de Mato Grosso do Sul com deficiência visual, campeão paralímpico ao lado de um guia, pois a diferença entre os dois está no apoio recebido."], ["g", "Assim, a barreira não estava nos olhos do menino, e sim na aula incapaz de imaginar a corrida dele."]]};

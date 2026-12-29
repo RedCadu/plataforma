@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 6. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:6,
+ titulo:"Tópico 1: refletir, planejar e só depois escrever",
+ frase:"O primeiro tópico decide se o resto <b>vai ser lido</b>. Comece por ele, no rascunho.",
+ arte:"Uma planta sobre a folha de redação que vira casa: base, paredes e telhado, uma parte a cada etapa",
+ fim:"Primeiro a planta, depois a casa.",
+ ver:["O que a banca procura na adequação temática", "Os quatro passos antes da folha definitiva", "Como ficar em uma ideia só, do começo ao fim"],
+ numeros:[["1.000", "pontos é a nota máxima, em cinco tópicos de 200.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["15 a 30", "linhas na prova presencial. Fora disso, a nota é zero.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["100", "é a nota final de quem foge do tema. Os outros tópicos nem são lidos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Mesma regra", "na 3ª etapa do PASSE, com os mesmos cinco tópicos.", "Critérios de redação do PASSE, 3ª etapa, 2027"]],
+ videos:[],
+ tema:66,
+ temaTitulo:"Caminhos para superar o capacitismo na sociedade brasileira",
+ temaFrase:"<b>Caminhos</b> para <b>superar</b> o <b>capacitismo</b> na sociedade brasileira",
+ lentes:["Capacitismo é o preconceito contra a pessoa com deficiência. “Caminhos” pede saída, e não só denúncia.", "O funcionário contratado que ninguém consulta e o colega que fala por ele.", "Respeito, convivência e vontade de ser ouvido."],
+ lados:["A lei e a convivência já abriram portas", "O olhar ainda diminui a pessoa"],
+ caminhos:[["Começo a escrever na hora", "Mudo de ideia na metade do texto.", "Gaste os primeiros minutos assim: ler, pensar, listar três ideias e escolher uma.", "O texto fala de uma ideia do começo ao fim."], ["Troco capacitismo por acessibilidade", "Escrevo só sobre rampa e calçada.", "A rampa pode ser exemplo. O centro é o preconceito de quem duvida da pessoa.", "Você continua no tema, e não ao lado dele."], ["Esqueço os “caminhos”", "O texto só reclama.", "Feche cada desenvolvimento com o que muda a situação.", "O pedido da banca é respondido."]],
+ repare:"O caminho pedido está no verde: “derrubar primeiro a barreira do olhar”. O preto já avisava, com “espaços de decisão”, qual ideia o texto seguiria.",
+ autores:[{"a": "Debora Diniz", "b": "O que é Deficiência", "r": "A barreira não vem só do corpo, mas também de uma sociedade que não reconhece a competência da pessoa.", "img": "/tema/66/i/diniz.webp"}],
+ jogo:[["“A inclusão começa quando o chefe pergunta a opinião do funcionário.”", "No tema", "É caminho e fala do olhar."], ["“As calçadas brasileiras são ruins para todos.”", "Perto", "Virou tema de cidade."], ["“O preconceito existe em toda parte.”", "Longe", "Serve para qualquer preconceito."], ["“A pessoa com deficiência precisa de pena e carinho.”", "Contra", "A pena também é capacitismo."]],
+ tarefa:"Escolha um tema novo, marque dez minutos no relógio e faça só os quatro passos: ler, pensar, listar e escolher. Não escreva o texto. Guarde a folha.",
+ paragrafo:[["k", "Entretanto, embora a lei proteja a pessoa com deficiência, o capacitismo ainda limita a presença dela nos espaços de decisão."], ["v", "De fato, a empresa abre a vaga, coloca o novo funcionário em uma sala no fundo e nunca pergunta a opinião dele. Nas reuniões, o chefe fala com o colega ao lado."], ["a", "O descrédito dentro da empresa confirma a ideia de Debora Diniz, em “O que é Deficiência”, pois a barreira não vem só do corpo do funcionário, mas também de uma sociedade incapaz de reconhecer a competência dele."], ["g", "Assim, superar o capacitismo depende de derrubar primeiro a barreira do olhar, porque, sem respeito, a contratação vira apenas presença."]]};

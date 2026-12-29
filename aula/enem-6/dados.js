@@ -1,0 +1,22 @@
+/* ENEM · Aula 6. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:6,
+ titulo:"Painel de leituras: o que os textos dizem juntos",
+ frase:"Cinco textos, <b>uma conversa só</b>. O tema mora no ponto em que eles <b>se encontram</b>.",
+ arte:"Um quebra-cabeça em pé sobre a folha de redação, que ganha uma peça a cada etapa até se completar",
+ fim:"Os textos disseram uma coisa só.",
+ ver:["Como comparar as palavras-chave de cada texto", "O que fazer quando um texto traz avanço e outro traz atraso", "Como o ponto em comum vira tese"],
+ numeros:[["1.000", "pontos é a nota máxima, somando cinco competências de 200.", "Cartilha do ENEM 2026, do Inep"], ["5", "competências, e só a última pede proposta de intervenção.", "Cartilha do ENEM 2026, do Inep"], ["30", "linhas é o limite da folha.", "Cartilha do ENEM 2026, do Inep"], ["7", "linhas ou menos zeram a redação.", "Cartilha do ENEM 2026, do Inep"]],
+ videos:["metade"],
+ tema:44,
+ temaTitulo:"A valorização da permanência escolar de jovens trabalhadores no Brasil",
+ temaFrase:"A <b>valorização</b> da <b>permanência escolar</b> de <b>jovens trabalhadores</b> no Brasil",
+ lentes:["O tema não é matrícula, é permanência: estar, aprender e concluir.", "O entregador que chega depois do intervalo e a aula que não espera por ele.", "Cansaço, orgulho de trabalhar e medo de ficar para trás."],
+ lados:["A lei já reconhece o jovem que trabalha", "O salário ainda chega antes do diploma"],
+ caminhos:[["Resumo um texto por parágrafo", "A redação vira relatório dos motivadores.", "Escreva as palavras dos cinco textos em uma linha só e circule a que mais volta.", "Você sai com uma ideia, e não com cinco resumos."], ["Escolho só um texto", "Uso o dado de que gostei e esqueço o resto.", "Pergunte o que os outros quatro acrescentam. Um avanço e um atraso já formam dois lados.", "Os dois desenvolvimentos aparecem."], ["Fico com o assunto", "Escrevo “o tema é escola”.", "Junte a palavra que mais volta com o problema: trabalho e permanência.", "A tese já nasce dentro do recorte."]],
+ repare:"O ponto em comum do painel é o trabalho. Ele está no preto, “trocam a escola pelo trabalho”, e volta no verde, “uma escola compatível com o trabalho”.",
+ autores:[{"a": "Florestan Fernandes", "b": "Sociólogo", "r": "Trabalhou desde os seis anos, deixou o primário e voltou aos estudos por um curso para jovens e adultos.", "img": "/aula/i/florestan.webp"}],
+ jogo:[["Textos I e V: permanência, matrícula, conclusão, incentivo.", "O que se quer", "Ficar até o fim."], ["Textos II e III: trabalho, desinteresse, gravidez, pobreza.", "O que atrapalha", "O trabalho aparece nos dois."], ["Texto IV: mais gente conclui, mas um em cada quatro fica pelo caminho.", "Os dois lados", "O avanço e o atraso já vieram prontos."], ["“Os textos falam de educação.”", "Conserte", "É assunto. Falta dizer em que ponto eles se encontram."]],
+ tarefa:"Pegue a proposta do tema das apostas e escreva, em uma linha, a palavra que aparece em pelo menos três textos. Depois faça uma tese com ela.",
+ paragrafo:[["k", "Entretanto, embora a lei preveja o ensino noturno, muitos jovens brasileiros ainda trocam a escola pelo trabalho."], ["v", "De fato, um entregador de dezoito anos passa o dia na rua, chega à aula depois do intervalo e dorme sobre o caderno. Na semana da prova, escolhe o turno extra, porque o aluguel vence antes do boletim."], ["a", "A mesma troca marcou a infância de Florestan Fernandes, obrigado a trabalhar aos seis anos e a deixar o primário. Mais tarde, o sociólogo voltou aos estudos por um curso para jovens e adultos e defendeu a escola pública."], ["g", "Assim, sem uma escola compatível com o trabalho, o jovem de hoje perde a oportunidade aproveitada por Florestan, e a permanência continua a ser privilégio."]]};

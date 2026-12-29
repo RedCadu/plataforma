@@ -1,0 +1,22 @@
+/* UFGD · Aula 6. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFGD",
+ n:6,
+ titulo:"Análise do tema: o “entre” escondido na frase",
+ frase:"Leia a frase-tema <b>antes</b> dos textos. Ela diz o que procurar em cada um.",
+ arte:"Um sanduíche sobre a folha de redação que ganha uma camada de recheio a cada etapa até o pão se fechar",
+ fim:"Você achou o que estava no meio.",
+ ver:["Como dividir uma frase-tema longa em pedaços", "O que cada pedaço obriga você a discutir", "Como o texto motivador ajuda sem mandar em você"],
+ numeros:[["10", "pontos é a nota máxima, em quatro competências de 2,5.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["15 a 30", "linhas. Fora disso, a nota é zero.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["4", "competências: escrita formal, tema com autoria, estrutura com plano de texto e coesão.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["Nível 5", "da competência 3 só vem com argumento e contra-argumento usados de forma crítica.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"]],
+ videos:["metade"],
+ tema:55,
+ temaTitulo:"A arte periférica como forma de resistência e os limites entre expressão cultural e criminalização",
+ temaFrase:"A <b>arte periférica</b> como forma de <b>resistência</b> e os <b>limites</b> entre <b>expressão cultural</b> e <b>criminalização</b>",
+ lentes:["São dois pedidos ligados por um “e”: a arte que resiste e o limite entre cultura e crime.", "O jovem que canta a rua onde mora e a prefeitura que cancela o show.", "Orgulho, medo do diferente e direito de ser ouvido."],
+ lados:["A arte da periferia já ganhou palco e respeito", "O preconceito ainda trata o ritmo como ameaça"],
+ caminhos:[["Respondo só à primeira metade", "Elogio a arte e esqueço a criminalização.", "Risque uma barra no “e”. Cada lado da barra precisa aparecer no texto.", "A segunda competência encontra o tema inteiro."], ["Tomo “limites” por proibição", "Escrevo só sobre censura.", "Leia de novo: o limite é a linha que separa cultura e crime. Diga quem traça essa linha.", "A discussão fica mais fina."], ["Repito os textos da prova", "O parágrafo parece a coletânea.", "Leia, vire a folha e conte uma cena sua com a mesma ideia.", "A autoria aparece, e o corretor procura por ela."]],
+ repare:"Os dois pedaços da frase-tema estão no parágrafo. A resistência está no jovem que canta a própria rua. A criminalização está no show cancelado “por medo da letra”.",
+ autores:[{"a": "Hermano Vianna", "b": "O Mundo Funk Carioca", "r": "O baile é espaço de encontro da juventude do subúrbio, e não sinônimo de violência.", "img": "/aula/i/hermano.webp"}],
+ jogo:[["“O funk é uma forma de o jovem contar a própria rua.”", "Primeira metade", "Resistência."], ["“A prefeitura cancela o show por causa da letra.”", "Segunda metade", "O limite foi traçado pelo medo."], ["“A arte alegra a vida das pessoas.”", "Fora do recorte", "Falta a periferia e falta a criminalização."], ["“Quem decide se a rima é cultura ou caso de polícia?”", "As duas", "Boa pergunta para guiar o texto inteiro."]],
+ tarefa:"Pegue a frase-tema da doação de sangue e de órgãos, faça a barra e escreva uma pergunta para cada lado dela.",
+ paragrafo:[["k", "Entretanto, embora a Constituição proteja as formas de expressão, a arte periférica ainda é tratada como ameaça no Brasil."], ["v", "De fato, um jovem compõe um funk sobre a rua onde mora, com a sirene, a mãe e o amigo perdido. O vídeo faz sucesso, e a prefeitura cancela o show por medo da letra."], ["a", "O medo de uma festa mal conhecida contraria a pesquisa de Hermano Vianna, em “O Mundo Funk Carioca”, na qual o baile aparece como espaço de encontro da juventude do subúrbio, e não como sinônimo de violência."], ["g", "Assim, no lugar de julgar cada caso, a sociedade condena um ritmo inteiro e silencia quem canta a própria realidade."]]};
