@@ -1,0 +1,22 @@
+/* UFGD · Aula 12. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFGD",
+ n:12,
+ titulo:"Introdução por alusão: comece por algo que o leitor já conhece",
+ frase:"Alusão é um <b>empréstimo</b>. Pegue a imagem, <b>devolva a ideia</b> e siga para a tese.",
+ arte:"Uma vitrola sobre a folha de redação que ganha disco, braço e corneta a cada etapa, até tocar",
+ fim:"O leitor já conhece essa música.",
+ ver:["O que é uma alusão e de onde ela pode vir", "A medida certa: duas linhas, e não a introdução inteira", "Como trocar a alusão estrangeira por uma nossa"],
+ numeros:[["10", "pontos é a nota máxima, em quatro competências de 2,5.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["15 a 30", "linhas. Fora disso, a nota é zero.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["4", "competências: escrita formal, tema com autoria, estrutura com plano de texto e coesão.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["Nível 5", "da competência 3 só vem com argumento e contra-argumento usados de forma crítica.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"O papel da arte e da literatura na resistência a contextos de opressão social",
+ temaFrase:"O papel da <b>arte e da literatura</b> na <b>resistência</b> a contextos de <b>opressão social</b>",
+ lentes:["Resistir é não aceitar calado. A arte entra como jeito de falar.", "A faxineira que representa no palco a humilhação do elevador.", "Vergonha que vira voz, e coragem ensaiada em grupo."],
+ lados:["A arte já é reconhecida como cultura", "Ainda é vista como enfeite, e não como força"],
+ caminhos:[["Minha alusão toma a introdução", "Conto o filme inteiro.", "Duas linhas, no máximo. Diga quem, o que acontece e pare.", "Sobra lugar para a tese."], ["Só lembro de coisa de fora", "Vem sempre a mesma série.", "Procure um samba, uma peça, um livro da escola, uma pintura brasileira.", "O texto deixa de parecer modelo pronto."], ["Alusão e tese não se falam", "Parecem duas redações.", "Ache a palavra que serve às duas: palco, silêncio, voz. Repita essa palavra na tese.", "A emenda desaparece."]],
+ repare:"A troca de lugar no palco abriria muito bem este texto. Veja como a palavra “ensaia”, no verde, ainda conversa com o teatro.",
+ autores:[{"a": "Augusto Boal", "b": "Teatro do Oprimido", "r": "O público sobe ao palco, toma o lugar da vítima e procura uma saída.", "img": "/tema/80/i/boal.webp"}],
+ jogo:[["“No palco de Augusto Boal, a plateia pode levantar e mudar a cena.”", "Alusão", "Curta e com ideia."], ["“Fora do teatro, quem é humilhado raramente ganha uma segunda chance de responder.”", "Ligação", "Leva a imagem para a vida."], ["“Augusto Boal nasceu no Rio de Janeiro.”", "Biografia", "Não ajuda a tese."], ["“A arte, portanto, ensaia a reação que a vida cala.”", "Tese", "A palavra “ensaia” costura tudo."]],
+ tarefa:"Monte uma lista com cinco alusões brasileiras: uma música, um livro, uma peça, um quadro e um filme. Ao lado de cada uma, escreva a ideia que ela empresta.",
+ paragrafo:[["k", "Entretanto, embora a arte e a literatura sejam reconhecidas como cultura, o papel delas na resistência à opressão social ainda é visto como enfeite."], ["v", "De fato, no galpão de um bairro pobre, uma faxineira representa a cena da humilhação sofrida no elevador do prédio. A colega sobe ao palco, ocupa o lugar dela e experimenta uma resposta nunca dita."], ["a", "A troca de lugar no palco é a proposta do “Teatro do Oprimido”, de Augusto Boal, no qual o público entra em cena, substitui a vítima e procura uma saída para o problema."], ["g", "Assim, a arte não derruba sozinha a injustiça, mas ensaia a coragem de quem precisa enfrentá-la na segunda-feira."]]};

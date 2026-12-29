@@ -1,0 +1,22 @@
+/* ENEM · Aula 12. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:12,
+ titulo:"Análise de introdução: nota de quem corrige",
+ frase:"Leia a introdução e <b>pare</b>. Se dá para adivinhar os dois desenvolvimentos, <b>ela funciona</b>.",
+ arte:"Um medidor de nota sobre a folha de redação, com o ponteiro mais alto a cada etapa",
+ fim:"Agora você lê como quem corrige.",
+ ver:["As quatro perguntas do corretor diante de uma introdução", "Como corrigir a própria introdução em dois minutos", "A mesma introdução, antes e depois"],
+ numeros:[["1.000", "pontos é a nota máxima, somando cinco competências de 200.", "Cartilha do ENEM 2026, do Inep"], ["5", "competências, e só a última pede proposta de intervenção.", "Cartilha do ENEM 2026, do Inep"], ["30", "linhas é o limite da folha.", "Cartilha do ENEM 2026, do Inep"], ["7", "linhas ou menos zeram a redação.", "Cartilha do ENEM 2026, do Inep"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"Caminhos para o manejo sustentável do lixo eletrônico na sociedade brasileira",
+ temaFrase:"<b>Caminhos</b> para o <b>manejo sustentável</b> do <b>lixo eletrônico</b> na sociedade brasileira",
+ lentes:["Manejo é o caminho inteiro do aparelho: comprar, usar, entregar e reaproveitar.", "O celular que sai do apartamento na sacola comum.", "Comodidade de quem joga fora e risco de quem recolhe."],
+ lados:["A lei já aponta o caminho da coleta", "O ponto de coleta fica longe da maioria"],
+ caminhos:[["Não vejo erro no que escrevo", "Tudo parece bom.", "Tape os desenvolvimentos e peça a alguém para dizer do que eles vão falar.", "O erro aparece na boca do outro."], ["Minha introdução é bonita e vazia", "Tem citação, e não tem posição.", "Sublinhe a frase em que você defende algo. Se não achar, ela ainda não foi escrita.", "Você sabe o que falta."], ["Corrijo só a gramática", "Troco vírgula e deixo a ideia.", "Primeiro a ideia, depois a ligação, por último a vírgula.", "A correção rende mais nota."]],
+ repare:"Este desenvolvimento defende que a coleta não chega aos mais pobres. Uma introdução que só falasse de “tecnologia” não teria preparado o leitor para ele.",
+ autores:[{"a": "Jorge Furtado", "b": "Ilha das Flores", "r": "O documentário segue um tomate até quem não tem dinheiro para escolher. O celular faz o mesmo caminho.", "img": "/tema/184/i/ilha.webp"}],
+ jogo:[["Antes: “A tecnologia avança a cada dia, e isso traz benefícios e malefícios.”", "Vaga", "Cabe em qualquer tema de tecnologia."], ["Depois: “O celular novo entra pela porta da frente, e o velho sai na sacola do lixo comum.”", "Contexto que serve", "Já é o tema, em imagem."], ["Depois: “O manejo falha na coleta, distante da periferia, e na indústria, que não busca o que vendeu.”", "Tese pronta", "Dá para adivinhar os dois parágrafos."], ["“Portanto, medidas são necessárias.”", "Sobrou", "Isso é fim, e veio no começo."]],
+ tarefa:"Pegue três introduções suas e responda a quatro perguntas em cada uma: qual é o tema, onde está a tese, quais são os dois argumentos e o que posso cortar.",
+ paragrafo:[["k", "Entretanto, embora a lei já aponte caminhos, o manejo sustentável do lixo eletrônico ainda não alcança a parte mais pobre da sociedade brasileira."], ["v", "De fato, um celular trocado antes de quebrar sai do apartamento dentro da sacola comum. O ponto de coleta fica no shopping, do outro lado da cidade, e o aparelho termina no lixão, nas mãos de um catador sem luva."], ["a", "O caminho do celular atualiza o percurso do tomate em “Ilha das Flores”, documentário de Jorge Furtado, no qual os restos rejeitados por uma família vão parar com quem não tem dinheiro para escolher."], ["g", "Assim, o descarte cômodo de um vira o risco do outro, e o manejo só será sustentável quando a coleta estiver perto de todos."]]};

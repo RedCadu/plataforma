@@ -1,0 +1,22 @@
+/* UEMS · Aula 12. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:12,
+ titulo:"Do tereré à tese: o texto que anda em linha reta",
+ frase:"Comece pelo que é <b>nosso</b> e dê <b>um passo por frase</b> até o Brasil.",
+ arte:"Uma guampa de tereré sobre a folha de redação, preparada um passo a cada etapa ao lado de uma jarra gelada",
+ fim:"O tereré está pronto, e a tese também.",
+ ver:["Como abrir com um costume do estado sem fazer propaganda", "Como cada frase puxa a próxima", "Revisão das aulas 9 a 12 em um texto só"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:["citou"],
+ tema:null,
+ temaTitulo:"Globalização cultural e seus impactos na formação da juventude brasileira",
+ temaFrase:"<b>Globalização cultural</b> e seus <b>impactos</b> na <b>formação da juventude</b> brasileira",
+ lentes:["O centro é a formação do jovem, e não a internet.", "A escola que comemora o Halloween e esquece o dia do folclore.", "Vontade de fazer parte do mundo e vergonha do que é de casa."],
+ lados:["O contato com o mundo amplia o repertório", "Quem não conhece a raiz só copia"],
+ caminhos:[["Fico contra tudo o que vem de fora", "O texto parece bronca.", "Mostre a mistura que deu certo: a roda de tereré onde toca música do mundo inteiro.", "Você defende a mistura, e não o muro."], ["Faço uma lista de costumes", "Tereré, chamamé, sopa paraguaia, e só.", "Escolha um e diga o que ele ensina a um jovem.", "O costume vira argumento."], ["Salto do estado para o mundo", "O leitor não acompanha.", "Suba um degrau por frase: a roda, a escola, o estado, o país.", "A progressão fica visível."]],
+ repare:"Repare nos degraus: a festa da escola, o folclore esquecido, a lenda da região, o país inteiro. Nenhuma frase pula.",
+ autores:[{"a": "Oswald de Andrade", "b": "Manifesto Antropófago", "r": "O brasileiro devora a cultura de fora, digere e cria algo próprio.", "img": "/tema/78/i/oswald.webp"}],
+ jogo:[["“Na roda de tereré, o celular toca música da Coreia, e ninguém estranha.”", "Abre bem", "Mistura daqui com o mundo."], ["“O problema começa quando o jovem conhece a música e desconhece a roda.”", "Dá um passo", "Pega “música” e “roda” e avança."], ["“A globalização é um fenômeno mundial.”", "Parou", "Não disse nada de novo."], ["“O estado também tem belas cachoeiras.”", "Pulou", "Saiu da formação do jovem."]],
+ tarefa:"Escreva um parágrafo que comece por um costume da sua casa e termine no Brasil, com um degrau por frase. Leia em voz alta e conte os degraus.",
+ paragrafo:[["k", "Entretanto, embora a globalização cultural amplie o repertório da juventude brasileira, a formação empobrece quando o jovem apenas copia o estrangeiro."], ["v", "De fato, uma escola comemora o Halloween com fantasias compradas pela internet, abóboras de plástico e música em inglês. Em agosto, o dia do folclore passa em branco, e poucos alunos sabem contar uma lenda da região."], ["a", "A festa importada sem nenhuma mistura fica longe do “Manifesto Antropófago”, de Oswald de Andrade, no qual o brasileiro devora a cultura de fora, digere e cria algo novo e próprio."], ["g", "Assim, o contato com o mundo enriquece quem tem raiz e uniformiza quem não conhece a própria história."]]};

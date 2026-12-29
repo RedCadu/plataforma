@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 12. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:12,
+ titulo:"Tópico 3: o texto que anda em linha reta",
+ frase:"Cada frase precisa <b>pegar algo da anterior</b> e <b>dar um passo</b>. Se só repete, parou. Se pula, perdeu.",
+ arte:"Uma bola de boliche que avança em linha reta a cada etapa, sobre a folha de redação, até derrubar os pinos",
+ fim:"Linha reta até o fim.",
+ ver:["O que é propósito comunicativo e onde ele aparece", "Como fazer o texto progredir sem saltos", "Revisão das aulas 9 a 12 em um parágrafo só"],
+ numeros:[["1.000", "pontos é a nota máxima, em cinco tópicos de 200.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["15 a 30", "linhas na prova presencial. Fora disso, a nota é zero.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["100", "é a nota final de quem foge do tema. Os outros tópicos nem são lidos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Mesma regra", "na 3ª etapa do PASSE, com os mesmos cinco tópicos.", "Critérios de redação do PASSE, 3ª etapa, 2027"]],
+ videos:["isso"],
+ tema:null,
+ temaTitulo:"A cultura do cancelamento: ferramenta de justiça social ou linchamento virtual?",
+ temaFrase:"A <b>cultura do cancelamento</b>: ferramenta de <b>justiça social</b> ou <b>linchamento virtual</b>?",
+ lentes:["O “ou” pede medida: até onde é justiça e a partir de onde vira castigo?", "A professora que escreve uma frase infeliz e perde o emprego antes do almoço.", "Raiva, prazer de julgar e medo de ser o próximo."],
+ lados:["O cancelamento já deu voz a quem sofreu", "O castigo passou do tamanho do erro"],
+ caminhos:[["Minhas frases não andam", "Digo a mesma coisa três vezes.", "Depois de cada frase, pergunte: “e daí?”. A resposta é a próxima frase.", "O parágrafo dá um passo por vez."], ["Minhas frases pulam", "O leitor se perde entre uma e outra.", "Repita na frase nova uma palavra da anterior, ou um sinônimo dela.", "O caminho fica marcado."], ["Não sei para que escrevi", "O texto informa, mas não quer nada.", "Termine esta frase no rascunho: “quero que o leitor passe a pensar que…”.", "O propósito guia cada parágrafo."]],
+ repare:"Siga a palavra “lista”. Ela nasce no fim do vermelho, abre o azul e chega à vila inteira. É assim que o texto anda: uma palavra puxa a outra.",
+ autores:[{"a": "Machado de Assis", "b": "O Alienista", "r": "O médico amplia tanto a loucura que interna quase a vila toda. A lista do tribunal cresce do mesmo jeito.", "img": "/tema/19/i/alienista.webp"}],
+ jogo:[["“Ela errou. O erro virou manchete. A manchete virou sentença.”", "Anda", "Cada frase pega a palavra anterior."], ["“Ela errou. Cometeu um erro. Foi um equívoco.”", "Parou", "Três frases, uma ideia."], ["“Ela errou. A internet surgiu no século passado.”", "Pulou", "Falta a ponte."], ["“Quem hoje condena, amanhã pode estar na lista.”", "Anda", "Leva a ideia adiante."]],
+ tarefa:"Escolha um parágrafo seu e ligue com setas a palavra que passa de uma frase para a outra. Frase sem seta precisa ser reescrita.",
+ paragrafo:[["k", "Entretanto, embora possa dar voz a quem sofreu injustiça, a cultura do cancelamento vira linchamento virtual quando a punição supera o erro."], ["v", "De fato, uma professora escreve uma frase infeliz e, antes do fim da manhã, milhares de desconhecidos pedem a demissão dela. À tarde, quem defende a calma também entra na lista dos condenados."], ["a", "A lista sem fim lembra “O Alienista”, de Machado de Assis, no qual o médico Simão Bacamarte amplia a definição de loucura até internar a maior parte da vila."], ["g", "Assim, um tribunal sem defesa nem medida deixa de fazer justiça, pois ninguém aprende com um erro tratado como sentença perpétua."]]};
