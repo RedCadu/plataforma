@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 64",
+ "titulo": [
+  "Emoção no",
+  "trabalho"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Ética. O tema não pergunta se a emoção importa, e sim como usá-la com respeito.",
+   "Mostre o limite entre cuidar e explorar."
+  ],
+  [
+   "O Diabo Veste Prada",
+   "No filme de David Frankel, a assistente Andy suporta os abusos da chefe.",
+   "Introdução: calma exigida de quem é humilhado."
+  ],
+  [
+   "Divertida Mente",
+   "Na animação de Pete Docter, a Alegria descobre que a Tristeza tem função.",
+   "Introdução: esconder a emoção não resolve."
+  ],
+  [
+   "Empresa Promotora da Saúde Mental",
+   "É um certificado, previsto em lei, para a empresa que cuida da equipe.",
+   "Lado 1: o cuidado já tem reconhecimento."
+  ],
+  [
+   "Marilena Chauí",
+   "Em O que é Ideologia, mostra como o que é social passa a parecer natural.",
+   "Lado 2, caminho A: a culpa é do funcionário."
+  ],
+  [
+   "Ailton Krenak",
+   "Em A Vida Não É Útil, critica o mundo que mede a vida pela utilidade.",
+   "Lado 2, caminho B: o sorriso por obrigação."
+  ],
+  [
+   "Sérgio Buarque de Holanda",
+   "Em Raízes do Brasil, descreve o homem cordial, que mistura afeto e regra.",
+   "Lado 2, caminho C: a empresa não é família."
+  ],
+  [
+   "Quem é mais afetado",
+   "Atendentes, vendedores e quem não pode responder à chefia.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "O tema não pede dicas para controlar as emoções. Pede uma discussão ética.",
+   "Fuja do tom de autoajuda."
+  ],
+  [
+   "Fecho",
+   "Na UFGD, feche com uma saída ligada à tese: a empresa precisa cuidar da causa, e não só da calma.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "EMPATIA",
+  "RESPEITO",
+  "CHEFIA",
+  "EMOÇÃO",
+  "LIMITE",
+  "ASSÉDIO",
+  "CUIDADO",
+  "DIGNIDADE",
+  "DESCANSO"
+ ],
+ "quiz": [
+  [
+   "Qual palavra manda nesta frase-tema?",
+   [
+    "Ética",
+    "Inteligência",
+    "Contemporâneas"
+   ],
+   0,
+   "Ela pede o limite entre cuidar das pessoas e explorar as emoções delas."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "O Diabo Veste Prada",
+    "Raízes do Brasil",
+    "O conceito de trabalho emocional, de Arlie Hochschild"
+   ],
+   2,
+   "Ele vem no texto 2. Traga algo seu."
+  ],
+  [
+   "Você escolheu a empresa que diz ser família. Qual autor combina?",
+   [
+    "Ailton Krenak",
+    "Sérgio Buarque de Holanda",
+    "Pete Docter"
+   ],
+   1,
+   "O homem cordial leva o afeto para o espaço das regras."
+  ],
+  [
+   "Qual frase cai na autoajuda?",
+   [
+    "Basta respirar fundo para vencer qualquer chefe",
+    "A meta impossível adoece a equipe",
+    "A atendente sorri com medo da nota do cliente"
+   ],
+   0,
+   "Ela joga o problema no indivíduo e esquece a ética."
+  ],
+  [
+   "Qual fecho combina com a UFGD?",
+   [
+    "É preciso ter mais empatia",
+    "A inteligência emocional só será ética quando a meta também respeitar quem trabalha",
+    "O Ministério do Trabalho deve fazer palestras, por meio de verbas, em todo o país"
+   ],
+   1,
+   "Pede uma saída ligada à tese, sem montar a proposta do ENEM."
+  ]
+ ]
+}

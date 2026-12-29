@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 63",
+ "titulo": [
+  "Biblioteca",
+  "aberta"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Papel. O tema quer saber o que o espaço de leitura faz pelo pensamento do jovem.",
+   "Não basta dizer que ler é bom."
+  ],
+  [
+   "Felicidade Clandestina",
+   "No conto de Clarice Lispector, uma menina implora por um livro emprestado.",
+   "Introdução: sem biblioteca, ler depende de favor."
+  ],
+  [
+   "Capitães da Areia",
+   "No romance de Jorge Amado, o menino Professor lê para os outros à luz de vela.",
+   "Introdução: um trapiche também vira espaço de leitura."
+  ],
+  [
+   "Lei Castilho",
+   "É a Política Nacional de Leitura e Escrita, que trata a leitura como direito.",
+   "Lado 1: o direito de ler já está na lei."
+  ],
+  [
+   "Antonio Candido",
+   "Em O Direito à Literatura, defende a literatura como direito humano.",
+   "Lado 2, caminho A: a biblioteca de porta fechada."
+  ],
+  [
+   "Nicholas Carr",
+   "Em A Geração Superficial, mostra o cérebro treinado para a leitura dispersa.",
+   "Lado 2, caminho B: a leitura só de passagem."
+  ],
+  [
+   "Chimamanda Ngozi Adichie",
+   "Em O Perigo de uma História Única, alerta para o relato que vira o único.",
+   "Lado 2, caminho C: a estante com uma voz só."
+  ],
+  [
+   "Quem é mais afetado",
+   "O estudante de escola pública que não tem livro em casa.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Paulo Freire já está no texto 3 da prova. Usar a mesma ideia é copiar.",
+   "Traga um repertório seu."
+  ],
+  [
+   "Fecho",
+   "Na UFGD, feche com uma saída ligada à tese: a biblioteca forma quando a porta está aberta.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "BIBLIOTECA",
+  "LEITURA",
+  "ACERVO",
+  "JUVENTUDE",
+  "ESTANTE",
+  "AUTONOMIA",
+  "OPINIÃO",
+  "ROMANCE",
+  "MEDIADOR"
+ ],
+ "quiz": [
+  [
+   "O que a palavra “papel” pede nesta frase-tema?",
+   [
+    "A história da imprensa",
+    "A função do espaço de leitura na vida do jovem",
+    "O preço do papel e dos livros"
+   ],
+   1,
+   "Mostre o que a biblioteca muda no modo de pensar do jovem."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "O conto Felicidade Clandestina",
+    "A Lei Castilho",
+    "A ideia de Paulo Freire sobre a leitura do mundo"
+   ],
+   2,
+   "Ela vem no texto 3. Traga algo seu."
+  ],
+  [
+   "Você escolheu a estante com uma voz só. Qual autora combina?",
+   [
+    "Chimamanda Ngozi Adichie",
+    "Clarice Lispector",
+    "Marilena Chauí"
+   ],
+   0,
+   "Ela alerta para o perigo de uma história única."
+  ],
+  [
+   "Qual frase fica fora do recorte?",
+   [
+    "O jovem aprende a comparar pontos de vista",
+    "O livro digital ocupa menos espaço na mochila",
+    "A roda de leitura ensina a discordar com respeito"
+   ],
+   1,
+   "Ela fala do aparelho, e não da formação crítica."
+  ],
+  [
+   "Qual fecho combina com a UFGD?",
+   [
+    "É preciso ler mais",
+    "O MEC deve distribuir livros, por meio de verbas, a fim de resolver tudo",
+    "O jovem só pensará por conta própria quando a biblioteca deixar de ser depósito"
+   ],
+   2,
+   "Pede uma saída ligada à tese, sem montar a proposta do ENEM."
+  ]
+ ]
+}

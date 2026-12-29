@@ -1,0 +1,122 @@
+{
+ "tag": "Tema para casa 70",
+ "titulo": [
+  "Futuro off-line:",
+  "é possível desligar?"
+ ],
+ "cartoes": [
+  [
+   "O recorte do tema",
+   "A banca pergunta se um futuro off-line é possível, e não se a internet é boa ou ruim.",
+   "Responda: sim, não ou em qual condição."
+  ],
+  [
+   "Ulisses e as sereias",
+   "Na Odisseia, ele se amarra ao mastro para ouvir o canto sem se jogar ao mar.",
+   "Alusão: limite combinado antes da tentação."
+  ],
+  [
+   "Fahrenheit 451",
+   "No romance de Ray Bradbury, telas ocupam as paredes, e um grupo guarda os livros na memória.",
+   "Alusão: há vida fora das telas."
+  ],
+  [
+   "Marco Civil da Internet",
+   "A lei trata o acesso à rede como essencial ao exercício da cidadania.",
+   "Lado 1: a internet abre portas."
+  ],
+  [
+   "Muniz Sodré",
+   "Em Antropológica do Espelho, a mídia deixa de ser ferramenta e vira ambiente de vida.",
+   "Lado 2, caminho A: vida inteira na tela."
+  ],
+  [
+   "Nicholas Carr",
+   "Em A Geração Superficial, mostra a mente habituada à leitura rápida e dispersa.",
+   "Lado 2, caminho B: atenção em pedaços."
+  ],
+  [
+   "Milton Santos",
+   "Em O Espaço do Cidadão, o valor da pessoa muda conforme o lugar onde ela vive.",
+   "Lado 2, caminho C: off-line sem escolha."
+  ],
+  [
+   "Duas formas de estar off-line",
+   "Uma é escolha de quem quer descansar. A outra é falta de acesso.",
+   "Distinguir as duas deixa a tese mais forte."
+  ],
+  [
+   "Cuidado!",
+   "Jonathan Crary e a lei do celular na escola já estão nos textos da prova.",
+   "Não contam como repertório seu: traga outro de fora."
+  ],
+  [
+   "Fecho",
+   "Na UNESP, feche com a sua resposta: o futuro off-line cabe no direito de desligar.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "FUTURO",
+  "CONEXÃO",
+  "SILÊNCIO",
+  "ATENÇÃO",
+  "LIMITE",
+  "DESLIGAR",
+  "PRESENÇA",
+  "LIBERDADE",
+  "CONVÍVIO"
+ ],
+ "quiz": [
+  [
+   "Qual palavra manda nesta frase-tema?",
+   [
+    "Possível",
+    "Um",
+    "Off-line"
+   ],
+   0,
+   "Ela obriga você a responder: sim, não ou em qual condição."
+  ],
+  [
+   "Você escolheu a vida inteira na tela. Qual autor combina?",
+   [
+    "Milton Santos",
+    "Ray Bradbury",
+    "Muniz Sodré"
+   ],
+   2,
+   "Ele mostra a mídia como ambiente de vida."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "O mito de Ulisses e as sereias",
+    "A pesquisa TIC Domicílios 2023",
+    "O Marco Civil da Internet"
+   ],
+   1,
+   "Ela vem no texto 3. Traga algo seu."
+  ],
+  [
+   "Qual tese responde à pergunta?",
+   [
+    "Sim, desde que desligar seja uma escolha, e não falta de acesso",
+    "A internet surgiu há muitas décadas",
+    "Existem pessoas a favor e contra a internet"
+   ],
+   0,
+   "Ela toma posição e mostra a condição."
+  ],
+  [
+   "Qual fecho combina com a UNESP?",
+   [
+    "O governo deve proibir a internet, por meio de fiscalização",
+    "O futuro terá espaço fora da rede quando desligar for um direito de todos",
+    "Todos precisam se conscientizar"
+   ],
+   1,
+   "Retoma a pergunta e responde, sem montar a proposta do ENEM."
+  ]
+ ]
+}

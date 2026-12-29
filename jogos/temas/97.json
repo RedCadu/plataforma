@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 66",
+ "titulo": [
+  "Cuidar de quem",
+  "vem depois"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Futuras. O tema pede o que precisa mudar hoje para que os próximos vivam melhor.",
+   "Olhe para a frente, sem esquecer a criança de agora."
+  ],
+  [
+   "Admirável Mundo Novo",
+   "No romance de Aldous Huxley, a pílula soma apaga qualquer incômodo.",
+   "Introdução: calar a tristeza não é cuidar."
+  ],
+  [
+   "O Meu Pé de Laranja Lima",
+   "No romance de José Mauro de Vasconcelos, Zezé desabafa com uma árvore.",
+   "Introdução: toda criança precisa de escuta."
+  ],
+  [
+   "Lei da Psicologia Escolar",
+   "Prevê psicólogos e assistentes sociais nas redes públicas de educação básica.",
+   "Lado 1: o cuidado já entrou na lei."
+  ],
+  [
+   "Christian Dunker",
+   "Em Reinvenção da Intimidade, mostra que o sofrimento precisa de reconhecimento.",
+   "Lado 2, caminho A: o pedido de ajuda sem resposta."
+  ],
+  [
+   "Maria Rita Kehl",
+   "Em O Tempo e o Cão, liga a depressão à pressa da sociedade.",
+   "Lado 2, caminho B: a infância de agenda cheia."
+  ],
+  [
+   "Ailton Krenak",
+   "Em Ideias para Adiar o Fim do Mundo, critica a humanidade separada da Terra.",
+   "Lado 2, caminho C: o medo do amanhã."
+  ],
+  [
+   "Quem é mais afetado",
+   "Crianças e adolescentes sem escuta em casa e sem psicólogo na escola.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Jonathan Haidt e a lei do celular na escola já estão nos textos da prova.",
+   "Traga um repertório seu."
+  ],
+  [
+   "Fecho",
+   "Na UFGD, feche com uma saída ligada à tese: cuidar do futuro começa por ouvir a criança de hoje.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "ESCUTA",
+  "INFÂNCIA",
+  "FUTURO",
+  "ACOLHER",
+  "TRISTEZA",
+  "ESPERANÇA",
+  "CONVÍVIO",
+  "DESCANSO",
+  "GERAÇÃO"
+ ],
+ "quiz": [
+  [
+   "O que a palavra “futuras” pede neste tema?",
+   [
+    "Uma previsão sobre robôs",
+    "O que fazer hoje para os próximos viverem melhor",
+    "A história da psicologia"
+   ],
+   1,
+   "O cuidado de agora decide como elas vão viver."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "A Geração Ansiosa, de Jonathan Haidt",
+    "O Meu Pé de Laranja Lima",
+    "O Tempo e o Cão"
+   ],
+   0,
+   "O livro vem no texto 2. Traga algo seu."
+  ],
+  [
+   "Você escolheu a infância de agenda cheia. Qual autora combina?",
+   [
+    "Clarice Lispector",
+    "Conceição Evaristo",
+    "Maria Rita Kehl"
+   ],
+   2,
+   "Ela liga a depressão à pressa da sociedade."
+  ],
+  [
+   "Qual frase repete um preconceito?",
+   [
+    "A escola precisa de psicólogo",
+    "Tristeza de adolescente é só drama",
+    "A criança precisa de tempo livre"
+   ],
+   1,
+   "Ela diminui a dor do jovem e afasta o pedido de ajuda."
+  ],
+  [
+   "Qual fecho combina com a UFGD?",
+   [
+    "A próxima geração só terá saúde quando a de hoje for ouvida a tempo",
+    "O SUS deve contratar psicólogos, por meio de concurso, a fim de resolver tudo",
+    "É preciso falar mais sobre o assunto"
+   ],
+   0,
+   "Pede uma saída ligada à tese, sem montar a proposta do ENEM."
+  ]
+ ]
+}

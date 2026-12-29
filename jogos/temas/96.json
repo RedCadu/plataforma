@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 65",
+ "titulo": [
+  "Viagem que",
+  "cuida"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Alternativa. O tema quer saber se o turismo gera renda sem gastar o lugar.",
+   "Economia e natureza precisam aparecer juntas."
+  ],
+  [
+   "Pantanal",
+   "A novela de Benedito Ruy Barbosa mostrou ao país as águas e os bichos da região.",
+   "Introdução: o turista vem ver a paisagem preservada."
+  ],
+  [
+   "Tieta do Agreste",
+   "No romance de Jorge Amado, uma vila se divide por causa de uma fábrica poluente.",
+   "Introdução: progresso a qualquer preço ou praia limpa?"
+  ],
+  [
+   "Lei Geral do Turismo",
+   "Organiza o turismo no país e inclui a prática sustentável em áreas naturais.",
+   "Lado 1: a viagem com cuidado já está na lei."
+  ],
+  [
+   "Nêgo Bispo",
+   "Em A Terra Dá, a Terra Quer, troca a ideia de desenvolvimento pela de envolvimento.",
+   "Lado 2, caminho A: o morador fora da conta."
+  ],
+  [
+   "Milton Santos",
+   "Em Por uma Outra Globalização, mostra a riqueza concentrada em poucos.",
+   "Lado 2, caminho B: o lucro que vai embora."
+  ],
+  [
+   "José Lutzenberger",
+   "Em Fim do Futuro?, critica a natureza tratada só como fonte de lucro.",
+   "Lado 2, caminho C: a paisagem gasta."
+  ],
+  [
+   "Quem é mais afetado",
+   "O pescador, a camareira, o guia e o artesão dos destinos turísticos.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Fazer propaganda de destino bonito não é argumentar.",
+   "Mostre quem ganha e quem perde com a visita."
+  ],
+  [
+   "Fecho",
+   "Na UFGD, feche com uma saída ligada à tese: o turismo só desenvolve o lugar quando o morador fica.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "TURISMO",
+  "PAISAGEM",
+  "MORADOR",
+  "NATUREZA",
+  "VISITANTE",
+  "EQUILÍBRIO",
+  "TERRITÓRIO",
+  "EMPREGO",
+  "CULTURA"
+ ],
+ "quiz": [
+  [
+   "O que a palavra “alternativa” pede nesta frase-tema?",
+   [
+    "Uma lista de praias bonitas",
+    "A história das viagens",
+    "A prova de que é possível gerar renda sem destruir"
+   ],
+   2,
+   "Ela liga a economia ao cuidado com o lugar."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "O limite diário de visitantes em Bonito",
+    "A novela Pantanal",
+    "A Lei Geral do Turismo"
+   ],
+   0,
+   "Ele vem no texto 2. Traga algo seu."
+  ],
+  [
+   "Você escolheu o morador fora da conta. Qual autor combina?",
+   [
+    "Benedito Ruy Barbosa",
+    "Nêgo Bispo",
+    "José Lutzenberger"
+   ],
+   1,
+   "Ele critica o desenvolvimento que separa as pessoas da terra."
+  ],
+  [
+   "Qual frase é propaganda, e não argumento?",
+   [
+    "O Brasil tem as praias mais lindas do mundo",
+    "A camareira só tem salário na temporada",
+    "Sem esgoto, a praia perde o visitante"
+   ],
+   0,
+   "Ela elogia o destino e não defende uma ideia."
+  ],
+  [
+   "Qual fecho combina com a UFGD?",
+   [
+    "O governo deve investir, por meio de verbas, em todo o turismo",
+    "É preciso cuidar da natureza",
+    "O turismo só desenvolverá o lugar quando o morador puder ficar nele"
+   ],
+   2,
+   "Pede uma saída ligada à tese, sem montar a proposta do ENEM."
+  ]
+ ]
+}

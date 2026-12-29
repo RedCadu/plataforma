@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 69",
+ "titulo": [
+  "Quem lidera",
+  "dá o exemplo"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Resposta. O tema já dá a saída, a liderança ética. Você precisa mostrar por que ela funciona.",
+   "Ligue sempre o exemplo do líder à confiança."
+  ],
+  [
+   "O mito de Ulisses",
+   "Ele manda que o amarrem ao mastro para resistir ao canto das sereias.",
+   "Introdução: o bom líder aceita limites."
+  ],
+  [
+   "1984",
+   "No romance de George Orwell, o Ministério da Verdade reescreve os fatos.",
+   "Introdução: poder que mente perde a confiança."
+  ],
+  [
+   "Lei da Ficha Limpa",
+   "Nasceu de um abaixo-assinado e barra a candidatura de certos condenados.",
+   "Lado 1: o povo já exigiu ética na eleição."
+  ],
+  [
+   "Raymundo Faoro",
+   "Em Os Donos do Poder, descreve o poder público usado como bem particular.",
+   "Lado 2, caminho A: o cargo tratado como herança."
+  ],
+  [
+   "Mario Sergio Cortella",
+   "Em Qual é a Tua Obra?, resume a ética em três perguntas: quero, devo, posso?",
+   "Lado 2, caminho B: o discurso sem exemplo."
+  ],
+  [
+   "Hannah Arendt",
+   "Em Verdade e Política, alerta para a mistura entre fato e mentira.",
+   "Lado 2, caminho C: o erro escondido."
+  ],
+  [
+   "Quem é mais afetado",
+   "O cidadão que depende da escola, do hospital e do tribunal.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Atacar um político ou um partido enfraquece o texto.",
+   "Discuta atitudes e valores, sem citar nomes atuais."
+  ],
+  [
+   "Fecho",
+   "Na EsPCEx, feche retomando a tese: a confiança volta quando o líder cumpre a regra que cobra.",
+   "São 25 a 30 linhas, sem proposta do ENEM."
+  ]
+ ],
+ "palavras": [
+  "LIDERANÇA",
+  "EXEMPLO",
+  "CONFIANÇA",
+  "HONRA",
+  "VERDADE",
+  "DEVER",
+  "COERÊNCIA",
+  "MÉRITO",
+  "CARÁTER"
+ ],
+ "quiz": [
+  [
+   "O que a palavra “resposta” indica nesta frase-tema?",
+   [
+    "Que a crise não tem saída",
+    "Que as instituições devem acabar",
+    "Que a liderança ética é o caminho contra a crise"
+   ],
+   2,
+   "Mostre como o exemplo do líder reconstrói a confiança."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "O Príncipe, de Maquiavel",
+    "Os Donos do Poder, de Raymundo Faoro",
+    "A Lei da Ficha Limpa"
+   ],
+   0,
+   "Ele vem no texto 2. Traga algo seu."
+  ],
+  [
+   "Você escolheu o erro escondido. Qual autora combina?",
+   [
+    "Conceição Evaristo",
+    "Hannah Arendt",
+    "Marilena Chauí"
+   ],
+   1,
+   "Ela alerta para a mistura entre fato e mentira."
+  ],
+  [
+   "Qual frase enfraquece o texto?",
+   [
+    "O líder cumpre a regra que cobra",
+    "Todo político é ladrão",
+    "A instituição admite o erro e corrige"
+   ],
+   1,
+   "É uma generalização, e não um argumento."
+  ],
+  [
+   "Qual fecho combina com a EsPCEx?",
+   [
+    "A confiança só voltará quando o líder obedecer à mesma regra que exige dos outros",
+    "O governo deve criar uma lei, por meio de verbas, a fim de resolver tudo",
+    "É preciso votar melhor"
+   ],
+   0,
+   "Retoma a tese e os valores do tema, sem montar a proposta do ENEM."
+  ]
+ ]
+}

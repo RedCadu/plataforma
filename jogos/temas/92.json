@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 62",
+ "titulo": [
+  "Ônibus para",
+  "todos"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Condição. O tema diz que, sem transporte, a cidadania não acontece.",
+   "Mostre o que a pessoa perde quando não consegue chegar."
+  ],
+  [
+   "Quarto de Despejo",
+   "Carolina Maria de Jesus chama a favela de quarto de despejo da cidade.",
+   "Introdução: quem não paga a passagem fica de fora."
+  ],
+  [
+   "Revolta do Vintém",
+   "No Rio do Império, o povo protestou contra a taxa de um vintém na passagem do bonde.",
+   "Introdução: o preço da passagem é briga antiga."
+  ],
+  [
+   "Lei do Vale-Transporte",
+   "O empregador ajuda a custear o caminho entre a casa e o trabalho.",
+   "Lado 1: o trabalhador não paga o trajeto sozinho."
+  ],
+  [
+   "David Harvey",
+   "Em Cidades Rebeldes, defende a cidade como direito de todos.",
+   "Lado 2, caminho A: a passagem que pesa no bolso."
+  ],
+  [
+   "Milton Santos",
+   "Em O Espaço do Cidadão, mostra que o valor do cidadão muda conforme o lugar.",
+   "Lado 2, caminho B: as horas perdidas no caminho."
+  ],
+  [
+   "Jaime Lerner",
+   "Em Acupuntura Urbana, defende intervenções pontuais que melhoram a cidade ao redor.",
+   "Lado 2, caminho C: o ônibus preso no trânsito."
+  ],
+  [
+   "Quem é mais afetado",
+   "O trabalhador e o estudante da periferia, que não têm outro jeito de chegar.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Falar só de trânsito e poluição foge do recorte: o tema é acesso e cidadania.",
+   "Volte sempre a quem fica de fora."
+  ],
+  [
+   "Fecho",
+   "Na UFGD, feche com uma saída ligada à tese: a passagem não pode custar o direito de ir.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "CIDADANIA",
+  "PASSAGEM",
+  "CATRACA",
+  "PERIFERIA",
+  "TARIFA",
+  "MOBILIDADE",
+  "TRAJETO",
+  "DIREITO",
+  "ÔNIBUS"
+ ],
+ "quiz": [
+  [
+   "O que a palavra “condição” indica nesta frase-tema?",
+   [
+    "Que o transporte é um luxo",
+    "Que o transporte já é gratuito",
+    "Que, sem transporte, a cidadania não se completa"
+   ],
+   2,
+   "O acesso ao transporte abre a porta dos outros direitos."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "A Revolta do Vintém",
+    "Os protestos de junho de 2013",
+    "A Lei do Vale-Transporte"
+   ],
+   1,
+   "Eles vêm no texto 2. Traga algo seu."
+  ],
+  [
+   "Você escolheu as horas perdidas no caminho. Qual autor combina?",
+   [
+    "Milton Santos",
+    "Jaime Lerner",
+    "Carolina Maria de Jesus"
+   ],
+   0,
+   "Ele mostra que o lugar onde se vive muda o valor do cidadão."
+  ],
+  [
+   "Qual frase foge do recorte do tema?",
+   [
+    "A família desiste do passeio por causa da passagem",
+    "O carro elétrico é a melhor compra do ano",
+    "O estudante perde a aula porque a linha não passa"
+   ],
+   1,
+   "Ela fala de compra de carro, e não de acesso ao transporte público."
+  ],
+  [
+   "Qual fecho combina com a UFGD?",
+   [
+    "A cidade só será de todos quando a passagem couber no bolso de quem mora longe",
+    "O Ministério deve criar um programa, por meio de verbas, para resolver tudo",
+    "É preciso conscientizar a sociedade"
+   ],
+   0,
+   "Pede uma saída ligada à tese, sem montar a proposta do ENEM."
+  ]
+ ]
+}

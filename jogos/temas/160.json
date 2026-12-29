@@ -1,0 +1,122 @@
+{
+ "tag": "Tema para casa 71",
+ "titulo": [
+  "Segurança cibernética:",
+  "o país e o cidadão"
+ ],
+ "cartoes": [
+  [
+   "O recorte do tema",
+   "A frase tem dois alvos: a soberania do país e a proteção do cidadão.",
+   "Falar só de golpe no celular é tangenciar."
+  ],
+  [
+   "O Cavalo de Troia",
+   "Os troianos levam para dentro da cidade um presente com soldados escondidos.",
+   "Alusão: o perigo entra disfarçado."
+  ],
+  [
+   "1984",
+   "No romance de George Orwell, o Partido vigia os cidadãos e altera os registros.",
+   "Alusão: quem tem os dados tem o poder."
+  ],
+  [
+   "Lei Carolina Dieckmann",
+   "Tornou crime a invasão de celulares e computadores alheios.",
+   "Lado 1: a lei já pune o invasor."
+  ],
+  [
+   "Gilberto Dimenstein",
+   "Em O Cidadão de Papel, há direitos que não saem do papel.",
+   "Lado 2, caminho A: serviço público travado."
+  ],
+  [
+   "Paulo Freire",
+   "Em Pedagogia da Autonomia, defende a curiosidade crítica.",
+   "Lado 2, caminho B: golpe que pede a senha."
+  ],
+  [
+   "Shoshana Zuboff",
+   "Mostra plataformas que transformam a vida das pessoas em dados à venda.",
+   "Lado 2, caminho C: dados longe do país."
+  ],
+  [
+   "Soberania",
+   "É o poder de um país de decidir sobre si mesmo, também nas redes.",
+   "Defina a palavra e use no texto inteiro."
+  ],
+  [
+   "Cuidado!",
+   "A LGPD e a Política Nacional de Cibersegurança já estão nos textos da prova.",
+   "Não contam como repertório seu: traga outro de fora."
+  ],
+  [
+   "Fecho",
+   "Na EsPCEx, feche com um caminho ligado à tese: proteger a rede é proteger o país.",
+   "Sem os cinco elementos: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "SOBERANIA",
+  "SEGURANÇA",
+  "CIDADÃO",
+  "INVASÃO",
+  "GOLPE",
+  "DEFESA",
+  "SENHA",
+  "FRAUDE",
+  "PROTEÇÃO"
+ ],
+ "quiz": [
+  [
+   "Quais são os dois alvos do desafio nesta frase?",
+   [
+    "O celular e o computador",
+    "A soberania nacional e a proteção do cidadão",
+    "O banco e a polícia"
+   ],
+   1,
+   "O texto precisa tratar dos dois."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "A Lei Carolina Dieckmann",
+    "O Cavalo de Troia",
+    "A Lei Geral de Proteção de Dados"
+   ],
+   2,
+   "Ela vem no texto 2. Traga algo seu."
+  ],
+  [
+   "Você escolheu o golpe que pede a senha. Qual autor combina?",
+   [
+    "Paulo Freire",
+    "George Orwell",
+    "Shoshana Zuboff"
+   ],
+   0,
+   "Ele defende a curiosidade crítica, que pergunta antes de aceitar."
+  ],
+  [
+   "Qual frase culpa a vítima e foge do problema?",
+   [
+    "O hospital parado prejudica quem espera",
+    "Só cai em golpe quem é ingênuo",
+    "Poucas empresas guardam muitos dados"
+   ],
+   1,
+   "O golpe é crime planejado, e a defesa depende do país, das empresas e da educação."
+  ],
+  [
+   "Qual fecho combina com a EsPCEx?",
+   [
+    "A soberania começa na rede bem protegida, com o cidadão preparado para desconfiar",
+    "É preciso conscientizar a sociedade",
+    "O Ministério deve criar um programa, por meio de verbas, a fim de resolver tudo"
+   ],
+   0,
+   "Retoma o país e o cidadão, sem montar a proposta do ENEM."
+  ]
+ ]
+}
