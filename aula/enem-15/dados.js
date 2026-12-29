@@ -1,0 +1,22 @@
+/* ENEM · Aula 15. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:15,
+ titulo:"O que é argumentar",
+ frase:"Argumento é a frase que <b>aguenta um “por quê?”</b>. Se a pergunta derruba a frase, ela era <b>só opinião</b>.",
+ arte:"Uma mesa sobre a folha de redação que ganha uma perna a cada etapa, até sustentar a pergunta do tema",
+ fim:"A causa sustenta o texto.",
+ ver:["A diferença entre afirmar e provar", "Quatro caminhos do raciocínio: do caso à regra, da regra ao caso, causa e lado contrário", "Do plano à tese, e da tese ao texto"],
+ numeros:[["1.000", "pontos é a nota máxima, somando cinco competências de 200.", "Cartilha do ENEM 2026, do Inep"], ["5", "competências, e só a última pede proposta de intervenção.", "Cartilha do ENEM 2026, do Inep"], ["30", "linhas é o limite da folha.", "Cartilha do ENEM 2026, do Inep"], ["7", "linhas ou menos zeram a redação.", "Cartilha do ENEM 2026, do Inep"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"A valorização do trabalho humano e os desafios da dignidade profissional frente ao avanço da automação",
+ temaFrase:"A valorização do <b>trabalho humano</b> e os desafios da <b>dignidade profissional</b> frente ao avanço da <b>automação</b>",
+ lentes:["“Frente ao” põe a automação como causa. O centro é a pessoa que trabalha.", "O operador de caixa que ensina a máquina e perde o emprego.", "Orgulho do ofício, medo de sobrar e sensação de ser usado."],
+ lados:["A máquina tira o trabalhador de tarefas perigosas", "O ganho fica com poucos"],
+ caminhos:[["Só afirmo", "“A automação é prejudicial.”", "Pergunte “por quê?” duas vezes seguidas e escreva a segunda resposta.", "A frase ganha motivo."], ["Uso sempre o mesmo caminho", "Todo parágrafo é causa e consequência.", "Teste partir de um caso só e chegar à regra. Ou comece pelo lado contrário.", "O texto deixa de ser previsível."], ["Tenho exemplo e não tenho ideia", "Conto o caso e paro.", "Depois do caso, escreva “isso mostra que” no rascunho. Complete e apague essas três palavras.", "O exemplo passa a provar algo."]],
+ repare:"O parágrafo anda do caso para a regra: primeiro um operador de caixa, depois a ideia sobre todos. É o caminho mais fácil para começar.",
+ autores:[{"a": "Vinicius de Moraes", "b": "O Operário em Construção", "r": "O operário vê a própria mão em cada parede e percebe que a casa não é dele.", "img": "/tema/75/i/operario.webp"}],
+ jogo:[["“Um caixa treinou a máquina e foi dispensado. O mesmo acontece em outros balcões.”", "Do caso à regra", "Parte de um para chegar a todos."], ["“Todo trabalho merece respeito. O do entregador também.”", "Da regra ao caso", "Parte de todos para chegar a um."], ["“A loja lucra mais porque transfere a tarefa ao cliente.”", "Causa", "Diz o motivo."], ["“É certo que a máquina protege. Ela só não paga o aluguel de quem saiu.”", "Lado contrário", "Aceita uma parte e responde."]],
+ tarefa:"Escreva a tese “A automação precisa repartir o ganho”. Prove essa tese quatro vezes, uma por caminho. Escolha a que você defenderia em voz alta.",
+ paragrafo:[["k", "Entretanto, embora a automação reduza tarefas perigosas, a dignidade profissional corre risco quando a máquina avança e o trabalho humano perde valor."], ["v", "De fato, um operador de caixa ensina os clientes a usar o terminal automático durante um mês. No fim do treinamento, a loja instala mais quatro aparelhos, e ele recebe o aviso de demissão."], ["a", "O funcionário dispensado depois de ensinar a máquina lembra “O Operário em Construção”, de Vinicius de Moraes, poema no qual o trabalhador percebe a própria mão em tudo e descobre não ter parte no resultado."], ["g", "Assim, a tecnologia só representa progresso quando divide o ganho com quem a colocou para funcionar."]]};

@@ -1,0 +1,22 @@
+/* UFGD · Aula 15. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFGD",
+ n:15,
+ titulo:"Análise de introdução: o tópico frasal na lupa",
+ frase:"Leia a introdução <b>frase por frase</b>. Cada uma precisa ter <b>um emprego</b>.",
+ arte:"Um microscópio sobre a folha de redação que fica pronto a cada etapa, até mostrar o detalhe",
+ fim:"Agora você vê o que segura a frase.",
+ ver:["As perguntas para fazer a cada frase da introdução", "Como encurtar uma introdução longa sem perder a ideia", "Como trocar palavra difícil por palavra exata"],
+ numeros:[["10", "pontos é a nota máxima, em quatro competências de 2,5.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["15 a 30", "linhas. Fora disso, a nota é zero.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["4", "competências: escrita formal, tema com autoria, estrutura com plano de texto e coesão.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["Nível 5", "da competência 3 só vem com argumento e contra-argumento usados de forma crítica.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"O valor da disciplina e da constância na formação do indivíduo em uma sociedade marcada pelo imediatismo",
+ temaFrase:"O valor da <b>disciplina e da constância</b> na <b>formação do indivíduo</b> em uma sociedade marcada pelo <b>imediatismo</b>",
+ lentes:["O tema já dá um valor. O texto precisa explicar por que ele ficou difícil.", "O jovem do violão que desiste na segunda semana.", "Prazer do começo, tédio do meio e orgulho de quem termina."],
+ lados:["Aprender ficou mais fácil do que nunca", "Continuar ficou mais difícil"],
+ caminhos:[["Minha introdução tem nove linhas", "Explico demais antes da tese.", "Conte as frases. Se passarem de quatro, junte duas ou corte uma.", "Sobram linhas para os dois lados."], ["Escrevo difícil para impressionar", "Uso palavra que não falo.", "Leia em voz alta. Onde a língua travar, troque.", "A banca lê sem parar."], ["Não acho a minha tese", "Todas as frases informam.", "Procure a frase que alguém poderia contestar. Se não houver, escreva essa frase agora.", "A introdução ganha dono."]],
+ repare:"O preto tem uma frase só e faz três trabalhos: reconhece um lado, nomeia o tema e toma posição. É essa economia que você procura na introdução.",
+ autores:[{"a": "Graciliano Ramos", "b": "Escritor de Vidas Secas", "r": "Para ele, escrever era como o trabalho das lavadeiras: molhar, torcer e bater o mesmo pano até sair limpo.", "img": "/tema/2/i/graciliano.webp"}],
+ jogo:[["“Nos dias atuais, muito se discute acerca de diversas questões.”", "Sem emprego", "Pode sair, e ninguém percebe."], ["“O violão atrás da porta é o retrato de uma geração.”", "Contexto", "Imagem ligada ao tema."], ["“A pressa vende o começo e esconde o caminho.”", "Tese", "Alguém pode discordar."], ["“A hodierna conjuntura hipertrofia o imediatismo.”", "Troque", "Diga: hoje, a pressa manda."]],
+ tarefa:"Pegue uma introdução sua e escreva ao lado de cada frase o emprego dela: contexto, tema, tese ou nada. Corte as que ficaram com “nada”.",
+ paragrafo:[["k", "Entretanto, embora a tecnologia facilite o aprendizado, a sociedade marcada pelo imediatismo enfraquece a disciplina e a constância na formação do indivíduo."], ["v", "De fato, um jovem compra um violão, assiste a três vídeos e tenta tocar a música preferida. Na segunda semana, os dedos doem, o som sai abafado, e o instrumento vai para trás da porta."], ["a", "O violão abandonado contraria a lição de Graciliano Ramos, para quem o escritor deve trabalhar como as lavadeiras de Alagoas, capazes de molhar, torcer e bater o mesmo pano várias vezes, até sair limpo."], ["g", "Assim, a pressa entrega o prazer do começo e rouba a alegria maior, a de fazer bem depois de muito repetir."]]};

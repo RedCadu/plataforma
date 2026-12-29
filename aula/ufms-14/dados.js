@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 14. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:14,
+ titulo:"Dois ângulos para a mesma tese",
+ frase:"Dois argumentos bons olham <b>para o mesmo problema</b> de <b>lugares diferentes</b>.",
+ arte:"Duas câmeras que se voltam para a mesma estrela a cada etapa, sobre a folha de redação",
+ fim:"Dois ângulos, a mesma tese.",
+ ver:["Como separar o ângulo histórico do ângulo social", "Como manter a organização até a última linha", "Como evitar dois parágrafos com a mesma ideia"],
+ numeros:[["1.000", "pontos é a nota máxima, em cinco tópicos de 200.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["15 a 30", "linhas na prova presencial. Fora disso, a nota é zero.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["100", "é a nota final de quem foge do tema. Os outros tópicos nem são lidos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Mesma regra", "na 3ª etapa do PASSE, com os mesmos cinco tópicos.", "Critérios de redação do PASSE, 3ª etapa, 2027"]],
+ videos:["metade"],
+ tema:null,
+ temaTitulo:"Em tempos de revolução digital, as bibliotecas físicas tendem a desaparecer?",
+ temaFrase:"Em tempos de <b>revolução digital</b>, as <b>bibliotecas físicas</b> tendem a <b>desaparecer</b>?",
+ lentes:["A pergunta pede previsão com motivo. “Tendem” aceita um “depende”, desde que explicado.", "O menino que volta para casa sem a pesquisa porque a porta estava fechada.", "Silêncio bom, cheiro de livro e abandono."],
+ lados:["Muitas bibliotecas mudaram e continuam cheias", "Outras fecham por falta de cuidado, e não por causa da tela"],
+ caminhos:[["Meus dois parágrafos são iguais", "Os dois dizem que a internet é rápida.", "Escreva ao lado de cada um: história, escola, dinheiro ou convivência. Se repetir, troque.", "Você tem dois argumentos de verdade."], ["Começo organizado e termino perdido", "O fim traz assunto novo.", "Antes de fechar, releia a tese e só diga o que ela permite.", "A estrutura vai até a última linha."], ["Não respondo à pergunta", "Explico os dois lados e paro.", "Responda na introdução: “não desaparecem, são abandonadas”.", "O texto ganha direção."]],
+ repare:"O verde responde à pergunta do tema em uma frase: a biblioteca não some por causa da tela, e sim por falta de quem a mantenha aberta.",
+ autores:[{"a": "Antonio Candido", "b": "O Direito à Literatura", "r": "O livro é necessidade de todos, e não luxo de um grupo pequeno.", "img": "/tema/3/i/candido.webp"}],
+ jogo:[["“Anunciaram o fim do livro com o rádio e com a televisão, e ele ficou.”", "Ângulo histórico", "Olha para trás."], ["“Para quem não tem computador, a estante é a única tela.”", "Ângulo social", "Olha para quem usa."], ["“A internet é rápida. A internet é prática.”", "Mesmo ângulo", "São duas frases e um argumento."], ["“Portanto, o esporte também precisa de incentivo.”", "Saiu da linha", "O fim abriu outro tema."]],
+ tarefa:"Para o tema das bibliotecas, escreva quatro argumentos, um para cada ângulo: história, escola, dinheiro e convivência. Escolha os dois que mais se afastam um do outro.",
+ paragrafo:[["k", "Entretanto, embora muitas bibliotecas físicas se reinventem, o abandono ameaça os espaços de leitura em plena revolução digital."], ["v", "De fato, em um bairro afastado, a biblioteca abre três dias por semana, com goteira sobre as estantes e nenhum livro novo há anos. O menino sem computador em casa encontra a porta fechada e volta sem a pesquisa."], ["a", "A porta fechada ao menino nega o direito defendido por Antonio Candido, em “O Direito à Literatura”, pois, para o crítico, o livro é uma necessidade de todos, e não o privilégio de um pequeno grupo."], ["g", "Assim, a biblioteca não desaparece por causa da tela, e sim por falta de quem a mantenha aberta."]]};

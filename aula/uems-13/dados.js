@@ -1,0 +1,22 @@
+/* UEMS · Aula 13. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:13,
+ titulo:"A retomada: o estado aparece no começo, no meio e no fim",
+ frase:"Se Mato Grosso do Sul <b>só aparece na primeira linha</b>, ele é enfeite. <b>Traga de volta</b>.",
+ arte:"Um varal de bandeirinhas de festa junina que ganha mais um trecho a cada etapa, sobre a folha de redação",
+ fim:"O arraial está armado, de ponta a ponta.",
+ ver:["Como retomar o lugar em cada parágrafo", "Como retomar sem copiar a frase", "O contra-argumento usado a seu favor"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"Agricultura familiar: entre a produção e o acesso aos alimentos",
+ temaFrase:"<b>Agricultura familiar</b>: entre a <b>produção</b> e o <b>acesso aos alimentos</b>",
+ lentes:["O “entre” liga duas pontas: plantar e conseguir comprar. O tema quer as duas.", "A família do assentamento que vê a colheita estragar por falta de estrada.", "Apego à terra, medo de partir e vergonha de comprar o que antes se plantava."],
+ lados:["O estado tem um dos maiores assentamentos do país", "Sem estrada e sem técnico, a colheita não chega à feira"],
+ caminhos:[["Cito o estado e esqueço", "Ele some depois da introdução.", "Escolha um lugar, como o Assentamento Itamarati, em Ponta Porã, e volte a ele no desenvolvimento.", "O tema fica com endereço até o fim."], ["Só falo de quem planta", "O acesso ao alimento desaparece.", "Um parágrafo para o sítio e outro para a feira.", "Você responde ao “entre”."], ["Retomo com a mesma frase", "O texto anda em círculo.", "Mude o ângulo: primeiro a roça, depois a mesa de quem compra.", "A mesma ideia ganha um passo."]],
+ repare:"A mandioca faz a costura: ela nasce no quintal, no vermelho, e volta no verde, na feira. Escolha você também um alimento que atravesse o texto.",
+ autores:[{"a": "João Cabral de Melo Neto", "b": "Morte e Vida Severina", "r": "Severino deixa o sertão pela seca e pela terra concentrada em poucas mãos.", "img": "/aula/i/severino.webp"}],
+ jogo:[["“No Itamarati, em Ponta Porã, a horta depende da estrada tanto quanto da chuva.”", "Lugar com função", "O endereço ajuda a provar."], ["“Mato Grosso do Sul é um estado muito bonito.”", "Enfeite", "Não prova nada sobre alimento."], ["“A mesma estrada que falta ao produtor encarece a feira de Dourados.”", "Retoma e avança", "Liga as duas pontas do tema."], ["“Como já foi dito, falta estrada.”", "Repete", "Voltou sem trazer nada."]],
+ tarefa:"Escreva três frases sobre o mesmo alimento: uma na roça, uma na estrada e uma na feira. Elas podem ser o esqueleto da sua redação.",
+ paragrafo:[["k", "Entretanto, embora a agricultura familiar sustente a mesa dos brasileiros, a produção de alimentos perde trabalhadores por falta de apoio no campo."], ["v", "De fato, sem estrada boa nem assistência técnica, um casal vê a colheita estragar no galpão. Os filhos partem primeiro, os pais vendem o sítio ao vizinho maior, e a família passa a comprar no mercado a mandioca antes plantada no quintal."], ["a", "A partida da família repete o caminho de Severino, retirante de “Morte e Vida Severina”, de João Cabral de Melo Neto, expulso do sertão pela seca e pela concentração da terra."], ["g", "Assim, cada sítio abandonado afasta o alimento de duas mesas, a de quem plantava e a de quem comprava na feira."]]};

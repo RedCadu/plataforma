@@ -1,0 +1,22 @@
+/* UFGD · Aula 13. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFGD",
+ n:13,
+ titulo:"Introdução, parte 2: a tese que cabe em um “embora”",
+ frase:"A UFGD quer ver <b>argumento e contra-argumento</b>. Mostre os dois <b>já na tese</b>.",
+ arte:"Um cabo de guerra sobre a folha de redação em que o laranja ganha terreno a cada etapa",
+ fim:"A sua tese puxou mais forte.",
+ ver:["Como o “embora” coloca o outro lado na mesma frase", "Por que a tese de um lado só limita a competência 3", "Como escolher qual lado fica com a última palavra"],
+ numeros:[["10", "pontos é a nota máxima, em quatro competências de 2,5.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["15 a 30", "linhas. Fora disso, a nota é zero.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["4", "competências: escrita formal, tema com autoria, estrutura com plano de texto e coesão.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["Nível 5", "da competência 3 só vem com argumento e contra-argumento usados de forma crítica.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"]],
+ videos:["metade"],
+ tema:null,
+ temaTitulo:"O conceito de pertencimento coletivo e o desafio de resgatar o sentido de comunidade na era hiperindividualista",
+ temaFrase:"O conceito de <b>pertencimento coletivo</b> e o desafio de <b>resgatar o sentido de comunidade</b> na era <b>hiperindividualista</b>",
+ lentes:["“Resgatar” avisa que algo existia e se perdeu. O texto precisa dizer o quê.", "A moradora de braço engessado que sobe a escada diante de três vizinhos.", "Solidão no meio de gente e saudade de ser conhecido pelo nome."],
+ lados:["As pessoas ainda dependem umas das outras", "A rotina ensina a não olhar para o lado"],
+ caminhos:[["Minha tese só reclama", "“Ninguém liga para ninguém.”", "Comece por “embora” e reconheça uma coisa boa: ainda existe quem ajude.", "A frase ganha o segundo lado que a banca procura."], ["Os dois lados ficam empatados", "O leitor não sabe o que eu penso.", "A parte do “embora” é menor. A sua posição fica na oração principal, no fim.", "A opinião aparece sem “eu acho”."], ["Escrevo “comunidade” e paro", "A palavra fica solta.", "Troque por um lugar: a escada, o portão, a quadra, o mutirão.", "A ideia grande cabe em uma cena."]],
+ repare:"O preto é uma tese pronta. O “embora” segura o lado 1, “a vida em grupo continua necessária”, e a frase termina com a posição do texto.",
+ autores:[{"a": "Antonio Candido", "b": "Os Parceiros do Rio Bonito", "r": "No bairro rural paulista, o mutirão fazia o trabalho e terminava em festa.", "img": "/aula/i/mutirao.webp"}],
+ jogo:[["“Embora o condomínio aproxime as portas, ele afasta os moradores.”", "Tese completa", "Dois lados e uma posição."], ["“O individualismo é ruim.”", "Um lado só", "Falta quem discorde."], ["“Há quem ajude e há quem não ajude.”", "Empate", "Não escolheu nenhum."], ["“Embora o celular ligue parentes distantes, ninguém sabe o nome do vizinho.”", "Tese completa", "O contraste já é o argumento."]],
+ tarefa:"Escreva três teses sobre a sua rua, todas com “embora”. Em cada uma, sublinhe a parte que mostra o que você pensa.",
+ paragrafo:[["k", "Entretanto, embora a vida em grupo continue necessária, a era hiperindividualista enfraquece o pertencimento coletivo e o sentido de comunidade."], ["v", "De fato, em um prédio de quarenta apartamentos, uma moradora sobe a escada com o braço engessado e quatro sacolas. Três vizinhos passam por ela, dois com fones de ouvido, e nenhum sabe o nome dela."], ["a", "A escada sem ajuda é o contrário do bairro rural estudado por Antonio Candido, em “Os Parceiros do Rio Bonito”, no qual o mutirão reunia os vizinhos para o trabalho e terminava em festa."], ["g", "Assim, morar perto deixa de ser sinônimo de viver junto, e cada porta fechada custa um pouco da segurança de todos."]]};

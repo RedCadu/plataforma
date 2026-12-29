@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 15. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:15,
+ titulo:"A analogia que volta no fim",
+ frase:"Analogia boa <b>aparece, trabalha e volta</b>. A que só aparece é <b>enfeite</b>.",
+ arte:"Um bumerangue que faz a curva sobre a folha de redação a cada etapa e volta para a mão",
+ fim:"A analogia foi e voltou.",
+ ver:["Como abrir o parágrafo com uma hipótese", "Como usar uma comparação do começo ao fim", "Como fechar o parágrafo com a mesma imagem"],
+ numeros:[["1.000", "pontos é a nota máxima, em cinco tópicos de 200.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["15 a 30", "linhas na prova presencial. Fora disso, a nota é zero.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["100", "é a nota final de quem foge do tema. Os outros tópicos nem são lidos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Mesma regra", "na 3ª etapa do PASSE, com os mesmos cinco tópicos.", "Critérios de redação do PASSE, 3ª etapa, 2027"]],
+ videos:["citou"],
+ tema:null,
+ temaTitulo:"Empresário de si mesmo: entre a liberdade e a perda de humanidade",
+ temaFrase:"<b>Empresário de si mesmo</b>: entre a <b>liberdade</b> e a <b>perda de humanidade</b>",
+ lentes:["O “entre” pede os dois lados. “Empresário de si mesmo” é uma imagem, e o texto pode brincar com ela.", "A costureira que almoça ao lado da máquina.", "Alívio por não ter chefe e culpa por parar."],
+ lados:["Sem chefe, a pessoa decide a própria hora", "Sem direitos, ela não pode adoecer"],
+ caminhos:[["Minha comparação morre na primeira frase", "Falo de prisão e nunca mais volto.", "Escreva a comparação no alto do rascunho e use uma palavra dela no meio e outra no fim.", "O parágrafo fica amarrado."], ["Misturo três comparações", "Começa em prisão, passa por corrida e acaba no mar.", "Escolha uma e risque as outras.", "O leitor segue uma imagem só."], ["Tenho medo de supor", "Acho que hipótese é invenção.", "Use “se”: “se a costureira parar uma semana, a renda também para”.", "Você prova com lógica, sem número."]],
+ repare:"Siga o patrão: ele sai no vermelho, quando ela comemora “o fim do chefe”, e volta no verde, dentro de casa. É a mesma imagem, com o sentido trocado.",
+ autores:[{"a": "Marcelo Gomes", "b": "Estou Me Guardando para Quando o Carnaval Chegar", "r": "Costureiros do agreste se orgulham de não ter patrão e só param no Carnaval.", "img": "/aula/i/gomes.webp"}],
+ jogo:[["“O chefe saiu pela porta e voltou pelo espelho.”", "Analogia", "Uma imagem que explica a ideia."], ["“Se ela adoecer amanhã, quem assina o descanso?”", "Hipótese", "Supõe para provar."], ["“O trabalho é um mar, uma guerra e uma escada.”", "Mistura", "São três imagens e nenhuma ideia."], ["“No fim do mês, o espelho também cobra.”", "Fecha com a imagem", "A analogia voltou."]],
+ tarefa:"Complete: “trabalhar por conta própria é como…”. Escreva um parágrafo de seis linhas em que essa comparação apareça na primeira frase e volte na última.",
+ paragrafo:[["k", "Entretanto, embora a liberdade atraia muita gente, o empresário de si mesmo costuma ser um trabalhador sem folga e sem proteção."], ["v", "De fato, uma costureira monta a oficina na garagem e comemora o fim do chefe. Recebe por peça, trabalha doze horas por dia, almoça ao lado da máquina e não pode adoecer."], ["a", "A máquina ao lado do prato repete a rotina de “Estou Me Guardando para Quando o Carnaval Chegar”, documentário de Marcelo Gomes, no qual moradores do agreste se orgulham da independência e só param uma semana por ano."], ["g", "Assim, o patrão mais exigente passa a morar dentro de casa, e a liberdade prometida custa um pouco da humanidade de quem trabalha."]]};

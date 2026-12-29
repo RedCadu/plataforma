@@ -1,0 +1,22 @@
+/* UEMS · Aula 15. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:15,
+ titulo:"A imagem daqui que explica um problema de todos",
+ frase:"Uma imagem do estado <b>abre o parágrafo</b> e volta para <b>fechar a ideia</b>.",
+ arte:"Um cavalete em que a paisagem do Pantanal ganha mais cor a cada etapa, sobre a folha de redação",
+ fim:"A sua paisagem virou argumento.",
+ ver:["Como escolher uma imagem do estado que explique o tema", "Como tratar um assunto grave sem susto e sem frase feita", "Como fechar o parágrafo com a mesma imagem"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:["isso"],
+ tema:null,
+ temaTitulo:"A proteção contra o feminicídio: avanços e desafios",
+ temaFrase:"A <b>proteção</b> contra o <b>feminicídio</b>: <b>avanços e desafios</b>",
+ lentes:["O tema pede os dois: o que avançou e o que ainda falha.", "A mulher que pede ajuda e ouve “é só ciúme”.", "Medo, vergonha e a coragem de pedir proteção."],
+ lados:["Campo Grande recebeu a primeira Casa da Mulher Brasileira do país, em 2015", "A cultura de posse ainda fecha a porta antes do pedido de ajuda"],
+ caminhos:[["Só falo do que é ruim", "O avanço some.", "Use a Casa da Mulher Brasileira, em Campo Grande, que reúne delegacia, juizado e defensoria no mesmo lugar.", "Você responde a “avanços”."], ["Conto o crime com detalhe", "O texto parece notícia policial.", "Fale do que veio antes: o ciúme, a vigia, a frase da família.", "A causa aparece, e a vítima é respeitada."], ["A imagem não volta", "A porta aparece só no começo.", "Feche o parágrafo com a mesma porta, agora aberta ou ainda trancada.", "O texto fica redondo."]],
+ repare:"O vermelho começa em uma porta, a do trabalho dela. O seu parágrafo pode terminar em outra, a da Casa da Mulher Brasileira, e mostrar a distância entre as duas.",
+ autores:[{"a": "Heleieth Saffioti", "b": "Gênero, Patriarcado, Violência", "r": "O patriarcado dá ao homem um suposto direito de mandar na mulher.", "img": "/aula/i/saffioti.webp"}],
+ jogo:[["“Em Campo Grande, a porta de ajuda existe. Falta ensinar o caminho até ela.”", "Avanço e desafio", "As duas palavras do tema em duas frases."], ["“É só ciúme.”", "Frase que esconde", "Mostre o que ela desculpa."], ["“A mulher deveria ter denunciado antes.”", "Culpa a vítima", "Nunca use."], ["“A medida protetiva é um papel. Precisa virar presença.”", "Imagem que explica", "O abstrato fica visível."]],
+ tarefa:"Escolha uma porta: a da delegacia, a do trabalho, a da casa dela. Escreva quatro linhas em que essa porta apareça no começo e volte no fim.",
+ paragrafo:[["k", "Entretanto, embora a lei brasileira tenha avançado, a proteção contra o feminicídio ainda esbarra no desafio da cultura de posse."], ["v", "De fato, depois da separação, um homem vigia a porta do trabalho da ex-mulher e liga dezenas de vezes por dia. Ela pede ajuda, e a família dele responde com a frase de sempre, “é só ciúme”."], ["a", "O ciúme usado como desculpa revela a ordem analisada por Heleieth Saffioti, em “Gênero, Patriarcado, Violência”, pois o patriarcado concede ao homem um suposto direito de mandar na mulher, garantido até pela violência."], ["g", "Assim, a medida protetiva chega ao papel, mas não ao pensamento de quem ainda confunde amor com propriedade."]]};

@@ -1,0 +1,22 @@
+/* UFGD · Aula 14. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFGD",
+ n:14,
+ titulo:"A base da alusão: igual ou diferente?",
+ frase:"Depois da alusão, decida: a nossa realidade é <b>igual</b> ou <b>diferente</b>? A resposta é o <b>começo da tese</b>.",
+ arte:"Um jogo da memória sobre a folha de redação em que mais cartas viram a cada etapa, até formar o par",
+ fim:"Você achou o par.",
+ ver:["O esquema da introdução em três linhas: contexto, comparação e tese", "Quando usar “do mesmo modo” e quando usar “ao contrário”", "Como a tese anuncia o lado 1 e o lado 2"],
+ numeros:[["10", "pontos é a nota máxima, em quatro competências de 2,5.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["15 a 30", "linhas. Fora disso, a nota é zero.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["4", "competências: escrita formal, tema com autoria, estrutura com plano de texto e coesão.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"], ["Nível 5", "da competência 3 só vem com argumento e contra-argumento usados de forma crítica.", "Edital de Divulgação CCS 75, vestibular 2027 da UFGD"]],
+ videos:["citou"],
+ tema:null,
+ temaTitulo:"Os desafios da convivência social e do exercício da empatia na era dos algoritmos e da polarização digital",
+ temaFrase:"Os desafios da <b>convivência social</b> e do <b>exercício da empatia</b> na era dos <b>algoritmos</b> e da <b>polarização digital</b>",
+ lentes:["O tema tem quatro peças. Convivência e empatia sofrem o efeito, algoritmo e polarização são a causa.", "Dois irmãos que recebem vídeos opostos e param de se falar.", "Mágoa, vontade de ter razão e saudade do almoço de domingo."],
+ lados:["A rede aproxima quem está longe", "O algoritmo afasta quem está na mesma mesa"],
+ caminhos:[["Alusão e tema não se ligam", "Pulo do livro para o problema.", "Escreva a palavra “igual” ou “diferente” no rascunho. Depois troque por um conectivo.", "A comparação aparece."], ["Uso o conectivo errado", "Escrevo “da mesma forma” e mostro o contrário.", "Leia as duas frases sem o conectivo e pergunte se elas concordam entre si.", "A coesão deixa de trair a ideia."], ["Minha tese não tem dois lados", "Digo só “há desafios”.", "Diga quais: de um lado, quem lucra com a raiva; do outro, quem desaprendeu a ouvir.", "O leitor já vê os dois parágrafos."]],
+ repare:"O azul liga a mesa ao autor por igualdade: “confirma a análise”. Se a cena mostrasse uma família que conversa, o verbo teria de ser “contraria”.",
+ autores:[{"a": "Muniz Sodré", "b": "A Sociedade Incivil", "r": "A pressa da tela favorece a raiva. O afeto precisa de tempo.", "img": "/tema/62/i/sodre.webp"}],
+ jogo:[["“Do mesmo modo, a mesa brasileira também se dividiu.”", "Igual", "Use quando a obra parece o Brasil."], ["“Ao contrário da canção, a praça de hoje separa os amigos.”", "Diferente", "Use quando a realidade nega a obra."], ["“Nesse sentido, vamos falar do algoritmo.”", "Sem comparação", "Não diz se é igual nem diferente."], ["“A raiva dá lucro, e a escuta não dá curtida.”", "Tese com dois lados", "Cada metade vira um parágrafo."]],
+ tarefa:"Escolha uma música brasileira que fale de união. Escreva duas introduções: uma em que o Brasil de hoje é igual à música e outra em que é diferente. Fique com a mais verdadeira.",
+ paragrafo:[["k", "Entretanto, embora as redes aproximem pessoas distantes, os algoritmos e a polarização digital dificultam a convivência social e o exercício da empatia."], ["v", "De fato, dois irmãos votam em candidatos diferentes e recebem, cada um na própria tela, apenas vídeos contra o lado do outro. No almoço de domingo, a conversa dura dois minutos, e um deles sai da mesa sem terminar o prato."], ["a", "A saída apressada da mesa confirma a análise de Muniz Sodré, autor de “A Sociedade Incivil”, sobre o ódio nas redes, pois a velocidade da tela favorece a raiva, e o afeto precisa de tempo para nascer."], ["g", "Assim, o algoritmo ganha mais alguns minutos de atenção, e a família perde a capacidade de ouvir quem pensa diferente."]]};

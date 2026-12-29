@@ -1,0 +1,22 @@
+/* ENEM · Aula 14. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:14,
+ titulo:"Análise de introdução, parte 3: da ficção para a vida real",
+ frase:"Quem abre com ficção <b>assina uma dívida</b>. A frase seguinte precisa <b>pagar com realidade</b>.",
+ arte:"Uma pessoa que sai de dentro do quadro a cada etapa, até pisar na folha de redação",
+ fim:"A cena saiu do quadro.",
+ ver:["Como abrir com um livro, um filme ou uma música sem contar a história", "A ponte entre a obra e o Brasil de hoje", "Quando a obra ajuda e quando ela só ocupa linha"],
+ numeros:[["1.000", "pontos é a nota máxima, somando cinco competências de 200.", "Cartilha do ENEM 2026, do Inep"], ["5", "competências, e só a última pede proposta de intervenção.", "Cartilha do ENEM 2026, do Inep"], ["30", "linhas é o limite da folha.", "Cartilha do ENEM 2026, do Inep"], ["7", "linhas ou menos zeram a redação.", "Cartilha do ENEM 2026, do Inep"]],
+ videos:["citou"],
+ tema:null,
+ temaTitulo:"Caminhos para o combate ao sedentarismo e a promoção da saúde na vida urbana moderna",
+ temaFrase:"<b>Caminhos</b> para o <b>combate ao sedentarismo</b> e a <b>promoção da saúde</b> na <b>vida urbana moderna</b>",
+ lentes:["São duas tarefas, combater e promover, em um lugar definido: a cidade.", "A auxiliar de limpeza que passa três horas por dia no ônibus.", "Culpa de quem ouve “falta força de vontade” e só tem falta de tempo."],
+ lados:["Todos sabem que se mexer faz bem", "Nem todos têm rua, luz e hora para isso"],
+ caminhos:[["Conto o filme inteiro", "A obra ocupa quatro linhas.", "Diga o nome, a cena e pare. Uma linha e meia basta.", "Sobra espaço para o tema."], ["A obra não tem nada a ver", "Escolhi porque é famosa.", "Pergunte o que a obra e o tema têm em comum. Se a resposta demorar, troque.", "O repertório vira prova na competência 2."], ["Uso “fora da ficção” sempre", "A ponte é decorada.", "Ligue a obra ao Brasil com uma palavra da cena: o cansaço, a calçada, o ônibus.", "A introdução deixa de parecer modelo."]],
+ repare:"A cena do vermelho já funcionaria como abertura, sem livro nenhum. Repertório é bom quando ajuda. Uma cena brasileira bem contada também abre porta.",
+ autores:[{"a": "Jessé Souza", "b": "A Elite do Atraso", "r": "Privilégio e falta são decididos desde o berço, e não pela vontade de cada um.", "img": "/tema/1/i/jesse2.webp"}],
+ jogo:[["“Na história de Monteiro Lobato, todos chamavam Jeca Tatu de preguiçoso. Ele estava doente.”", "Obra com função", "A cena já traz a crítica do tema."], ["“Jeca Tatu é um personagem muito famoso da nossa literatura.”", "Ocupa linha", "Fama não ajuda a tese."], ["“Nas cidades de hoje, o cansaço de quem viaja três horas em pé também ganha o nome de preguiça.”", "Ponte", "Leva a imagem para a vida real."], ["“Fora da ficção, a realidade é diferente.”", "Ponte vazia", "Serve para qualquer obra."]],
+ tarefa:"Escolha uma cena de filme, livro ou música que você conhece bem. Escreva a cena em uma linha e a ponte com o Brasil em outra. Leia em voz alta e veja se há tropeço.",
+ paragrafo:[["k", "Entretanto, embora a falta de movimento adoeça o corpo e a mente, o combate ao sedentarismo na vida urbana costuma culpar apenas o indivíduo."], ["v", "De fato, uma auxiliar de limpeza passa três horas por dia no ônibus e chega em casa à noite, em uma rua sem calçada nem luz. No posto, ouve o conselho de caminhar e ter mais força de vontade."], ["a", "O conselho dado a quem não tem rua nem hora ignora a análise de Jessé Souza, em “A Elite do Atraso”, sobre privilégios e carências decididos desde o berço, pois a disposição também depende das condições de vida."], ["g", "Assim, a promoção da saúde fracassa quando receita vontade e avança quando oferece tempo, calçada e praça iluminada."]]};

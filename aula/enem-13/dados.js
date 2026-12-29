@@ -1,0 +1,22 @@
+/* ENEM · Aula 13. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:13,
+ titulo:"Análise de introdução, parte 2: três cores, três trabalhos",
+ frase:"Pinte a introdução. Se <b>uma cor faltou</b>, o corretor também vai sentir falta.",
+ arte:"Um arco-íris de três cores que cresce sobre a folha de redação a cada etapa, até o sol aparecer",
+ fim:"Três cores, um arco só.",
+ ver:["Como marcar contexto, problema e tese com três cores", "O que fazer quando uma cor ocupa quase tudo", "Como a última cor anuncia os dois desenvolvimentos"],
+ numeros:[["1.000", "pontos é a nota máxima, somando cinco competências de 200.", "Cartilha do ENEM 2026, do Inep"], ["5", "competências, e só a última pede proposta de intervenção.", "Cartilha do ENEM 2026, do Inep"], ["30", "linhas é o limite da folha.", "Cartilha do ENEM 2026, do Inep"], ["7", "linhas ou menos zeram a redação.", "Cartilha do ENEM 2026, do Inep"]],
+ videos:["metade"],
+ tema:null,
+ temaTitulo:"A democratização do acesso ao transporte público como condição para a cidadania",
+ temaFrase:"A <b>democratização do acesso</b> ao <b>transporte público</b> como <b>condição para a cidadania</b>",
+ lentes:["“Como condição” é a chave: sem ônibus, a pessoa não chega ao emprego, ao posto nem à escola.", "A estudante das cinco da manhã e a mulher em cadeira de rodas no mesmo ponto.", "Cansaço de quem espera e a sensação de que a cidade é dos outros."],
+ lados:["O transporte já está entre os direitos sociais da Constituição", "O ônibus não passa, não para ou não abre a porta"],
+ caminhos:[["Só tenho a primeira cor", "O contexto toma cinco linhas.", "Corte o contexto para duas linhas e use o espaço para dizer qual é o problema.", "O tema aparece antes da metade da introdução."], ["Falta a última cor", "A introdução para no problema.", "Acrescente “por causa de” e dois motivos. Eles serão os seus parágrafos.", "O corretor já sabe por onde você vai."], ["As cores não se encostam", "Cada frase começa um assunto.", "Repita na frase nova uma palavra da frase anterior: ponto, espera, distância.", "As três frases viram um caminho."]],
+ repare:"O preto deste parágrafo já traz as duas pontas do tema, o transporte e a cidadania. Se a sua introdução fizer o mesmo, metade do trabalho está pronta.",
+ autores:[{"a": "Erminia Maricato", "b": "Urbanista, professora da USP", "r": "A cidade investe em pista para o carro e deixa os mais pobres longe de tudo.", "img": "/aula/i/maricato.webp"}],
+ jogo:[["“O ponto de ônibus é a primeira sala de espera de quem mora longe.”", "Contexto", "Abre com uma imagem do próprio tema."], ["“Para muitos brasileiros, a cidadania depende de um ônibus que não chega.”", "Problema", "Junta as duas pontas da frase-tema."], ["“O problema nasce da frota velha e da distância entre casa e trabalho.”", "Tese", "Dois motivos, dois desenvolvimentos."], ["“O transporte é muito importante para a sociedade.”", "Sem cor", "Não abre, não problematiza e não defende."]],
+ tarefa:"Pegue três lápis e pinte uma introdução sua: uma cor para o contexto, outra para o problema, outra para a tese. Reescreva a parte que ficou sem cor.",
+ paragrafo:[["k", "Entretanto, embora o transporte público seja um direito social, a falta de acesso a ele afasta a cidadania de quem mora longe."], ["v", "De fato, uma estudante sai de casa às cinco da manhã, espera quarenta minutos e viaja em pé até a faculdade. No ponto, uma mulher em cadeira de rodas vê passar o terceiro ônibus com o elevador quebrado."], ["a", "O ponto cheio e o elevador parado confirmam a crítica da urbanista Erminia Maricato ao modelo do automóvel, pois a cidade investe em pistas e condena os mais pobres a um exílio na periferia."], ["g", "Assim, quem não consegue circular também não estuda, não se trata e não participa, e o direito fica no ponto."]]};

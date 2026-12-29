@@ -1,0 +1,22 @@
+/* UEMS · Aula 14. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:14,
+ titulo:"História e presente: dois ângulos para o mesmo estado",
+ frase:"Um parágrafo conta <b>de onde o problema vem</b>. O outro mostra <b>onde ele dói hoje</b>.",
+ arte:"Uma ampulheta em que a terra desce a cada etapa, sobre a folha de redação, até nascer um broto",
+ fim:"O passado virou chão para o seu texto.",
+ ver:["Como usar a história do estado como argumento", "Como sair do passado e chegar à aldeia de hoje", "Como falar dos povos indígenas com respeito e precisão"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"A garantia dos direitos territoriais e culturais dos povos originários no Brasil",
+ temaFrase:"A garantia dos <b>direitos territoriais e culturais</b> dos <b>povos originários</b> no Brasil",
+ lentes:["São dois direitos, a terra e a cultura. Um depende do outro.", "Mato Grosso do Sul tem a terceira maior população indígena do país, segundo o Censo de 2022.", "Orgulho da língua, medo da remoção e dor pela terra perdida."],
+ lados:["A Constituição reconhece a terra e a cultura", "O direito escrito demora a chegar à aldeia"],
+ caminhos:[["Só falo dos indígenas no passado", "O texto para em 1500.", "Escreva sobre hoje: a aldeia ao lado de Dourados, a escola bilíngue, o rap em guarani.", "O tema fica vivo e atual."], ["Uso palavra errada", "Escrevo “índio” e “tribo”.", "Prefira “indígena” e “povo”, com o nome: Guarani, Kaiowá, Terena, Kadiwéu.", "O texto mostra respeito e conhecimento."], ["Os dois parágrafos contam a mesma invasão", "Só mudo o ano.", "Um para a terra e outro para a língua e a festa.", "Os dois direitos do tema aparecem."]],
+ repare:"A cena é de garimpo, comum na Amazônia. No nosso estado, a disputa costuma ser outra: a terra ocupada por fazenda antes da demarcação. Troque a cena e mantenha a ideia.",
+ autores:[{"a": "Davi Kopenawa", "b": "A Queda do Céu", "r": "O xamã yanomami avisa: a fumaça do minério adoece a floresta e todos nós.", "img": "/aula/i/kopenawa.webp"}],
+ jogo:[["“A terra foi ocupada antes de ser demarcada, e a conta ficou para a aldeia.”", "Ângulo histórico", "Explica a origem."], ["“Em Dourados, a aldeia fica a poucos minutos do centro e longe dos direitos.”", "Ângulo atual", "Mostra onde dói hoje."], ["“Os índios vivem felizes na floresta.”", "Imagem falsa", "Generaliza e apaga o presente."], ["“Quando a língua some, a terra perde o nome dos lugares.”", "Liga os dois direitos", "Território e cultura na mesma frase."]],
+ tarefa:"Escolha um povo indígena do estado. Escreva uma frase sobre a história dele e outra sobre a vida dele hoje. Confira o nome e a região antes de usar.",
+ paragrafo:[["k", "Entretanto, embora a Constituição reconheça os direitos territoriais e culturais dos povos originários, as invasões impedem o cumprimento deles no Brasil."], ["v", "De fato, o garimpo abre uma cratera ao lado da aldeia, a água do rio escurece, e o peixe some. Com a malária trazida pelos invasores, a festa é adiada, porque os mais velhos estão doentes."], ["a", "A doença vinda com o garimpo é a denúncia de Davi Kopenawa, em “A Queda do Céu”, livro no qual o xamã yanomami descreve a fumaça do minério como uma epidemia para a floresta e para todos, até para os brancos."], ["g", "Assim, quem invade a terra leva junto a saúde, a festa e a memória, e o direito escrito não chega à margem do rio."]]};

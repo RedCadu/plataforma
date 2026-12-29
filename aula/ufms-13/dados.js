@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 13. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:13,
+ titulo:"A retomada que costura o texto",
+ frase:"O terceiro parágrafo precisa <b>lembrar a introdução</b>. Sem retomada, ele é <b>outro texto</b>.",
+ arte:"Um cachecol de tricô que cresce a cada etapa sobre a folha de redação, com o mesmo fio do começo ao fim",
+ fim:"O fio do começo chegou ao fim.",
+ ver:["As quatro marcas de um texto bem estruturado", "Como retomar a tese sem copiar a frase", "O contra-argumento usado a seu favor"],
+ numeros:[["1.000", "pontos é a nota máxima, em cinco tópicos de 200.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["15 a 30", "linhas na prova presencial. Fora disso, a nota é zero.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["100", "é a nota final de quem foge do tema. Os outros tópicos nem são lidos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Mesma regra", "na 3ª etapa do PASSE, com os mesmos cinco tópicos.", "Critérios de redação do PASSE, 3ª etapa, 2027"]],
+ videos:["ademais"],
+ tema:null,
+ temaTitulo:"Microtrabalho online como alternativa de renda: liberdade financeira ou precarização do trabalho?",
+ temaFrase:"<b>Microtrabalho online</b> como alternativa de renda: <b>liberdade financeira</b> ou <b>precarização do trabalho</b>?",
+ lentes:["O “ou” pede uma posição, e a palavra “alternativa” pede cuidado: alternativa a quê?", "A estudante acordada de madrugada, à espera de uma tarefa que paga pouco.", "Orgulho de ganhar o próprio dinheiro e cansaço que ninguém vê."],
+ lados:["A renda chega a quem não acha emprego", "A espera não é paga"],
+ caminhos:[["Meu terceiro parágrafo parece solto", "Começo com “além disso” e mudo de assunto.", "Na primeira frase dele, repita uma palavra da tese: liberdade, renda, espera.", "O corretor enxerga a costura."], ["Retomo copiando", "A mesma frase aparece duas vezes.", "Diga a mesma ideia com uma imagem nova.", "A retomada soma, e não enche linha."], ["Tenho medo do lado contrário", "Acho que ele enfraquece o texto.", "Mostre o lado contrário em meia frase e responda logo depois.", "A sua posição fica mais forte."]],
+ repare:"“Liberdade”, no preto, volta no verde com outra roupa: “dispõe da noite inteira e paga por um pedaço dela”. A palavra não se repete, mas a ideia volta.",
+ autores:[{"a": "Ludmila Abílio", "b": "Socióloga, estuda a uberização do trabalho", "r": "A pessoa fica sempre à disposição, recebe só pelo que faz e paga os custos.", "img": "/aula/i/ludmila.webp"}],
+ jogo:[["“Essa liberdade, porém, tem hora marcada pela plataforma.”", "Retoma e avança", "Pega a palavra da tese e dá um passo."], ["“Além disso, a internet é muito usada hoje.”", "Solta", "Não lembra tese nenhuma."], ["“É verdade que o dinheiro ajuda no fim do mês. Ele só não paga a madrugada.”", "Contra-argumento", "Reconhece e responde."], ["“Como já foi dito, a liberdade é falsa.”", "Repete", "Dizer de novo não é retomar."]],
+ tarefa:"Escolha a palavra mais importante da sua tese. Escreva a primeira frase dos dois desenvolvimentos usando essa palavra ou um sinônimo dela.",
+ paragrafo:[["k", "Entretanto, embora o microtrabalho online ofereça renda rápida, a liberdade financeira prometida esconde a precarização do trabalho."], ["v", "De fato, uma estudante passa a madrugada diante do computador à espera de tarefas. Em seis horas, recebe por quarenta minutos de serviço, com a internet, a energia e a cadeira por conta dela."], ["a", "As horas de espera sem pagamento confirmam o estudo da socióloga Ludmila Abílio sobre a uberização, no qual o trabalhador fica sempre disponível, recebe apenas pelo produzido e assume os custos e os riscos da empresa."], ["g", "Assim, a plataforma dispõe da noite inteira e paga por um pedaço dela, sem férias, sem seguro e sem explicação."]]};
