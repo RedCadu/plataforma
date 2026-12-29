@@ -1,0 +1,122 @@
+{
+ "tag": "Tema para casa 72",
+ "titulo": [
+  "Epidemia da solidão:",
+  "vivemos uma?"
+ ],
+ "cartoes": [
+  [
+   "O recorte do tema",
+   "A banca pergunta se a solidão de hoje já é uma epidemia, ou seja, um problema coletivo.",
+   "A sua tese é a resposta."
+  ],
+  [
+   "José",
+   "No poema de Carlos Drummond de Andrade, a festa acaba e José fica sem saída e sem companhia.",
+   "Alusão: a solidão do homem comum."
+  ],
+  [
+   "A Hora da Estrela",
+   "Macabéa, de Clarice Lispector, vive cercada de gente e sem quem a escute.",
+   "Alusão: solidão no meio da cidade."
+  ],
+  [
+   "Constituição Federal",
+   "Família, sociedade e Estado têm o dever de amparar as pessoas idosas.",
+   "Lado 1: companhia também é dever."
+  ],
+  [
+   "Maria Rita Kehl",
+   "Em O Tempo e o Cão, analisa uma sociedade acelerada, sem tempo para a experiência.",
+   "Lado 2, caminho A: sem tempo para o outro."
+  ],
+  [
+   "Zygmunt Bauman",
+   "Em Amor Líquido, descreve laços fáceis de começar e de desfazer.",
+   "Lado 2, caminho B: laço descartável."
+  ],
+  [
+   "Jaime Lerner",
+   "Em Acupuntura Urbana, defende pequenas intervenções que devolvem o encontro à cidade.",
+   "Lado 2, caminho C: cidade sem ponto de encontro."
+  ],
+  [
+   "Estar só e sentir-se só",
+   "Morar sozinho pode ser escolha. Solidão é a dor de não ter com quem contar.",
+   "Não trate as duas coisas como iguais."
+  ],
+  [
+   "Cuidado!",
+   "Os dados da OMS, Georges Minois e a ministra da Solidão já estão nos textos da prova.",
+   "Não contam como repertório seu: traga outro de fora."
+  ],
+  [
+   "Fecho",
+   "Na UNESP, feche com a sua resposta: a epidemia recua quando sobra tempo para o outro.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "SOLIDÃO",
+  "VÍNCULO",
+  "ESCUTA",
+  "COMPANHIA",
+  "ENCONTRO",
+  "PRESSA",
+  "AFETO",
+  "AMIZADE",
+  "VIZINHO"
+ ],
+ "quiz": [
+  [
+   "Qual palavra manda nesta frase-tema?",
+   [
+    "Hoje",
+    "Epidemia",
+    "Vivemos"
+   ],
+   1,
+   "Ela trata a solidão como problema coletivo, e não como caso isolado."
+  ],
+  [
+   "Você escolheu a falta de tempo para o outro. Quem combina?",
+   [
+    "Maria Rita Kehl",
+    "Zygmunt Bauman",
+    "Jaime Lerner"
+   ],
+   0,
+   "Ela analisa a vida acelerada em O Tempo e o Cão."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "O poema José",
+    "O livro Amor Líquido",
+    "O cargo de ministra da Solidão no Reino Unido"
+   ],
+   2,
+   "Ele vem no texto 3. Traga algo seu."
+  ],
+  [
+   "Qual frase confunde duas ideias?",
+   [
+    "Quem mora sozinho é sempre solitário",
+    "Há quem se sinta só no meio da multidão",
+    "A solidão tem causas coletivas"
+   ],
+   0,
+   "Morar sozinho pode ser escolha. Solidão é sofrimento."
+  ],
+  [
+   "Qual fecho combina com a UNESP?",
+   [
+    "O governo deve contratar psicólogos, por meio de verbas federais",
+    "É preciso que todos se conscientizem",
+    "A epidemia só recua quando a cidade e a rotina devolverem tempo ao encontro"
+   ],
+   2,
+   "Retoma a pergunta e responde, sem montar a proposta do ENEM."
+  ]
+ ]
+}

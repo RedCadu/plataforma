@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 76",
+ "titulo": [
+  "Segurança a",
+  "qualquer custo"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Qualquer. O tema não pergunta se a segurança importa, e sim se existe limite para buscá-la.",
+   "A tese precisa dizer qual é o limite."
+  ],
+  [
+   "O Alienista",
+   "No conto de Machado de Assis, Simão Bacamarte interna quase toda a cidade em nome da ciência.",
+   "Introdução: proteger demais também aprisiona."
+  ],
+  [
+   "1984",
+   "No romance de George Orwell, o Grande Irmão vigia cada passo dos cidadãos.",
+   "Introdução: quem vigia também precisa de limite."
+  ],
+  [
+   "Constituição Federal",
+   "Garante, ao mesmo tempo, a segurança, a liberdade e a igualdade.",
+   "Lado 1: um direito não apaga o outro."
+  ],
+  [
+   "Chimamanda Ngozi Adichie",
+   "Em O Perigo de uma História Única, o estereótipo reduz a pessoa a uma só imagem.",
+   "Lado 2, caminho A: inocente sob suspeita."
+  ],
+  [
+   "Teresa Caldeira",
+   "Em Cidade de Muros, o medo do crime ergue muros e separa os moradores.",
+   "Lado 2, caminho B: cidade de muros."
+  ],
+  [
+   "Gilberto Dimenstein",
+   "Em O Cidadão de Papel, os direitos existem no papel e não chegam à vida.",
+   "Lado 2, caminho C: punição sem prevenção."
+  ],
+  [
+   "Quem é mais afetado",
+   "Moradores da periferia e pessoas negras, mais expostas à abordagem errada.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Foucault e o panóptico já estão nos textos da prova. Não contam como repertório seu.",
+   "E evite frase de ódio: todo acusado tem direito a julgamento."
+  ],
+  [
+   "Fecho",
+   "Na UNESP, retome a resposta: só vale o esforço que protege sem tirar a liberdade.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "SEGURANÇA",
+  "LIBERDADE",
+  "VIGILÂNCIA",
+  "JUSTIÇA",
+  "LIMITE",
+  "PREVENÇÃO",
+  "CONTROLE",
+  "SUSPEITA",
+  "PRIVACIDADE"
+ ],
+ "quiz": [
+  [
+   "Qual palavra da frase-tema pede um limite?",
+   [
+    "Ter",
+    "Segurança",
+    "Qualquer"
+   ],
+   2,
+   "Ela pergunta se tudo é permitido em nome da segurança."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "O panóptico de Foucault",
+    "O Alienista",
+    "Cidade de Muros"
+   ],
+   0,
+   "Ele vem no texto 1. Traga algo seu."
+  ],
+  [
+   "Você escolheu “cidade de muros”. Qual autora combina?",
+   [
+    "Chimamanda Ngozi Adichie",
+    "Teresa Caldeira",
+    "Conceição Evaristo"
+   ],
+   1,
+   "Ela mostra como o medo do crime aumentou a segregação."
+  ],
+  [
+   "Qual tese responde à pergunta?",
+   [
+    "A violência preocupa os brasileiros",
+    "Existem muitas câmeras nas cidades",
+    "Não vale o esforço que pune inocentes para acalmar o medo"
+   ],
+   2,
+   "As outras só informam, sem tomar posição."
+  ],
+  [
+   "Qual fecho combina com a UNESP?",
+   [
+    "Segura é a cidade capaz de proteger sem prender quem não deve",
+    "O governo deve agir, por meio de campanhas",
+    "Não há nada a fazer"
+   ],
+   0,
+   "Retoma a tese, sem montar a proposta do ENEM."
+  ]
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 77",
+ "titulo": [
+  "Adultização",
+  "infantil"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Solução. A frase pergunta se regular as redes resolve o problema inteiro.",
+   "Responda: resolve, não resolve ou só começa a resolver."
+  ],
+  [
+   "O Menino Maluquinho",
+   "Ziraldo conta a infância de um menino com tempo de brincar, inventar e fazer amigos.",
+   "Introdução: é o tempo que a adultização tira."
+  ],
+  [
+   "O Show de Truman",
+   "No filme, a vida de Truman é transmitida desde o nascimento, sem ele saber.",
+   "Introdução: a criança filmada não escolheu o palco."
+  ],
+  [
+   "Constituição Federal",
+   "Dá prioridade absoluta à criança e divide o dever entre família, sociedade e Estado.",
+   "Lado 1: a regra das redes nasce desse dever."
+  ],
+  [
+   "Zygmunt Bauman",
+   "Em Vida para Consumo, a pessoa passa a ser oferecida como mercadoria.",
+   "Lado 2, caminho A: infância à venda."
+  ],
+  [
+   "Shoshana Zuboff",
+   "Em A Era do Capitalismo de Vigilância, a experiência humana vira dado e lucro.",
+   "Lado 2, caminho B: algoritmo que premia."
+  ],
+  [
+   "Jonathan Haidt",
+   "Em A Geração Ansiosa, sobra proteção na rua e falta proteção na tela.",
+   "Lado 2, caminho C: casa sem companhia."
+  ],
+  [
+   "O que é adultização",
+   "É apressar a infância: roupa, trabalho, pose e consumo de adulto em quem ainda é criança.",
+   "Explique o termo em poucas palavras."
+  ],
+  [
+   "Cuidado!",
+   "O ECA Digital e o vídeo do influenciador já estão nos textos da prova. Não descreva cenas de exposição.",
+   "Fale do problema sem expor a criança de novo."
+  ],
+  [
+   "Fecho",
+   "Na UNESP, retome a resposta: a regra protege a porta, mas a infância precisa de um adulto dentro de casa.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "INFÂNCIA",
+  "BRINCADEIRA",
+  "PROTEÇÃO",
+  "FAMÍLIA",
+  "ALGORITMO",
+  "EXPOSIÇÃO",
+  "REGRA",
+  "CONSUMO",
+  "PLATAFORMA"
+ ],
+ "quiz": [
+  [
+   "O que a palavra “solução” pede ao aluno?",
+   [
+    "Uma resposta sobre o alcance da regra",
+    "A história da internet",
+    "Uma lista de redes sociais"
+   ],
+   0,
+   "A tese diz se regulamentar resolve ou não resolve sozinho."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "O Menino Maluquinho",
+    "O ECA Digital",
+    "Vida para Consumo"
+   ],
+   1,
+   "Ele vem no texto 3. Traga algo seu."
+  ],
+  [
+   "Você escolheu “casa sem companhia”. Qual autor combina?",
+   [
+    "Ziraldo",
+    "Zygmunt Bauman",
+    "Jonathan Haidt"
+   ],
+   2,
+   "Ele mostra a falta de proteção no mundo virtual."
+  ],
+  [
+   "Qual frase mostra adultização?",
+   [
+    "Uma criança com agenda de trabalho e pose de adulto",
+    "Uma criança que lê gibi",
+    "Uma criança que joga bola na praça"
+   ],
+   0,
+   "O termo fala da infância apressada."
+  ],
+  [
+   "Qual fecho combina com a UNESP?",
+   [
+    "O Congresso deve, por meio de verbas, fazer palestras",
+    "A internet precisa acabar",
+    "Regulamentar é o começo: a infância só volta a ter tempo com adultos por perto"
+   ],
+   2,
+   "Responde à pergunta e retoma a tese."
+  ]
+ ]
+}

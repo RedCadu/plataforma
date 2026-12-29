@@ -1,0 +1,122 @@
+{
+ "tag": "Tema para casa 74",
+ "titulo": [
+  "Lógica do condomínio:",
+  "o fim do espaço público?"
+ ],
+ "cartoes": [
+  [
+   "O recorte do tema",
+   "A expressão vai além do prédio: é o hábito de viver só entre iguais.",
+   "Responda: o espaço público está em declínio?"
+  ],
+  [
+   "O Cortiço",
+   "No romance de Aluísio Azevedo, o sobrado do rico fica colado à moradia dos pobres.",
+   "Alusão: a cidade dividida é antiga."
+  ],
+  [
+   "O Som ao Redor",
+   "No filme de Kleber Mendonça Filho, moradores contratam vigias, e a tensão só aumenta.",
+   "Alusão: o muro não acaba com o medo."
+  ],
+  [
+   "Estatuto da Cidade",
+   "A lei trata a cidade como direito, com moradia, transporte e lazer.",
+   "Lado 1: a rua é de todos."
+  ],
+  [
+   "Sérgio Buarque de Holanda",
+   "Em Raízes do Brasil, mostra como o interesse da família invade o que é público.",
+   "Lado 2, caminho A: rua tratada como quintal."
+  ],
+  [
+   "David Harvey",
+   "Em Cidades Rebeldes, critica a cidade feita para o lucro.",
+   "Lado 2, caminho B: lazer só para quem paga."
+  ],
+  [
+   "Leandro Karnal",
+   "Em Todos Contra Todos, questiona o brasileiro que só vê o ódio nos outros.",
+   "Lado 2, caminho C: medo de quem é diferente."
+  ],
+  [
+   "Quem é mais afetado",
+   "O entregador parado na portaria, a babá e a criança sem praça.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Teresa Caldeira, Christian Dunker e Jane Jacobs já estão nos textos da prova.",
+   "Não contam como repertório seu: traga outro de fora."
+  ],
+  [
+   "Fecho",
+   "Na UNESP, feche com a sua resposta: a praça revive quando ninguém precisa pedir licença.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "CONDOMÍNIO",
+  "DECLÍNIO",
+  "CALÇADA",
+  "CANCELA",
+  "PRAÇA",
+  "MURALHA",
+  "CONVÍVIO",
+  "VIZINHO",
+  "CIDADE"
+ ],
+ "quiz": [
+  [
+   "O que quer dizer “lógica do condomínio” na frase-tema?",
+   [
+    "O preço da taxa mensal dos prédios",
+    "Um modo de viver só entre iguais, longe do outro",
+    "As regras de barulho no prédio"
+   ],
+   1,
+   "A expressão vai além da arquitetura."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "O livro Cidade de muros",
+    "O filme O Som ao Redor",
+    "O Estatuto da Cidade"
+   ],
+   0,
+   "Ele vem no texto 1. Traga algo seu."
+  ],
+  [
+   "Você escolheu a rua tratada como quintal. Qual autor combina?",
+   [
+    "Leandro Karnal",
+    "David Harvey",
+    "Sérgio Buarque de Holanda"
+   ],
+   2,
+   "Ele mostra o interesse da família sobre o bem público."
+  ],
+  [
+   "Qual frase generaliza e enfraquece o texto?",
+   [
+    "O medo leva muita gente a se cercar",
+    "Todo morador de condomínio despreza os pobres",
+    "A praça vazia fica mais insegura"
+   ],
+   1,
+   "O problema é a lógica de separação, e não cada morador."
+  ],
+  [
+   "Qual fecho combina com a UNESP?",
+   [
+    "O espaço público só sairá do declínio quando a rua voltar a ser lugar de encontro",
+    "A prefeitura deve criar um projeto, por meio de verbas, a fim de resolver tudo",
+    "É preciso conscientizar os moradores"
+   ],
+   0,
+   "Responde à pergunta, sem montar a proposta do ENEM."
+  ]
+ ]
+}

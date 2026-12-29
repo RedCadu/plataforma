@@ -1,0 +1,122 @@
+{
+ "tag": "Tema para casa 73",
+ "titulo": [
+  "Medicalização da vida:",
+  "a quem interessa?"
+ ],
+ "cartoes": [
+  [
+   "O recorte do tema",
+   "Remédio salva quem precisa. A banca quer saber quem ganha com o excesso.",
+   "“A quem interessa?” pede nomes na tese."
+  ],
+  [
+   "O emplasto de Brás Cubas",
+   "Machado de Assis criou um personagem que sonha com um remédio contra a melancolia e com a fama.",
+   "Alusão: curar também pode ser negócio."
+  ],
+  [
+   "Phármakon",
+   "No Fedro, de Platão, aparece a palavra grega usada para remédio e para veneno.",
+   "Alusão: a dose e o motivo fazem diferença."
+  ],
+  [
+   "Lei da Reforma Psiquiátrica",
+   "Garante tratamento humano e prioriza o cuidado na comunidade.",
+   "Lado 1: cuidar vai além da receita."
+  ],
+  [
+   "Christian Dunker",
+   "Em Reinvenção da Intimidade, mostra que o modo de contar a dor envolve poder.",
+   "Lado 2, caminho A: tristeza com nome pronto."
+  ],
+  [
+   "Milton Santos",
+   "Em Por uma Outra Globalização, a empresa produz o consumidor antes do produto.",
+   "Lado 2, caminho B: cápsula na vitrine."
+  ],
+  [
+   "Michel Foucault",
+   "Em Vigiar e Punir, instituições treinam corpos obedientes e produtivos.",
+   "Lado 2, caminho C: ninguém sai do padrão."
+  ],
+  [
+   "Sem negar a ciência",
+   "Depressão e outros transtornos existem e precisam de tratamento.",
+   "A crítica é ao excesso, e não ao remédio necessário."
+  ],
+  [
+   "Cuidado!",
+   "Peter Conrad e Georges Canguilhem já estão nos textos da prova.",
+   "Não contam como repertório seu: traga outro de fora."
+  ],
+  [
+   "Fecho",
+   "Na UNESP, feche dizendo quem ganha e o que muda quando a dor é escutada.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "REMÉDIO",
+  "DIAGNÓSTICO",
+  "TRISTEZA",
+  "ESCUTA",
+  "RÓTULO",
+  "LUCRO",
+  "PADRÃO",
+  "RECEITA",
+  "CUIDADO"
+ ],
+ "quiz": [
+  [
+   "O que a frase-tema pede de você?",
+   [
+    "Dizer quem ganha com o excesso de diagnósticos e remédios",
+    "Provar que todo remédio faz mal",
+    "Contar a história da medicina"
+   ],
+   0,
+   "A pergunta é “a quem interessa?”, e a tese dá nomes."
+  ],
+  [
+   "Você escolheu a cápsula na vitrine. Qual autor combina?",
+   [
+    "Machado de Assis",
+    "Milton Santos",
+    "Christian Dunker"
+   ],
+   1,
+   "Ele mostra que a empresa produz o consumidor antes do produto."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "O emplasto de Brás Cubas",
+    "A Lei da Reforma Psiquiátrica",
+    "O normal e o patológico, de Canguilhem"
+   ],
+   2,
+   "Ele vem no texto 3. Traga algo seu."
+  ],
+  [
+   "Qual frase é perigosa para a sua redação?",
+   [
+    "O tratamento certo salva vidas",
+    "Depressão é frescura de quem não tem problema",
+    "Nem toda tristeza é doença"
+   ],
+   1,
+   "É preconceito e contraria a ciência. A crítica é ao excesso."
+  ],
+  [
+   "Qual fecho combina com a UNESP?",
+   [
+    "O Ministério da Saúde deve criar um programa, por meio de verbas",
+    "Todos devem ter mais consciência",
+    "Quando a dor for escutada antes de ganhar um nome, o rótulo deixará de dar lucro"
+   ],
+   2,
+   "Responde a quem interessa, sem montar a proposta do ENEM."
+  ]
+ ]
+}

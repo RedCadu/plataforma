@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 75",
+ "titulo": [
+  "Felicidade",
+  "compulsória"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Compulsória. Quer dizer obrigatória: o tema fala da alegria cobrada de todos, o tempo inteiro.",
+   "O problema é a cobrança, e não a alegria."
+  ],
+  [
+   "Admirável Mundo Novo",
+   "No romance de Aldous Huxley, uma droga chamada soma apaga a tristeza e mantém todos obedientes.",
+   "Introdução: felicidade obrigatória é controle."
+  ],
+  [
+   "Samba da Bênção",
+   "Vinicius de Moraes canta que um samba bonito precisa de um bocado de tristeza.",
+   "Introdução: a tristeza também faz parte da vida."
+  ],
+  [
+   "Atenção Psicossocial nas Escolas",
+   "A política nacional leva o cuidado com a saúde mental a alunos, famílias e professores.",
+   "Lado 1: a escola já pode ser lugar de escuta."
+  ],
+  [
+   "Maria Rita Kehl",
+   "Em O Tempo e o Cão, a sociedade acelerada aposta na euforia e não dá tempo à dor.",
+   "Lado 2, caminho A: tristeza sem tempo."
+  ],
+  [
+   "Christian Dunker",
+   "Em Reinvenção da Intimidade, o sofrimento precisa ser reconhecido e contado a alguém.",
+   "Lado 2, caminho B: dor escondida."
+  ],
+  [
+   "Zygmunt Bauman",
+   "Em Vida para Consumo, a felicidade é prometida a cada compra e nunca chega de vez.",
+   "Lado 2, caminho C: alegria à venda."
+  ],
+  [
+   "A tese responde",
+   "O título traz uma pergunta. Diga logo na introdução se está tudo bem não estar bem, e por quê.",
+   "Sem resposta clara, falta tese."
+  ],
+  [
+   "Cuidado!",
+   "Tristeza não é doença. Não escreva como se todo triste estivesse doente nem dê receita de cura.",
+   "Se a tristeza pesar e não passar, vale procurar alguém de confiança."
+  ],
+  [
+   "Fecho",
+   "Na UNESP, retome a resposta: uma vida inteira tem lugar para o riso e para o choro.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "TRISTEZA",
+  "ALEGRIA",
+  "ESCUTA",
+  "ACOLHIMENTO",
+  "EUFORIA",
+  "COBRANÇA",
+  "SOLIDÃO",
+  "SENTIMENTO",
+  "TEMPO"
+ ],
+ "quiz": [
+  [
+   "O que significa “compulsória” na frase-tema?",
+   [
+    "Passageira",
+    "Obrigatória",
+    "Verdadeira"
+   ],
+   1,
+   "O tema trata da felicidade cobrada de todos."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "Samba da Bênção",
+    "O Tempo e o Cão",
+    "A crítica de Susan David à positividade tóxica"
+   ],
+   2,
+   "Ela vem no texto 2. Traga algo seu."
+  ],
+  [
+   "Você escolheu “tristeza sem tempo”. Qual autor combina?",
+   [
+    "Maria Rita Kehl",
+    "Zygmunt Bauman",
+    "Vinicius de Moraes"
+   ],
+   0,
+   "Ela mostra a sociedade acelerada, que aposta na euforia."
+  ],
+  [
+   "Qual frase trata a tristeza com cuidado?",
+   [
+    "Quem está triste está doente",
+    "A tristeza faz parte da vida e merece escuta",
+    "Basta pensar positivo"
+   ],
+   1,
+   "As outras duas repetem o que o tema critica."
+  ],
+  [
+   "Qual fecho combina com a UNESP?",
+   [
+    "O Ministério deve criar um programa, por meio de verbas",
+    "É preciso conscientizar a sociedade",
+    "Está tudo bem não estar bem, porque só sente alegria de verdade quem também pode chorar"
+   ],
+   2,
+   "Ele responde à pergunta do tema e fecha a tese."
+  ]
+ ]
+}
