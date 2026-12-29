@@ -237,7 +237,7 @@ html.escuro .bvCard{background:#1b1b1b;box-shadow:none;border:1px solid #2a2a2a;
 .tlG{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.tlG .tl{min-height:84px;background:#fff;border:1px solid #efedea;border-radius:14px;padding:14px 16px}
 .wk2{display:grid;grid-template-columns:64px 1fr;gap:20px;align-items:start;padding:16px 0;border-bottom:1px solid #f3f1ee}.wk2:last-child{border-bottom:0}
 .wkD{display:flex;flex-direction:column;line-height:1.5}.wkD b{font:600 13px Poppins,sans-serif;letter-spacing:.5px;color:#1a1a1a}.wkD small{font-size:12px;color:#a29d97}.wkD em{font-style:normal;font:600 10px Poppins,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#FF4103;margin-top:4px}
-.wkT{display:grid;grid-template-columns:1fr 1fr;gap:24px;min-width:0}
+.wkT{display:grid;grid-template-columns:1fr 1fr;gap:24px;min-width:0;align-items:start}.wkC{display:grid;gap:14px;min-width:0}
 .tl{position:relative;text-align:left;align-items:flex-start;border:0;background:none;border-radius:10px;padding:0;font:inherit;color:#1a1a1a;cursor:pointer;min-width:0;display:flex;flex-direction:column;gap:3px}
 .tl small{font:500 11px Poppins,sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#b3aea8}
 .tl b{font:500 16px/1.35 Poppins,sans-serif;overflow:hidden;text-overflow:ellipsis}
@@ -1398,7 +1398,21 @@ async function abrirCurso(id){
 }
 
 const midiaAula=a=>!a.youtube_id&&a.pdf_drive_id?'<iframe src="https://drive.google.com/file/d/'+encodeURIComponent(a.pdf_drive_id)+'/preview" title="'+esc(a.titulo)+'" style="width:100%;height:720px;border:0;display:block"></iframe><a class="hint" style="display:block;padding:8px 14px;font-weight:600;color:#1A1A1A" href="https://drive.google.com/file/d/'+encodeURIComponent(a.pdf_drive_id)+'/view" target="_blank" rel="noopener">Abrir o PDF em outra aba</a>':(a.youtube_id||'').startsWith('drive:')?'<div class="vid"><iframe src="https://drive.google.com/file/d/'+encodeURIComponent(a.youtube_id.slice(6))+'/preview" title="'+esc(a.titulo)+'" allow="autoplay; fullscreen" allowfullscreen></iframe><i class="vidBlk" aria-hidden="true"></i></div>':'<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/'+a.youtube_id+'?rel=0" title="'+esc(a.titulo)+'" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
-let SALA=[],SALA_OK=false;async function carregaSala(){if(SALA_OK)return;const {data}=await sb.rpc('cronograma_sala');SALA=data||[];SALA_OK=true}
+let SALA=[],SALA_OK=false,AGQ=[];async function carregaSala(){if(SALA_OK)return;const [{data},{data:E}]=await Promise.all([sb.rpc('cronograma_sala'),sb.from('agenda_eventos').select('data,turma,tipo,titulo').gte('data','2027-02-01').lte('data','2027-12-31').order('data')]);SALA=data||[];AGQ=E||[];SALA_OK=!!(data&&E)}
+/* quadro mês a mês do aluno: as datas vêm da agenda da turma; SALA_SEM e CASA_SEM (tela da semana, no painel) dizem quais temas entram em cada semana */
+const MES_Q=['Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],
+ mesQ=()=>{const d=new Date(),a=d.getFullYear();return a<2027?0:a>2027?10:Math.min(10,Math.max(0,d.getMonth()-1))};
+function quadroAno(T,st,casaAttr){
+ const tur=(SIM?'dourados':me.turma_id)==='campo-grande'?'campo-grande':'dourados',sala={},casa={};SALA.forEach(t=>sala[t.ordem]=t);(T||[]).forEach(t=>{if(t.curso_id===CASA)casa[t.ordem]=t});
+ const meses=MES_Q.map(()=>[]);let n=0,a=0,c=0;
+ for(const e of AGQ){if(e.turma!==tur&&e.turma!=='todas')continue;const zero=/^aula zero$/i.test((e.titulo||'').trim()),au=/^aula/.test(e.tipo),si=/^simulado/.test(e.tipo);if(!au&&!si&&e.tipo!=='evento')continue;
+  const L=meses[+e.data.slice(5,7)-2];if(!L)continue;
+  if(zero||e.tipo==='evento'){L.push(wk2(e.data,zero?['Sala','Aula zero']:[/online/i.test(e.titulo||'')?'Online':'Evento',(e.titulo||'Evento').replace(/\s*[(].*$/,'')],null,st,casaAttr));continue}
+  const q=CASA_SEM[n++]||0,cs=[];for(let i=0;i<q;i++){c++;if(casa[c])cs.push(casa[c])}
+  const m=si&&/Simulado\s+(.+?)\s+·\s+(online|presencial)/i.exec(e.titulo||'');
+  L.push(wk2(e.data,si?['Simulado',m?m[1]+' · '+m[2]:'Simulado']:sala[SALA_SEM[a++]]||['Sala','Tema a definir'],cs,st,casaAttr,e.tipo==='aula-online'))}
+ if(!n)return '<p class="hint">O calendário não carregou agora. Atualize a página.</p>';
+ return mesTabs(MES_Q,MES_Q.map((nm,k)=>mesPan(nm,k,meses[k].length,meses[k].join(''),MES_Q)),mesQ())}
 /* ---------- aluno: cursos (estante e página do curso) ---------- */
 let CUR_ABRIR=null;
 async function cursosAluno(){
@@ -1410,33 +1424,23 @@ async function cursosAluno(){
  if(CUR_ABRIR){const x=CUR_ABRIR;CUR_ABRIR=null;if(lib.has(x))return paginaCurso(x)}
  if($('cuCodOk'))$('cuCodOk').onclick=async()=>{const m=$('cuCodMsg');const {error}=await sb.rpc('usar_codigo',{p_codigo:$('cuCod').value});if(error){m.className='msg err';m.textContent=error.message;return}const {data:p}=await sb.from('perfis').select('*').eq('id',me.id).single();if(p)me=p;cursos()};
 }
-function wk2(w,i,ts,sw,c,st,casaAttr){
- const ds=w.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}),f=new Date(w);f.setDate(f.getDate()+7);const now=Date.now()>=w.getTime()&&Date.now()<f.getTime();
+/* dia: data da aula; sw: tema da sala ou [rótulo, texto]; cs: temas para casa da semana, null quando não há tarefa */
+function wk2(dia,sw,cs,st,casaAttr,online){
+ const w=new Date(dia+'T00:00'),ds=dia.slice(8)+'/'+dia.slice(5,7);w.setDate(w.getDate()-(w.getDay()+6)%7);const f=new Date(w);f.setDate(f.getDate()+7);const now=Date.now()>=w.getTime()&&Date.now()<f.getTime();
  const nm=t=>esc(t.curto||t.titulo),cr=t=>(AREAS[t.area]||[])[1]||'#bbb',sx=t=>st[t.id]==='corrigida'?'<i class="tst ok">✓ corrigida</i>':st[t.id]?'<i class="tst">enviada</i>':'';
  const tl=(ic,rot,t,attr,lock)=>'<button type="button" class="tl'+(lock?' lock':'')+(attr?'':' off')+'" '+(attr||'')+' title="'+esc(t.titulo)+'"><small>'+rot+'</small><b>'+nm(t)+'</b>'+'<i class="tst">'+aDot(t.area)+((AREAS[t.area]||[''])[0])+(lock?'<span class="lk">· <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="5.5" width="8" height="5.5" rx="1.2"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5"/></svg>abre na aula</span>':'')+'</i>'+sx(t)+(attr&&!lock?'<i class="go">Abrir →</i>':'')+'</button>';
- const vz=(ic,rot,txt)=>'<div class="tl off vz"><small>'+rot+'</small><b>'+txt+'</b></div>';
- const sala=ts.length?ts.map(t=>tl('🏫','Sala',t,'data-aula="'+t.id+'"')).join(''):sw?(sw.publicado?tl('🏫','Sala',sw,'data-aula="'+sw.id+'"'):tl('🏫','Sala',sw,'',1)):vz('🏫','Sala','Revisão');
- const casa=c&&c!=='ferias'?tl('🏠','Casa',c,casaAttr(c)):vz('🏠','Casa','Livre');
- return '<div class="wk2'+(now?' now':'')+'"><div class="wkD"><b>S'+(i+1)+'</b><small>'+ds+'</small>'+(now?'<em>agora</em>':'')+'</div>'+(c==='ferias'?'<div class="wkT"><div class="tl off vz"><small>Pausa</small><b>Férias</b></div></div>':'<div class="wkT">'+sala+casa+'</div>')+'</div>'}
+ const vz=(rot,txt,cl)=>'<div class="tl off'+(cl||'')+'"><small>'+rot+'</small><b>'+esc(txt)+'</b></div>',sl=online?'Sala · online':'Sala';
+ const sala=Array.isArray(sw)?vz(esc(sw[0]),sw[1],/definir/.test(sw[1])?' vz':''):sw.publicado?tl('🏫',sl,sw,'data-aula="'+sw.id+'"'):tl('🏫',sl,sw,'',1);
+ const casa=!cs?'<div></div>':cs.length?'<div class="wkC">'+cs.map((t,k)=>tl('🏠',cs.length>1&&!k?'Casa · principal':'Casa',t,casaAttr(t))).join('')+'</div>':vz('Casa','Livre',' vz');
+ return '<div class="wk2'+(now?' now':'')+'"><div class="wkD"><b>'+ds+'</b><small>'+['dom','seg','ter','qua','qui','sex','sáb'][new Date(dia+'T00:00').getDay()]+'</small>'+(now?'<em>agora</em>':'')+'</div><div class="wkT">'+sala+casa+'</div></div>'}
 function curTabs(L,lib,attr){if(!L.length)return '';const nmC=c=>c.nome.replace(/\s*\(em construção · (\w+)\)/,' · $1'),byL=(a,b)=>nmC(a).length-nmC(b).length,ord=[...L.filter(c=>lib.has(c.id)).sort(byL),...L.filter(c=>!lib.has(c.id)).sort(byL)],nl=ord.filter(c=>lib.has(c.id)).length;
  const pan=c=>'<div class="cpan" data-cp="'+c.id+'"'+(c===ord[0]?'':' hidden')+'><div class="mph"><b>'+esc(nmC(c))+'</b><span>'+(lib.has(c.id)?'liberado':'com cadeado')+'</span></div><div class="pb">'+(lib.has(c.id)?'<p>Aulas gravadas do curso, com os materiais de cada uma.</p><button type="button" class="cgo" '+attr+'="'+c.id+'">Assistir aulas →</button>':'<p>O professor libera este curso na mentoria.</p><a class="cgo g" href="https://wa.me/5567999043284?text='+encodeURIComponent('Olá, professor! Quero liberar o curso '+c.nome+'.')+'" target="_blank" rel="noopener">Pedir liberação no WhatsApp</a>')+'</div></div>';
  return '<div class="card fxc cursosT"><div class="fx">Cursos online<span>'+(nl?nl+' liberado'+(nl>1?'s':'')+' · ':'')+L.length+' cursos</span></div><div><div class="ctabs">'+ord.map((c,k)=>'<button type="button" data-ct="'+c.id+'" class="'+(lib.has(c.id)?'lib':'')+(k?'':' on')+'">'+(lib.has(c.id)?'':'<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="5.5" width="8" height="5.5" rx="1.2"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5"/></svg>')+esc(nmC(c))+'</button>').join('')+'</div>'+ord.map(pan).join('')+'</div></div>'}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ct]');if(!b)return;const box=b.closest('.cursosT');box.querySelectorAll('[data-ct]').forEach(x=>x.classList.toggle('on',x===b));box.querySelectorAll('[data-cp]').forEach(p=>p.hidden=p.dataset.cp!==b.dataset.ct)});
 function mesTabs(nomes,paineis,ab){return '<div class="mtabs">'+nomes.map((n,k)=>'<button type="button" data-mt="'+k+'"'+(k===ab?' class="on"':'')+'>'+n.slice(0,3)+'</button>').join('')+'</div>'+paineis.map((p,k)=>'<div class="mpw" data-mp="'+k+'"'+(k===ab?'':' hidden')+'>'+p+'</div>').join('')}
-function mesPan(nm,k,n,rows,nomes){return '<div class="mpan"><div class="mph"><b>'+nm+(k===5?' · férias':'')+'</b>'+(k<nomes.length-1?'<button type="button" data-mt="'+(k+1)+'">'+n+' semanas · próximo: '+nomes[k+1].toLowerCase()+' →</button>':'<span class="hint">'+n+' semanas</span>')+'</div><div class="wkL">'+rows+'</div></div>'}
+function mesPan(nm,k,n,rows,nomes){return '<div class="mpan"><div class="mph"><b>'+nm+'</b>'+(k<nomes.length-1?'<button type="button" data-mt="'+(k+1)+'">'+n+(n===1?' semana':' semanas')+' · próximo: '+nomes[k+1].toLowerCase()+' →</button>':'<span class="hint">'+n+(n===1?' semana':' semanas')+'</span>')+'</div><div class="wkL">'+rows+'</div></div>'}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mt]');if(!b)return;const box=b.closest('.meses');if(!box)return;const k=b.dataset.mt;box.querySelectorAll('.mtabs button').forEach(x=>x.classList.toggle('on',x.dataset.mt===k));box.querySelectorAll('[data-mp]').forEach(x=>x.hidden=x.dataset.mp!==k);const t=box.querySelector('.mtabs');if(b.closest('.mph'))t.scrollIntoView({block:'nearest',behavior:'smooth'})});
 function mesDots(L){return '<span style="flex:1"></span>'}
-function mesAMesHTML(temasP,T,st,abertoMes){
- const MES=['Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro'];
- const semanas=m=>{const o=[];const d=new Date(2027,m,1);while(d.getDay()!==1)d.setDate(d.getDate()+1);while(d.getMonth()===m){o.push(new Date(d));d.setDate(d.getDate()+7)}return o};
- const stT=t=>st[t.id]==='corrigida'?'Corrigida':st[t.id]?'Enviada':'';
- const wr=(ic,rot,tit,tags,attr,or)=>'<button type="button" class="wr'+(attr?'':' off')+'" '+(attr||'')+'><span class="ic'+(or?' or':'')+'">'+ic+'</span><div><small>'+rot+(tags||[]).map((g,j)=>'<span class="tag'+(j===0?' o':'')+'">'+esc(g)+'</span>').join('')+'</small><b>'+tit+'</b></div>'+(attr?'<em>›</em>':'')+'</button>';
- const bancaT=t=>((t.etiquetas||[])[0])||((CURSOS.find(c=>c.id===t.curso_id)||{}).nome||'').replace('Presencial · ','');
- const CS=(T||[]).filter(t=>t.curso_id===CASA).sort((a,b)=>(a.ordem||0)-(b.ordem||0)),CV=CS.filter(t=>!(t.etiquetas||[]).includes('ENEM')),CE=CS.filter(t=>(t.etiquetas||[]).includes('ENEM')),posE=[4,8,11,15,19,23,27,30,34,38];
- const DIST=[];{let v=0,e=0,sl=0;MES.forEach((nm,k)=>semanas(k+1).forEach(()=>{if(k===5){DIST.push('ferias');return}sl++;DIST.push(posE.includes(sl)?CE[e++]:CV[v++])}))}
- let nW=0,SW=0;
- return mesTabs(MES,MES.map((nm,k)=>{const m=k+1,ws=semanas(m);const rows=[],ls=[];ws.forEach((w,i)=>{const f=new Date(w);f.setDate(f.getDate()+7);const ts=temasP.filter(t=>t.liberado_em&&new Date(t.liberado_em)>=w&&new Date(t.liberado_em)<f);const c=DIST[nW];const sw=c==='ferias'?null:SALA[SW++];nW++;ls.push(sw,c);rows.push(wk2(w,i,ts,sw,c,st,x=>'data-aula="'+x.id+'"'))});
-  return mesPan(nm,k,ws.length,rows.join(''),MES)}),(abertoMes||1)-1)}
 let UFG_SEL={id:null,sel:null};
 async function paginaCurso(id,sub){
  const c=CURSOS.find(x=>x.id===id)||{nome:id,grupo:'online'};scrollTo(0,0);
@@ -1465,8 +1469,8 @@ async function paginaCurso(id,sub){
    '<div class="card"><div class="fx">Minhas notas por tema<span>nota de 0 a 1000</span></div>'+(CR.length?CR.map(r=>'<div class="cbar" style="grid-template-columns:minmax(120px,1fr) 2fr 48px"><span>'+esc(r.tema?r.tema.titulo:'Tema livre')+'</span><span class="t"><i style="width:'+cor(r).nota_total/10+'%;background:var(--or)"></i></span><b>'+cor(r).nota_total+'</b></div>').join(''):'<p class="hint">Suas notas aparecem aqui depois da primeira correção.</p>')+'</div>';
   banners('cuBan');
   if(c.grupo==='presencial'){(async()=>{await carregaSala();const [{data:TA},{data:RA}]=await Promise.all([sb.from('temas').select('*').eq('publicado',true).in('curso_id',[id,CASA]).order('ordem',{nullsFirst:false}),sb.from('redacoes').select('tema_id,status').eq('aluno_id',me.id)]);
-   const st2={};(RA||[]).forEach(r=>{if(r.tema_id)st2[r.tema_id]=r.status});const ag=new Date(),mA=ag.getFullYear()<2027?1:ag.getFullYear()>2027?10:Math.min(10,Math.max(1,ag.getMonth()));
-   if(!$('cuTC'))return;$('cuTC').innerHTML='<div class="mhd"><h2>2027</h2><span>mês a mês</span></div><div class="meses">'+mesAMesHTML((TA||[]).filter(t=>t.curso_id===id),TA||[],st2,mA)+'</div>';
+   const st2={};(RA||[]).forEach(r=>{if(r.tema_id)st2[r.tema_id]=r.status});
+   if(!$('cuTC'))return;$('cuTC').innerHTML='<div class="mhd"><h2>2027</h2><span>mês a mês</span></div><div class="meses">'+quadroAno(TA,st2,x=>'data-aula="'+x.id+'"')+'</div>';
    $('cuTC').onclick=e=>{const b=e.target.closest('[data-aula]');if(b){AULA=+b.dataset.aula;AULA_VOLTA='cursos';view='aula';nav();scrollTo(0,0)}}})()}
   else (async()=>{const [{data:TC},{data:LB}]=await Promise.all([sb.from('tema_cursos').select('nivel,libera_em,tema:temas(id,titulo,ordem,etiquetas,area,curto)').eq('curso_id',id),sb.from('liberacoes').select('plano').eq('aluno_id',me.id).eq('curso_id',id)]);
    const L=(TC||[]).filter(x=>x.tema&&(x.nivel!=='presencial'||(SIM?SIM==='pres':(me.tipo==='presencial'||me.papel!=='aluno')))).sort((a,b)=>(a.tema.ordem||0)-(b.tema.ordem||0));if(!L.length||!$('cuTC'))return;
@@ -1798,18 +1802,10 @@ let svg='';
  // cursos
  await carregaSala();
  const st={};RD.forEach(r=>{if(r.tema_id)st[r.tema_id]=r.status});
- const temasP=(T||[]).filter(t=>t.curso_id!==CASA&&lib.has(t.curso_id)&&(CURSOS.find(c=>c.id===t.curso_id)||{}).grupo==='presencial');
  const nCasa=(T||[]).filter(t=>t.curso_id===CASA).length,feitasCasa=(T||[]).filter(t=>t.curso_id===CASA&&st[t.id]).length;
- const MES=['Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro'],agora=new Date(),mAt=agora.getFullYear()<2027?1:agora.getFullYear()>2027?10:Math.min(10,Math.max(1,agora.getMonth()));
- const semanas=m=>{const o=[];const d=new Date(2027,m,1);while(d.getDay()!==1)d.setDate(d.getDate()+1);while(d.getMonth()===m){o.push(new Date(d));d.setDate(d.getDate()+7)}return o};
  const bancaT=t=>((t.etiquetas||[])[0])||((CURSOS.find(c=>c.id===t.curso_id)||{}).nome||'').replace('Presencial · ','');
  const stT=t=>st[t.id]==='corrigida'?'Corrigida':st[t.id]?'Enviada':'';
  const wr=(ic,rot,tit,tags,attr,or)=>'<button type="button" class="wr'+(attr?'':' off')+'" '+(attr||'')+'><span class="ic'+(or?' or':'')+'">'+ic+'</span><div><small>'+rot+(tags||[]).map((g,j)=>'<span class="tag'+(j===0?' o':'')+'">'+esc(g)+'</span>').join('')+'</small><b>'+tit+'</b></div>'+(attr?'<em>›</em>':'')+'</button>';
- const CS=(T||[]).filter(t=>t.curso_id===CASA).sort((a,b)=>(a.ordem||0)-(b.ordem||0)),CV=CS.filter(t=>!(t.etiquetas||[]).includes('ENEM')),CE=CS.filter(t=>(t.etiquetas||[]).includes('ENEM')),posE=[4,8,11,15,19,23,27,30,34,38];
- const DIST=[];{let v=0,e=0,sl=0;MES.forEach((nm,k)=>semanas(k+1).forEach(()=>{if(k===5){DIST.push('ferias');return}sl++;DIST.push(posE.includes(sl)?CE[e++]:CV[v++])}))}
- let nW=0,SW=0;
- const mesHTML=(nm,k)=>{const m=k+1,ws=semanas(m);const rows=[],ls=[];ws.forEach((w,i)=>{const f=new Date(w);f.setDate(f.getDate()+7);const ts=temasP.filter(t=>t.liberado_em&&new Date(t.liberado_em)>=w&&new Date(t.liberado_em)<f);const c=DIST[nW];const sw=c==='ferias'?null:SALA[SW++];nW++;ls.push(sw,c);rows.push(wk2(w,i,ts,sw,c,st,x=>x.proposta_path?'data-prop="'+esc(x.proposta_path)+'"':''))});
-  return mesPan(nm,k,ws.length,rows.join(''),MES)};
  const onl=CURSOS.filter(c=>c.grupo==='online');
  let onMes='';
  if(!pres){const libO=[...lib].filter(id=>(CURSOS.find(c=>c.id===id)||{}).grupo==='online');
@@ -1821,7 +1817,7 @@ let svg='';
     return '<div class="card" style="padding:6px 16px;margin-top:22px;--fxm:-6px -16px 8px"><div class="fx">'+esc(cn)+' · semana a semana</div><p class="hint" style="margin:0 0 6px">Um tema comentado por semana, a partir da sua matrícula: proposta, mapa mental e a explicação do professor.</p>'+
      (meus.length?meus.map((x,i)=>{const d=new Date(ini);d.setDate(d.getDate()+7*i);return '<div class="wk"><div class="wk-h">Semana '+(i+1)+' <span class="hint">· '+d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+'</span></div>'+wr('✎','Tema da semana',esc(x.tema.titulo)+(stT(x.tema)?' <span class="hint">· '+stT(x.tema)+'</span>':''),['Proposta'],'data-aula="'+x.tema.id+'"',1)+wr('🎧','Explicação do professor','Em breve',[],'',0)+'</div>'}).join(''):'<div class="wk">'+wr('🔒','Temas comentados',all.length+' temas '+(cid==='uems'?'no plano Premium':'nos planos Premium e Master'),[],'',0)+'</div>')+
      (fora&&meus.length?'<div class="wk">'+wr('🔒','Plano Master','+'+fora+' temas comentados',[],'',0)+'</div>':'')+'</div>'}).join('')}}
- $('inCursos').innerHTML=onMes+(pres?'<div class="card fxc"><div class="fx">Presencial 2027<span>mês a mês</span></div><div class="meses">'+mesTabs(MES,MES.map(mesHTML),mAt-1)+'</div></div>'+
+ $('inCursos').innerHTML=onMes+(pres?'<div class="card fxc"><div class="fx">Presencial 2027<span>mês a mês</span></div><div class="meses">'+quadroAno(T,st,x=>x.proposta_path?'data-prop="'+esc(x.proposta_path)+'"':'')+'</div></div>'+
   '':'')+
   '<div style="margin-top:26px">'+curTabs(onl,lib,'data-abrecur')+'</div>';
  const H=[...RD].reverse().slice(0,8);
