@@ -1,0 +1,22 @@
+/* UEMS · Aula 33. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:33,
+ titulo:"Da gaveta da prefeitura ao Brasil: a câmera se afasta",
+ frase:"Comece em <b>uma mesa</b>, passe pela <b>cidade</b> e termine no <b>país</b>.",
+ arte:"Uma gaveta que se abre a cada etapa e chega ao mapa do Brasil, sobre a folha de redação",
+ fim:"Da sua gaveta para o Brasil.",
+ ver:["Quatro planos: pessoa, município, estado e país", "Como usar o Pantanal como plano do meio", "Como voltar ao primeiro plano no fecho"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:["metade"],
+ tema:null,
+ temaTitulo:"Ciência e poder político: como o conhecimento influencia as decisões sociais?",
+ temaFrase:"<b>Ciência e poder político</b>: como o <b>conhecimento</b> influencia as <b>decisões sociais</b>?",
+ lentes:["O tema tem três peças: ciência, política e decisão. O problema mora no caminho entre elas.", "A geóloga que entregou o mapa e viu o desastre pela televisão.", "Frustração de quem avisou e raiva de quem não foi avisado."],
+ lados:["A ciência já sabe muita coisa", "O poder decide quando quer ouvir"],
+ caminhos:[["Fico só na prefeitura", "A cena não cresce.", "Dê o passo do meio: o Pantanal. Em 2026, o Ministério Público Federal pediu cautela com a hidrovia, pelo risco ao ritmo das águas.", "O problema fica do tamanho do estado."], ["Vou direto ao Brasil", "“O governo não ouve a ciência.”", "Desça até a mesa: quem assinou, quem carimbou, quem guardou?", "O leitor vê onde o conhecimento parou."], ["Não volto ao começo", "O texto termina longe.", "Feche com o objeto da primeira cena: a gaveta.", "O leitor sente o fim."]],
+ repare:"A gaveta aparece no vermelho e volta no azul, no “mapa engavetado”. Entre uma e outra, a câmera foi da prefeitura ao presidente. Movimento completo.",
+ autores:[{"a": "Lima Barreto", "b": "Triste Fim de Policarpo Quaresma", "r": "Quaresma estuda o país, entrega o relatório, e o presidente nem lê com atenção.", "img": "/tema/88/i/quaresma.webp"}],
+ jogo:[["“O mapa ficou na gaveta.”", "Mesa", "Plano fechado."], ["“A cidade cresceu para cima da encosta.”", "Município", "A câmera se afasta."], ["“No Pantanal, a obra pode chegar antes do estudo.”", "Estado", "Plano do meio."], ["“Um país que não lê os próprios mapas se perde.”", "País", "Plano aberto, com volta ao mapa."]],
+ tarefa:"Escolha um problema da sua cidade que um pesquisador já estudou. Escreva quatro frases, uma para cada plano, e termine com o objeto da primeira.",
+ paragrafo:[["k", "Entretanto, embora a ciência ofereça respostas cada vez mais precisas, o poder político ainda escolhe quando o conhecimento influencia as decisões sociais."], ["v", "De fato, uma equipe de geólogos entrega ao prefeito o mapa das encostas em risco. O documento recebe carimbo, entra em uma gaveta e só reaparece na televisão, depois do deslizamento."], ["a", "O mapa engavetado repete o destino do estudo de Policarpo Quaresma, no romance de Lima Barreto, pois o presidente Floriano recebe o relatório sobre a agricultura do país e não dá atenção a ele."], ["g", "Assim, o conhecimento existe, mas só salva vidas quando o governo aceita ouvir uma notícia incômoda."]]};

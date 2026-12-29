@@ -1,0 +1,22 @@
+/* ENEM · Aula 31. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:31,
+ titulo:"Competência 2: o triângulo tema, texto e repertório",
+ frase:"A competência 2 tem <b>três pontas</b>: responder ao <b>tema</b>, no <b>tipo de texto</b> certo, com <b>repertório que ajuda</b>.",
+ arte:"Um triângulo de forró que se fecha, um lado a cada etapa, sobre a folha de redação",
+ fim:"Os três lados estão ligados.",
+ ver:["As três pontas da competência 2", "A diferença entre falar do assunto e responder ao tema", "Como saber se o seu repertório é produtivo"],
+ numeros:[["200", "pontos é o valor da competência 2, a do tema e do repertório.", "Cartilha do ENEM 2026, do Inep"], ["Topo", "pede argumentação consistente e repertório produtivo.", "Matriz de correção da redação do ENEM, Inep"], ["30", "linhas é o limite da folha.", "Cartilha do ENEM 2026, do Inep"], ["5", "competências somam a nota. Uma sozinha não salva nem derruba o texto.", "Cartilha do ENEM 2026, do Inep"]],
+ videos:["metade", "citou"],
+ tema:null,
+ temaTitulo:"Manipulação do comportamento do usuário pelo controle de dados na internet (prova do ENEM, 2018)",
+ temaFrase:"<b>Manipulação do comportamento</b> do usuário pelo <b>controle de dados</b> na internet",
+ lentes:["O assunto é internet. O tema é outro: usar o dado da pessoa para mudar o que ela faz.", "O rapaz que pesquisou um tênis e agora só vê tênis.", "Sensação de escolher sozinho e desconforto ao descobrir que não."],
+ lados:["O dado facilita a vida", "O dado também empurra a mão de quem escolhe"],
+ caminhos:[["Escrevo sobre internet em geral", "Falo de vício, de golpe, de amizade.", "Sublinhe o verbo escondido no tema: manipular. Todo parágrafo precisa mostrar alguém sendo levado.", "Você responde ao tema."], ["Conto uma história e não defendo nada", "Vira relato.", "Depois da cena, escreva o que ela prova.", "O texto é dissertativo, e não narração."], ["Uso repertório que não ajuda", "Cito porque é famoso.", "Tire o repertório. Se o argumento não perder força, ele estava sobrando.", "Sobra só o que trabalha."]],
+ repare:"Confira as três pontas. Tema: alguém é levado a comprar. Tipo de texto: a cena prova uma tese. Repertório: Fernanda Bruno explica como o rastro vira previsão.",
+ autores:[{"a": "Fernanda Bruno", "b": "Máquinas de Ver, Modos de Ser", "r": "Professora da UFRJ: os rastros que deixamos ajudam empresas a prever e a estimular o que vamos fazer.", "img": "/aula/i/rastros.webp"}],
+ jogo:[["“O jovem passa muitas horas na internet.”", "Assunto", "Não há manipulação aqui."], ["“O anúncio chega na hora em que a pessoa está mais cansada.”", "Tema", "Mostra o comportamento sendo levado."], ["“Era uma vez um rapaz que queria um tênis.”", "Outro tipo de texto", "É narração."], ["“O rastro de hoje serve para prever a compra de amanhã.”", "Repertório produtivo", "Explica o tema."]],
+ tarefa:"Pegue uma redação sua e desenhe um triângulo. Em cada ponta, dê uma nota de 0 a 10: tema, tipo de texto, repertório. Reescreva um parágrafo para melhorar a ponta mais baixa.",
+ paragrafo:[["k", "Entretanto, embora a internet ofereça milhões de caminhos, o controle de dados permite a manipulação do comportamento de quem acredita escolher sozinho."], ["v", "De fato, um rapaz pesquisa um tênis na segunda e desiste do preço. Na terça, o tênis aparece entre as fotos dos amigos, na quarta, com desconto, e, na sexta, às onze da noite, ele compra e chama de impulso."], ["a", "O impulso tem pouco de acaso, segundo a pesquisadora Fernanda Bruno, em “Máquinas de Ver, Modos de Ser”, pois os rastros deixados na rede servem para prever a próxima ação da pessoa e incentivar o consumo."], ["g", "Assim, a compra parece uma vontade do rapaz, mas a insistência foi calculada por quem conhecia o horário do cansaço dele."]]};

@@ -1,0 +1,22 @@
+/* ENEM · Aula 33. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:33,
+ titulo:"Competência 4: troque o conectivo e veja o que acontece",
+ frase:"Conectivo não é <b>enfeite de começo de frase</b>. Ele diz ao leitor <b>como pensar a frase seguinte</b>.",
+ arte:"Um painel de telefonista em que os cabos se ligam a cada etapa, sobre a folha de redação",
+ fim:"Repertório e tema na mesma linha.",
+ ver:["O que cada conectivo promete ao leitor", "O teste da troca", "Como ligar frases também sem conectivo"],
+ numeros:[["200", "pontos é o valor da competência 4, a da coesão.", "Cartilha do ENEM 2026, do Inep"], ["Topo", "pede partes bem articuladas e conectivos variados, sem engano.", "Matriz de correção da redação do ENEM, Inep"], ["30", "linhas é o limite da folha.", "Cartilha do ENEM 2026, do Inep"], ["5", "competências somam a nota. Uma sozinha não salva nem derruba o texto.", "Cartilha do ENEM 2026, do Inep"]],
+ videos:["ademais"],
+ tema:null,
+ temaTitulo:"Caminhos para combater a intolerância religiosa no Brasil (prova do ENEM, 2016)",
+ temaFrase:"<b>Caminhos</b> para combater a <b>intolerância religiosa</b> no Brasil",
+ lentes:["Intolerância é não aceitar que o outro exista do jeito dele. O tema pede caminhos, ou seja, saída.", "A menina que esconde o fio de contas dentro da blusa ao entrar na escola.", "Medo de ser xingada e tristeza por esconder o que ama."],
+ lados:["A lei garante a fé de todos", "A rua ainda escolhe quais fés respeita"],
+ caminhos:[["Começo tudo com “além disso”", "O texto vira soma.", "Pergunte qual é a relação: contraste, causa, consequência, exemplo? Escolha a palavra que diz isso.", "O leitor segue o raciocínio."], ["Uso “portanto” sem conclusão", "A palavra promete, e a frase não cumpre.", "Troque por “porque”. Se funcionar melhor, era causa.", "A ligação fica verdadeira."], ["Acho que só conectivo liga", "Encho o texto deles.", "Repita uma ideia da frase anterior com outra palavra: “a blusa” puxa “o fio escondido”.", "A coesão fica natural."]],
+ repare:"Troque “Assim” por “Mas” no verde e leia de novo. A frase quebra, porque ali há conclusão, e não contraste. O teste da troca mostra quando o conectivo é o certo.",
+ autores:[{"a": "Jorge Amado", "b": "Escritor e deputado constituinte", "r": "Propôs a emenda que garantiu a liberdade de culto na Constituição de 1946.", "img": "/aula/i/culto.webp"}],
+ jogo:[["“A lei existe; no entanto, a ofensa continua.”", "Contraste", "“No entanto” avisa a virada."], ["“Ela esconde o colar, pois tem medo.”", "Causa", "“Pois” explica o gesto."], ["“Além disso, a lei existe, além disso há medo.”", "Soma vazia", "Não mostra relação nenhuma."], ["“Duas crianças se abaixaram. Esse gesto simples…”", "Ligação sem conectivo", "A palavra “gesto” puxa a cena anterior."]],
+ tarefa:"Circule todos os conectivos da sua última redação. Escreva ao lado de cada um: contraste, causa, consequência, soma ou exemplo. Se um deles aparecer três vezes, troque dois.",
+ paragrafo:[["k", "Entretanto, embora a Constituição proteja todas as crenças, os caminhos para combater a intolerância religiosa passam primeiro pela escola e pela rua."], ["v", "De fato, uma menina do candomblé esconde o fio de contas dentro da blusa ao chegar ao portão. Uma colega puxa o cordão no recreio, as contas se espalham pelo pátio, e só duas crianças se abaixam para ajudar."], ["a", "As contas no chão desmentem uma conquista antiga, proposta por Jorge Amado, romancista e deputado na Assembleia Constituinte de quarenta e seis, autor da emenda da liberdade de culto."], ["g", "Assim, a lei chegou antes do respeito, e o caminho mais curto entre os dois continua a ser o gesto de quem se abaixa."]]};

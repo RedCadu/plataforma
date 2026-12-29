@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 30. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:30,
+ titulo:"A citação precisa de passaporte",
+ frase:"Autor que entra em tema alheio precisa de <b>passaporte</b>: uma frase que diga <b>por que ele veio</b>.",
+ arte:"Um passaporte que ganha um carimbo a cada etapa, sobre a folha de redação",
+ fim:"Citação com passaporte carimbado.",
+ ver:["O que é citação fora de contexto", "A frase que serve de passaporte", "Quando é melhor deixar o autor em casa"],
+ numeros:[["200", "pontos é o valor do Tópico 2, organização e progressão textual.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível I", "é onde cai a citação fora de contexto, de autor que o candidato não conhece.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível IV", "pede informações e argumentos escolhidos e organizados em defesa da sua posição.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Mesma regra", "na 3ª etapa do PASSE, com os mesmos cinco tópicos.", "Critérios de redação do PASSE, 3ª etapa, 2027"]],
+ videos:["citou"],
+ tema:null,
+ temaTitulo:"Medicalização da vida: a quem interessa?",
+ temaFrase:"<b>Medicalização da vida</b>: a <b>quem interessa</b>?",
+ lentes:["A pergunta quer um “quem”. A resposta pode ser a indústria, a escola, o patrão, ou todos nós.", "O menino agitado que recebe um comprimido, na sala com quarenta e cinco alunos.", "Alívio dos adultos e silêncio da criança."],
+ lados:["O remédio certo salva e devolve a vida", "O remédio sem necessidade cala um problema maior"],
+ caminhos:[["Uso o autor que sei de cor", "Mesmo que ele não fale disso.", "Pergunte: ele estudou esse assunto? Se a resposta for “mais ou menos”, troque.", "Você sai do nível I."], ["Cito e não explico a ligação", "O leitor fica sem entender.", "Escreva o passaporte: “ele fala de X, e X acontece aqui quando…”.", "O autor entra pela porta da frente."], ["Não lembro direito a ideia", "Invento um pouco.", "Conte a ideia que você sabe, sem aspas. Se não sabe, use uma cena.", "Nada de citação falsa."]],
+ repare:"As pesquisadoras do azul estudaram exatamente isso, remédio e escola. Por isso, o passaporte cabe em meia linha. Quando o autor é o certo, a ligação sai fácil.",
+ autores:[{"a": "Maria Aparecida Moysés e Cecília Collares", "b": "Pesquisadoras da Unicamp", "r": "Transformar um problema da escola em doença do aluno livra todo mundo da responsabilidade, menos ele.", "img": "/aula/i/moyses.webp"}],
+ jogo:[["Pesquisadoras da medicalização em tema de remédio", "Passaporte válido", "Estudaram o assunto."], ["Filósofo grego em tema de remédio, sem explicação", "Barrado", "Ninguém entendeu a visita."], ["Machado de Assis, com o médico que interna a cidade em “O Alienista”", "Passaporte válido", "A ligação é clara: quem decide o que é normal?"], ["“Como já dizia Einstein…”", "Barrado", "Disse mesmo? Onde?"]],
+ tarefa:"Faça o passaporte dos seus três autores preferidos: nome, assunto que estudou e dois temas em que ele pode entrar. Os outros temas são território proibido.",
+ paragrafo:[["k", "Entretanto, embora a indústria farmacêutica lucre com o excesso de remédios, a medicalização da vida interessa também à lógica da produtividade."], ["v", "De fato, um menino inquieto, em uma turma de quarenta e cinco alunos e sem recreio, recebe um comprimido para render na aula. Ele se acalma, a turma continua cheia, e ninguém mais discute a escola."], ["a", "O silêncio sobre a turma cheia confirma a crítica das pesquisadoras Maria Aparecida Moysés e Cecília Collares, pois a medicalização transforma um problema coletivo em defeito do indivíduo e livra as instituições da responsabilidade."], ["g", "Assim, o remédio sem necessidade serve a quem cobra rendimento e evita mudanças, enquanto a causa do sofrimento permanece na mesma sala."]]};

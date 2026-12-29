@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 29. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:29,
+ titulo:"A dose certa de cada ingrediente",
+ frase:"Informação, fato, opinião e argumento são <b>ingredientes</b>. O erro está quase sempre <b>na dose</b>.",
+ arte:"Um liquidificador que recebe um ingrediente a cada etapa, sobre a folha de redação",
+ fim:"A dose ficou certa.",
+ ver:["O que cada ingrediente faz no parágrafo", "Como perceber o excesso de um deles", "Uma medida simples para oito linhas"],
+ numeros:[["200", "pontos é o valor do Tópico 2, organização e progressão textual.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["4", "níveis: 50, 100, 150 e 200 pontos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível IV", "pede informações e argumentos escolhidos e organizados em defesa da sua posição.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível II", "é o teto de quem se contradiz ou só usa os argumentos da proposta.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"É possível fazer com que os brasileiros leiam mais? (prova do PASSE, 3ª etapa, 2025)",
+ temaFrase:"É <b>possível</b> fazer com que os <b>brasileiros leiam mais</b>?",
+ lentes:["“É possível” pede resposta e caminho. Reclamar que ninguém lê não responde.", "O livro no ponto de ônibus que a moça leva para casa e devolve na sexta.", "Surpresa de gostar de ler sem ninguém mandar."],
+ lados:["O livro custa caro e mora longe", "Quando ele chega perto, muita gente pega"],
+ caminhos:[["Excesso de informação", "Cinco números em um parágrafo.", "Fique com um. Explique esse.", "O leitor lembra do que leu."], ["Excesso de opinião", "“É absurdo, é lamentável, é triste.”", "Troque dois adjetivos por um fato.", "A opinião ganha apoio."], ["Excesso de história", "A cena tem seis linhas.", "Corte para duas e use as outras quatro para explicar.", "A cena prova, em vez de ocupar."]],
+ repare:"Meça a dose. Uma opinião no preto, uma cena no vermelho, um fato no azul, uma conclusão no verde. Nenhum ingrediente aparece duas vezes.",
+ autores:[{"a": "Luiz Amorim", "b": "Açougueiro e criador do Açougue Cultural, em Brasília", "r": "Começou com uma prateleira de dez livros para emprestar enquanto o freguês esperava a carne.", "img": "/aula/i/amorim.webp"}],
+ jogo:[["“O livro foi emprestado sem ficha e voltou.”", "Fato", "Uma cena que prova."], ["“O brasileiro gosta de ler quando o livro chega.”", "Opinião", "É a tese."], ["“O açougue começou com dez livros.”", "Informação", "Vem de fora do texto."], ["“Se o livro chega ao ponto, a leitura chega à casa.”", "Argumento", "Liga causa e resultado."]],
+ tarefa:"Pinte um parágrafo seu com quatro cores, uma para cada ingrediente. Se uma cor tomar mais da metade, corte essa parte e aumente a que quase não aparece.",
+ paragrafo:[["k", "Entretanto, embora o livro ainda seja caro e distante, é possível fazer os brasileiros lerem mais quando a leitura aparece no caminho deles."], ["v", "De fato, em uma parada de ônibus, uma diarista encontra uma estante sem porta nem cadeado. Pega um romance para passar o tempo, perde o ponto de descida por causa de um capítulo e, na sexta, devolve o livro e leva outro."], ["a", "A estante sem cadeado parece invenção, mas em Brasília o açougueiro Luiz Amorim começou com dez livros emprestados no balcão do Açougue Cultural e espalhou bibliotecas para fora da loja."], ["g", "Assim, a leitora sempre existiu, e faltava apenas um livro parado no mesmo ponto dela."]]};

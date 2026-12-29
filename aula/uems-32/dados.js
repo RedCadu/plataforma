@@ -1,0 +1,22 @@
+/* UEMS · Aula 32. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:32,
+ titulo:"Dois retratos do mesmo estado, sem contradição",
+ frase:"O campo vazio e a cidade cheia podem dizer <b>a mesma coisa</b>, se <b>a tese for uma só</b>.",
+ arte:"Um porta-retrato duplo que mostra o campo de um lado e a cidade do outro, sobre a folha de redação",
+ fim:"Os dois retratos são do mesmo estado.",
+ ver:["Como usar dois lugares opostos no mesmo texto", "A palavra que junta os dois", "Como saber se virou contradição"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"A solidão em um referencial moderno da condição e da natureza humana (prova da UFGD, 2017)",
+ temaFrase:"A <b>solidão</b> em um <b>referencial moderno</b> da <b>condição e da natureza humana</b>",
+ lentes:["Referencial moderno quer dizer: como a solidão é hoje? Ela sempre existiu, mas mudou de endereço.", "O peão que conversa com o rádio e o entregador que não conversa com ninguém.", "Paz de estar só e dor de se sentir só."],
+ lados:["Estar só pode ser descanso", "Sentir-se só no meio de gente é outra coisa"],
+ caminhos:[["Digo que o campo é triste e que é feliz", "O leitor se perde.", "Separe: estar só e sentir-se só. O campo mostra um, a cidade mostra o outro.", "A diferença vira tese."], ["Os meus dois exemplos não se encontram", "Parecem dois textos.", "Escolha uma palavra comum: voz, janela, mesa. Ponha nos dois.", "Uma imagem junta tudo."], ["Falo bonito e não digo nada", "“A solidão é um abismo.”", "Troque a imagem por um gesto: quem fala com quem?", "O texto fica concreto."]],
+ repare:"O pai está só, e o filho se sente só. São dois retratos opostos com uma tese única: a solidão de hoje mora no meio da gente. Não há contradição.",
+ autores:[{"a": "Alceu Valença", "b": "Solidão", "r": "Na canção, a solidão é um bicho que devora. Ela não precisa de lugar vazio.", "img": "/aula/i/solidao.webp"}],
+ jogo:[["“No Pantanal, falta gente. No prédio, falta conversa.”", "Contraste", "Os dois lados servem à tese."], ["“O campo é solitário. No campo, ninguém é só.”", "Contradição", "Falta explicar."], ["“O silêncio da fazenda descansa; o do elevador pesa.”", "Contraste", "A palavra silêncio junta os dois."], ["“A solidão é boa e ruim.”", "Fica no ar", "Para quem? Quando?"]],
+ tarefa:"Escolha uma palavra e escreva duas cenas do estado em que ela apareça: uma no campo e outra na cidade. Escreva a frase que junta as duas.",
+ paragrafo:[["k", "Entretanto, embora a solidão faça parte da condição humana desde sempre, o referencial moderno dela é a multidão, e não o deserto."], ["v", "De fato, um peão no Pantanal passa vinte dias sem visita e conta as novidades ao cavalo, ao cachorro e ao rádio. Na capital, o filho dele entrega comida em trinta portas por noite e volta para o quarto sem ter ouvido o próprio nome."], ["a", "O filho conhece melhor a canção “Solidão”, de Alceu Valença, na qual ela aparece como fera e devora a pessoa aos poucos, porque o bicho da cidade não mora no mato, mora no corredor do prédio."], ["g", "Assim, a distância isolou o pai por vinte dias, e a pressa isola o filho por muitos anos."]]};

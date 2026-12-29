@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 31. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:31,
+ titulo:"Saia da sombra da coletânea",
+ frase:"Os textos da prova são <b>ponto de partida</b>. Quem fica neles <b>não saiu do lugar</b>.",
+ arte:"Uma pessoa que sai da sombra dos livros e chega ao sol, sobre a folha de redação",
+ fim:"Agora a voz é a sua.",
+ ver:["Por que repetir a coletânea segura a nota", "Como usar um texto da prova sem copiar", "Três perguntas que levam você para fora dela"],
+ numeros:[["200", "pontos é o valor do Tópico 2, organização e progressão textual.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível II", "é o teto de quem se contradiz ou só usa os argumentos da proposta.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Cópia", "de trecho longo da proposta derruba a nota para 100.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível IV", "pede informações e argumentos escolhidos e organizados em defesa da sua posição.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"O direito às artes como direito à condição humana (prova da UFMS, vestibular 2024)",
+ temaFrase:"O <b>direito às artes</b> como direito à <b>condição humana</b>",
+ lentes:["Condição humana é aquilo que nos faz gente. O tema diz que a arte entra nessa lista, ao lado do pão.", "O vigia do museu que nunca foi convidado a olhar os quadros.", "Emoção de se ver em uma pintura e vergonha de achar que ela não é para você."],
+ lados:["A arte parece luxo para quem tem fome", "Sem ela, a vida fica só trabalho e sono"],
+ caminhos:[["Escrevo “segundo o texto I”", "E repito o que ele diz.", "Leia o texto, feche a prova e escreva o que você pensou.", "A ideia já nasce sua."], ["Não tenho nada de fora", "Só o que está ali.", "Pergunte: onde eu já vi isso? O que a minha avó diria? Quem ficou de fora do texto?", "Aparecem três caminhos novos."], ["Tenho medo de fugir do tema", "Por isso colo na coletânea.", "Volte à frase-tema, e não aos textos. É ela que manda.", "Você fica livre e dentro do tema."]],
+ repare:"Os textos da prova costumam falar de lei e de cultura. O vigia não estaria em nenhum deles. Ele nasce da pergunta: quem está perto da arte e fica de fora?",
+ autores:[{"a": "Ferreira Gullar", "b": "Poeta maranhense", "r": "A arte existe porque a vida, sozinha, não dá conta de tudo o que somos.", "img": "/aula/i/gullar.webp"}],
+ jogo:[["“O texto II afirma que a arte é um direito.”", "Na sombra", "É a voz da prova."], ["“O vigia guarda o quadro e nunca o viu.”", "Fora dela", "É a sua observação."], ["“Conforme a coletânea, muitos não vão a museus.”", "Na sombra", "O corretor já leu isso."], ["“A sala de ensaio da igreja é o único palco do bairro.”", "Fora dela", "Ninguém deu essa ideia a você."]],
+ tarefa:"Pegue uma prova antiga, leia a coletânea uma vez e vire a folha. Escreva cinco ideias que não estavam lá. Só depois volte para conferir.",
+ paragrafo:[["k", "Entretanto, embora o museu tenha entrada livre, o direito às artes como direito à condição humana ainda para na porta para muita gente."], ["v", "De fato, um vigia passa doze horas por dia diante do mesmo quadro, com ordem de olhar para as pessoas. Na última semana antes da aposentadoria, em uma sala vazia, vira de costas para a porta e olha a pintura pela primeira vez."], ["a", "O vigia de costas para a porta entende o poeta Ferreira Gullar, para quem a arte existe porque a vida sozinha não é suficiente, nem para o artista, nem para quem guarda a obra."], ["g", "Assim, a condição humana não cabe só no salário e no pão, e um direito parado na porta ainda não chegou a ninguém."]]};

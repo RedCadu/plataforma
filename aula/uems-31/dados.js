@@ -1,0 +1,22 @@
+/* UEMS · Aula 31. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:31,
+ titulo:"A notícia daqui que a prova não trouxe",
+ frase:"A coletânea fala <b>do Brasil</b>. Quem fala <b>da sua rua</b> é você.",
+ arte:"Uma prensa que solta a folha a cada etapa até o jornal ficar pronto, sobre a folha de redação",
+ fim:"A notícia daqui está pronta.",
+ ver:["Por que copiar a proposta custa ponto na UEMS", "Como transformar uma lembrança local em argumento", "Três lugares do estado que rendem exemplo"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"Expectativas e padrões de consumo no Brasil (prova da UFGD, 2016)",
+ temaFrase:"<b>Expectativas</b> e <b>padrões de consumo</b> no Brasil",
+ lentes:["Expectativa é o que se espera sentir ao comprar. Padrão é o que todo mundo compra para não ficar de fora.", "A família que atravessa a fronteira no feriado e volta com três caixas fechadas.", "Alegria da compra e silêncio quando a fatura chega."],
+ lados:["Comprar também é passeio e encontro", "A compra promete uma vida que não vem na caixa"],
+ caminhos:[["Repito os textos da prova", "E perco ponto por paráfrase.", "Leia, vire a folha e pergunte: onde eu já vi isso no meu estado?", "O desconto não acontece."], ["Acho que a minha lembrança é boba", "E não uso.", "Escreva em terceira pessoa: “uma família de Dourados”.", "A lembrança vira exemplo."], ["Não sei onde procurar", "Só vejo shopping.", "Pense em três lugares: a fronteira, a feira central e a loja da cidade pequena.", "Cada um mostra um jeito de comprar."]],
+ repare:"A fronteira de Ponta Porã com Pedro Juan Caballero não aparece em nenhuma coletânea nacional. O corretor daqui já fez esse passeio, e reconhece a cena na primeira linha.",
+ autores:[{"a": "Valquíria Padilha", "b": "Shopping Center: a Catedral das Mercadorias", "r": "O centro de compras vende também a sensação de cidade limpa e de passeio.", "img": "/aula/i/padilha.webp"}],
+ jogo:[["“Como mostra o texto I, o brasileiro consome muito.”", "Da prova", "Pode custar desconto."], ["“No estacionamento da fronteira, há placas de vinte cidades.”", "Seu", "Ninguém deu isso a você."], ["“O consumo, segundo o gráfico, aumentou.”", "Da prova", "Falta a sua leitura."], ["“Na feira, o freguês pergunta pela família antes do preço.”", "Seu", "Mostra outro jeito de comprar."]],
+ tarefa:"Lembre uma compra da sua família que não foi usada. Escreva em quatro linhas, na terceira pessoa, o que vocês queriam de verdade naquele dia.",
+ paragrafo:[["k", "Entretanto, embora comprar pareça escolha livre, as expectativas e os padrões de consumo no Brasil ensinam a procurar em uma vitrine a alegria perdida na semana."], ["v", "De fato, uma família de Dourados passa o feriado em uma loja da fronteira, no lado paraguaio. Volta com uma fritadeira, um perfume e uma caixa de som, guarda tudo na sala e, no domingo seguinte, ainda não abriu nenhuma das caixas."], ["a", "As caixas fechadas ilustram a pesquisa de Valquíria Padilha, em “Shopping Center, a Catedral das Mercadorias”, sobre a loja transformada em passeio, limpa e segura, onde até o lazer vira produto."], ["g", "Assim, a família não atravessou a rua atrás de uma fritadeira, e sim de um dia diferente, com cheiro de novidade."]]};

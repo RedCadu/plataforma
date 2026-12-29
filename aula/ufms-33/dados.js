@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 33. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:33,
+ titulo:"Aproxime e afaste a câmera",
+ frase:"Mostre <b>uma pessoa</b>, depois <b>a rua</b>, depois <b>o país</b>. A ideia cresce sem você gritar.",
+ arte:"Um drone que sobe a cada etapa, da pessoa até a cidade, sobre a folha de redação",
+ fim:"De perto e de longe, no mesmo texto.",
+ ver:["O movimento de câmera: pessoa, lugar, sociedade", "Como usar o movimento em um parágrafo e no texto todo", "O erro de começar e terminar no mesmo plano"],
+ numeros:[["200", "pontos é o valor do Tópico 2, organização e progressão textual.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["4", "níveis: 50, 100, 150 e 200 pontos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível IV", "pede informações e argumentos escolhidos e organizados em defesa da sua posição.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível II", "é o teto de quem se contradiz ou só usa os argumentos da proposta.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"A exclusão do idoso no/do mundo digital (prova do PASSE, 3ª etapa, 2023)",
+ temaFrase:"A <b>exclusão do idoso</b> <b>no/do</b> <b>mundo digital</b>",
+ lentes:["“No/do” são dois problemas: ficar de fora da tela e ser maltratado dentro dela.", "O senhor que perde a consulta porque o aviso chegou pelo aplicativo.", "Vergonha de pedir ajuda pela terceira vez."],
+ lados:["O celular poderia dar autonomia", "Sem ensino, ele cria dependência"],
+ caminhos:[["Fico só na pessoa", "Vira história.", "Depois da cena, escreva onde mais isso acontece.", "A cena vira problema social."], ["Fico só no país", "Vira discurso.", "Desça até uma pessoa com idade, lugar e gesto.", "O leitor enxerga."], ["Pulo de um plano para o outro", "A frase dá um susto.", "Use um degrau no meio: o bairro, a escola, o posto, o banco.", "O movimento fica suave."]],
+ repare:"Siga a câmera: um aposentado, o bairro dele, a lei do país e, no fim, de volta ao idoso. A ideia cresce e volta para a pessoa.",
+ autores:[{"a": "Estatuto da Pessoa Idosa", "b": "Artigo 21", "r": "A lei prevê cursos com técnicas de comunicação e computação para integrar os mais velhos à vida moderna.", "img": "/tema/51/i/idoso.webp"}],
+ jogo:[["“Seu Antônio não abre a mensagem.”", "Pessoa", "Plano fechado."], ["“Na rua dele, ninguém acima de setenta anos abre.”", "Lugar", "A câmera se afasta."], ["“O país digital não ensinou quem veio antes dele.”", "Sociedade", "Plano aberto."], ["“O mundo muda. O planeta muda. Tudo muda.”", "Sem câmera", "Não se vê nada."]],
+ tarefa:"Escolha um problema da sua escola. Escreva três frases: uma com um aluno, uma com a turma e uma com o Brasil. Junte as três em um parágrafo.",
+ paragrafo:[["k", "Entretanto, embora a tecnologia prometa facilitar a vida, a exclusão do idoso no mundo digital começa quando o serviço muda para a tela sem ninguém ensinar o caminho."], ["v", "De fato, um aposentado chega ao posto às sete, como sempre fez, e descobre a consulta cancelada por mensagem três dias antes. O bairro tem dezenas de vizinhos na mesma idade, e todos dependem do neto de alguém para abrir o aviso."], ["a", "O neto ocupa um lugar já previsto no Estatuto da Pessoa Idosa, lei com a promessa de cursos sobre comunicação, computação e novas tecnologias, para integrar os mais velhos à vida moderna."], ["g", "Assim, o país escreveu a aula no papel, esqueceu de dar, e cada idoso sozinho paga a falta com uma consulta perdida."]]};

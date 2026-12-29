@@ -1,0 +1,22 @@
+/* ENEM · Aula 30. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:30,
+ titulo:"Competência 1: três leituras, três erros",
+ frase:"Quem procura todos os erros <b>não acha nenhum</b>. Leia três vezes, <b>uma para cada coisa</b>.",
+ arte:"Três peneiras que deixam passar só o que importa, sobre a folha de redação",
+ fim:"Passou pelas três peneiras.",
+ ver:["O que entra na competência 1: vírgula, concordância, acento e escolha de palavra", "A ordem das três leituras", "Como tirar “que” e gerúndio sem quebrar a frase"],
+ numeros:[["200", "pontos é o valor da competência 1, a da escrita formal.", "Cartilha do ENEM 2026, do Inep"], ["Topo", "aceita desvio só como exceção, sem repetição do mesmo erro.", "Matriz de correção da redação do ENEM, Inep"], ["30", "linhas é o limite da folha.", "Cartilha do ENEM 2026, do Inep"], ["5", "competências somam a nota. Uma sozinha não salva nem derruba o texto.", "Cartilha do ENEM 2026, do Inep"]],
+ videos:["virgula"],
+ tema:null,
+ temaTitulo:"Democratização do acesso ao cinema no Brasil (prova do ENEM, 2019)",
+ temaFrase:"<b>Democratização</b> do <b>acesso</b> ao <b>cinema</b> no Brasil",
+ lentes:["Democratizar é fazer chegar a todos. O tema não pergunta se o cinema é bom, e sim quem consegue entrar.", "A menina da cidade pequena que nunca viu uma tela grande.", "Encanto, vontade de participar da conversa e sensação de estar fora."],
+ lados:["O cinema conta a história do país", "A sala fica longe, e o ingresso pesa"],
+ caminhos:[["Releio e não vejo erro", "O olho lê o que eu quis escrever.", "Leia de trás para a frente, frase por frase. O sentido some, e o erro aparece.", "Você enxerga o acento que faltou."], ["Erro sempre a mesma coisa", "Vírgula depois do sujeito, por exemplo.", "Escreva o seu erro no alto do rascunho e caça só ele na primeira leitura.", "Você para de reincidir, que é o que mais pesa."], ["Encho a frase de “que”", "Fica pesada.", "Troque por nome ou corte: “a sala que fica longe” vira “a sala distante”.", "A frase anda."]],
+ repare:"Faça as três leituras aqui. Vírgula: depois de “De fato” e de “Assim”. Concordância: “a passagem custa”. Acento: “próxima”, “ônibus”, “também”. Cada leitura olha para uma coisa só.",
+ autores:[{"a": "Halder Gomes", "b": "Cine Holliúdy", "r": "No interior do Ceará, um homem luta para não deixar morrer a única sala de cinema.", "img": "/aula/i/holliudy.webp"}],
+ jogo:[["“A sala de cinema, fica longe.”", "Vírgula errada", "Ela separou o sujeito do verbo."], ["“Falta salas no interior.”", "Concordância", "Faltam salas."], ["“O ingresso que é caro e que pesa e que afasta.”", "Queísmo", "O ingresso caro pesa e afasta."], ["“Afastando assim o público, gerando exclusão.”", "Gerúndio em fila", "Escolha um verbo e conjugue."]],
+ tarefa:"Pegue um texto seu e faça as três leituras com três canetas: vírgula, concordância, acento. Anote no alto da folha o erro que mais apareceu. Ele é a sua lição da semana.",
+ paragrafo:[["k", "Entretanto, embora o cinema brasileiro emocione o mundo, a democratização do acesso a ele esbarra na distância e no preço do ingresso."], ["v", "De fato, uma menina de uma cidade pequena ouve os primos da capital falarem do filme do momento. A sala mais próxima fica a duas horas de ônibus, e a passagem da mãe e dela custa mais do que a compra do mês de feijão."], ["a", "A distância lembra a luta do dono do “Cine Holliúdy”, no filme de Halder Gomes, para manter aberta uma sala simples no interior do Ceará, porque ali o cinema era o encontro da cidade inteira."], ["g", "Assim, sem a sala por perto, a menina perde o filme e perde também a conversa do dia seguinte."]]};

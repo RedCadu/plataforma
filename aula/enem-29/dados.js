@@ -1,0 +1,22 @@
+/* ENEM · Aula 29. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:29,
+ titulo:"Análise do ENEM 2023, parte 4: imite o raciocínio, nunca a frase",
+ frase:"Frase copiada é <b>modelo</b>. Raciocínio aprendido é <b>seu para sempre</b>.",
+ arte:"Um papel que vira tsuru, uma dobra a cada etapa, sobre a folha de redação",
+ fim:"De dobra em dobra, a redação voa.",
+ ver:["O que dá para levar de uma redação nota alta", "Por que decorar parágrafo não funciona", "Como transformar uma boa solução em uma solução sua"],
+ numeros:[["1.000", "pontos é a nota máxima, somando cinco competências de 200.", "Cartilha do ENEM 2026, do Inep"], ["5", "competências, e só a última pede proposta de intervenção.", "Cartilha do ENEM 2026, do Inep"], ["30", "linhas é o limite da folha.", "Cartilha do ENEM 2026, do Inep"], ["7", "linhas ou menos zeram a redação.", "Cartilha do ENEM 2026, do Inep"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"O estigma associado às doenças mentais na sociedade brasileira (prova do ENEM, 2020)",
+ temaFrase:"O <b>estigma</b> associado às <b>doenças mentais</b> na <b>sociedade brasileira</b>",
+ lentes:["Estigma é marca: a pessoa vira o nome da doença. O tema é o preconceito, e não o tratamento.", "O funcionário que diz “fui ao dentista” para não contar que foi ao psiquiatra.", "Medo de ser visto como fraco, perigoso ou preguiçoso."],
+ lados:["Hoje se fala mais no assunto", "Quem conta a própria história ainda paga por isso"],
+ caminhos:[["Decorei três introduções", "Encaixo em qualquer tema.", "Guarde o caminho, e não as palavras: “o autor começou por uma mentira pequena”. Agora invente a sua.", "O texto não parece de outra pessoa."], ["Acho que nota alta é palavra difícil", "Enfeito.", "Procure na redação boa a frase mais simples. Quase sempre é a melhor.", "Você perde o medo de ser claro."], ["Não sei o que copiar", "Tudo parece bom.", "Escreva três perguntas: como ele começou? Como provou? Como fechou?", "Você sai com três ideias de trabalho."]],
+ repare:"O raciocínio a imitar é este: começar por uma mentira pequena e mostrar a história grande por trás dela. Ele serve para outros temas. A frase do dentista, não.",
+ autores:[{"a": "Daniela Arbex", "b": "Holocausto Brasileiro", "r": "Em Barbacena, milhares morreram em um hospício. A maioria dos internados não tinha doença mental.", "img": "/aula/i/arbex.webp"}],
+ jogo:[["“Começou por um gesto do dia a dia.”", "Raciocínio", "Leve com você."], ["“Hodiernamente, a sociedade brasileira…”", "Frase pronta", "Deixe onde está."], ["“Usou o passado para explicar o presente.”", "Raciocínio", "Funciona em muitos temas."], ["“Colou o nome do livro no fim.”", "Não imite", "Autor precisa de explicação."]],
+ tarefa:"Leia uma redação nota alta e escreva três raciocínios dela, começando com “ele…”. Escolha um e use em um tema completamente diferente.",
+ paragrafo:[["k", "Entretanto, embora o assunto apareça mais nas conversas, o estigma associado às doenças mentais ainda isola milhares de pessoas na sociedade brasileira."], ["v", "De fato, um funcionário volta da consulta com o psiquiatra e diz ao chefe ter ido ao dentista. Guarda a receita no fundo da mochila, almoça sozinho e apaga a mensagem da farmácia antes de mostrar o celular a alguém."], ["a", "A mentira pequena vem de uma história grande, contada por Daniela Arbex em “Holocausto Brasileiro”, sobre um hospício de Minas Gerais onde a maioria dos internados nem tinha doença mental, e sim o rótulo de indesejado."], ["g", "Assim, o hospício fechou, mas o rótulo continua aberto, e quem precisa de ajuda aprende primeiro a se esconder."]]};

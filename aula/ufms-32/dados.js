@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 32. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:32,
+ titulo:"O texto que briga consigo mesmo",
+ frase:"Você pode <b>mostrar dois lados</b>. Só não pode <b>morar nos dois</b>.",
+ arte:"Um galo de vento que para de girar e aponta para um lado só, sobre a folha de redação",
+ fim:"Seu texto aponta para um lado só.",
+ ver:["O que é contradição e o que é contraste", "Como descobrir a briga no rascunho", "Como consertar sem jogar o parágrafo fora"],
+ numeros:[["200", "pontos é o valor do Tópico 2, organização e progressão textual.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["4", "níveis: 50, 100, 150 e 200 pontos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível IV", "pede informações e argumentos escolhidos e organizados em defesa da sua posição.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível II", "é o teto de quem se contradiz ou só usa os argumentos da proposta.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"Os impactos da inteligência artificial na construção das relações humanas contemporâneas",
+ temaFrase:"Os <b>impactos da inteligência artificial</b> na construção das <b>relações humanas</b> contemporâneas",
+ lentes:["O tema fala da relação entre pessoas. A máquina é só a causa.", "A adolescente que conta tudo ao programa e nada à melhor amiga.", "Conforto de não ser julgada e distância de quem poderia abraçar."],
+ lados:["A máquina responde a qualquer hora", "Ela não sente falta de você"],
+ caminhos:[["Digo que é ruim e depois que é a solução", "O leitor não sabe o que penso.", "Escreva a posição em um papel. Leia cada parágrafo e pergunte: ele concorda com o papel?", "A briga aparece."], ["Quero mostrar o lado bom", "Acho que vira contradição.", "Use “embora”: o lado bom entra menor, e o seu entra maior.", "Vira contraste, e contraste soma."], ["A minha proposta desmente a tese", "Critico a máquina e peço mais máquina.", "Mude a proposta para o que você defendeu: tempo, conversa, encontro.", "O texto termina onde começou."]],
+ repare:"O preto reconhece que a máquina responde a qualquer hora e, mesmo assim, diz que ela empobrece as relações. É contraste: os dois lados aparecem, e um só manda.",
+ autores:[{"a": "Nise da Silveira", "b": "Psiquiatra alagoana", "r": "A presença livre e amiga de alguém ajuda a curar. Ela chamou isso de afeto catalisador.", "img": "/aula/i/nise.webp"}],
+ jogo:[["“Embora ajude, a máquina não substitui o amigo.”", "Contraste", "Um lado manda."], ["“A máquina destrói as amizades. A solução é conversar com ela.”", "Contradição", "O texto briga."], ["“Ela consola por uma noite, mas não aparece no dia seguinte.”", "Contraste", "Os dois lados na mesma ideia."], ["“A tecnologia é boa. A tecnologia é ruim.”", "Contradição", "Falta dizer quando e para quem."]],
+ tarefa:"Escreva a sua posição em uma linha e cole no alto da redação. Leia parágrafo por parágrafo e marque sim ou não: concorda com a linha? Reescreva cada “não” com “embora”.",
+ paragrafo:[["k", "Entretanto, embora a inteligência artificial responda a qualquer hora, a presença dela empobrece a construção das relações humanas contemporâneas."], ["v", "De fato, depois do fim do namoro, uma adolescente conta tudo a um programa de conversa. A resposta chega em segundos, educada e sem falha, e a melhor amiga só descobre a tristeza um mês depois."], ["a", "A amiga avisada tarde faz falta porque a máquina não oferece o “afeto catalisador” da psiquiatra Nise da Silveira, a força despertada na pessoa pela presença amiga, livre e confiante de alguém ao lado."], ["g", "Assim, a conversa perfeita com a tela consola por uma noite e adia o abraço de quem poderia ficar."]]};

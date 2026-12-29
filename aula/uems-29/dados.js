@@ -1,0 +1,22 @@
+/* UEMS · Aula 29. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:29,
+ titulo:"A dose do exemplo local",
+ frase:"Exemplo daqui é <b>tempero</b>. Com pouco, falta gosto. Com muito, <b>ninguém sente o prato</b>.",
+ arte:"Uma panela no fogo que ganha um tempero a cada etapa, sobre a folha de redação",
+ fim:"Tempero na medida.",
+ ver:["Quantas linhas dar a uma história do estado", "Como contar a vida de um atleta sem virar biografia", "Como misturar fato, informação e opinião"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"O papel do esporte na construção de uma sociedade não capacitista (prova da UEMS, vestibular 2024)",
+ temaFrase:"O <b>papel do esporte</b> na <b>construção</b> de uma <b>sociedade não capacitista</b>",
+ lentes:["Capacitismo é achar que a pessoa com deficiência vale menos ou que ela só vale quando faz milagre.", "A professora que põe o aluno cadeirante para marcar o placar.", "Vontade de jogar e cansaço de ser aplaudido por qualquer coisa."],
+ lados:["O esporte mostra a pessoa inteira", "A plateia ainda aplaude a superação e esquece o treino"],
+ caminhos:[["Conto a vida toda do atleta", "Oito linhas de biografia.", "Duas linhas: de onde veio e o que fez. O resto é a sua ideia.", "O exemplo prova, e não ocupa."], ["Só cito o nome", "“Como Fernando Rufino.”", "Diga quem é: ex-peão de rodeio, de Itaquiraí, bicampeão paralímpico na canoagem.", "O leitor de fora entende."], ["Chamo de herói", "Acho que é elogio.", "Diga “atleta”. É a palavra que ele treinou para merecer.", "Você foge do próprio capacitismo."]],
+ repare:"Meça a dose: Fernando Rufino ocupa duas linhas. O parágrafo continua sendo sobre o apito e a quadra, e o campeão responde à pergunta do menino.",
+ autores:[{"a": "Fernando Rufino", "b": "Canoísta de Itaquiraí, o “Cowboy de Aço”", "r": "Ouro paralímpico em Tóquio e em Paris, na canoagem. Treino, e não milagre.", "img": "/aula/i/rufino.webp"}],
+ jogo:[["“Rufino, ex-peão de Itaquiraí, venceu em Tóquio e em Paris.”", "Dose certa", "Diz quem é em uma linha."], ["“Rufino nasceu, cresceu, montou, caiu, treinou, viajou…”", "Demais", "Virou biografia."], ["“Existem atletas no estado.”", "De menos", "Quais?"], ["“Em julho de 2026, estudantes de 20 municípios disputaram as Paralimpíadas Escolares do estado.”", "Dose certa", "Uma linha, um fato daqui."]],
+ tarefa:"Escolha uma pessoa do estado que você admira. Apresente essa pessoa em exatamente vinte palavras. Depois escreva o que ela prova.",
+ paragrafo:[["k", "Entretanto, embora os aplausos aumentem a cada medalha, o papel do esporte na construção de uma sociedade não capacitista é ensinar a ver o atleta, e não o milagre."], ["v", "De fato, na aula de Educação Física, uma professora entrega o apito a um aluno cadeirante e pede para ele marcar o placar. Ele marca, devolve o apito e pergunta em qual dos times vai jogar."], ["a", "A pergunta do aluno já foi respondida na água por Fernando Rufino, sul-mato-grossense de Itaquiraí, peão de rodeio antes do acidente e, depois dele, campeão paralímpico de canoagem duas vezes."], ["g", "Assim, o esporte constrói uma sociedade mais justa no dia em que o apito deixa de ser consolo e o aluno entra na quadra."]]};

@@ -1,0 +1,22 @@
+/* ENEM · Aula 32. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:32,
+ titulo:"Competência 3: argumentar também é jogar fora",
+ frase:"Boa argumentação começa <b>na lixeira</b>: de oito ideias, <b>ficam duas</b>.",
+ arte:"Papéis que vão para o cesto até sobrarem duas ideias em pé, sobre a folha de redação",
+ fim:"Duas ideias ficaram, e bastam.",
+ ver:["Os quatro verbos da competência 3: selecionar, relacionar, organizar e interpretar", "Como decidir o que sai", "Como duas ideias fortes viram um projeto de texto"],
+ numeros:[["200", "pontos é o valor da competência 3, a da argumentação.", "Cartilha do ENEM 2026, do Inep"], ["Topo", "pede informações e opiniões organizadas, com jeito de autor.", "Matriz de correção da redação do ENEM, Inep"], ["30", "linhas é o limite da folha.", "Cartilha do ENEM 2026, do Inep"], ["5", "competências somam a nota. Uma sozinha não salva nem derruba o texto.", "Cartilha do ENEM 2026, do Inep"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"Desafios para a formação educacional de surdos no Brasil (prova do ENEM, 2017)",
+ temaFrase:"<b>Desafios</b> para a <b>formação educacional</b> de <b>surdos</b> no Brasil",
+ lentes:["O tema é a escola do aluno surdo, e não a surdez. Pergunte: em que língua a aula chega até ele?", "O menino que ri quando a turma ri, sem saber da piada.", "Solidão no meio de quarenta pessoas e alívio quando alguém faz um sinal."],
+ lados:["A Libras é reconhecida por lei", "A sala ainda fala só com quem ouve"],
+ caminhos:[["Quero usar todas as ideias", "O parágrafo vira lista.", "Escreva as oito. Risque as que qualquer um diria e as que você não sabe explicar.", "Ficam as duas que valem a pena."], ["Escolho duas parecidas", "Uma repete a outra.", "Dê a cada uma uma palavra: língua e convivência. Se couber a mesma palavra, troque.", "Os parágrafos não brigam pelo mesmo espaço."], ["Junto dado, opinião e autor sem ordem", "O leitor se perde.", "Decida: o que vem primeiro para o leitor entender o resto?", "O texto parece planejado."]],
+ repare:"O que ficou de fora também argumenta. Não há número, lei detalhada nem história da Libras. Entraram só a fila da frente, o sorriso e a língua, porque os três dizem a mesma coisa.",
+ autores:[{"a": "Karin Strobel", "b": "As Imagens do Outro sobre a Cultura Surda", "r": "Pedagoga surda: o surdo tem língua, história e cultura, e não apenas uma falta.", "img": "/tema/66/i/libras.webp"}],
+ jogo:[["“Falta intérprete na sala.”", "Fica", "Você consegue mostrar em uma cena."], ["“A educação é importante.”", "Sai", "Todo mundo diria."], ["“O colega ouvinte também precisa aprender sinais.”", "Fica", "Abre uma ideia nova."], ["“Existem vários graus de surdez.”", "Sai", "É verdade, mas não ajuda a tese."]],
+ tarefa:"Escreva oito ideias sobre o tema em cinco minutos. Risque seis e escreva, ao lado de cada risco, o motivo em duas palavras. As duas que ficaram são os seus desenvolvimentos.",
+ paragrafo:[["k", "Entretanto, embora a Libras seja reconhecida por lei, a formação educacional de surdos ainda enfrenta o desafio de uma escola pensada só para quem ouve."], ["v", "De fato, um menino surdo copia a lousa, sorri quando os colegas riem e olha para a porta à espera do sinal da saída. Sem intérprete, passa o ano sentado na primeira fila e fora da aula."], ["a", "O sorriso sem motivo mostra o ponto de vista de Karin Strobel, professora surda e autora de “As Imagens do Outro sobre a Cultura Surda”, para quem os surdos formam um povo com língua e cultura próprias, e não um grupo com defeito."], ["g", "Assim, falta à escola aprender uma língua, e não ao menino aprender a adivinhar."]]};

@@ -1,0 +1,22 @@
+/* UEMS · Aula 30. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:30,
+ titulo:"O tema de longe com passaporte daqui",
+ frase:"O tema fala do mar, e o estado <b>não tem praia</b>. Mas <b>todo rio daqui chega lá</b>.",
+ arte:"Um barquinho de papel que desce o rio a cada etapa até o mar, sobre a folha de redação",
+ fim:"O rio daqui chegou ao mar.",
+ ver:["Como trazer um tema distante para perto", "O caminho: do lugar do tema ao seu lugar", "Como não forçar a ligação"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"A preservação dos oceanos diante do avanço da exploração econômica",
+ temaFrase:"A <b>preservação dos oceanos</b> diante do <b>avanço da exploração econômica</b>",
+ lentes:["O oceano parece assunto de cidade de praia. O tema quer saber quem o estraga, e a resposta passa pela sua rua.", "A garrafa largada na calçada que o pescador encontra meses depois.", "Indiferença com o que está longe e espanto ao ver o caminho."],
+ lados:["O mar dá comida, transporte e clima", "O lixo da terra e a pressa do lucro o adoecem"],
+ caminhos:[["Acho que o tema não é comigo", "Escrevo como turista.", "Faça o caminho ao contrário: o que sai da minha cidade e chega ao mar?", "Você entra no tema."], ["Forço a ligação", "“Em Bonito também tem água.”", "Só ligue quando houver causa. A garrafa desce o rio de verdade.", "O exemplo convence."], ["Cito só autor de fora", "Nenhum brasileiro.", "Procure quem estuda o assunto aqui. A USP tem um oceanógrafo que explica o lixo no mar.", "O repertório fala a sua língua."]],
+ repare:"A cidade sem praia do vermelho pode ser a sua. O lixo de Campo Grande desce pelo Anhanduí, chega ao Pardo, ao Paraná e ao mar. A ligação é real, e por isso funciona.",
+ autores:[{"a": "Alexander Turra", "b": "Oceanógrafo da USP", "r": "O lixo no mar nasce em terra. É sinal de um problema de cidade, e não só de praia.", "img": "/aula/i/turra.webp"}],
+ jogo:[["“O rio que passa aqui termina no mar.”", "Passaporte válido", "Há um caminho real."], ["“Mato Grosso do Sul também ama o mar.”", "Sem passaporte", "Amor não é ligação."], ["“O bueiro da rua sem coleta é o começo da praia suja.”", "Passaporte válido", "Causa e consequência."], ["“O Pantanal já foi mar.”", "Cuidado", "Não use o que você não conferiu."]],
+ tarefa:"Descubra para que rio vai a água do córrego mais perto da sua casa e siga o caminho no mapa até o mar. Escreva esse trajeto em quatro linhas.",
+ paragrafo:[["k", "Entretanto, embora o país tenha avançado em acordos de proteção, a preservação dos oceanos perde espaço para a exploração econômica e para o lixo."], ["v", "De fato, uma garrafa largada na calçada de uma cidade sem praia desce pelo bueiro, passa pelo córrego e chega ao rio. Meses depois, um pescador puxa a rede e separa o plástico do peixe."], ["a", "O caminho da garrafa até a rede ilustra o estudo do oceanógrafo Alexander Turra, da Universidade de São Paulo, para quem o lixo no mar nasce em terra e é sintoma de um problema social."], ["g", "Assim, a limpeza da praia ajuda, mas o oceano só será protegido quando a coleta chegar à rua mais distante dele."]]};
