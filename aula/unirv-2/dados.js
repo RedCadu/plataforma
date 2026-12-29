@@ -7,7 +7,7 @@ window.AULA={
  arte:"Uma folha de redação manchada e torta que a borracha limpa a cada etapa, enquanto a marca laranja sobe na régua",
  fim:"A sua folha está limpa.",
  ver:["O que entra no 1 ponto de apresentação: tema, letra, margens e rasuras", "Como errar na folha sem perder ponto à toa", "O roteiro das 20 linhas para nunca ser anulado"],
- numeros:[["8", "pontos é a nota máxima: 1 de apresentação, 3 de gramática e 4 de estrutura.", "Edital 11/2026, Medicina 2027/1 da Uni-RV, Anexo III"], ["20", "linhas é o mínimo. Com menos, o texto é anulado.", "Edital 11/2026, Medicina 2027/1 da Uni-RV, Anexo III"], ["0 a 3", "erros de gramática garantem os 3 pontos. Com 11 erros, eles somem.", "Edital 11/2026, Medicina 2027/1 da Uni-RV, Anexo III"], ["1", "ponto a menos para quem cita autor, filósofo, obra, filme, site ou programa de TV.", "Edital 11/2026, Medicina 2027/1 da Uni-RV, Anexo III"]],
+ numeros:[["8", "pontos é a nota máxima: 1 de apresentação, 3 de gramática e 4 de estrutura.", "Edital 11/2026, Medicina 2027/1 da Uni-RV, Anexo III"], ["20 a 25", "linhas. Com menos de 20, o texto é anulado.", "Edital 11/2026, Medicina 2027/1 da Uni-RV, Anexo III; o máximo de 25 vem das instruções da prova de 2026/2"], ["0 a 3", "erros de gramática garantem os 3 pontos. Com 11 erros, eles somem.", "Edital 11/2026, Medicina 2027/1 da Uni-RV, Anexo III"], ["1", "ponto a menos para quem cita autor, filósofo, obra, filme, site ou programa de TV.", "Edital 11/2026, Medicina 2027/1 da Uni-RV, Anexo III"]],
  videos:[],
  tema:null,
  temaTitulo:"A indústria dos diagnósticos: quando o sofrimento humano vira mercadoria (tema B de Medicina 2026/2)",

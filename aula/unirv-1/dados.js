@@ -7,7 +7,7 @@ window.AULA={
  arte:"Uma mesa apoiada em um busto de filósofo sobre a folha de redação, que ganha uma perna própria a cada etapa até ficar firme sem ele",
  fim:"Seu argumento fica de pé sozinho.",
  ver:["Como os 8 pontos se dividem", "O que faz o texto ser anulado", "O que entra no lugar da citação: fato, lei e cena"],
- numeros:[["8", "pontos é a nota máxima: 1 de apresentação, 3 de gramática e 4 de estrutura.", "Edital 11/2026, Medicina 2027/1 da Uni-RV, Anexo III"], ["20", "linhas é o mínimo. Com menos, o texto é anulado.", "Edital 11/2026, Medicina 2027/1 da Uni-RV, Anexo III"], ["0 a 3", "erros de gramática garantem os 3 pontos. Com 11 erros, eles somem.", "Edital 11/2026, Medicina 2027/1 da Uni-RV, Anexo III"], ["1", "ponto a menos para quem cita autor, filósofo, obra, filme, site ou programa de TV.", "Edital 11/2026, Medicina 2027/1 da Uni-RV, Anexo III"]],
+ numeros:[["8", "pontos é a nota máxima: 1 de apresentação, 3 de gramática e 4 de estrutura.", "Edital 11/2026, Medicina 2027/1 da Uni-RV, Anexo III"], ["20 a 25", "linhas. Com menos de 20, o texto é anulado.", "Edital 11/2026, Medicina 2027/1 da Uni-RV, Anexo III; o máximo de 25 vem das instruções da prova de 2026/2"], ["0 a 3", "erros de gramática garantem os 3 pontos. Com 11 erros, eles somem.", "Edital 11/2026, Medicina 2027/1 da Uni-RV, Anexo III"], ["1", "ponto a menos para quem cita autor, filósofo, obra, filme, site ou programa de TV.", "Edital 11/2026, Medicina 2027/1 da Uni-RV, Anexo III"]],
  videos:["citou"],
  tema:null,
  temaTitulo:"A medicalização do corpo na contemporaneidade: entre o tratamento da obesidade e a busca estética pela magreza (tema A de Medicina 2026/2)",
