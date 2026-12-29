@@ -1,0 +1,22 @@
+/* UEMS · Aula 48. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:48,
+ titulo:"A última leitura: tire o peso e deixe a gente",
+ frase:"Corte o <b>“que”</b>, o <b>“ndo”</b> e o <b>enfeite</b>. O que sobrar precisa ser <b>gente</b>.",
+ arte:"Uma chalana que larga os sacos de palavras e sobe na água, sobre a folha de redação",
+ fim:"Sem peso, o texto navega.",
+ ver:["A limpeza final em cinco minutos", "Como saber o que é enfeite e o que é detalhe", "A última pergunta antes de entregar a folha"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"A falta de empatia nas relações sociais no Brasil (prova do ENEM PPL, 2020)",
+ temaFrase:"A <b>falta de empatia</b> nas <b>relações sociais</b> no Brasil",
+ lentes:["Empatia é imaginar o lugar do outro. O tema fala da falta dela nas relações, e não de gente má.", "O homem que limpa o para-brisa e ninguém baixa o vidro.", "Pressa, medo e um incômodo que passa quando o sinal abre."],
+ lados:["O brasileiro se vê como povo caloroso", "No sinal, o vidro sobe"],
+ caminhos:[["Tenho dó de cortar", "Gostei da frase.", "Leia sem ela. Se ninguém sentir falta, ela era enfeite.", "Sobram linhas e clareza."], ["Cortei e o texto ficou seco", "Tirei o detalhe junto.", "Enfeite é adjetivo. Detalhe é coisa que se vê: o balde, o vidro, o boné.", "O texto fica leve e vivo."], ["Releio com pressa", "Faltam dois minutos.", "Faça uma pergunta só: há uma pessoa de verdade nesta página?", "Você entrega sabendo."]],
+ repare:"Procure o enfeite: não há “triste”, “lamentável” nem “infelizmente”. Há balde, rodo, vidro e duas mãos. O detalhe ficou, o peso saiu, e existe uma pessoa na página.",
+ autores:[{"a": "Eliane Brum", "b": "A Vida que Ninguém Vê", "r": "Crônicas sobre gente comum: em cada vida anônima há algo que merece ser contado.", "img": "/aula/i/brum.webp"}],
+ jogo:[["“Infelizmente, é lamentável e triste.”", "Enfeite", "Três palavras e nenhuma cena."], ["“Em maio de 2026, 60 crianças esperavam atendimento psicológico em Corumbá.”", "Detalhe daqui", "Há gente atrás do número."], ["“O homem que estava no sinal que fica no centro”", "Peso", "O homem do sinal, no centro."], ["“O menino acenou.”", "Detalhe", "Três palavras e uma pessoa."]],
+ tarefa:"Pegue a sua melhor redação do ano. Corte vinte palavras sem perder nenhuma ideia. Depois acrescente um único detalhe que se possa ver. Guarde as duas versões e compare.",
+ paragrafo:[["k", "Entretanto, embora o país goste de se dizer acolhedor, a falta de empatia nas relações sociais no Brasil aparece em gestos de poucos segundos."], ["v", "De fato, em um cruzamento de Campo Grande, um homem limpa para-brisas com um balde e um rodo pequeno. Os vidros sobem antes de ele chegar, e, quando um menino acena do banco de trás, ele larga o rodo para acenar com as duas mãos."], ["a", "As duas mãos no ar pertencem às crônicas de Eliane Brum, em “A Vida que Ninguém Vê”, nas quais a jornalista procura as pessoas ausentes das manchetes e descobre em cada uma delas algo extraordinário."], ["g", "Assim, a empatia não pede discurso, pede um vidro aberto, e o menino do banco de trás ainda sabia disso."]]};

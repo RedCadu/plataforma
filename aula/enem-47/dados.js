@@ -1,0 +1,22 @@
+/* ENEM · Aula 47. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:47,
+ titulo:"Analise a própria redação: um boletim e uma meta",
+ frase:"Quem conserta tudo <b>não conserta nada</b>. Dê a nota e escolha <b>uma meta só</b>.",
+ arte:"Um chute que chega ao gol, um pedaço do caminho a cada etapa, sobre a folha de redação",
+ fim:"Uma meta por vez, e foi gol.",
+ ver:["Como dar nota a si mesmo, competência por competência", "Por que esperar um dia antes de reler", "Como escolher a única meta do próximo texto"],
+ numeros:[["1.000", "pontos é a nota máxima, somando cinco competências de 200.", "Cartilha do ENEM 2026, do Inep"], ["5", "competências, e só a última pede proposta de intervenção.", "Cartilha do ENEM 2026, do Inep"], ["30", "linhas é o limite da folha.", "Cartilha do ENEM 2026, do Inep"], ["7", "linhas ou menos zeram a redação.", "Cartilha do ENEM 2026, do Inep"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"O indivíduo frente à ética nacional (prova do ENEM, 2009)",
+ temaFrase:"O <b>indivíduo</b> frente à <b>ética nacional</b>",
+ lentes:["O tema põe a pessoa diante do país: a ética de todos começa ou termina em mim?", "O rapaz que reclama da corrupção e fura a fila do banco.", "Indignação com o erro dos outros e paciência com o próprio."],
+ lados:["Os grandes escândalos pedem punição", "Os pequenos favores ensinam a mesma lição"],
+ caminhos:[["Releio logo depois de escrever", "Acho tudo ótimo.", "Guarde por um dia. Leia amanhã, em voz alta.", "O erro aparece sozinho."], ["Dou uma nota só", "“Acho que tirei 800.”", "Dê cinco notas, de 0 a 200, com uma prova para cada: “C4: 120, repeti ‘além disso’ três vezes”.", "Você sabe de onde vem a nota."], ["Quero melhorar tudo", "E desanimo.", "Escolha a competência mais baixa e escreva uma meta em uma linha.", "O próximo texto tem um alvo."]],
+ repare:"Dê a nota deste parágrafo. Tema: indivíduo e país estão juntos. Repertório: a peça explica o aceno. Coesão: “aceno” volta. Se encontrar um defeito, ele é a sua meta.",
+ autores:[{"a": "Ariano Suassuna", "b": "Auto da Compadecida", "r": "O dinheiro do testamento muda a opinião do padre e até do bispo. A graça da peça é um espelho.", "img": "/tema/185/i/suassuna.webp"}],
+ jogo:[["“Meu texto está bom.”", "Não ajuda", "Bom em quê?"], ["“C5: 120, faltou o meio.”", "Ajuda", "Diz o ponto e o motivo."], ["“Vou melhorar em tudo.”", "Não ajuda", "Meta grande demais."], ["“No próximo, toda proposta vai ter ‘por meio de’.”", "Ajuda", "Dá para conferir amanhã."]],
+ tarefa:"Pegue as suas três últimas redações e faça o boletim das três. Veja qual competência é a mais baixa nas três. Escreva a meta em um papel e cole na mesa.",
+ paragrafo:[["k", "Entretanto, embora os escândalos venham do alto, o indivíduo também responde pela ética nacional quando aceita, em pequenas doses, o erro condenado nos outros."], ["v", "De fato, um rapaz comenta no celular a corrupção do país, indignado, enquanto espera no banco. A chamada demora, ele reconhece o primo atrás do balcão, acena, passa à frente de seis pessoas e sai com o problema resolvido."], ["a", "O aceno ao primo cabe no “Auto da Compadecida”, de Ariano Suassuna, no qual o padre só aceita enterrar um cachorro, em latim, depois de saber do dinheiro deixado no testamento do animal."], ["g", "Assim, a plateia ri do padre no teatro e repete a cena no banco, porque a falta de ética parece sempre morar no outro."]]};

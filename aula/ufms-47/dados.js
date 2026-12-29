@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 47. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:47,
+ titulo:"Crase e acento, dois testes rápidos",
+ frase:"Crase não se decora. <b>Troque por uma palavra masculina</b> e veja se aparece <b>“ao”</b>.",
+ arte:"Dois tubos de ensaio que se enchem, um para cada teste, sobre a folha de redação",
+ fim:"Os dois testes deram certo.",
+ ver:["O teste do “ao” para a crase", "Onde a crase nunca entra", "Os acentos que mudam o sentido: têm, vêm, pôde, está"],
+ numeros:[["200", "pontos é o valor do Tópico 5, norma padrão.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["4", "níveis: 50, 100, 150 e 200 pontos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível IV", "aceita engano mínimo ou nenhum.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível III", "é o lugar de quem tem bom domínio e erra de vez em quando.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"]],
+ videos:["virgula"],
+ tema:null,
+ temaTitulo:"A criação de personas por IA beneficia a humanidade?",
+ temaFrase:"A <b>criação de personas por IA</b> <b>beneficia a humanidade</b>?",
+ lentes:["Persona é a cópia de alguém. O tema pergunta se conversar com a cópia de quem morreu faz bem a todos.", "O filho que ouve todas as noites a voz fabricada do pai.", "Consolo que não deixa a saudade seguir o caminho dela."],
+ lados:["A voz conhecida acalma", "A despedida fica para depois, e depois não chega"],
+ caminhos:[["Ponho crase antes de verbo", "“Começou à falar.”", "Antes de verbo, de palavra masculina e de “ela”, não há crase.", "Três erros somem de uma vez."], ["Esqueço a crase em lugar e hora", "“Voltou as sete horas.”", "Hora marcada tem crase: às sete horas. Troque por “ao meio-dia”.", "A regra fica na mão."], ["Confundo “tem” e “têm”", "Escrevo tudo igual.", "Um só: tem, vem. Mais de um: têm, vêm.", "O plural aparece no acento."]],
+ repare:"Há um bom exemplo no verde: “a voz artificial ocupa o lugar da despedida”. O “a” do começo é só artigo, sem crase, porque nada pediu preposição. Troque: “o som ocupa o lugar”. Não apareceu “ao”.",
+ autores:[{"a": "Maria Júlia Kovács", "b": "Psicóloga da USP, estudiosa do luto", "r": "Falar da perda ajuda a atravessar a dor. O silêncio aumenta o sofrimento.", "img": "/aula/i/kovacs.webp"}],
+ jogo:[["“O filho recorreu à máquina.”", "Tem crase", "Recorreu ao programa."], ["“Ele contou a verdade a ela.”", "Sem crase", "Contou o segredo a ela."], ["“As lembranças vem à noite.”", "Falta acento", "Elas vêm à noite."], ["“Conversava de segunda à sexta.”", "Sem crase", "De segunda a sexta."]],
+ tarefa:"Marque todos os “a” antes de palavra feminina em uma redação. Troque a palavra por uma masculina e veja se vira “ao”. Conte quantas crases faltavam e quantas sobravam.",
+ paragrafo:[["k", "Entretanto, embora a tecnologia possa trazer conforto, a criação de personas por inteligência artificial prejudica a humanidade quando interrompe o luto."], ["v", "De fato, um filho conversa todas as noites com um programa treinado para imitar a voz do pai. Ele conta o dia, ouve um conselho fabricado e, meses depois, ainda não falou com ninguém da família sobre a perda."], ["a", "A perda sem conversa preocupa a psicóloga Maria Júlia Kovács, estudiosa da morte e do luto, para quem o silêncio sobre o assunto aumenta o sofrimento."], ["g", "Assim, a voz artificial ocupa o lugar da despedida, e a saudade, sem encontrar um ouvinte humano, deixa de se transformar em memória."]]};

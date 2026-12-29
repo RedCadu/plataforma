@@ -1,0 +1,22 @@
+/* UEMS · Aula 46. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:46,
+ titulo:"O verbo e os professores do estado",
+ frase:"“A maioria dos professores <b>trabalha</b>” e “os professores <b>trabalham</b>”. <b>Ache o dono</b> antes de escolher.",
+ arte:"Uma professora na lousa com alunos que ganham cor a cada etapa, sobre a folha de redação",
+ fim:"O verbo respondeu à chamada.",
+ ver:["Quando o sujeito parece plural e é singular", "Mato Grosso do Sul “tem” ou “têm”?", "Como corrigir a concordância em dois minutos"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"O histórico desafio de se valorizar o professor (prova do ENEM PPL, 2015)",
+ temaFrase:"O <b>histórico desafio</b> de se <b>valorizar o professor</b>",
+ lentes:["“Histórico” diz que o problema é antigo. Mostre o ontem e o hoje, sem ficar só no salário.", "A turma que aplaude quando pergunta quem quer ser médico e ri quando alguém diz professor.", "Carinho pela professora e medo de virar uma."],
+ lados:["Todo mundo lembra de um professor", "Quase ninguém quer ocupar o lugar dele"],
+ caminhos:[["Erro com nome no plural", "“Os Estados Unidos investe.”", "Com artigo no plural, verbo no plural: os Estados Unidos investem.", "A regra dos nomes fica clara."], ["Erro com nome do estado", "“Mato Grosso do Sul têm professores.”", "Um estado só: tem, sem acento.", "O nome da sua terra sai certo."], ["Erro quando o sujeito vem depois", "“Falta professores.”", "Pergunte: o que falta? Professores. Então, faltam.", "O verbo acha o dono."]],
+ repare:"Confira os donos: “a orientadora pergunta”, “a gargalhada confirma”, “mais jovens escolheriam”, “a médica e o piloto precisarão”. Um dono no singular, outro no plural, e cada verbo no seu lugar.",
+ autores:[{"a": "Bernardete Gatti", "b": "Pesquisadora da formação de professores", "r": "Com carreira mais bem paga, mais jovens escolheriam ensinar.", "img": "/aula/i/bernardete.webp"}],
+ jogo:[["“Mato Grosso do Sul discutiu, em dezembro de 2026, o reajuste dos professores.”", "Certo", "O estado é um só."], ["“A valorização dos professores dependem de todos.”", "Errado", "A valorização depende."], ["“Cada um dos alunos lembram de um mestre.”", "Errado", "Cada um lembra."], ["“Sobram elogios e falta salário.”", "Certo", "Cada verbo com o seu dono."]],
+ tarefa:"Escreva cinco frases sobre um professor que marcou você, com sujeitos diferentes: a professora, os alunos, a maioria da turma, cada um de nós, Mato Grosso do Sul. Confira os verbos.",
+ paragrafo:[["k", "Entretanto, embora todos agradeçam a algum mestre, o histórico desafio de se valorizar o professor continua, porque o agradecimento não vira escolha de carreira."], ["v", "De fato, em uma turma do terceiro ano, a orientadora pergunta sobre as profissões. Palmas para a futura médica, assobios para o piloto e uma gargalhada geral para o rapaz da última fila, o único a responder ter vontade de dar aula."], ["a", "A gargalhada confirma a análise da pesquisadora Bernardete Gatti, estudiosa da formação de professores, para quem mais jovens escolheriam a carreira se ela pagasse melhor."], ["g", "Assim, a turma ri do rapaz sem perceber a própria conta, pois a médica e o piloto também precisarão de alguém para ensiná-los."]]};

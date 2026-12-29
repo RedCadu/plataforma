@@ -1,0 +1,22 @@
+/* ENEM · Aula 46. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:46,
+ titulo:"Texto autoral: o detalhe que só você viu",
+ frase:"Autoria não é <b>inventar palavra</b>. É mostrar <b>um detalhe que os outros não olharam</b>.",
+ arte:"Uma lupa que chega perto de uma folha e encontra uma joaninha, sobre a folha de redação",
+ fim:"O detalhe que só você viu.",
+ ver:["O que é ter voz própria em um texto formal", "Como trocar a frase de todos por um detalhe", "Como falar de um problema com respeito por quem o vive"],
+ numeros:[["200", "pontos é o valor da competência 3, a da argumentação.", "Cartilha do ENEM 2026, do Inep"], ["Topo", "pede informações e opiniões organizadas, com jeito de autor.", "Matriz de correção da redação do ENEM, Inep"], ["30", "linhas é o limite da folha.", "Cartilha do ENEM 2026, do Inep"], ["5", "competências somam a nota. Uma sozinha não salva nem derruba o texto.", "Cartilha do ENEM 2026, do Inep"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"Perspectivas acerca do envelhecimento na sociedade brasileira (prova do ENEM, 2025)",
+ temaFrase:"<b>Perspectivas</b> acerca do <b>envelhecimento</b> na <b>sociedade brasileira</b>",
+ lentes:["Perspectiva é ponto de vista. Cabem o cuidado, o trabalho, o desejo e o futuro, e não só a doença.", "A senhora que quer aprender a nadar e ouve “na sua idade?”.", "Vontade de começar e cansaço de ser tratada como quem já acabou."],
+ lados:["Viver mais é uma conquista", "O país ainda fala do idoso como peso"],
+ caminhos:[["Minha frase serve para qualquer pessoa", "“O idoso sofre preconceito.”", "Troque por um gesto: a atendente que fala com a filha, e não com ela.", "O leitor vê, em vez de ouvir falar."], ["Falo do outro com pena", "“Coitados dos velhinhos.”", "Mostre a pessoa fazendo algo: decidindo, trabalhando, namorando.", "O texto respeita quem descreve."], ["Acho que autoral é dizer “eu acho”", "Uso primeira pessoa.", "A sua voz está na escolha do detalhe, e não no “eu”.", "O texto fica seu e continua formal."]],
+ repare:"O detalhe autoral é a recepcionista olhar para a filha. Ninguém explicou o preconceito, e todo mundo entendeu. A senhora não recebe pena: ela responde.",
+ autores:[{"a": "Cora Coralina", "b": "Poemas dos Becos de Goiás e Estórias Mais", "r": "Publicou o primeiro livro aos 75 anos. O começo dela veio quando muitos falavam em fim.", "img": "/tema/74/i/cora.webp"}],
+ jogo:[["“O idoso é muito discriminado.”", "Frase de todos", "Falta o gesto."], ["“O caixa conta o troco em voz alta, devagar, como se ele fosse criança.”", "Detalhe autoral", "O leitor vê o preconceito."], ["“Precisamos cuidar dos velhinhos.”", "Pena", "O diminutivo diminui."], ["“Ela comprou a passagem e avisou os filhos depois.”", "Detalhe autoral", "Mostra decisão."]],
+ tarefa:"Passe um dia reparando em como as pessoas falam com alguém mais velho. Anote um gesto. Escreva três linhas em que esse gesto diga tudo, sem usar a palavra preconceito.",
+ paragrafo:[["k", "Entretanto, embora a vida mais longa seja uma conquista, as perspectivas acerca do envelhecimento na sociedade brasileira ainda são contadas por quem não é idoso."], ["v", "De fato, uma senhora de setenta e dois anos entra em uma escola de natação para fazer a matrícula. A recepcionista olha para a filha dela e pergunta se é hidroginástica para dor, e ela responde, antes da filha, ter vindo aprender a mergulhar."], ["a", "A resposta combina com a história de Cora Coralina, doceira de Goiás e autora de “Poemas dos Becos de Goiás e Estórias Mais”, primeiro livro dela, publicado quando já passava dos setenta anos."], ["g", "Assim, a piscina e o livro ensinam a mesma lição, a de perguntar ao idoso o plano dele antes de oferecer um remédio."]]};

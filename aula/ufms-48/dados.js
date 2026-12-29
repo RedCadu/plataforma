@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 48. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:48,
+ titulo:"A limpeza final, do “que” ao gerúndio",
+ frase:"O último trabalho do texto é <b>tirar</b>. Quase tudo o que <b>pesa</b> tem <b>“que”</b> ou <b>“ndo”</b>.",
+ arte:"Uma vassoura que junta as palavras sobrando e leva tudo para a pá, sobre a folha de redação",
+ fim:"Texto limpo.",
+ ver:["Quatro trocas para o “que”", "O gerúndio em fila e como desfazer", "A ordem da revisão nos últimos dez minutos"],
+ numeros:[["200", "pontos é o valor do Tópico 5, norma padrão.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["4", "níveis: 50, 100, 150 e 200 pontos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível IV", "aceita engano mínimo ou nenhum.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível III", "é o lugar de quem tem bom domínio e erra de vez em quando.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"Uso de modelos de linguagem de grande escala pelos médicos: entre os benefícios e os riscos aos pacientes",
+ temaFrase:"Uso de <b>modelos de linguagem de grande escala</b> pelos <b>médicos</b>: entre os <b>benefícios</b> e os <b>riscos aos pacientes</b>",
+ lentes:["Modelo de linguagem é o programa que conversa. O tema põe esse programa dentro do consultório.", "A médica que lê a resposta certa na tela e não vê o medo da paciente.", "Confiança no resultado e solidão de quem o recebe."],
+ lados:["A máquina lembra de tudo", "Só a pessoa percebe o susto"],
+ caminhos:[["Tenho três “que” na mesma frase", "“O médico que usa o programa que sugere o remédio que…”", "Troque por nome (o usuário), por adjetivo (o remédio sugerido) ou por ponto.", "A frase perde peso."], ["Termino com “gerando”, “causando”", "É automático.", "Ponha ponto e conjugue: “O erro atrasa o tratamento.”", "A consequência fica forte."], ["Reviso sem ordem", "Pulo coisas.", "Siga: primeiro o “que”, depois o “ndo”, depois a vírgula, por último o acento.", "Dez minutos bastam."]],
+ repare:"O parágrafo inteiro tem um único “que” ou nenhum, e nenhum gerúndio em fila. Leia em voz alta e compare com um texto seu. A diferença está no peso.",
+ autores:[{"a": "Moacyr Scliar", "b": "Médico e escritor gaúcho", "r": "Quem trata precisa ouvir a história do doente, e não só olhar o exame.", "img": "/aula/i/scliar.webp"}],
+ jogo:[["“A paciente que estava com medo”", "Troque", "A paciente assustada."], ["“O programa errou, causando atraso.”", "Troque", "O programa errou, e o tratamento atrasou."], ["“É preciso que o médico escute.”", "Troque", "O médico precisa escutar."], ["“Ela viu que a tela brilhava.”", "Pode ficar", "Um “que” sozinho não pesa."]],
+ tarefa:"Conte os “que” e os “ndo” da sua última redação. Escreva os dois números no alto. Reescreva até cada um cair pela metade.",
+ paragrafo:[["k", "Entretanto, embora os modelos de linguagem tragam benefícios ao médico, há riscos aos pacientes quando a máquina ocupa o lugar da conversa."], ["v", "De fato, em uma consulta, a médica digita os sintomas e lê na tela a resposta pronta. O texto está certo, mas ela não levanta os olhos e não percebe o medo da paciente ao ouvir a palavra tumor."], ["a", "O medo não percebido confirma a preocupação do médico e escritor Moacyr Scliar com o profissional atento ao computador, pois quem trata só a doença deixa de ouvir o doente."], ["g", "Assim, a máquina pode sugerir o nome do problema, mas a coragem para enfrentá-lo ainda depende de uma voz humana."]]};

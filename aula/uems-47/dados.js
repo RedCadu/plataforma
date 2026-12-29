@@ -1,0 +1,22 @@
+/* UEMS · Aula 47. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:47,
+ titulo:"Vou à fronteira, vou a Corumbá: a crase no mapa",
+ frase:"Para lugar, o teste é a volta. <b>Volto da</b>? Tem crase. <b>Volto de</b>? <b>Não tem</b>.",
+ arte:"Um carro que vai e volta entre duas cidades, sobre a folha de redação",
+ fim:"Foi, voltou e acertou a crase.",
+ ver:["O teste da volta para cidades, estados e lugares", "Crase com hora marcada", "Os lugares do estado que enganam"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:["virgula"],
+ tema:null,
+ temaTitulo:"As relações sociais por meio da solidariedade (prova da Fuvest, 2025)",
+ temaFrase:"As <b>relações sociais</b> por meio da <b>solidariedade</b>",
+ lentes:["“Por meio da” diz que a solidariedade é o caminho. O tema pergunta que tipo de relação ela cria.", "A igreja que junta sofás para famílias que chegaram só com a roupa do corpo.", "Gratidão de quem recebe e alegria de quem descobriu que podia dar."],
+ lados:["Ajudar aproxima", "Ajuda sem respeito humilha"],
+ caminhos:[["Não sei se “a Dourados” tem crase", "Chuto.", "Teste a volta: volto de Dourados. Então: vou a Dourados, sem crase.", "O nome da cidade sai certo."], ["E “à Bolívia”?", "Fico em dúvida.", "Volto da Bolívia. Então: vou à Bolívia, com crase.", "O teste resolve sozinho."], ["Falo de solidariedade só como doação", "Fica raso.", "Mostre troca: quem recebeu também oferece algo.", "A relação social aparece."]],
+ repare:"Olhe as crases: “chega a Dourados” não tem, porque ela voltaria de Dourados. “Sentam à mesma mesa” tem, porque seria “ao mesmo banco”. Dois testes, duas respostas.",
+ autores:[{"a": "Paul Singer", "b": "Introdução à Economia Solidária", "r": "Trabalhar junto e decidir junto: a ajuda vira parceria, e não favor.", "img": "/aula/i/singer.webp"}],
+ jogo:[["“O grupo foi à fronteira.”", "Com crase", "Voltou da fronteira."], ["“O caminhão seguiu à Corumbá.”", "Errado", "Voltou de Corumbá: a Corumbá."], ["“A entrega começa às oito horas.”", "Com crase", "Ao meio-dia, às oito."], ["“Em 2019, igrejas de Dourados juntaram móveis para venezuelanos.”", "Fato daqui", "A solidariedade teve endereço."]],
+ tarefa:"Escreva o roteiro de uma viagem por seis lugares do estado e dos países vizinhos, sempre com “fui a” ou “fui à”. Faça o teste da volta em cada um.",
+ paragrafo:[["k", "Entretanto, embora a esmola resolva um dia, as relações sociais por meio da solidariedade só mudam vidas quando quem ajuda e quem recebe sentam à mesma mesa."], ["v", "De fato, uma família chega a Dourados com três malas, e a rua junta colchão, panela e fogão usado. Na primeira semana, os vizinhos entregam, e, na segunda, a recém-chegada bate de porta em porta com uma travessa de arepas quentes."], ["a", "A travessa cabe na ideia de Paul Singer, em “Introdução à Economia Solidária”, sobre um modo de viver e produzir no qual as pessoas dividem as decisões e o resultado, em vez de disputar umas com as outras."], ["g", "Assim, a solidariedade deixou de ser favor e virou vizinhança, com cheiro de milho no corredor."]]};

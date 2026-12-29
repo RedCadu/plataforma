@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 46. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:46,
+ titulo:"O verbo e o seu dono",
+ frase:"Quanto mais longe o verbo fica do dono, <b>mais fácil errar</b>. Pergunte: <b>quem?</b>",
+ arte:"Um cachorro e a pessoa que cuida dele, ligados pela guia, sobre a folha de redação",
+ fim:"O verbo achou o dono.",
+ ver:["A pergunta “quem?” que acha o sujeito", "Os casos que enganam: a maioria, um dos que, vende-se", "O nome que precisa combinar: gênero e número"],
+ numeros:[["200", "pontos é o valor do Tópico 5, norma padrão.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["4", "níveis: 50, 100, 150 e 200 pontos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível IV", "aceita engano mínimo ou nenhum.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível III", "é o lugar de quem tem bom domínio e erra de vez em quando.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"Combate à desinformação no mundo digital",
+ temaFrase:"<b>Combate à desinformação</b> no <b>mundo digital</b>",
+ lentes:["Desinformação é mentira feita para parecer verdade. Combater é mais do que apagar: é ensinar a perguntar.", "A senhora que encaminha a cura milagrosa às amigas.", "Boa vontade de ajudar e vergonha ao descobrir o erro."],
+ lados:["A mentira corre mais", "A leitura com pergunta é o freio"],
+ caminhos:[["O verbo combina com a palavra ao lado", "“A falta de leitura e de tempo prejudicam.”", "Pergunte: quem prejudica? A falta. Então, prejudica.", "O verbo volta para o dono."], ["Não sei o que fazer com “a maioria dos”", "Fico em dúvida.", "Com “a maioria dos leitores”, o singular é sempre seguro: a maioria acredita.", "Você escolhe sem medo."], ["Erro quando o verbo vem antes", "“Chegou as mensagens.”", "Vire a frase: as mensagens chegaram. Agora escreva: chegaram as mensagens.", "O dono aparece."]],
+ repare:"Olhe o azul: “A leitura sem perguntas exemplifica”. O verbo está ao lado de “perguntas”, no plural, mas o dono é “leitura”, no singular. O ouvido engana, e a pergunta resolve.",
+ autores:[{"a": "Magda Soares", "b": "Letramento", "r": "Saber juntar letras é uma coisa. Usar a leitura para se defender é outra.", "img": "/aula/i/magda.webp"}],
+ jogo:[["“A circulação de boatos aumentam.”", "Errado", "A circulação aumenta."], ["“Faltam perguntas ao leitor.”", "Certo", "As perguntas faltam."], ["“Existe muitas mentiras.”", "Errado", "Existem muitas mentiras."], ["“Mais de uma pessoa acreditou.”", "Certo", "Aqui, o singular é a regra."]],
+ tarefa:"Em uma redação sua, faça a pergunta “quem?” para cada verbo e escreva a resposta em cima. Corrija os que perderam o dono.",
+ paragrafo:[["k", "Entretanto, embora a checagem de notícias tenha avançado, o combate à desinformação no mundo digital ainda enfrenta o desafio da pouca formação do leitor."], ["v", "De fato, uma senhora lê, palavra por palavra, a mensagem sobre uma cura milagrosa. Não procura a data, o autor nem a fonte, porque ninguém a ensinou a procurar, e encaminha o texto às amigas."], ["a", "A leitura sem perguntas exemplifica a diferença estudada por Magda Soares, em “Letramento”, entre aprender a ler e saber usar a leitura na vida social, pois a senhora domina as palavras, mas não avalia a mensagem."], ["g", "Assim, apagar uma mentira não basta, porque a próxima encontrará a mesma leitora, alfabetizada e desprotegida."]]};
