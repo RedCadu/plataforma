@@ -1,0 +1,22 @@
+/* ENEM · Aula 25. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:25,
+ titulo:"Análise de desfecho, parte 3: quem tem poder para fazer isso?",
+ frase:"Uma ação só existe se <b>alguém pode fazer</b>. Troque “o governo” por <b>quem cuida do assunto</b>.",
+ arte:"Um crachá em branco que ganha foto, dados e selo a cada etapa, sobre a folha de redação",
+ fim:"Seu agente tem nome e poder.",
+ ver:["Como escolher o agente certo para cada problema", "Quando usar ministério, prefeitura, escola ou mídia", "Como ler uma proposta pronta e testar se ela funcionaria"],
+ numeros:[["200", "pontos é o valor da competência 5, a da proposta.", "Cartilha do ENEM 2026, do Inep"], ["5", "elementos: agente, ação, meio, finalidade e detalhamento.", "Cartilha do ENEM 2026, do Inep"], ["Zero", "só na competência 5 para a proposta que fere os direitos humanos. As outras quatro continuam valendo.", "Cartilha do ENEM 2026, do Inep"], ["30", "linhas é o limite da folha. Guarde seis ou sete para a proposta.", "Cartilha do ENEM 2026, do Inep; a reserva de linhas é sugestão nossa"]],
+ videos:["quem"],
+ tema:null,
+ temaTitulo:"Desafios para a valorização de comunidades e povos tradicionais no Brasil (prova do ENEM, 2022)",
+ temaFrase:"<b>Desafios</b> para a <b>valorização</b> de <b>comunidades e povos tradicionais</b> no Brasil",
+ lentes:["“Tradicional” não é antigo nem parado. É quem vive do lugar e cuida dele: quilombolas, ribeirinhos, pescadores, indígenas.", "A quebradeira de coco que encontra uma cerca onde sempre passou.", "Medo de perder a terra e orgulho de saber o que o livro não ensina."],
+ lados:["Esses povos guardam a floresta, o rio e a receita", "O país usa o que eles guardam e não os escuta"],
+ caminhos:[["Escrevo “o governo deve”", "Ninguém sabe qual governo.", "Pergunte: é terra? Incra e Ministério dos Povos Indígenas. É escola? Ministério da Educação e secretarias. É rua? Prefeitura.", "O agente ganha nome."], ["Peço uma ação que o agente não faz", "A escola não demarca terra.", "Leia em voz alta: “essa pessoa tem poder para isso?”. Se a resposta for não, troque um dos dois.", "A proposta fica possível."], ["Coloco cinco agentes de uma vez", "Governo, mídia, família, escola e ONG.", "Escolha um e desenvolva bem. Um agente completo vale mais que cinco soltos.", "Sobra linha para o detalhe."]],
+ repare:"O problema do parágrafo é a cerca, ou seja, o acesso à terra. A proposta certa nasce daí: quem regulariza território é o Incra, e não a escola.",
+ autores:[{"a": "Antônio Bispo dos Santos", "b": "A Terra Dá, a Terra Quer", "r": "Lavrador e pensador quilombola: a terra pede troca, e não acúmulo.", "img": "/tema/57/i/bispo.webp"}],
+ jogo:[["“Cabe ao Incra acelerar a titulação das terras quilombolas.”", "Agente certo", "Ele cuida desse assunto."], ["“Cabe à escola retirar a cerca.”", "Agente errado", "A escola ensina, não regulariza terra."], ["“A sociedade deve valorizar esses povos.”", "Agente vazio", "Sociedade é todo mundo e ninguém."], ["“Cabe às secretarias de Educação levar mestres da comunidade às aulas.”", "Agente certo", "Ela organiza a escola do estado."]],
+ tarefa:"Faça uma tabela com seis problemas: terra, escola, saúde, rua, internet e trabalho. Ao lado de cada um, escreva quem cuida dele no Brasil. Guarde na capa do caderno.",
+ paragrafo:[["k", "Entretanto, embora a lei brasileira reconheça comunidades e povos tradicionais, a valorização deles ainda enfrenta o desafio da pressa de quem só enxerga a terra como negócio."], ["v", "De fato, uma quebradeira de coco sai de casa antes do sol e encontra uma cerca nova no caminho de sempre. As palmeiras continuam de pé do outro lado do arame, e ela volta com o cesto vazio."], ["a", "O cesto vazio dá razão a Antônio Bispo dos Santos, lavrador quilombola e autor de “A Terra Dá, a Terra Quer”, para quem viver bem é compartilhar com a terra, e não acumular."], ["g", "Assim, a cerca separa a mulher do trabalho e separa o país de um saber capaz de manter a palmeira viva."]]};

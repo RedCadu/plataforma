@@ -1,0 +1,22 @@
+/* UEMS · Aula 27. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:27,
+ titulo:"A ideia chefe e o detalhe do barro",
+ frase:"O <b>detalhe</b> encanta, mas a <b>ideia</b> é que sustenta. Um pote sem fundo <b>não guarda nada</b>.",
+ arte:"Um pote que cresce no torno de oleiro a cada etapa, sobre a folha de redação",
+ fim:"O detalhe deu forma ao pote.",
+ ver:["Como o detalhe local serve à ideia principal", "O erro de encher o parágrafo de curiosidades", "Como falar de um povo com o nome dele"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"As culturas dos povos indígenas em Mato Grosso do Sul (prova da UEMS, vestibular 2022)",
+ temaFrase:"As <b>culturas</b> dos <b>povos indígenas</b> em <b>Mato Grosso do Sul</b>",
+ lentes:["“Culturas” e “povos” estão no plural. Terena, kaiowá, guarani e kadiwéu não são a mesma coisa.", "A menina que aprende a escrever o nome em guarani depois de anos só em português.", "Orgulho de ouvir a própria língua na sala e dor por quem foi proibido de falar."],
+ lados:["O estado tem a terceira maior população indígena do país", "Muita gente daqui não sabe o nome de dois povos"],
+ caminhos:[["Encho o parágrafo de curiosidades", "Pintura, comida, dança, flecha.", "Escolha um detalhe e diga o que ele prova.", "O leitor aprende uma coisa de verdade."], ["Escrevo “o índio”", "Uma palavra para todos.", "Use o nome do povo: “uma professora terena”, “um rezador kaiowá”.", "A precisão mostra respeito e conhecimento."], ["A minha ideia principal sumiu", "O detalhe tomou o lugar dela.", "Escreva a ideia na primeira linha e volte a ela na última.", "O pote ganha fundo."]],
+ repare:"O detalhe é a palavra embaixo do desenho. A ideia chefe é que a cultura precisa entrar na sala. O detalhe trabalha para ela do começo ao fim.",
+ autores:[{"a": "Eliel Benites", "b": "Educador kaiowá, professor da UFGD, criado em uma aldeia de Caarapó", "r": "Ensinar na língua do povo é também contar a história dele.", "img": "/aula/i/eliel.webp"}],
+ jogo:[["“A cerâmica terena é patrimônio do estado desde 2009.”", "Detalhe", "Falta dizer o que ele prova."], ["“A cerâmica terena mostra um saber que passa de mãe para filha.”", "Detalhe com ideia", "O pote tem fundo."], ["“Os índios pintam o corpo.”", "Genérico", "Quais? Por quê?"], ["“A UEMS prepara um curso de Letras em terena e guarani kaiowá.”", "Detalhe daqui", "Serve para provar que a língua voltou à escola."]],
+ tarefa:"Escolha um povo indígena do estado e um costume dele. Escreva cinco linhas em que o costume prove uma ideia. Confira o nome do povo em uma fonte segura.",
+ paragrafo:[["k", "Entretanto, embora o estado se orgulhe da mistura, as culturas dos povos indígenas em Mato Grosso do Sul seguem fora de muitas salas de aula."], ["v", "De fato, em uma aldeia de Caarapó, um professor pede às crianças o desenho de um rio e escreve embaixo a palavra em guarani. Uma menina, calada desde março, lê em voz alta, ri e corrige o sotaque dele."], ["a", "A palavra embaixo do desenho lembra o começo de Eliel Benites, educador kaiowá e professor da UFGD, alfabetizador em guarani de crianças acostumadas a ouvir apenas o português na escola."], ["g", "Assim, a menina não era calada, a escola é que falava outra língua, e uma cultura só permanece quando pode ser lida em voz alta."]]};

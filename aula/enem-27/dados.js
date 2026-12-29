@@ -1,0 +1,22 @@
+/* ENEM · Aula 27. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:27,
+ titulo:"Análise do ENEM 2023, parte 2: o repertório em três verbos",
+ frase:"Repertório que trabalha faz três coisas: <b>aparece</b>, <b>explica</b> e <b>volta para o tema</b>.",
+ arte:"Um relógio cuco em que o pássaro aparece, canta e volta para a porta, sobre a folha de redação",
+ fim:"Explicação dada, fio retomado.",
+ ver:["Os três verbos: apresentar, explicar, aplicar", "Como perceber o verbo que faltou", "Por que a ideia vale mais que o nome"],
+ numeros:[["200", "pontos é o valor da competência 2, a do tema e do repertório.", "Cartilha do ENEM 2026, do Inep"], ["Topo", "pede repertório produtivo, ligado ao tema e usado na discussão.", "Matriz de correção da redação do ENEM, Inep"], ["30", "linhas é o limite da folha.", "Cartilha do ENEM 2026, do Inep"], ["5", "competências somam a nota. Uma sozinha não salva nem derruba o texto.", "Cartilha do ENEM 2026, do Inep"]],
+ videos:["citou"],
+ tema:null,
+ temaTitulo:"Desafios para a valorização da herança africana no Brasil (prova do ENEM, 2024)",
+ temaFrase:"<b>Desafios</b> para a <b>valorização</b> da <b>herança africana</b> no Brasil",
+ lentes:["Herança é o que se recebe. O tema não fala só de escravidão: fala de palavra, comida, música, fé e ciência.", "A turma que pesquisa a Itália e a Alemanha da família e não sabe de onde veio a bisavó negra.", "Orgulho de descobrir e tristeza pelo que foi apagado."],
+ lados:["A África está na boca e no prato do brasileiro", "A escola e a rua quase nunca dizem isso"],
+ caminhos:[["Só apresento", "“Nei Lopes escreveu um dicionário.” E paro.", "Acrescente “isso mostra que…” no rascunho. Depois troque por uma frase sua.", "O repertório ganha explicação."], ["Explico e esqueço o tema", "Falo do autor até o fim do parágrafo.", "Termine a frase do autor com uma palavra da frase-tema.", "O corretor vê a ligação."], ["Uso o mesmo nome em tudo", "Ele serve mal em todo lugar.", "Pergunte: esse autor estudou isso? Se não, procure outro.", "O repertório fica exato."]],
+ repare:"Veja os três verbos no azul. Apresenta: o dicionário de Nei Lopes. Explica: há palavras africanas no uso diário. Aplica: quem fala não sabe a origem, e esse é o desafio do tema.",
+ autores:[{"a": "Nei Lopes", "b": "Novo Dicionário Banto do Brasil", "r": "Reúne palavras de línguas africanas que usamos sem perceber, como farofa, dengo e cachimbo.", "img": "/aula/i/neilopes.webp"}],
+ jogo:[["“Nei Lopes publicou um dicionário.”", "Apresenta", "É só o começo."], ["“Farofa e dengo vieram de línguas bantas.”", "Explica", "Agora há uma ideia."], ["“Por não saber a origem, o brasileiro não vê a herança que usa.”", "Aplica", "Voltou para o tema."], ["“A cultura africana é muito rica.”", "Nenhum dos três", "Elogio não é repertório."]],
+ tarefa:"Escreva dez palavras que você usa em casa e procure a origem de cada uma em um dicionário. Conte quantas são africanas ou indígenas e escreva duas linhas sobre a surpresa.",
+ paragrafo:[["k", "Entretanto, embora a herança africana esteja na fala, na mesa e na música do país, a valorização dela enfrenta o desafio do desconhecimento."], ["v", "De fato, uma avó chama o neto mais novo de caçula, pede farofa no prato e faz um dengo na cabeça dele. Na escola, o menino diz à professora nunca ter visto nada da África dentro de casa."], ["a", "O engano do menino se desfaz em uma página do “Novo Dicionário Banto do Brasil”, de Nei Lopes, com palavras de origem africana usadas todos os dias por quem não sabe de onde elas vieram."], ["g", "Assim, a herança continua viva na boca da avó, mas sem nome, e ninguém valoriza um presente sem saber quem o deu."]]};

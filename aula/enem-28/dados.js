@@ -1,0 +1,22 @@
+/* ENEM · Aula 28. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:28,
+ titulo:"Análise do ENEM 2023, parte 3: a família de palavras do tema",
+ frase:"O tema precisa <b>estar em todo parágrafo</b>, mas <b>não com a mesma roupa</b>.",
+ arte:"Uma arara com cinco roupas da mesma família, uma a cada etapa, sobre a folha de redação",
+ fim:"Mesma ideia, roupa nova.",
+ ver:["O que é a família de palavras de um tema", "Como manter o assunto vivo sem repetir", "Como marcar isso em uma redação pronta"],
+ numeros:[["1.000", "pontos é a nota máxima, somando cinco competências de 200.", "Cartilha do ENEM 2026, do Inep"], ["5", "competências, e só a última pede proposta de intervenção.", "Cartilha do ENEM 2026, do Inep"], ["30", "linhas é o limite da folha.", "Cartilha do ENEM 2026, do Inep"], ["7", "linhas ou menos zeram a redação.", "Cartilha do ENEM 2026, do Inep"]],
+ videos:["metade"],
+ tema:null,
+ temaTitulo:"Invisibilidade e registro civil: garantia de acesso à cidadania no Brasil (prova do ENEM, 2021)",
+ temaFrase:"<b>Invisibilidade</b> e <b>registro civil</b>: garantia de <b>acesso à cidadania</b> no Brasil",
+ lentes:["Registro civil é a certidão de nascimento. Sem ela, não há nenhum outro documento.", "O homem de quarenta anos que nunca votou, nunca teve conta e nunca viajou.", "Vergonha de dizer “não tenho documento” e alegria de ler o próprio nome."],
+ lados:["O papel é pequeno e de graça", "Sem ele, a pessoa inteira desaparece"],
+ caminhos:[["Repito a frase-tema em todo parágrafo", "Fica pesado.", "Faça a família: certidão, documento, papel, nome, cartório, cidadão sem registro.", "O texto respira."], ["Troco tanto que o tema some", "Passo a falar de pobreza.", "Deixe ao menos uma palavra da família em cada parágrafo.", "Ninguém acha que você fugiu."], ["Só o primeiro parágrafo fala do tema", "O resto vira outro assunto.", "Pinte as palavras da família no rascunho. Parágrafo sem cor precisa ser refeito.", "O tema aparece do começo ao fim."]],
+ repare:"Marque a família do tema: registro, certidão, papel, documento, nome, folha. São seis palavras diferentes para o mesmo assunto, e nenhuma linha saiu dele.",
+ autores:[{"a": "Fernanda da Escóssia", "b": "Invisíveis", "r": "A autora acompanhou, em um ônibus no centro do Rio, pessoas adultas em busca da primeira certidão.", "img": "/aula/i/escossia.webp"}],
+ jogo:[["certidão, cartório, documento, nome", "Mesma família", "Todas puxam o tema."], ["fome, violência, corrupção", "Outra família", "São problemas do país, não deste tema."], ["“sem papel, sem voto, sem conta”", "Mesma família", "Mostra a cidadania negada."], ["“registro civil, registro civil, registro civil”", "Repetição", "Troque duas delas."]],
+ tarefa:"Escolha a frase-tema da sua última redação e escreva oito palavras da família dela. Pinte essas palavras no seu texto e veja qual parágrafo ficou sem cor.",
+ paragrafo:[["k", "Entretanto, embora o registro civil seja gratuito, a invisibilidade de quem não tem certidão ainda impede o acesso à cidadania no Brasil."], ["v", "De fato, um pedreiro de quarenta anos adoece e descobre, no balcão do hospital, a falta de um papel para marcar a cirurgia. Ele diz o nome, a idade e a rua onde mora, e a atendente repete o pedido do documento."], ["a", "O balcão é o cenário de “Invisíveis”, livro da jornalista Fernanda da Escóssia sobre brasileiros sem documento, para quem a busca pela certidão é também uma busca por direitos e pela história da família."], ["g", "Assim, um homem de carne, osso e nome precisa de uma folha para existir diante do próprio país."]]};

@@ -1,0 +1,22 @@
+/* UEMS · Aula 26. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:26,
+ titulo:"Organização: o texto anda como uma comitiva",
+ frase:"Na comitiva, <b>cada um tem o seu posto</b>. No texto, <b>cada parágrafo também</b>.",
+ arte:"Uma comitiva que ganha cor a cada etapa, com cada boiadeiro no seu posto, sobre a folha de redação",
+ fim:"A comitiva seguiu na ordem.",
+ ver:["Os postos do texto: quem guia, quem cerca e quem fecha", "Como achar a ideia que ficou para trás", "Do solto ao organizado, em quatro passos"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"Uma associação harmônica entre desenvolvimento econômico e sustentabilidade (prova da UEMS, vestibular 2021)",
+ temaFrase:"Uma <b>associação harmônica</b> entre <b>desenvolvimento econômico</b> e <b>sustentabilidade</b>",
+ lentes:["Harmônica é a palavra que manda: os dois precisam caber juntos. O tema não pede para escolher um.", "O apicultor que perde a florada quando a mata vira uma plantação só.", "Esperança no emprego novo e saudade da paisagem."],
+ lados:["A celulose trouxe emprego e exportação", "Uma plantação só não alimenta abelha nem rio"],
+ caminhos:[["As ideias estão espalhadas", "Cada uma vai para um lado.", "Escolha o ponteiro: a tese vai na frente e todos olham para ela.", "A boiada segue."], ["Uma ideia ficou para trás", "Apareceu e sumiu.", "O último posto da comitiva recolhe quem ficou. No desfecho, volte a essa ideia ou tire.", "Nada se perde."], ["Tenho só a coletânea", "Repito o que a prova deu.", "Traga um fato daqui: eucalipto, Pantanal, rio, estrada.", "O texto ganha dono, e você evita o desconto por cópia."]],
+ repare:"Veja os postos: a tese vai na frente, a cena cerca de um lado, o economista cerca do outro, e a última frase recolhe a filha e a abelha. Ninguém ficou na estrada.",
+ autores:[{"a": "José Eli da Veiga", "b": "Desenvolvimento Sustentável: o Desafio do Século XXI", "r": "Crescer é fazer a conta subir. Desenvolver é a vida melhorar sem acabar com o que a sustenta.", "img": "/aula/i/mel.webp"}],
+ jogo:[["“O progresso só presta se a mata couber nele.”", "Ponteiro", "É a tese, vai na frente."], ["“A celulose foi o principal produto exportado pelo agro do estado em 2025.”", "Cerca", "Informação que apoia."], ["“As caixas de abelha mudaram de lugar duas vezes.”", "Cerca", "Cena que prova."], ["“Volte à abelha no desfecho.”", "Fecha", "Recolhe a imagem."]],
+ tarefa:"Desenhe a sua última redação como uma comitiva: quem vai na frente, quem cerca, quem fecha. Se dois parágrafos querem ser o ponteiro, escolha um.",
+ paragrafo:[["k", "Entretanto, embora a indústria traga emprego, uma associação harmônica entre desenvolvimento econômico e sustentabilidade exige contar também aquilo sem preço na nota fiscal."], ["v", "De fato, um apicultor do leste do estado comemora a contratação da filha na fábrica de celulose. No mesmo ano, muda as caixas de abelha duas vezes, à procura de mata com flor, e colhe metade do mel do pai dele."], ["a", "A metade do mel cabe na reflexão do economista José Eli da Veiga, em “Desenvolvimento Sustentável, o Desafio do Século Vinte e Um”, para quem crescer é diferente de se desenvolver, pois a riqueza medida não mostra a vida inteira."], ["g", "Assim, a harmonia só existe quando o salário da filha e a abelha do pai cabem na mesma conta."]]};

@@ -1,0 +1,22 @@
+/* UEMS · Aula 28. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:28,
+ titulo:"A ordem dos argumentos: do número ao rosto",
+ frase:"O número <b>assusta</b>. O rosto <b>convence</b>. Ponha os dois <b>na ordem certa</b>.",
+ arte:"Uma multidão que ganha rostos a cada etapa, sobre a folha de redação",
+ fim:"O número virou gente.",
+ ver:["Por que começar pelo que é fácil de aceitar", "Como passar de um dado do estado para uma pessoa", "O que deixar para o último argumento"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:["metade"],
+ tema:null,
+ temaTitulo:"A presença do trabalho escravo na realidade do século XXI (prova da UEMS, vestibular 2023)",
+ temaFrase:"A <b>presença</b> do <b>trabalho escravo</b> na <b>realidade do século XXI</b>",
+ lentes:["O tema não é a escravidão antiga. É a de hoje: dívida, jornada sem fim, alojamento sem água.", "O homem que deve mais do que ganha e está a duzentos quilômetros da cidade.", "Medo de reclamar e vergonha de voltar para casa sem nada."],
+ lados:["A lei brasileira diz com clareza o que é", "A distância e a dívida seguram mais do que a corrente"],
+ caminhos:[["Começo pela cena mais forte", "E depois não tenho para onde ir.", "Abra com o dado: de janeiro ao início de dezembro de 2026, 56 pessoas foram resgatadas no estado. Deixe a cena para depois.", "O texto cresce."], ["Uso só números", "O leitor não sente.", "Escolha uma das 56 pessoas e imagine o dia dela.", "O número ganha rosto."], ["Termino com a lei", "O texto esfria.", "Ponha a lei no meio e feche com a pergunta: quem lucra com isso?", "O leitor sai pensando."]],
+ repare:"A frase final guarda o mais forte: a porta está aberta, e ninguém sai. O leitor chega até ela pela bota, pela caderneta e pela distância, um degrau de cada vez.",
+ autores:[{"a": "Ricardo Rezende Figueira", "b": "Pisando Fora da Própria Sombra", "r": "Pesquisou a escravidão por dívida no campo brasileiro: a distância e o medo seguram o trabalhador.", "img": "/aula/i/caderneta.webp"}],
+ jogo:[["“Em 2026, 56 pessoas foram resgatadas no estado.”", "Primeiro", "Abre com fato aceito."], ["“Entre elas, havia indígenas, paraguaios e bolivianos.”", "Segundo", "Mostra quem é escolhido."], ["“Ninguém precisa de cadeado quando existe dívida.”", "Por último", "É a ideia que muda a cabeça."], ["“A escravidão é um absurdo.”", "Dispensável", "Todos já concordam."]],
+ tarefa:"Escreva três argumentos sobre o tema em três papéis. Mude a ordem e leia em voz alta para alguém. Fique com a ordem em que a pessoa parou de olhar o celular.",
+ paragrafo:[["k", "Entretanto, embora a escravidão tenha sido abolida no século retrasado, a presença do trabalho escravo na realidade do século atual continua, agora sem corrente e com caderneta."], ["v", "De fato, um homem aceita um serviço de dois meses em uma fazenda distante e recebe botas, comida e passagem. No primeiro pagamento, a caderneta mostra uma dívida acima do salário, e a cidade mais próxima fica a um dia de caminhada."], ["a", "A caderneta é a corrente estudada pelo professor Ricardo Rezende Figueira, em “Pisando Fora da Própria Sombra”, sobre a escravidão por dívida e o medo de trabalhadores levados para longe de casa."], ["g", "Assim, a porta da fazenda fica aberta, e ninguém sai, porque a dívida cresce mais depressa do que a colheita."]]};

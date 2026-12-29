@@ -1,0 +1,22 @@
+/* ENEM · Aula 26. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"ENEM",
+ n:26,
+ titulo:"Análise do ENEM 2023, parte 1: desmonte o texto até achar o plano",
+ frase:"Texto pronto é <b>casa pronta</b>. Quem desmonta descobre <b>onde estão as vigas</b>.",
+ arte:"Uma casa que se desmonta a cada etapa até mostrar as vigas, sobre a folha de redação",
+ fim:"Você enxergou a estrutura.",
+ ver:["Como fazer o plano de um texto que já existe", "O que cada parágrafo promete e o que entrega", "Como usar esse plano para começar o seu"],
+ numeros:[["1.000", "pontos é a nota máxima, somando cinco competências de 200.", "Cartilha do ENEM 2026, do Inep"], ["5", "competências, e só a última pede proposta de intervenção.", "Cartilha do ENEM 2026, do Inep"], ["30", "linhas é o limite da folha.", "Cartilha do ENEM 2026, do Inep"], ["7", "linhas ou menos zeram a redação.", "Cartilha do ENEM 2026, do Inep"]],
+ videos:["metade"],
+ tema:null,
+ temaTitulo:"Desafios para o enfrentamento da invisibilidade do trabalho de cuidado realizado pela mulher no Brasil (prova do ENEM, 2023)",
+ temaFrase:"<b>Desafios</b> para o enfrentamento da <b>invisibilidade</b> do <b>trabalho de cuidado</b> realizado pela <b>mulher</b> no Brasil",
+ lentes:["O tema tem quatro peças: cuidado, trabalho, mulher e invisibilidade. Quem larga uma delas escreve sobre outra coisa.", "A filha que deixou o emprego para cuidar da mãe e ouve “você não trabalha?”.", "Cansaço, culpa de reclamar e vontade de ser vista."],
+ lados:["Sem cuidado, ninguém sai de casa para trabalhar", "Quem cuida não tem salário, folga nem nome"],
+ caminhos:[["Leio a redação boa e só admiro", "Fecho o caderno igual.", "Escreva uma linha para cada parágrafo: o que ele diz? Quatro linhas são o plano inteiro.", "Você leva o plano, e não a inveja."], ["Não acho a tese", "O texto parece uma coisa só.", "Procure a frase com a qual alguém poderia discordar. É ela.", "Você aprende a escrever a sua."], ["Faço rascunho sem plano", "Começo e me perco.", "Antes de escrever, faça as mesmas quatro linhas para o seu texto.", "O texto nasce com viga."]],
+ repare:"O plano deste parágrafo cabe em uma linha: o cuidado some porque parece natural. Tudo o mais, o banho, o domingo e o prato, está ali para provar essa linha.",
+ autores:[{"a": "Helena Hirata", "b": "Socióloga, estudiosa do trabalho e do cuidado", "r": "O cuidado é trabalho. Por ser feito de graça em casa, acaba mal pago também fora.", "img": "/aula/i/hirata.webp"}],
+ jogo:[["Introdução: o cuidado é visto como dom, e não como trabalho.", "Plano", "Diz a ideia em uma linha."], ["Primeiro desenvolvimento: a menina aprende a cuidar, e o menino, a ser cuidado.", "Plano", "Mostra a causa."], ["Segundo desenvolvimento: fala da mulher.", "Assunto", "Falta dizer o quê sobre ela."], ["Conclusão: creche, divisão e renda para quem cuida.", "Plano", "Já indica a saída."]],
+ tarefa:"Escolha uma redação boa, sua ou publicada pelo Inep. Desmonte em quatro linhas, uma por parágrafo. Depois feche o texto e tente explicar a alguém só com essas linhas.",
+ paragrafo:[["k", "Entretanto, embora toda família dependa do trabalho de cuidado, a invisibilidade dele persiste porque o país o trata como obrigação natural da mulher."], ["v", "De fato, uma filha deixa o emprego para dar banho, comida e remédio à mãe doente. No almoço de domingo, o irmão elogia a paciência dela, pergunta quando pretende voltar a trabalhar e não lava um prato."], ["a", "A pergunta do irmão ilustra a análise da socióloga Helena Hirata, para quem o cuidado, feito de graça pelas mulheres dentro de casa, acaba desvalorizado e mal pago também fora dela."], ["g", "Assim, o serviço capaz de sustentar todos os outros termina sem salário, sem folga e sem nome."]]};

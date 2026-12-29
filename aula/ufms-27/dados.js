@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 27. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:27,
+ titulo:"A ideia que manda e as que ajudam",
+ frase:"Em todo parágrafo há <b>uma ideia chefe</b>. As outras <b>trabalham para ela</b>.",
+ arte:"Uma galinha que reúne os pintinhos, mais um a cada etapa, sobre a folha de redação",
+ fim:"A ideia que manda reuniu as outras.",
+ ver:["O que é hierarquia das partes", "Como achar a ideia chefe de um parágrafo", "O que fazer com duas chefes na mesma linha"],
+ numeros:[["200", "pontos é o valor do Tópico 2, organização e progressão textual.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["4", "níveis: 50, 100, 150 e 200 pontos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível IV", "pede informações e argumentos escolhidos e organizados em defesa da sua posição.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível II", "é o teto de quem se contradiz ou só usa os argumentos da proposta.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"Ações individuais no combate às mudanças climáticas: obrigação moral ou solução ineficiente? (prova da UFMS, vestibular 2025)",
+ temaFrase:"<b>Ações individuais</b> no combate às <b>mudanças climáticas</b>: <b>obrigação moral</b> ou <b>solução ineficiente</b>?",
+ lentes:["A pergunta separa duas coisas: o que é certo fazer e o que resolve. Pode ser certo e não bastar.", "A dona de casa que separa o lixo e vê o caminhão misturar tudo.", "Orgulho de fazer a sua parte e raiva de fazer sozinha."],
+ lados:["Cada gesto educa quem faz e quem vê", "Sem indústria e governo, o gesto não muda a conta"],
+ caminhos:[["Tenho duas ideias grandes no mesmo parágrafo", "Elas disputam.", "Deixe uma. A outra vira o próximo parágrafo.", "Cada uma ganha espaço."], ["Não sei qual é a chefe", "Todas parecem importantes.", "Pergunte: se eu só pudesse deixar uma frase, qual seria?", "Você acha a chefe na hora."], ["Meu exemplo ficou maior que a ideia", "A história tomou conta.", "Conte as linhas. O exemplo não pode ser maior do que a explicação.", "O exemplo volta a ser ajudante."]],
+ repare:"A ideia chefe é “o gesto é certo, mas falta o caminho”. O saco azul, o caminhão e o físico são ajudantes: todos trabalham para ela.",
+ autores:[{"a": "Paulo Artaxo", "b": "Físico da USP, estudioso do clima", "r": "O gesto individual pesa pouco no clima. O voto e a política pública pesam muito.", "img": "/aula/i/artaxo.webp"}],
+ jogo:[["“O gesto individual é certo, mas não basta.”", "Ideia chefe", "O parágrafo inteiro obedece a ela."], ["“O caminhão misturou os sacos.”", "Ajudante", "Prova a chefe."], ["“O físico Paulo Artaxo defende o voto consciente.”", "Ajudante", "Explica a chefe."], ["“O aquecimento também derrete geleiras.”", "Outra chefe", "Não cabe aqui."]],
+ tarefa:"Pegue um parágrafo seu e escreva “chefe” ao lado de uma única frase. Ligue as outras a ela com setas. Frase sem seta vai para outro parágrafo ou para a lixeira.",
+ paragrafo:[["k", "Entretanto, embora as ações individuais no combate às mudanças climáticas sejam uma obrigação moral, elas viram solução ineficiente quando o resto do caminho não existe."], ["v", "De fato, uma dona de casa lava a lata, dobra a caixa e separa o vidro em um saco azul. Na quinta, da janela, vê o caminhão jogar os três sacos no mesmo monte e, na semana seguinte, separa tudo de novo."], ["a", "A teimosia dela é bonita, mas pequena diante do problema, conforme o físico Paulo Artaxo, da Universidade de São Paulo, para quem a atitude mais eficiente do cidadão é eleger políticos comprometidos com o ambiente."], ["g", "Assim, o saco azul mostra o valor de uma pessoa, e o caminhão mostra a falta de um sistema."]]};

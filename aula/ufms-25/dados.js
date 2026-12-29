@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 25. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:25,
+ titulo:"O teste do tema escondido",
+ frase:"Tape a frase-tema e entregue o texto a alguém. Se a pessoa <b>adivinhar o tema</b>, <b>você ficou nele</b>.",
+ arte:"Um pano que sobe a cada etapa e mostra uma estrela escondida, sobre a folha de redação",
+ fim:"O tema apareceu inteiro.",
+ ver:["Como testar se o texto respondeu ao tema", "O que fazer quando a pessoa adivinha só o assunto", "Como corrigir em dez minutos, sem reescrever tudo"],
+ numeros:[["200", "pontos é o valor do Tópico 1, adequação temática.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["4", "níveis: do tratamento superficial à ideia que foge do senso comum.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["100", "é a nota final de quem foge do tema. Os outros tópicos nem são lidos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Mesma regra", "na 3ª etapa do PASSE, com os mesmos cinco tópicos.", "Critérios de redação do PASSE, 3ª etapa, 2027"]],
+ videos:["metade"],
+ tema:null,
+ temaTitulo:"Os impactos da conectividade na convivência social (prova da UFMS, vestibular 2026)",
+ temaFrase:"Os <b>impactos</b> da <b>conectividade</b> na <b>convivência social</b>",
+ lentes:["Conectividade é estar ligado à rede. O tema quer saber o que isso fez com o nosso jeito de estar juntos.", "A família na mesma sala, cada um em uma tela.", "Sensação de companhia que some quando a internet cai."],
+ lados:["A rede junta quem está longe", "A mesma rede separa quem está ao lado"],
+ caminhos:[["A pessoa adivinhou “internet”", "Fiquei no assunto.", "Acrescente em cada parágrafo a palavra que faltou: convivência, encontro, conversa, mesa.", "O tema aparece inteiro."], ["A pessoa disse “solidão”", "Fui para o tema vizinho.", "Troque a consequência: em vez do sentimento, mostre a relação entre duas pessoas.", "Você volta para o caminho."], ["A pessoa não adivinhou nada", "O texto está solto.", "Escreva a frase-tema com as suas palavras na primeira linha da tese.", "O corretor não precisa adivinhar."]],
+ repare:"Faça o teste aqui: tape a frase-tema e leia. “Rede”, “família”, “sala”, “encontro”. Quem lê adivinha: como a internet mudou a convivência.",
+ autores:[{"a": "Gilberto Gil", "b": "Pela Internet", "r": "Canção de 1996, uma das primeiras transmitidas ao vivo na rede no Brasil: a internet como lugar de encontro.", "img": "/aula/i/gil.webp"}],
+ jogo:[["A pessoa disse: “como a internet mudou as relações”", "Tema", "Você acertou."], ["A pessoa disse: “celular”", "Assunto", "Falta a convivência."], ["A pessoa disse: “golpes na internet”", "Outro tema", "O texto saiu da rota."], ["A pessoa disse: “família”", "Metade", "Falta a conectividade."]],
+ tarefa:"Troque de redação com um colega, com a frase-tema tapada. Cada um escreve o tema que imaginou. Compare com o verdadeiro e corrija só as frases que levaram ao engano.",
+ paragrafo:[["k", "Entretanto, embora a conectividade aproxime quem mora longe, os impactos dela na convivência social aparecem dentro de casa, entre pessoas sentadas no mesmo sofá."], ["v", "De fato, em uma noite de chuva, a internet cai, e uma família levanta a cabeça ao mesmo tempo. O filho conta uma história da escola, a avó ri, a mãe busca o baralho, e, quarenta minutos depois, o sinal volta e a sala emudece."], ["a", "O baralho largado na mesa contraria o sonho de Gilberto Gil em “Pela Internet”, canção lançada ao vivo na rede quando ela ainda era novidade, cheia de vontade de usar o computador para juntar gente."], ["g", "Assim, a rede cumpriu a promessa com os distantes e deixou para a falta de sinal o encontro com os próximos."]]};

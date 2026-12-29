@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 28. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:28,
+ titulo:"A ordem dos argumentos",
+ frase:"Comece pelo que o leitor <b>aceita fácil</b>. Termine pelo que <b>muda a cabeça dele</b>.",
+ arte:"Um carrinho de montanha-russa que sobe a cada etapa até o ponto mais alto, sobre a folha de redação",
+ fim:"O melhor argumento ficou para o alto.",
+ ver:["Por que a ordem dos argumentos conta ponto", "Do mais aceito ao mais forte: como decidir", "Como avisar o leitor de que o texto está crescendo"],
+ numeros:[["200", "pontos é o valor do Tópico 2, organização e progressão textual.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["4", "níveis: 50, 100, 150 e 200 pontos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível IV", "pede informações e argumentos escolhidos e organizados em defesa da sua posição.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível II", "é o teto de quem se contradiz ou só usa os argumentos da proposta.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"O papel da amizade no mundo contemporâneo",
+ temaFrase:"O <b>papel da amizade</b> no <b>mundo contemporâneo</b>",
+ lentes:["“Papel” é função: para que serve um amigo hoje? “Contemporâneo” pede o agora, com tela e pressa.", "O rapaz com duzentas mensagens de parabéns e um prato só na mesa.", "Vazio depois da festa virtual."],
+ lados:["Nunca foi tão fácil ter contato", "Nunca foi tão raro ter companhia"],
+ caminhos:[["Coloco o melhor argumento primeiro", "E o segundo fica fraco.", "Inverta. O mais simples abre, o mais forte fecha.", "O texto cresce até o fim."], ["Não sei qual é o mais forte", "Gosto dos dois.", "O mais forte é o que o leitor ainda não tinha pensado.", "A escolha fica fácil."], ["Os dois são do mesmo tamanho", "O leitor não sente a subida.", "Comece o segundo com “mais do que isso”, e cumpra a promessa.", "A progressão aparece."]],
+ repare:"O leitor aceita logo que há muitas mensagens. O que ele não esperava é o prato só. A cena guarda o melhor para o fim, e o seu texto pode fazer o mesmo.",
+ autores:[{"a": "Leandro Karnal", "b": "O Dilema do Porco-Espinho", "r": "A curtida agrada na hora. Solidão se cura com afeto, cuidado e conversa.", "img": "/aula/i/porco.webp"}],
+ jogo:[["1º: a rede facilita o contato. 2º: o contato fácil diminui a visita.", "Ordem que cresce", "O segundo surpreende."], ["1º: a amizade evita a depressão. 2º: a amizade é legal.", "Ordem que cai", "O segundo é menor."], ["1º: amigo ajuda. 2º: amigo apoia.", "Mesma altura", "É a mesma ideia."], ["1º: o amigo diverte. 2º: o amigo discorda, e por isso faz crescer.", "Ordem que cresce", "A discordância é a novidade."]],
+ tarefa:"Escreva dois argumentos sobre o tema e mostre a alguém. Pergunte qual surpreendeu mais. Esse é o seu segundo desenvolvimento.",
+ paragrafo:[["k", "Entretanto, embora a amizade seja um apoio essencial, o papel dela no mundo contemporâneo enfraquece com a troca da presença pela conexão."], ["v", "De fato, no aniversário, um rapaz recebe duzentas mensagens prontas e agradece a todas com a mesma figurinha. À noite, janta sozinho, com o celular apoiado no copo."], ["a", "As duzentas mensagens ao lado de um prato só traduzem a ilusão de companhia criticada por Leandro Karnal, em “O Dilema do Porco-Espinho”, pois a curtida agrada na hora, mas a solidão só diminui com afeto, cuidado e diálogo."], ["g", "Assim, sobram contatos e falta o amigo disposto a puxar a outra cadeira."]]};

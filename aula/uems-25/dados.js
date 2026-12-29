@@ -1,0 +1,22 @@
+/* UEMS · Aula 25. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UEMS",
+ n:25,
+ titulo:"O texto que só podia ser escrito aqui",
+ frase:"Troque “Mato Grosso do Sul” por outro estado. Se nada mudar, <b>o exemplo ainda não é daqui</b>.",
+ arte:"Uma arara-azul que ganha cor a cada etapa, sobre a folha de redação",
+ fim:"A arara é daqui, o argumento também.",
+ ver:["O teste da troca de estado", "Como transformar um número local em argumento", "Por que a banca reconhece o exemplo verdadeiro"],
+ numeros:[["1.000", "pontos é a nota máxima, nos mesmos cinco tópicos da UFMS.", "Edital 178/2025, vestibular 2026 da UEMS"], ["15 a 30", "linhas. Fora disso, a nota cai para 10, a menor da escala.", "Edital 178/2025, vestibular 2026 da UEMS"], ["100", "é a nota final de quem foge do tema ou do tipo de texto.", "Edital 178/2025, vestibular 2026 da UEMS"], ["Desconto", "para quem repete ou parafraseia trechos da proposta, na medida do que copiou.", "Edital 178/2025, vestibular 2026 da UEMS"]],
+ videos:["metade"],
+ tema:null,
+ temaTitulo:"Existe uma mudança na mentalidade dos sul-mato-grossenses em relação à vida saudável e ao autocuidado? (prova da UEMS, vestibular 2027)",
+ temaFrase:"Existe uma <b>mudança na mentalidade</b> dos <b>sul-mato-grossenses</b> em relação à <b>vida saudável</b> e ao <b>autocuidado</b>?",
+ lentes:["A pergunta é sobre mentalidade, ou seja, o jeito de pensar. Mais gente correndo prova mudança em todos ou em alguns?", "A copeira que vê a corrida passar enquanto espera o ônibus das cinco.", "Vontade de se cuidar e raiva de ouvir que falta força de vontade."],
+ lados:["Os parques e as corridas estão cheios", "Falta tempo e dinheiro para quem mais precisa"],
+ caminhos:[["Meu exemplo serve para qualquer lugar", "“As pessoas estão se exercitando mais.”", "Ponha nome e número: a Maratona de Campo Grande foi de 1.115 inscritos, em 2022, para 5.311, em 2026.", "Ninguém de outro estado escreveria isso."], ["Tenho o número e não sei o que ele diz", "Copio e paro.", "Pergunte: quem está fora dessa conta?", "O número vira argumento."], ["Respondo só “sim” ou só “não”", "Fica curto.", "Diga para quem mudou: “mudou para quem tem tempo”.", "A resposta fica inteligente."]],
+ repare:"Faça o teste: troque Parque dos Poderes por outro lugar. A cena perde a força, porque é ali que a rua fecha aos domingos para quem corre. O exemplo é daqui.",
+ autores:[{"a": "Guia Alimentar para a População Brasileira", "b": "Guia oficial do Ministério da Saúde, de 2014", "r": "Comer bem é também ter tempo, ambiente tranquilo e companhia.", "img": "/aula/i/guia.webp"}],
+ jogo:[["“Em Campo Grande, 45% dos adultos se exercitavam em 2023. Em 2009, eram 34,7%.”", "Daqui", "Tem cidade, ano e fonte: o Vigitel."], ["“O brasileiro busca saúde.”", "De qualquer lugar", "Pode ser de todos os estados."], ["“A rua do Parque dos Poderes fecha aos domingos.”", "Daqui", "Quem corrige conhece."], ["“Exercício é importante.”", "De qualquer lugar", "E é senso comum."]],
+ tarefa:"Procure um número sobre a sua cidade em uma fonte segura: IBGE, Ministério da Saúde ou prefeitura. Escreva três linhas dizendo quem ficou fora dele.",
+ paragrafo:[["k", "Entretanto, embora as corridas encham as ruas da capital, a mudança na mentalidade dos sul-mato-grossenses em relação à vida saudável ainda depende do relógio e do bolso."], ["v", "De fato, uma copeira espera o primeiro ônibus do domingo perto do Parque dos Poderes, com a marmita no colo. Centenas de corredores passam por ela, coloridos e sorridentes, e o plantão de doze horas começa antes da entrega das medalhas."], ["a", "A marmita no colo já está no “Guia Alimentar para a População Brasileira”, do Ministério da Saúde, para o qual comer bem pede também tempo, calma e companhia, e não apenas a escolha certa no prato."], ["g", "Assim, o autocuidado mudou de lugar na cabeça das pessoas, mas ainda não encontrou uma vaga na escala da copeira."]]};

@@ -1,0 +1,22 @@
+/* UFMS e PASSE · Aula 26. Textos do pedagógico (cursos-online-2027). */
+window.AULA={
+ curso:"UFMS e PASSE",
+ n:26,
+ titulo:"Os quatro níveis da organização",
+ frase:"Ter boas ideias é <b>metade</b>. A outra metade é <b>pôr cada uma no lugar</b>.",
+ arte:"Uma estante bagunçada que se arruma, uma prateleira a cada etapa, sobre a folha de redação",
+ fim:"Tudo no lugar certo.",
+ ver:["O que o Tópico 2 mede", "A diferença entre os quatro níveis, com exemplos", "Como subir um nível sem escrever mais"],
+ numeros:[["200", "pontos é o valor do Tópico 2, organização e progressão textual.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["4", "níveis: 50, 100, 150 e 200 pontos.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível IV", "pede informações e argumentos escolhidos e organizados em defesa da sua posição.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"], ["Nível II", "é o teto de quem se contradiz ou só usa os argumentos da proposta.", "Critérios de redação, edital 344/2026, vestibular 2027 da UFMS"]],
+ videos:[],
+ tema:null,
+ temaTitulo:"É possível proteger os jovens das drogas saborizadas?",
+ temaFrase:"É possível <b>proteger os jovens</b> das <b>drogas saborizadas</b>?",
+ lentes:["A pergunta pede resposta: sim, não, ou “sim, desde que”. Só descrever o perigo não basta.", "O menino de treze anos que sente cheiro de bala e não vê droga.", "Curiosidade, vontade de ser aceito e falsa segurança."],
+ lados:["A venda é proibida", "O sabor doce esconde o risco"],
+ caminhos:[["Nível I: minhas ideias estão soltas", "Citei um autor que não tem a ver.", "Ligue cada informação à pergunta do tema. O que não ligar sai.", "Você deixa de perder o básico."], ["Nível II: só usei os textos da prova", "Repeti com outras palavras.", "Traga uma ideia de fora: uma cena, uma lei, um autor.", "O texto passa a ser seu."], ["Nível III: as ideias são boas, mas não conversam", "Uma vem depois da outra e pronto.", "Escreva entre elas o motivo da ordem: primeiro isso, porque aquilo depende dele.", "A organização defende a sua posição."]],
+ repare:"Veja a ordem: proibido, mas disfarçado, por isso a proibição não basta. Trocar duas frases de lugar quebraria o raciocínio. É isso que o nível IV procura.",
+ autores:[{"a": "Drauzio Varella", "b": "Médico e divulgador de saúde", "r": "O cigarro eletrônico entrega nicotina com cara de brinquedo.", "img": "/aula/i/varella.webp"}],
+ jogo:[["“O vape faz mal. A escola é importante. O jovem usa celular.”", "Nível I", "Três ideias sem ligação."], ["“Como diz o texto da prova, o vape é proibido.”", "Nível II", "Só repete a coletânea."], ["“O sabor atrai. A lei proíbe. Falta informação.”", "Nível III", "Ideias certas, pouco ligadas."], ["“O sabor vence a lei porque chega antes da informação.”", "Nível IV", "Uma frase, uma posição, tudo ligado."]],
+ tarefa:"Escreva três frases soltas sobre o tema. Depois junte as três em uma só, com “porque” ou “por isso”. Se couberem, elas pertencem ao mesmo texto.",
+ paragrafo:[["k", "Entretanto, embora a venda do cigarro eletrônico seja proibida, as drogas saborizadas continuam ao alcance dos jovens, disfarçadas de produto inofensivo."], ["v", "De fato, na saída da escola, um menino de treze anos experimenta um aparelho com gosto de uva e cheiro de bala. Sem a tosse e o amargo do cigarro do avô, conclui não haver perigo."], ["a", "A conclusão do menino é a esperada pela indústria, segundo o médico Drauzio Varella, para quem o cigarro eletrônico é apenas um dispositivo para administrar nicotina, vendido com a ilusão de não fazer mal."], ["g", "Assim, proteger o jovem exige, além da proibição, uma conversa capaz de revelar a droga escondida atrás do sabor."]]};
