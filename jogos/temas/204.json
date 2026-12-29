@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 83",
+ "titulo": [
+  "Fama",
+  "e likes"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Virou. A frase pergunta se a fama tomou o lugar de outros valores.",
+   "Tese: sim, quando os likes medem as pessoas."
+  ],
+  [
+   "O Show de Truman",
+   "No filme, a vida de Truman é transmitida ao vivo sem que ele saiba.",
+   "Introdução: hoje a transmissão é escolha nossa."
+  ],
+  [
+   "A Hora da Estrela",
+   "Macabéa sonha em ser estrela e só atrai olhares na hora da morte.",
+   "Introdução: o desejo de ser visto."
+  ],
+  [
+   "Marco Civil da Internet",
+   "Define o acesso à internet como essencial ao exercício da cidadania.",
+   "Lado 1: a rede deu voz a mais gente."
+  ],
+  [
+   "Machado de Assis",
+   "No conto O Espelho, Jacobina só se vê nítido com a farda de alferes.",
+   "Lado 2, caminho A: o valor medido em curtidas."
+  ],
+  [
+   "Jessé Souza",
+   "Mostra uma classe que sustenta o conforto alheio sem reconhecimento.",
+   "Lado 2, caminho B: trabalho sem aplauso."
+  ],
+  [
+   "Zygmunt Bauman",
+   "Em Vida para Consumo, as pessoas também viram mercadorias.",
+   "Lado 2, caminho C: a vida vira vitrine."
+  ],
+  [
+   "Quem é mais afetado",
+   "Jovens que se medem por seguidores e trabalhadores que ninguém aplaude.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Falar só dos perigos do celular foge do tema.",
+   "A frase fala de valor social: compare a fama com outros valores."
+  ],
+  [
+   "Fecho",
+   "Na UNESP, retome a resposta: o aplauso passa, e o valor da pessoa fica.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "HOLOFOTE",
+  "PLATEIA",
+  "VITRINE",
+  "APLAUSO",
+  "CURTIDA",
+  "MÉRITO",
+  "VALOR",
+  "IMAGEM",
+  "INVISÍVEL"
+ ],
+ "quiz": [
+  [
+   "O que a palavra “virou” pede?",
+   [
+    "Uma lista de famosos",
+    "Uma comparação entre a fama e outros valores",
+    "A origem das redes sociais"
+   ],
+   1,
+   "Ela fala de mudança: o que valia antes e o que vale agora."
+  ],
+  [
+   "Você escolheu o trabalho sem aplauso. Qual autor combina?",
+   [
+    "Machado de Assis",
+    "Peter Weir",
+    "Jessé Souza"
+   ],
+   2,
+   "Ele mostra quem trabalha para os outros e não recebe reconhecimento."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "A Sociedade do Espetáculo, de Guy Debord",
+    "O Espelho, de Machado de Assis",
+    "A Hora da Estrela"
+   ],
+   0,
+   "Ela vem no texto 1. Traga algo seu."
+  ],
+  [
+   "Qual frase foge do tema?",
+   [
+    "O jovem apaga a foto que recebeu poucas curtidas",
+    "O celular cansa a vista de quem lê à noite",
+    "A cuidadora sustenta a família sem nenhum aplauso"
+   ],
+   1,
+   "O tema é a fama como valor social, e não o cansaço da tela."
+  ],
+  [
+   "Qual fecho combina com a UNESP?",
+   [
+    "O valor de uma pessoa continua de pé quando o refletor se apaga",
+    "O Congresso deve proibir as curtidas, por meio de uma lei",
+    "É preciso conscientizar os jovens"
+   ],
+   0,
+   "Responde à pergunta com uma imagem, sem a proposta do ENEM."
+  ]
+ ]
+}

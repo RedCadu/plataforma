@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 86",
+ "titulo": [
+  "Solidariedade em tempos",
+  "de indiferença"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra que manda",
+   "“Ainda nos importamos?” é uma pergunta. O texto precisa responder.",
+   "Sim, não ou em parte: tome posição já na tese."
+  ],
+  [
+   "O Bicho",
+   "No poema de Manuel Bandeira, o bicho que cata comida no lixo é um homem.",
+   "Introdução: a miséria que ninguém mais vê."
+  ],
+  [
+   "A Hora da Estrela",
+   "No romance de Clarice Lispector, as pessoas cercam Macabéa atropelada e não fazem nada.",
+   "Introdução: olhar não é o mesmo que ajudar."
+  ],
+  [
+   "Constituição Federal",
+   "Põe a sociedade livre, justa e solidária entre os objetivos da República.",
+   "Lado 1: a solidariedade é um projeto do país."
+  ],
+  [
+   "Marilena Chauí",
+   "Em Convite à Filosofia, explica como o que é social passa a parecer natural.",
+   "Lado 2, caminho A: o costume de não ver."
+  ],
+  [
+   "Sérgio Buarque de Holanda",
+   "Em Raízes do Brasil, o homem cordial age pelos laços de família e de amizade.",
+   "Lado 2, caminho B: só os de perto importam."
+  ],
+  [
+   "Milton Santos",
+   "Em Por uma Outra Globalização, critica a competitividade que afasta a compaixão.",
+   "Lado 2, caminho C: cada um por si."
+  ],
+  [
+   "Quem é mais afetado",
+   "Pessoas em situação de rua, idosos sozinhos e vítimas de desastres.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Susan Sontag e o efeito espectador já estão nos textos da prova.",
+   "Não contam como repertório seu: traga outro de fora."
+  ],
+  [
+   "Fecho",
+   "Na UNESP, feche com um caminho ligado à sua tese: ajudar também fora da tragédia.",
+   "Sem os cinco elementos do ENEM."
+  ]
+ ],
+ "palavras": [
+  "GENTILEZA",
+  "INDIFERENÇA",
+  "EMPATIA",
+  "COMPAIXÃO",
+  "CUIDADO",
+  "VIZINHO",
+  "COSTUME",
+  "CALÇADA",
+  "AJUDA"
+ ],
+ "quiz": [
+  [
+   "Qual tese responde à pergunta da banca?",
+   [
+    "A solidariedade é muito importante",
+    "Nós ainda nos importamos nas tragédias, mas esquecemos o outro na rotina",
+    "Existem pessoas solidárias e pessoas indiferentes"
+   ],
+   1,
+   "Ela toma posição e já mostra os dois lados."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "O efeito espectador",
+    "O poema O Bicho",
+    "Raízes do Brasil"
+   ],
+   0,
+   "Ele vem no texto 3. Traga algo seu."
+  ],
+  [
+   "Você escolheu o costume de não ver. Qual autor combina?",
+   [
+    "Milton Santos",
+    "Manuel Bandeira",
+    "Marilena Chauí"
+   ],
+   2,
+   "Ela explica como o problema social passa a parecer natural."
+  ],
+  [
+   "Qual cena mostra que só os de perto importam?",
+   [
+    "O morador ajuda o primo e ignora o vizinho desconhecido",
+    "O voluntário leva comida a um abrigo",
+    "A cidade inteira doa agasalhos"
+   ],
+   0,
+   "O laço pessoal decide quem recebe ajuda."
+  ],
+  [
+   "Qual fecho combina com a UNESP?",
+   [
+    "O governo deve agir, por meio de verbas, a fim de resolver tudo",
+    "É preciso ter mais amor no coração",
+    "O país será solidário quando a ajuda durar mais do que a notícia"
+   ],
+   2,
+   "Fecha a tese com uma ideia do tema, sem a proposta do ENEM."
+  ]
+ ]
+}

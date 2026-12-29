@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 87",
+ "titulo": [
+  "Consumo sustentável",
+  "no Brasil"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra que manda",
+   "Necessidade. O texto precisa provar por que o consumo tem de mudar.",
+   "Não basta dizer que o planeta sofre: mostre a causa."
+  ],
+  [
+   "Ilha das Flores",
+   "No curta de Jorge Furtado, um tomate vai da plantação ao lixão, onde há gente com fome.",
+   "Introdução: desperdício e fome lado a lado."
+  ],
+  [
+   "Vida para Consumo",
+   "Zygmunt Bauman descreve uma sociedade em que consumir define o valor de cada um.",
+   "Introdução: a compra que não nasce da necessidade."
+  ],
+  [
+   "Constituição Federal",
+   "Garante o meio ambiente equilibrado às gerações de hoje e de amanhã.",
+   "Lado 1: o cuidado já é direito e dever."
+  ],
+  [
+   "José Lutzenberger",
+   "Em Fim do Futuro?, critica o crescimento sem fim em um planeta com limite.",
+   "Lado 2, caminho A: trocar em vez de consertar."
+  ],
+  [
+   "Josué de Castro",
+   "Em Geografia da Fome, mostra que a fome nasce da desigualdade.",
+   "Lado 2, caminho B: comida boa no lixo."
+  ],
+  [
+   "Milton Santos",
+   "Em O Espaço do Cidadão, mostra o consumidor no lugar do cidadão.",
+   "Lado 2, caminho C: escolha que nem todos têm."
+  ],
+  [
+   "Quem é mais afetado",
+   "Famílias pobres, catadores e quem mora perto de lixões.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "A Agenda 2030 e a Política Nacional de Resíduos Sólidos já estão nos textos da prova.",
+   "Não contam como repertório seu."
+  ],
+  [
+   "Proposta",
+   "O Congresso cria a lei do direito ao reparo, com peças e conserto a preço justo.",
+   "Agente + ação + meio + finalidade + detalhe."
+  ]
+ ],
+ "palavras": [
+  "CONSUMO",
+  "DESCARTE",
+  "CONSERTO",
+  "RECICLAGEM",
+  "DESPERDÍCIO",
+  "EQUILÍBRIO",
+  "PLANETA",
+  "DURÁVEL",
+  "COLETA"
+ ],
+ "quiz": [
+  [
+   "Qual palavra manda nesta frase-tema?",
+   [
+    "Necessidade",
+    "Brasil",
+    "Consumo"
+   ],
+   0,
+   "Ela pede razões para o consumo mudar agora."
+  ],
+  [
+   "Qual destes NÃO conta como repertório seu?",
+   [
+    "O curta Ilha das Flores",
+    "A Política Nacional de Resíduos Sólidos",
+    "O livro Geografia da Fome"
+   ],
+   1,
+   "Ela já está no texto 2 da prova."
+  ],
+  [
+   "Você escolheu trocar em vez de consertar. Qual autor combina?",
+   [
+    "Josué de Castro",
+    "Jorge Furtado",
+    "José Lutzenberger"
+   ],
+   2,
+   "Ele critica o crescimento sem fim em um planeta com limite."
+  ],
+  [
+   "Qual frase esquece a desigualdade?",
+   [
+    "O produto sustentável costuma custar mais",
+    "Basta cada um querer para consumir bem",
+    "A coleta seletiva não chega a todos os bairros"
+   ],
+   1,
+   "Nem toda família pode escolher o que compra."
+  ],
+  [
+   "Qual proposta está completa?",
+   [
+    "As pessoas devem comprar menos",
+    "O governo precisa ajudar o planeta",
+    "As prefeituras criam bancos de alimentos, com mercados e feirantes, para a comida boa chegar à mesa, com coleta diária"
+   ],
+   2,
+   "Tem agente, ação, meio, finalidade e detalhe."
+  ]
+ ]
+}

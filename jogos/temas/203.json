@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 82",
+ "titulo": [
+  "Corpo",
+  "perfeito"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Ou. A frase pede uma escolha entre saúde e prisão.",
+   "Tese: o cuidado é saúde; a cobrança é prisão."
+  ],
+  [
+   "O mito de Narciso",
+   "Ele se apaixona pelo próprio reflexo e não consegue mais sair dali.",
+   "Introdução: preso à própria imagem."
+  ],
+  [
+   "O Retrato de Dorian Gray",
+   "No romance de Oscar Wilde, a beleza intacta esconde a corrupção da alma.",
+   "Introdução: aparência não é bem-estar."
+  ],
+  [
+   "Constituição Federal",
+   "Define a saúde como direito de todos e dever do Estado.",
+   "Lado 1: cuidar do corpo é um direito."
+  ],
+  [
+   "Michel Foucault",
+   "Em Vigiar e Punir, quem se sente observado passa a vigiar a si mesmo.",
+   "Lado 2, caminho A: o olhar que vigia."
+  ],
+  [
+   "Jurandir Freire Costa",
+   "Em O Vestígio e a Aura, analisa a identidade construída pela imagem.",
+   "Lado 2, caminho B: insegurança que dá lucro."
+  ],
+  [
+   "Ailton Krenak",
+   "Critica a ideia de uma humanidade homogênea e celebra as diferenças.",
+   "Lado 2, caminho C: um só modelo de beleza."
+  ],
+  [
+   "Quem é mais afetado",
+   "Adolescentes, sobretudo meninas, expostos à comparação nas redes.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Condenar o exercício ou quem cuida da aparência simplifica o tema.",
+   "O problema é a cobrança, e não o cuidado."
+  ],
+  [
+   "Fecho",
+   "Na UNESP, retome a escolha da tese: corpo é casa, e não vitrine.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "CORPO",
+  "ESPELHO",
+  "PADRÃO",
+  "PRISÃO",
+  "AUTOESTIMA",
+  "CUIDADO",
+  "APARÊNCIA",
+  "COBRANÇA",
+  "LIBERDADE"
+ ],
+ "quiz": [
+  [
+   "Qual palavra obriga você a tomar posição?",
+   [
+    "Ou",
+    "Corpo",
+    "Saúde"
+   ],
+   0,
+   "Ela coloca duas respostas na mesa: saúde ou prisão."
+  ],
+  [
+   "Você escolheu o olhar que vigia. Qual autor combina?",
+   [
+    "Ailton Krenak",
+    "Oscar Wilde",
+    "Michel Foucault"
+   ],
+   2,
+   "Ele mostra a pessoa que passa a controlar a si mesma."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "O mito de Narciso",
+    "O Mito da Beleza, de Naomi Wolf",
+    "Vigiar e Punir"
+   ],
+   1,
+   "Ele vem no texto 2. Traga algo seu."
+  ],
+  [
+   "Qual frase simplifica demais o tema?",
+   [
+    "Quem se cuida é sempre vaidoso",
+    "O cuidado faz bem quando não nasce do medo",
+    "A propaganda lucra com a insegurança"
+   ],
+   0,
+   "O tema critica a cobrança, e não o cuidado com a saúde."
+  ],
+  [
+   "Qual fecho combina com a UNESP?",
+   [
+    "O Ministério da Saúde deve criar um programa, por meio de verbas, para os jovens",
+    "Todos precisam se conscientizar",
+    "O corpo volta a ser casa quando o espelho deixa de ser juiz"
+   ],
+   2,
+   "Responde à pergunta com uma imagem ligada à tese."
+  ]
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 85",
+ "titulo": [
+  "O risco da",
+  "automedicação"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Implicações. O tema pede as consequências do hábito.",
+   "Mostre o que acontece depois do comprimido por conta própria."
+  ],
+  [
+   "Brás Cubas",
+   "O personagem de Machado de Assis sonha com um emplasto contra a melancolia.",
+   "Introdução: a promessa de cura fácil."
+  ],
+  [
+   "Admirável Mundo Novo",
+   "No romance de Aldous Huxley, o soma apaga qualquer desconforto.",
+   "Introdução: calar a dor não resolve a causa."
+  ],
+  [
+   "Constituição Federal",
+   "Submete a propaganda de medicamentos a restrições e a avisos sobre os riscos.",
+   "Lado 1: remédio não é produto comum."
+  ],
+  [
+   "Sérgio Buarque de Holanda",
+   "Em Raízes do Brasil, descreve o homem cordial, guiado pelo afeto.",
+   "Lado 2, caminho A: conselho de família."
+  ],
+  [
+   "Milton Santos",
+   "Em O Espaço do Cidadão, o direito depende do lugar onde se vive.",
+   "Lado 2, caminho B: consulta difícil."
+  ],
+  [
+   "Maria Rita Kehl",
+   "Em O Tempo e o Cão, analisa uma sociedade sem paciência para a espera.",
+   "Lado 2, caminho C: alívio com pressa."
+  ],
+  [
+   "Quem é mais afetado",
+   "Famílias que seguem conselhos de parentes e moradores longe do posto.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Esquecer a palavra “cultura” deixa o texto pela metade.",
+   "Mostre o costume: a tia, a bolsa, a gaveta de remédios."
+  ],
+  [
+   "Proposta",
+   "No ENEM, monte os cinco elementos: agente, ação, meio, finalidade e detalhamento.",
+   "Exemplo: plantões gratuitos de farmacêuticos no bairro."
+  ]
+ ],
+ "palavras": [
+  "REMÉDIO",
+  "DIAGNÓSTICO",
+  "CONSULTA",
+  "FARMÁCIA",
+  "ORIENTAÇÃO",
+  "COSTUME",
+  "RISCO",
+  "PRUDÊNCIA",
+  "SINTOMA"
+ ],
+ "quiz": [
+  [
+   "Qual palavra manda nesta frase-tema?",
+   [
+    "Cultura",
+    "Implicações",
+    "Brasileiro"
+   ],
+   1,
+   "Ela pede as consequências da automedicação."
+  ],
+  [
+   "Você escolheu o conselho de família. Qual autor combina?",
+   [
+    "Sérgio Buarque de Holanda",
+    "Milton Santos",
+    "Aldous Huxley"
+   ],
+   0,
+   "O homem cordial confia mais no laço de afeto do que na regra."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "O emplasto de Brás Cubas",
+    "O homem cordial",
+    "A receita retida na venda de antibióticos"
+   ],
+   2,
+   "Ela vem no texto 2. Traga algo seu."
+  ],
+  [
+   "Qual frase esquece a cultura do brasileiro?",
+   [
+    "Todo remédio é feito em laboratório",
+    "A vizinha empresta o comprimido com carinho",
+    "A gaveta da família guarda sobras de tratamentos"
+   ],
+   0,
+   "O tema pede o costume, e não a fabricação do remédio."
+  ],
+  [
+   "Qual proposta combina com o ENEM?",
+   [
+    "As pessoas precisam ter mais consciência",
+    "A dor um dia encontra a própria cura",
+    "O Ministério da Saúde deve oferecer orientação gratuita, por meio de plantões de farmacêuticos nos bairros"
+   ],
+   2,
+   "Tem agente, ação e meio. Complete com finalidade e detalhamento."
+  ]
+ ]
+}

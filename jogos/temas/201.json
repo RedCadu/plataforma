@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 80",
+ "titulo": [
+  "Ressurreição",
+  "digital"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Ou. A frase opõe duas ideias: ajuda terapêutica e alienação.",
+   "Diga qual vence, ou em que condição a ajuda vira fuga."
+  ],
+  [
+   "Orfeu e Eurídice",
+   "No mito grego, Orfeu desce ao mundo dos mortos, olha para trás e perde Eurídice de novo.",
+   "Introdução: a recusa da perda é antiga."
+  ],
+  [
+   "Ela",
+   "No filme de Spike Jonze, um homem solitário se apaixona por uma voz artificial.",
+   "Introdução: consolo e isolamento na mesma voz."
+  ],
+  [
+   "Código Civil",
+   "Protege o nome e a imagem da pessoa e permite à família defendê-los depois da morte.",
+   "Lado 1: já existe limite para o uso."
+  ],
+  [
+   "Platão",
+   "No Mito da Caverna, os prisioneiros tomam as sombras pela realidade.",
+   "Lado 2, caminho A: sombra no lugar da pessoa."
+  ],
+  [
+   "Shoshana Zuboff",
+   "Em A Era do Capitalismo de Vigilância, a experiência humana vira dado e lucro.",
+   "Lado 2, caminho B: saudade como negócio."
+  ],
+  [
+   "Ecléa Bosi",
+   "Em Memória e Sociedade, lembrar é refazer o passado, e não revivê-lo.",
+   "Lado 2, caminho C: memória inventada."
+  ],
+  [
+   "Terapêutica",
+   "Quer dizer: que ajuda a cuidar. Só é cuidado se a pessoa volta à vida com os outros.",
+   "Explique o termo antes de defender a tese."
+  ],
+  [
+   "Cuidado!",
+   "Freud, a campanha com Elis Regina e o estudo de Cambridge já estão nos textos da prova.",
+   "E não julgue quem está em luto: critique o uso sem limite."
+  ],
+  [
+   "Fecho",
+   "Na UNESP, retome a resposta: ajuda é a tecnologia que ensina a lembrar, e não a que impede a despedida.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "SAUDADE",
+  "DESPEDIDA",
+  "MEMÓRIA",
+  "AVATAR",
+  "PERDA",
+  "ALIENAÇÃO",
+  "CONSOLO",
+  "PRESENÇA",
+  "LIMITE"
+ ],
+ "quiz": [
+  [
+   "Que palavra da frase-tema pede uma posição?",
+   [
+    "Ou",
+    "Digital",
+    "Ajuda"
+   ],
+   0,
+   "Ela opõe ajuda terapêutica e alienação."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "Orfeu e Eurídice",
+    "Memória e Sociedade",
+    "Luto e melancolia, de Freud"
+   ],
+   2,
+   "Ele vem no texto 3. Traga algo seu."
+  ],
+  [
+   "Você escolheu “memória inventada”. Qual autora combina?",
+   [
+    "Shoshana Zuboff",
+    "Ecléa Bosi",
+    "Clarice Lispector"
+   ],
+   1,
+   "Ela mostra que lembrar é um trabalho dos vivos."
+  ],
+  [
+   "O que “alienação” quer dizer neste tema?",
+   [
+    "Vida fora da realidade, presa à cópia",
+    "Medo de computador",
+    "Falta de internet"
+   ],
+   0,
+   "A pessoa troca a convivência real pela simulação."
+  ],
+  [
+   "Qual fecho combina com a UNESP?",
+   [
+    "O Ministério deve distribuir aplicativos, por meio de verbas",
+    "A tecnologia é boa e ruim",
+    "Lembrar cura, mas só quando a tela se apaga e a despedida acontece"
+   ],
+   2,
+   "Responde à oposição do tema e fecha a tese."
+  ]
+ ]
+}

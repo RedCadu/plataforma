@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 81",
+ "titulo": [
+  "IA e",
+  "humanidade"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Pode. A pergunta pede resposta e aceita uma condição.",
+   "Tese: sim, quando a IA pensa, cria e sente por nós."
+  ],
+  [
+   "Frankenstein",
+   "No romance de Mary Shelley, Victor cria um ser e depois o abandona.",
+   "Introdução: quem cria a máquina responde por ela."
+  ],
+  [
+   "Ela",
+   "No filme de Spike Jonze, um homem solitário se apaixona por um sistema de IA.",
+   "Introdução: a voz da máquina no lugar das pessoas."
+  ],
+  [
+   "Lei Geral de Proteção de Dados",
+   "Permite pedir a revisão de uma decisão tomada só pela máquina.",
+   "Lado 1: a pessoa ainda tem a palavra."
+  ],
+  [
+   "Nicholas Carr",
+   "Em A Gaiola de Vidro, mostra que a capacidade sem exercício enfraquece.",
+   "Lado 2, caminho A: pensar terceirizado."
+  ],
+  [
+   "Antonio Candido",
+   "Em O Direito à Literatura, defende que a literatura humaniza.",
+   "Lado 2, caminho B: criação sem criador."
+  ],
+  [
+   "Christian Dunker",
+   "Em Reinvenção da Intimidade, analisa os vínculos na vida digital.",
+   "Lado 2, caminho C: companhia programada."
+  ],
+  [
+   "Quem é mais afetado",
+   "Estudantes que copiam respostas e pessoas sozinhas que só conversam com a máquina.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Escrever só sobre o emprego perdido para o robô foge da pergunta.",
+   "A frase fala de humanidade: pensar, criar e conviver."
+  ],
+  [
+   "Fecho",
+   "Na UNESP, retome a resposta da tese: a máquina ajuda, mas não vive por nós.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "HUMANIDADE",
+  "AUTONOMIA",
+  "RACIOCÍNIO",
+  "EMPATIA",
+  "CRIAÇÃO",
+  "VÍNCULO",
+  "MÁQUINA",
+  "ESCUTA",
+  "LIMITE"
+ ],
+ "quiz": [
+  [
+   "O que a pergunta do tema exige de você?",
+   [
+    "Contar a história da inteligência artificial",
+    "Listar os aplicativos mais usados",
+    "Responder se a IA pode nos desumanizar"
+   ],
+   2,
+   "Tema em forma de pergunta pede tese em forma de resposta."
+  ],
+  [
+   "Você escolheu a criação sem criador. Qual autor combina?",
+   [
+    "Antonio Candido",
+    "Nicholas Carr",
+    "Mary Shelley"
+   ],
+   0,
+   "Ele defende que a literatura desenvolve a reflexão e a emoção."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "O filme Ela",
+    "Hannah Arendt e a banalidade do mal",
+    "A Lei Geral de Proteção de Dados"
+   ],
+   1,
+   "Ela vem no texto 2. Traga algo seu."
+  ],
+  [
+   "Qual tese responde à pergunta?",
+   [
+    "A tecnologia está presente no mundo inteiro",
+    "A IA desumaniza quando substitui o pensamento e o vínculo",
+    "Existem opiniões diferentes sobre o assunto"
+   ],
+   1,
+   "Ela toma posição e já anuncia os argumentos."
+  ],
+  [
+   "Qual fecho combina com a UNESP?",
+   [
+    "O governo deve, por meio de verbas, distribuir robôs às escolas",
+    "É preciso conscientizar a população",
+    "A máquina pode escrever a carta, mas só a pessoa sente saudade ao assiná-la"
+   ],
+   2,
+   "Retoma a tese com uma imagem, sem montar a proposta do ENEM."
+  ]
+ ]
+}

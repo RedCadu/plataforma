@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 89",
+ "titulo": [
+  "Esporte contra",
+  "o capacitismo"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra que manda",
+   "Papel. O texto precisa dizer o que o esporte faz contra o capacitismo.",
+   "O esporte é o centro, e não um exemplo solto."
+  ],
+  [
+   "Feliz Ano Velho",
+   "Marcelo Rubens Paiva narra a vida depois do acidente que o deixou tetraplégico.",
+   "Introdução: a pessoa não se resume à deficiência."
+  ],
+  [
+   "Extraordinário",
+   "No filme, Auggie é julgado pelo rosto antes de ser conhecido.",
+   "Introdução: o preconceito começa no olhar."
+  ],
+  [
+   "Lei Brasileira de Inclusão",
+   "Garante o esporte em igualdade de oportunidades.",
+   "Lado 1: jogar e competir já é direito."
+  ],
+  [
+   "Debora Diniz",
+   "Em O que é Deficiência, mostra que a exclusão vem das barreiras da sociedade.",
+   "Lado 2, caminho A: fora do jogo na escola."
+  ],
+  [
+   "Chimamanda Ngozi Adichie",
+   "Em O Perigo de uma História Única, mostra como a versão repetida vira estereótipo.",
+   "Lado 2, caminho B: herói ou coitado."
+  ],
+  [
+   "Jessé Souza",
+   "Em A Ralé Brasileira, critica o mérito que esconde a desigualdade.",
+   "Lado 2, caminho C: talento sem apoio."
+  ],
+  [
+   "Quem é mais afetado",
+   "Alunos com deficiência fora da aula e atletas sem patrocínio.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Escrever “apesar da deficiência, ele venceu” repete o capacitismo.",
+   "Escreva pessoa com deficiência, e nunca portador."
+  ],
+  [
+   "Fecho",
+   "Na UEMS, feche com um caminho ligado à tese: todos em quadra desde a escola.",
+   "Sem os cinco elementos do ENEM."
+  ]
+ ],
+ "palavras": [
+  "ESPORTE",
+  "INCLUSÃO",
+  "ATLETA",
+  "BARREIRA",
+  "RESPEITO",
+  "QUADRA",
+  "TREINO",
+  "PRECONCEITO",
+  "TALENTO"
+ ],
+ "quiz": [
+  [
+   "O que a palavra “papel” pede?",
+   [
+    "O que o esporte pode fazer contra o capacitismo",
+    "A história dos Jogos Paralímpicos",
+    "Uma lista de atletas famosos"
+   ],
+   0,
+   "Ela pede a função do esporte na mudança."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "O livro Feliz Ano Velho",
+    "O primeiro lugar no Mundial de Atletismo Paralímpico",
+    "O livro A Ralé Brasileira"
+   ],
+   1,
+   "Ele vem no texto 3. Traga algo seu."
+  ],
+  [
+   "Você escolheu herói ou coitado. Qual autora combina?",
+   [
+    "Debora Diniz",
+    "Anahí Guedes de Mello",
+    "Chimamanda Ngozi Adichie"
+   ],
+   2,
+   "Ela mostra como uma história única cria estereótipo."
+  ],
+  [
+   "Qual frase repete o capacitismo?",
+   [
+    "O atleta treinou quatro anos para a prova",
+    "Mesmo na cadeira de rodas, ele é um exemplo de alegria",
+    "A escola adaptou a regra do jogo"
+   ],
+   1,
+   "Ela trata a vida comum como façanha."
+  ],
+  [
+   "Qual fecho combina com a UEMS?",
+   [
+    "O Ministério do Esporte deve agir, por meio de verbas, a fim de resolver",
+    "É preciso conscientizar a população",
+    "O esporte vence o preconceito quando a aula tem lugar para todos os alunos"
+   ],
+   2,
+   "Fecha a tese com um caminho concreto, sem a proposta do ENEM."
+  ]
+ ]
+}

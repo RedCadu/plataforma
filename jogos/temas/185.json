@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 88",
+ "titulo": [
+  "Corrupção e",
+  "democracia"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra que manda",
+   "Impactos. O texto precisa mostrar o que a corrupção provoca na democracia.",
+   "Efeito, e não lista de escândalos."
+  ],
+  [
+   "O Auto da Compadecida",
+   "Na peça de Ariano Suassuna, a regra do enterro muda quando aparece dinheiro.",
+   "Introdução: a regra que se dobra ao interesse."
+  ],
+  [
+   "Ensaio sobre a Lucidez",
+   "No romance de José Saramago, a maioria da capital vota em branco.",
+   "Introdução: a confiança abalada esvazia o voto."
+  ],
+  [
+   "Lei de Improbidade Administrativa",
+   "Pune quem desvia dinheiro público, até com a perda da função.",
+   "Lado 1: o país já tem como cobrar."
+  ],
+  [
+   "Raymundo Faoro",
+   "Em Os Donos do Poder, mostra o que é público a serviço de interesses privados.",
+   "Lado 2, caminho A: o público tratado como privado."
+  ],
+  [
+   "Gilberto Dimenstein",
+   "Em O Cidadão de Papel, há direitos que existem na lei e não chegam à vida.",
+   "Lado 2, caminho B: direito que some no caminho."
+  ],
+  [
+   "Paulo Freire",
+   "Em Pedagogia da Autonomia, critica a ideia de que nada pode mudar.",
+   "Lado 2, caminho C: descrença que afasta."
+  ],
+  [
+   "Quem é mais afetado",
+   "Quem depende da creche, da escola e do posto de saúde públicos.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Não cite partido, político nem governo. Fale do problema e das instituições.",
+   "A redação analisa, não faz campanha."
+  ],
+  [
+   "Proposta",
+   "A Controladoria-Geral da União e as prefeituras publicam cada obra em um painel simples.",
+   "Agente + ação + meio + finalidade + detalhe."
+  ]
+ ],
+ "palavras": [
+  "CORRUPÇÃO",
+  "DEMOCRACIA",
+  "CONFIANÇA",
+  "CIDADANIA",
+  "DESVIO",
+  "DIREITO",
+  "CONTROLE",
+  "ELEITOR",
+  "DENÚNCIA"
+ ],
+ "quiz": [
+  [
+   "O que a palavra “impactos” pede?",
+   [
+    "Uma lista de escândalos",
+    "Os efeitos da corrupção na democracia",
+    "A história da corrupção no mundo"
+   ],
+   1,
+   "O foco é o que ela provoca."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "Os Donos do Poder",
+    "O Auto da Compadecida",
+    "A Lei da Ficha Limpa"
+   ],
+   2,
+   "Ela vem no texto 2. Traga algo seu."
+  ],
+  [
+   "Você escolheu o público tratado como privado. Qual autor combina?",
+   [
+    "Raymundo Faoro",
+    "Paulo Freire",
+    "José Saramago"
+   ],
+   0,
+   "Ele mostra o Estado a serviço de interesses particulares."
+  ],
+  [
+   "Qual frase prejudica o texto?",
+   [
+    "O desvio deixa o posto sem remédio",
+    "Todo político é igual, e nada vai mudar",
+    "A fiscalização protege o dinheiro de todos"
+   ],
+   1,
+   "É generalização, e desistir também enfraquece a democracia."
+  ],
+  [
+   "Qual proposta está completa?",
+   [
+    "Os tribunais de contas acompanham a verba até a entrega, com visitas de surpresa, para o imposto virar serviço, e publicam um relatório",
+    "Acabar com a corrupção de uma vez",
+    "A população precisa votar melhor"
+   ],
+   0,
+   "Tem agente, ação, meio, finalidade e detalhe."
+  ]
+ ]
+}

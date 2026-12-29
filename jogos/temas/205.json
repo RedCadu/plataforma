@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 84",
+ "titulo": [
+  "Excesso de",
+  "informação"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra-chave",
+   "Ou. A frase pede que você escolha: conscientes ou confusos.",
+   "Tese: sem critério, o excesso confunde."
+  ],
+  [
+   "Funes, o Memorioso",
+   "No conto de Jorge Luis Borges, Funes lembra tudo, mas quase não consegue pensar.",
+   "Introdução: guardar não é compreender."
+  ],
+  [
+   "Fahrenheit 451",
+   "No romance de Ray Bradbury, fatos soltos dão a sensação de saber.",
+   "Introdução: parecer informado não basta."
+  ],
+  [
+   "Lei de Acesso à Informação",
+   "Obriga o poder público a divulgar informações e a responder ao cidadão.",
+   "Lado 1: a informação fortalece a cidadania."
+  ],
+  [
+   "Milton Santos",
+   "Critica a informação manipulada, que confunde em lugar de esclarecer.",
+   "Lado 2, caminho A: notícia demais, clareza de menos."
+  ],
+  [
+   "Eli Pariser",
+   "Em O Filtro Invisível, o algoritmo escolhe o que vemos sem avisar.",
+   "Lado 2, caminho B: a bolha parece o mundo."
+  ],
+  [
+   "Paulo Freire",
+   "Defende que ensinar não é transferir conhecimento.",
+   "Lado 2, caminho C: resposta sem pergunta."
+  ],
+  [
+   "Quem é mais afetado",
+   "Quem se informa só pelo celular, entre grupos, vídeos curtos e áudios sem autor.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "Escrever só sobre notícia falsa estreita o tema.",
+   "A frase fala de excesso: até a notícia verdadeira pode confundir."
+  ],
+  [
+   "Fecho",
+   "Na UNESP, retome a escolha: consciência pede critério, e não quantidade.",
+   "Sem agente, ação e meio: aqui não é ENEM."
+  ]
+ ],
+ "palavras": [
+  "EXCESSO",
+  "CRITÉRIO",
+  "CONFUSÃO",
+  "CLAREZA",
+  "CONSCIÊNCIA",
+  "BOATO",
+  "BOLHA",
+  "FONTE",
+  "DÚVIDA"
+ ],
+ "quiz": [
+  [
+   "Qual é o centro desta frase-tema?",
+   [
+    "A história do jornal",
+    "O preço da internet",
+    "O excesso de informação"
+   ],
+   2,
+   "O tema fala do volume, e não só da mentira."
+  ],
+  [
+   "Você escolheu a resposta sem pergunta. Qual autor combina?",
+   [
+    "Ray Bradbury",
+    "Paulo Freire",
+    "Eli Pariser"
+   ],
+   1,
+   "Ele defende uma escola que constrói conhecimento, em vez de transferir."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "O termo infodemia, da Organização Mundial da Saúde",
+    "O conto Funes, o Memorioso",
+    "A Lei de Acesso à Informação"
+   ],
+   0,
+   "Ele vem no texto 1. Traga algo seu."
+  ],
+  [
+   "Qual tese responde à pergunta?",
+   [
+    "A informação circula muito rápido",
+    "Há pontos positivos e negativos",
+    "Estamos mais confusos, porque recebemos muito e questionamos pouco"
+   ],
+   2,
+   "Ela escolhe um lado e explica o motivo."
+  ],
+  [
+   "Qual fecho combina com a UNESP?",
+   [
+    "O Ministério da Educação deve, por meio de cursos, treinar os professores",
+    "Quem aprende a escolher a fonte lê menos manchetes e entende mais o mundo",
+    "É preciso conscientizar a todos"
+   ],
+   1,
+   "Retoma a tese sem montar a proposta do ENEM."
+  ]
+ ]
+}

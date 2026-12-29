@@ -1,0 +1,123 @@
+{
+ "tag": "Tema para casa 90",
+ "titulo": [
+  "Inteligência artificial",
+  "na medicina"
+ ],
+ "dica": "Use essas palavras para variar o vocabulário do texto.",
+ "cartoes": [
+  [
+   "A palavra que manda",
+   "Entre. A frase pede os benefícios e os riscos para o paciente.",
+   "O texto precisa dos dois lados."
+  ],
+  [
+   "O Alienista",
+   "No conto de Machado de Assis, o médico confia cegamente na própria teoria e erra com a vila inteira.",
+   "Introdução: certeza demais faz vítimas."
+  ],
+  [
+   "Ela",
+   "No filme de Spike Jonze, a máquina fala tão bem que parece sentir.",
+   "Introdução: parecer humano não é ser humano."
+  ],
+  [
+   "Lei Geral de Proteção de Dados",
+   "Trata a informação de saúde como dado sensível.",
+   "Lado 1: dá para usar a tecnologia com proteção."
+  ],
+  [
+   "Miguel Nicolelis",
+   "Em O Verdadeiro Criador de Tudo, defende que nenhuma máquina supera o cérebro humano.",
+   "Lado 2, caminho A: erro com cara de certeza."
+  ],
+  [
+   "Shoshana Zuboff",
+   "Em A Era do Capitalismo de Vigilância, mostra a vida transformada em dados à venda.",
+   "Lado 2, caminho B: prontuário no chat."
+  ],
+  [
+   "Darcy Ribeiro",
+   "Em O Povo Brasileiro, descreve um país de muitas origens e modos de viver.",
+   "Lado 2, caminho C: paciente fora do padrão."
+  ],
+  [
+   "Quem é mais afetado",
+   "Pacientes graves e quem depende de um plantão lotado.",
+   "A lente social da frase."
+  ],
+  [
+   "Cuidado!",
+   "O alerta da Organização Mundial da Saúde já está nos textos da prova.",
+   "Não conta como repertório seu."
+  ],
+  [
+   "Fecho",
+   "Na FAMEMA, feche com um caminho ligado à tese: a máquina sugere, e o médico confere.",
+   "Sem os cinco elementos do ENEM."
+  ]
+ ],
+ "palavras": [
+  "MÉDICO",
+  "PACIENTE",
+  "SIGILO",
+  "CONSULTA",
+  "ALGORITMO",
+  "CONFIANÇA",
+  "DIAGNÓSTICO",
+  "CUIDADO",
+  "ESCUTA"
+ ],
+ "quiz": [
+  [
+   "O que a palavra “entre” pede neste tema?",
+   [
+    "Só os riscos",
+    "Os benefícios e os riscos",
+    "Só os benefícios"
+   ],
+   1,
+   "Um lado só deixa a frase pela metade."
+  ],
+  [
+   "Qual destes já está nos textos da prova?",
+   [
+    "O conto O Alienista",
+    "O livro O Povo Brasileiro",
+    "O alerta da Organização Mundial da Saúde"
+   ],
+   2,
+   "Ele vem no texto 2. Traga algo seu."
+  ],
+  [
+   "Você escolheu o prontuário no chat. Qual autora combina?",
+   [
+    "Shoshana Zuboff",
+    "Clarice Lispector",
+    "Marilena Chauí"
+   ],
+   0,
+   "Ela mostra dados pessoais transformados em lucro."
+  ],
+  [
+   "Qual tese cobre a frase inteira?",
+   [
+    "A inteligência artificial vai acabar com os médicos",
+    "A tecnologia é o futuro",
+    "A ferramenta ajuda o médico, desde que ele confira cada resposta"
+   ],
+   2,
+   "Ela traz o benefício, o risco e a condição."
+  ],
+  [
+   "Qual fecho combina com a FAMEMA?",
+   [
+    "A tecnologia só cura quando a última palavra continua com quem examina",
+    "O Ministério da Saúde deve agir, por meio de verbas, a fim de resolver",
+    "É preciso conscientizar os médicos"
+   ],
+   0,
+   "Fecha a tese com uma ideia do tema, sem a proposta do ENEM."
+  ]
+ ]
+}
