@@ -10,8 +10,10 @@ const Banco=(()=>{
  return Object.assign(B,{quandoFalhar:f=>falha=f,cliente:()=>sb,
   entra:async()=>{const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2');
    sb=createClient('https://bdccqqxdxtnlisranqpn.supabase.co','sb_publishable_b2xnEQAgIxQCyKGUThmE_w_EYLo8jpV');
-   const {data:{session}}=await sb.auth.getSession();if(!session)return false;
-   const p=dado(await sb.from('perfis').select('id,nome,papel,tipo,foto_path').eq('id',session.user.id).single());
+   const {data:{session}}=await sb.auth.getSession();if(!session)return false;let quem=session.user.id;
+   /* o professor em "Ver como aluno": o aluno de exemplo, sem gravar nada */
+   let ex=false;try{ex=sessionStorage.getItem('ver-exemplo')==='1'}catch(_){}if(ex){const t=await (await import('/entrada/exemplo.js')).troca(sb,session);sb=t.sb;quem=t.id}
+   const p=dado(await sb.from('perfis').select('id,nome,papel,tipo,foto_path').eq('id',quem).single());
    Object.assign(eu,{id:p.id,papel:p.papel,prof:p.papel==='professor',tipo:p.tipo,foto:p.foto_path||null});
    eu.nome=eu.prof?'Cadu':(p.nome||'').trim().split(' ')[0].toLowerCase().replace(/^./,x=>x.toUpperCase())||'Aluno';return true},
   abre:async id=>{const [t,x,mt,mk,meu,q]=await Promise.all([sb.from('temas').select('id,titulo,ordem,publicado,liberado_em,prazo_dias,curso_id').eq('id',id).maybeSingle(),sb.from('tema_textos').select('*').eq('tema_id',id).maybeSingle(),sb.from('materiais').select('*').eq('tema_id',id),sb.from('pp_marcas').select('video,tipo').eq('aluno_id',eu.id),sb.rpc('tema_meu',{p_tema:id}),sb.rpc('rk_quadro')]);

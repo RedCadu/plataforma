@@ -9,8 +9,10 @@ const Banco=(()=>{
  return{eu,cliente:()=>sb,quandoFalhar:f=>falha=f,
   abre:async()=>{const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2');
    sb=createClient('https://bdccqqxdxtnlisranqpn.supabase.co','sb_publishable_b2xnEQAgIxQCyKGUThmE_w_EYLo8jpV');
-   const {data:{session}}=await sb.auth.getSession();if(!session)return false;
-   const [p,x]=await Promise.all([sb.from('perfis').select('id,nome,papel').eq('id',session.user.id).single(),sb.from('pp_marcas').select('video,tipo').eq('aluno_id',session.user.id)]);
+   const {data:{session}}=await sb.auth.getSession();if(!session)return false;let quem=session.user.id;
+   /* o professor em "Ver como aluno": o aluno de exemplo, sem gravar nada */
+   let ex=false;try{ex=sessionStorage.getItem('ver-exemplo')==='1'}catch(_){}if(ex){const t=await (await import('/entrada/exemplo.js')).troca(sb,session);sb=t.sb;quem=t.id}
+   const [p,x]=await Promise.all([sb.from('perfis').select('id,nome,papel').eq('id',quem).single(),sb.from('pp_marcas').select('video,tipo').eq('aluno_id',quem)]);
    if(p.error)throw p.error;if(x.error)throw x.error;
    eu.id=p.data.id;eu.papel=p.data.papel;eu.prof=p.data.papel==='professor';eu.nome=eu.prof?'Cadu':(p.data.nome||'').trim().split(' ')[0].toLowerCase().replace(/^./,x=>x.toUpperCase())||'Aluno';
    for(const r of x.data)if(m[r.tipo])m[r.tipo].add(r.video);return true},

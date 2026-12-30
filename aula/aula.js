@@ -21,12 +21,12 @@ const pulo=()=>{const x=$('encosta');x.classList.remove('pulo');void x.offsetWid
 const ABAS=['antes','aula','depois'],GA='rc-aula-aba-'+P;
 function aba(n,alvo){for(const a of ABAS){$(a).hidden=a!==n;$('ab-'+a).setAttribute('aria-selected',a===n)}try{sessionStorage.setItem(GA,n)}catch(_){}
  if(alvo)requestAnimationFrame(()=>$(alvo).scrollIntoView({block:'center'}))}
-document.querySelectorAll('[data-aba]').forEach(b=>b.onclick=()=>{aba(b.dataset.aba);scrollTo({top:document.querySelector('.painel:not([hidden])').offsetTop-78})});
+document.querySelectorAll('[data-aba]').forEach(b=>b.onclick=()=>{aba(b.dataset.aba);scrollTo({top:document.querySelector('.painel:not([hidden])').offsetTop-document.querySelector('.topo').offsetHeight-8})});
 const vai=k=>k==='ver'?aba('antes','tela'):k==='escolher'?aba('aula','caminhos'):aba('depois',{ler:'parBt',jogar:'jgo',escrever:'tarT'}[k]);
 
 function cabeTit(){const h=$('tit');if(!h)return;h.style.fontSize='';const w=h.clientWidth,s=h.scrollWidth;if(w&&s>w+1)h.style.fontSize=Math.floor(parseFloat(getComputedStyle(h).fontSize)*w/s)+'px'}
 function monta(){
- document.title=D.curso+' · Aula '+D.n+' · '+D.titulo;$('volta').href='/aluno#'+(eu.prof&&!COMO?'cursos':'cursos');$('cursoT').textContent=D.curso;
+ document.title=D.curso+' · Aula '+D.n+' · '+D.titulo;if(eu.prof)$('ini').href=$('casa').href=COMO?'/aluno#aluno-pres/inicio':'/aluno#painel';$('cursoT').textContent=D.curso;
  $('selos').innerHTML='<span class="selo lar">Aula '+D.n+'</span><span class="selo">Curso online '+esc(D.curso)+'</span>';$('tit').textContent=D.titulo;window.ResizeObserver&&new ResizeObserver(cabeTit).observe($('tit').parentElement);document.fonts&&document.fonts.load('100px Anton').then(cabeTit,()=>{});$('frase').innerHTML=D.frase;$('encosta').setAttribute('aria-label',D.arte);
  for(let n=0;n<6;n++){const i=E('img');i.src=P+'/i/enc'+n+'.webp';i.alt='';$('encosta').append(i)}
  ET.forEach(([k,t])=>{const b=E('button','','<i></i>'+t);b.onclick=()=>vai(k);$('passos').append(b)});$('seguir').onclick=()=>{const f=falta();vai(f?f[0]:'escrever')};
@@ -77,8 +77,10 @@ const dados=()=>new Promise((ok,no)=>{const s=document.createElement('script');s
 async function comeca(){
  try{const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2');
   sb=createClient('https://bdccqqxdxtnlisranqpn.supabase.co','sb_publishable_b2xnEQAgIxQCyKGUThmE_w_EYLo8jpV');
-  const {data:{session}}=await sb.auth.getSession();if(!session){location.replace('/aluno');return}
-  const p=dado(await sb.from('perfis').select('id,papel').eq('id',session.user.id).single());eu={id:p.id,prof:p.papel==='professor',aluno:p.papel==='aluno'};
+  const {data:{session}}=await sb.auth.getSession();if(!session){location.replace('/aluno');return}let quem=session.user.id;
+  /* o professor em "Ver como aluno": o aluno de exemplo, sem gravar nada */
+  let ex=false;try{ex=sessionStorage.getItem('ver-exemplo')==='1'}catch(_){}if(ex){const t=await (await import('/entrada/exemplo.js')).troca(sb,session);sb=t.sb;quem=t.id}
+  const p=dado(await sb.from('perfis').select('id,papel').eq('id',quem).single());eu={id:p.id,prof:p.papel==='professor',aluno:p.papel==='aluno'};
   PG=P?dado(await sb.from('aula_paginas').select('*').eq('pagina',P).maybeSingle()):null;
   if(!PG||(!PG.liberada&&(eu.aluno||COMO)))return para('Esta aula ainda não foi liberada.','Voltar para os cursos','/aluno#cursos');
   AU=dado(await sb.from('aulas').select('id,youtube_id,titulo').eq('id',PG.aula_id).maybeSingle());
