@@ -30,6 +30,6 @@ window.TEMA={
  lenteFrase:'<mark class="m1">Caminhos</mark> para garantir o direito à moradia <b>segura</b> às <mark class="m2">populações periféricas</mark> diante dos desastres climáticos no Brasil',
  lentes:[['Cognitivo','O que a frase pede?','Caminhos para garantir moradia segura diante das chuvas extremas.'],['Social','Quem é mais afetado?','Moradores de periferias, encostas e margens de rios.'],['Emocional','Que valores estão em jogo?','Segurança, dignidade e direito à cidade.']],
  lados:['O Brasil já tem bases para a moradia segura','A periferia segue exposta ao desastre'],
- lado1:'Constituição: a cidade para todos',mapaImg:'cortico',
+ lado1:'Constituição: a cidade para todos',mapaImg:'cortico',escala:{dimenstein:'d',krenak:'k'},
  autores:AUTORES,caminhos:CAMINHOS,paragrafo:PARAGRAFO};
 }

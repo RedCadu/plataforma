@@ -9,9 +9,11 @@ const NIVEIS=[['Bronze',0,0],['Prata',400,5],['Ouro',1000,12],['Mestre da Redaç
 const ET=[['ler','Ler'],['ver','Assistir'],['escolher','Escolher'],['jogar','Jogar'],['escrever','Escrever']];
 const FALTA={ler:'Falta ler a proposta',ver:'Falta assistir a um vídeo',escolher:'Falta escolher o caminho',jogar:'Falta jogar',escrever:'Falta escrever'};
 const ROM=['I','II','III','IV','V','VI'];
+/* temas no modelo de cards (tema/modelo.js): ct é a página em cards; sem ela, vale a página em três abas */
+const CT=(window.CARTAS||[]).includes(ID);let ct=null;if(CT)FALTA.escolher='Falta escolher a causa';const CAM=t=>ct?t.replace(/caminho/g,'causa').replace(/Caminho/g,'Causa'):t;
 let D,VIDEOS=[],presencial=false,prof=false,meu=()=>Banco.meu;
 /* aviso curto: aparece por cima, mesmo com uma folha ou vídeo aberto */
-let tA;const aviso=t=>{const a=$('aviso');(document.querySelector('dialog[open]')||document.body).append(a);a.textContent=t;void a.offsetWidth;a.classList.add('on');clearTimeout(tA);tA=setTimeout(()=>a.classList.remove('on'),2600)};
+let tA;const aviso=t=>{const a=$('aviso');([...document.querySelectorAll('dialog[open]')].pop()||document.body).append(a);a.textContent=t;void a.offsetWidth;a.classList.add('on');clearTimeout(tA);tA=setTimeout(()=>a.classList.remove('on'),2600)};
 
 /* ---------- folhas: o botão "voltar" do celular fecha a folha, não a página ---------- */
 let pula=null;try{history.scrollRestoration='manual'}catch(_){}
@@ -44,7 +46,7 @@ function online(a){const m=meu().online||0,t=m<60?m+' min':Math.floor(m/60)+' h 
 
 /* ---------- abas ---------- */
 const ABAS=['antes','aula','depois'],GA='rc-tema-aba-'+ID;
-function aba(n,alvo){for(const a of ABAS){$(a).hidden=a!==n;$('ab-'+a).setAttribute('aria-selected',a===n)}try{sessionStorage.setItem(GA,n)}catch(_){}
+function aba(n,alvo){if(ct)return ct.vai(n,alvo);for(const a of ABAS){$(a).hidden=a!==n;$('ab-'+a).setAttribute('aria-selected',a===n)}try{sessionStorage.setItem(GA,n)}catch(_){}
  if(alvo)requestAnimationFrame(()=>$(alvo).scrollIntoView({block:'center'}))}
 document.querySelectorAll('[data-aba]').forEach(b=>b.onclick=()=>{aba(b.dataset.aba);scrollTo({top:document.querySelector('.painel:not([hidden])').offsetTop-document.querySelector('.topo').offsetHeight-8})});
 function vai(k){if(k==='ler')return proposta();if(k==='ver'){aba('antes');return toca(VIDEOS.find(v=>!Banco.visto(v.id))||VIDEOS[0])}if(k==='escolher')return aba('aula','caminhos');if(k==='jogar')return jogos();aba('depois','btEscr')}
@@ -68,7 +70,7 @@ function monta(){
  $('lenteF').innerHTML=D.lenteFrase;$('lentes').innerHTML=D.lentes.map((l,i)=>'<div class="l'+(i+1)+'"><small>'+l[0]+'</small><b>'+l[1]+'</b><p>'+l[2]+'</p></div>').join('');
  $('lados').innerHTML=D.lados.map((l,i)=>'<div'+(i?' class="esc"':'')+'><span class="selo">Lado '+(i+1)+'</span><b>'+l+'</b></div>').join('');
  D.autores.forEach((a,i)=>{const b=E('button','au '+a.c,'<img src="'+ID+'/i/'+a.o+'.webp" alt="" loading="lazy"><span class="selo">'+a.p+'</span><b>'+a.a+'</b><small>'+a.b+'</small><span class="r">'+a.r+'</span>');b.dataset.i=i;
-  b.onclick=()=>folha(a.a,'<img src="'+ID+'/i/'+a.o+'.webp" alt="" class="auI"><p><b>'+a.b+'</b></p><p>'+a.m+'</p><p class="rel"><b>Relação com o tema</b><br>'+a.r+'</p><p class="nota">Onde entra: '+a.p+'.</p>');$('autores').append(b)});
+  b.onclick=()=>folha(a.a,'<img src="'+ID+'/i/'+a.o+'.webp" alt="" class="auI"><p><b>'+a.b+'</b></p><p>'+a.m+'</p><p class="rel"><b>Relação com o tema</b><br>'+a.r+'</p><p class="nota">Onde entra: '+CAM(a.p)+'.</p>');$('autores').append(b)});
  if(D.fecho)$('camP').textContent='Toque em um. O autor e o fecho vêm junto.';
  paragrafo();$('btJogo').onclick=jogos;$('btEscr').onclick=()=>{if(meu().escreveu)return location.href=fora('minhas');try{sessionStorage.setItem('tema-enviar',ID)}catch(_){}location.href=fora('enviar')};
  $('xpBt').onclick=()=>aba('depois','secRank');$('sugere').hidden=false;$('sugere').onclick=sugestao;
@@ -79,23 +81,23 @@ async function midias(){const M=Banco.materiais,mp=await Banco.link(M.mapa);$('m
  const ga=await Banco.link(M.gabarito);$('sGab').hidden=!ga;if(ga)$('gab').href=ga;
  const um=async(x,t)=>{if(!x)return'';if(x.youtube_id)return'<div><b>'+t+'</b><iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(x.youtube_id)+'?rel=0" allowfullscreen title="'+t+'"></iframe></div>';const u=await Banco.link(x);if(!u)return'';return'<div><b>'+t+'</b>'+(/\.(mp3|m4a|wav|ogg|webm)$/i.test(x.path)&&!/video/.test(x.path)?'<audio controls preload="none" src="'+esc(u)+'"></audio>':'<video controls playsinline preload="metadata" src="'+esc(u)+'"></video>')+'</div>'};
  const a=await um(M.video_intro,'Introdução ao tema'),r=await um(M.video_repertorio,'Repertórios do tema'),au=await um(M.audio,'Dicas para escrever este tema');
- $('sIntro').hidden=!a;$('mIntro').innerHTML=a;$('sRep').hidden=!(r||au);$('mRep').innerHTML=r+au}
+ $('sIntro').hidden=!a;$('mIntro').innerHTML=a;$('sRep').hidden=!(r||au);$('mRep').innerHTML=r+au;if(ct)ct.pinta()}
 
 /* ---------- proposta ---------- */
 const artigo=(t,k)=>'<article class="tx" id="tx'+k+'"><h3>Texto '+ROM[k]+'</h3>'+t.html+(t.fonte?'<small>('+esc(t.fonte)+')</small>':'')+'</article>';
 /* uma ideia abre só o texto dela; o botão abre todos, com o comando da proposta */
 function umTexto(k){const X=Banco.textos.textos,t=X[k];folha(D.textos[k]||'Texto '+ROM[k],artigo(t,k)+'<div class="fBt"><button class="bt" id="verTodos">Abrir todos os textos</button>'+(X[k+1]?'<button class="bt cl" id="proxT">Próximo texto</button>':'')+'</div>');$('verTodos').onclick=()=>proposta();if($('proxT'))$('proxT').onclick=()=>umTexto(k+1)}
 function proposta(){const x=Banco.textos;if(!x)return aviso('A proposta ainda não abriu.');
- folha('Proposta, '+(x.estilo||'').replace(/^E/,'e'),(x.textos||[]).map(artigo).join('')+'<article class="tx"><h3>Proposta de redação</h3><p>'+esc(x.comando)+'</p><p class="temaP">'+esc(x.tema||Banco.tema.titulo)+'</p></article><div class="fBt"><button class="bt" id="jaLi">'+(feita('ler')?'Fechar':'Já li')+'</button><button class="bt cl" id="impr">Imprimir</button></div>');
- $('jaLi').onclick=()=>{fechaD($('folha'));if(!feita('ler'))marca('leu',null,D.ganhos.leu)};$('impr').onclick=()=>print()}
+ folha('Proposta, '+(x.estilo||'').replace(/^E/,'e'),(ct?'<div class="cx lista indice">'+(x.textos||[]).map((_,i)=>'<button type="button" data-tx="'+i+'"><span class="g">'+(i+1)+'</span><span>'+(D.textos[i]||'Texto '+ROM[i])+'</span></button>').join('')+'</div>':'')+(x.textos||[]).map(artigo).join('')+'<article class="tx"><h3>Proposta de redação</h3><p>'+esc(x.comando)+'</p><p class="temaP">'+esc(x.tema||Banco.tema.titulo)+'</p></article><div class="fBt"><button class="bt" id="jaLi">'+(feita('ler')?'Fechar':'Já li')+'</button><button class="bt cl" id="impr">Imprimir</button></div>');
+ $('jaLi').onclick=()=>{fechaD($('folha'));if(!feita('ler'))marca('leu',null,D.ganhos.leu)};$('impr').onclick=()=>print();$('fC').querySelectorAll('[data-tx]').forEach(b=>b.onclick=()=>$('tx'+b.dataset.tx).scrollIntoView({block:'start'}))}
 
 /* ---------- na aula ---------- */
 let ocupado=false;
 function caminhos(){$('caminhos').innerHTML='';for(const k in D.caminhos){const c=D.caminhos[k],on=meu().caminho===k,a=D.autores[c.a],d=E('div','cam'+(on?' on':''));
  d.innerHTML='<button aria-expanded="'+on+'"><span class="g">'+k+'</span><span><b>'+c.t+'</b><small>'+c.d+'</small></span></button>'+(on?'<div class="dn"><img src="'+ID+'/i/'+a.o+'.webp" alt=""><em>Autor</em><b>'+a.a+'</b><small>'+a.r+'</small><div class="pr"><em>'+(D.fecho?'Fecho':'Proposta')+' que combina</em><b>'+c.p+'</b></div></div>':'');
- d.firstChild.onclick=async()=>{if(on||ocupado)return;ocupado=true;await marca('caminho',k,'Caminho '+k+' no seu plano');ocupado=false};$('caminhos').append(d)}}
+ d.firstChild.onclick=async()=>{if(on||ocupado)return;ocupado=true;await marca('caminho',k,CAM('Caminho ')+k+' no seu plano');ocupado=false};$('caminhos').append(d)}}
 function plano(){const c=D.caminhos[meu().caminho],nI=D.autores.filter(a=>a.p==='Introdução').length,it=(meu().intro||0)<nI?meu().intro||0:0,li=(ok,s,b,x='')=>'<div class="pl_ '+(ok?'ok':'')+'"><i>'+(ok?L(OK,'#fff'):'')+'</i><div><small>'+s+'</small><b>'+b+'</b>'+x+'</div></div>';
- return li(1,'Introdução',D.autores[it].b+(D.autores[it].semDe?'':', de '+D.autores[it].a),nI<2?'':'<div class="op">'+[0,1].map(i=>'<button class="chip '+(it===i?'on':'')+'" data-in="'+i+'">'+D.autores[i].b+'</button>').join('')+'</div>')+li(1,'Lado 1',D.lado1)+li(c,'Lado 2',c?c.t+' + '+D.autores[c.a].a:'Escolha um caminho')+li(c,D.fecho?'Fecho':'Proposta',c?c.p:'Vem junto com o caminho',c?'<details><summary>'+(D.fecho?'O que o fecho pede':'Ver a proposta completa')+'</summary><dl>'+c.e.map(x=>'<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>').join('')+'</dl></details>':'')}
+ return li(1,'Introdução',D.autores[it].b+(D.autores[it].semDe?'':', de '+D.autores[it].a),nI<2?'':'<div class="op">'+[0,1].map(i=>'<button class="chip '+(it===i?'on':'')+'" data-in="'+i+'">'+D.autores[i].b+'</button>').join('')+'</div>')+li(1,'Lado 1',D.lado1)+li(c,'Lado 2',c?c.t+' + '+D.autores[c.a].a:ct?'Escolha a causa do problema':'Escolha um caminho')+li(c,D.fecho?'Fecho':'Proposta',c?c.p:ct?'Vem junto com a causa':'Vem junto com o caminho',c?'<details><summary>'+(D.fecho?'O que o fecho pede':'Ver a proposta completa')+'</summary><dl>'+c.e.map(x=>'<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>').join('')+'</dl></details>':'')}
 $('plano').onclick=async x=>{const b=x.target.closest('[data-in]');if(b&&!ocupado){ocupado=true;if(await Banco.marca('intro',b.dataset.in))pinta();ocupado=false}};
 
 /* ---------- parágrafo que acende ---------- */
@@ -119,7 +121,7 @@ function carinhas(){folha('Escolha a sua carinha',(Banco.eu.foto&&!minha()?'<p>E
 /* ---------- pesquisa e sugestão ---------- */
 const CARA=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><g fill="#4A5057"><circle cx="8.500" cy="10" r="1.400"/><circle cx="15.500" cy="10" r="1.400"/></g><path d="'+['M8 16.500c1.200-1.900 2.500-2.600 4-2.600s2.800.7 4 2.600','M8 15.500h8','M7.500 14c1.200 2.200 2.700 3 4.500 3s3.300-.8 4.500-3'][k]+'" fill="none" stroke="#4A5057" stroke-width="1.800" stroke-linecap="round"/></svg>';
 let pes=null;
-function pesq(){if(!pes)pes={a:meu().ajudou,b:meu().melhor,muda:false};const q=pes;$('pesq').innerHTML=q.a!=null&&q.b&&!q.muda?'<div class="valeu"><img src="/caduzinho/joinha.webp" alt=""><div><b>Valeu! A sua resposta ajuda a melhorar a página.</b><button class="liso" id="muda">Mudar a resposta</button></div></div>':'<b>Esta página ajudou você a escrever?</b><div class="caras">'+['Não','Um pouco','Muito'].map((t,i)=>'<button data-a="'+i+'" class="'+(q.a===i?'on':'')+'" aria-pressed="'+(q.a===i)+'">'+CARA(i)+t+'</button>').join('')+'</div><b>O que mais ajudou?</b><div class="op">'+['Vídeos','Números','Caminhos','Autores','Parágrafo','Jogos'].map(t=>'<button class="chip '+(q.b===t?'on':'')+'" data-b="'+t+'">'+t+'</button>').join('')+'</div>';
+function pesq(){if(!pes)pes={a:meu().ajudou,b:meu().melhor,muda:false};const q=pes;$('pesq').innerHTML=q.a!=null&&q.b&&!q.muda?'<div class="valeu"><img src="/caduzinho/joinha.webp" alt=""><div><b>Valeu! A sua resposta ajuda a melhorar a página.</b><button class="liso" id="muda">Mudar a resposta</button></div></div>':'<b>Esta página ajudou você a escrever?</b><div class="caras">'+['Não','Um pouco','Muito'].map((t,i)=>'<button data-a="'+i+'" class="'+(q.a===i?'on':'')+'" aria-pressed="'+(q.a===i)+'">'+CARA(i)+t+'</button>').join('')+'</div>'+(ct&&q.a==null?'':'<b>O que mais ajudou?</b><div class="op">'+['Vídeos','Números','Caminhos','Autores','Parágrafo','Jogos'].map(t=>'<button class="chip '+(q.b===t?'on':'')+'" data-b="'+t+'">'+CAM(t)+'</button>').join('')+'</div>');
  if($('muda'))$('muda').onclick=()=>{pes={a:null,b:null,muda:true};pesq()}}
 $('pesq').onclick=async x=>{const a=x.target.closest('[data-a]'),b=x.target.closest('[data-b]');if(!a&&!b)return;const g=a?await Banco.marca('ajudou',a.dataset.a):await Banco.marca('melhor',b.dataset.b);if(!g)return;if(a)pes.a=+a.dataset.a;else pes.b=b.dataset.b;if(pes.a!=null&&pes.b)pes.muda=false;pesq()};
 function sugestao(){let k='Vídeos';folha('O que podia ser melhor?','<div class="op">'+['Vídeos','Autores','Correção','Jogos','Outra coisa'].map(t=>'<button class="chip '+(t===k?'on':'')+'" data-s="'+t+'">'+t+'</button>').join('')+'</div><textarea id="sgT" maxlength="500" aria-label="A sua ideia" placeholder="Escreva a sua ideia"></textarea><p class="nota" id="sgN">A ideia vai direto para o professor, com o seu nome. A turma não vê.</p><button class="bt" id="sgE">Enviar</button>');
@@ -178,7 +180,7 @@ function pinta(){const n=ET.filter(([k])=>feita(k)).length,f=falta();[...$('enco
  document.querySelectorAll('[data-v]').forEach(s=>{const x=VIDEOS.find(q=>q.id===s.dataset.v);s.textContent=Banco.visto(x.id)?'Assistido':Math.floor(x.seg/60)+' min '+(x.seg%60)+' s'});
  caminhos();$('plano').innerHTML=plano();const a=meu().aula;$('btAula').disabled=a||!$('btAula').dataset.pode;$('btAula').textContent=a?'Aula assistida':'Assisti à aula';
  document.querySelectorAll('.au').forEach(b=>b.classList.toggle('meu',!!meu().caminho&&D.caminhos[meu().caminho].a===+b.dataset.i));
- $('jgS').textContent=meu().jogou?'Completos':'Três fases, 10 pontos';$('btEscr').textContent=meu().escreveu?'Ver a minha redação':'Enviar a redação';$('escP').textContent=meu().escreveu?'Você já enviou esta redação.':meu().caminho?'O seu plano já está na aba '+$('ab-aula').textContent+'.':'Escolha o caminho e o plano vem pronto.';rank()}
+ $('jgS').textContent=meu().jogou?'Completos':'Três fases, 10 pontos';$('btEscr').textContent=meu().escreveu?'Ver a minha redação':'Enviar a redação';$('escP').textContent=meu().escreveu?'Você já enviou esta redação.':meu().caminho?'O seu plano já está na aba '+$('ab-aula').textContent+'.':'Escolha o caminho e o plano vem pronto.';rank();if(ct)ct.pinta()}
 
 /* ---------- começa ---------- */
 const para=(t,b,h)=>{$('espera').hidden=false;$('tudo').hidden=true;$('espera').innerHTML='<p>'+t+'</p>'+(b?'<a class="bt" id="eB" href="'+h+'">'+b+'</a>':'')};
@@ -193,7 +195,8 @@ async function comeca(){
  try{await dados()}catch(_){return para('Este tema ainda não tem a página nova.','Voltar para os temas',fora('ltemas'))}
  D=window.TEMA;VIDEOS=D.videos.map(i=>window.PP.VIDEOS.find(x=>x.id===i&&x.src)).filter(Boolean);presencial=COMO?COMO==='pres':Banco.eu.papel!=='aluno'||Banco.eu.tipo==='presencial';
  Banco.quandoFalhar(()=>{aviso('Não gravou. Confira a internet e toque de novo.');pinta();if(v&&$('tocador').open)acoes()});
- monta();pesq();pinta();let g=null;try{g=sessionStorage.getItem(GA)}catch(_){}const h=location.hash.slice(1);aba(ABAS.includes(h)?h:ABAS.includes(g)?g:'antes');
+ monta();if(CT)try{ct=await Cartas.monta({$,esc,D,ID,VIDEOS,meu,presencial,prof,como:COMO,feita,falta,FALTA,abreD,aviso,vai,proposta,toca,jogos,sugestao})}catch(_){console.error(_)}if(CT&&!ct){document.documentElement.classList.remove('cartas');const c=$('cartas');if(c)c.remove()}
+ pesq();pinta();let g=null;try{g=sessionStorage.getItem(GA)}catch(_){}const h=location.hash.slice(1);aba(ABAS.includes(h)?h:ABAS.includes(g)?g:'antes');
  $('espera').hidden=true;$('tudo').hidden=false;document.body.classList.remove('abrindo');
  if(prof)Professor.monta({$,esc,folha,fechaD,aviso,midias,certeza,caraC,S,L,como:COMO,id:ID});
  segundo();setInterval(segundo,1000);midias().catch(()=>{});if(h==='proposta')proposta()}

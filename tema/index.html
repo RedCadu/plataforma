@@ -12,6 +12,8 @@
 <meta name="theme-color" content="#FFFFFF">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="cartas.css">
+<script src="modelo.js"></script>
 </head>
 <body class="abrindo">
 <header class="topo"><div class="larg">
@@ -65,9 +67,10 @@
 </main>
 <button class="sugere" id="sugere" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6.500 6.500 0 0 1 3.800 11.700c-.6.5-.8 1-.8 1.800H9c0-.8-.2-1.300-.8-1.800A6.500 6.500 0 0 1 12 3z" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sugerir melhoria</span></button>
 <div id="aviso" role="status" aria-live="polite"></div>
+<dialog id="parte" aria-labelledby="pT"><div class="fTopo"><h2 id="pT"></h2><button class="fechar" data-fecha aria-label="Fechar">×</button></div><div id="pC"></div></dialog>
 <dialog id="folha" aria-labelledby="fT"><div class="fTopo"><h2 id="fT"></h2><button class="fechar" data-fecha aria-label="Fechar">×</button></div><div id="fC"></div></dialog>
 <dialog id="tocador" aria-label="Vídeo"><div class="tq"><video id="vid" playsinline disablepictureinpicture disableremoteplayback preload="metadata"></video><button class="fechar" data-fecha aria-label="Fechar o vídeo">×</button><span class="coracao" id="cor" aria-hidden="true"></span><button class="vplay" id="vplay" aria-label="Tocar ou pausar"></button></div><div class="tb"><div class="barra" id="barra"><i id="vbar"></i></div><b id="vT"></b><div class="acoes" id="acoes"></div></div><div class="coms" id="coms" hidden></div></dialog>
 <dialog id="jogo" aria-label="Joguinhos"></dialog>
-<script src="/por-partes/avatares.js"></script><script src="/por-partes/filtro.js"></script><script src="/por-partes/dados.js"></script><script src="banco.js"></script><script src="professor.js"></script><script src="tema.js"></script>
+<script src="/por-partes/avatares.js"></script><script src="/por-partes/filtro.js"></script><script src="/por-partes/dados.js"></script><script src="banco.js"></script><script src="professor.js"></script><script src="cartas.js"></script><script src="tema.js"></script>
 </body>
 </html>
