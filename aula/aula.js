@@ -8,6 +8,8 @@ const Q=new URLSearchParams(location.search),P=/^[a-z]+-\d+$/.test(Q.get('p')||'
 const ET=[['ver','Assistir'],['escolher','Escolher'],['ler','Ler'],['jogar','Jogar'],['escrever','Escrever']];
 const FALTA={ver:'Falta assistir à aula',escolher:'Falta escolher onde você trava',ler:'Falta ler o parágrafo',jogar:'Falta jogar',escrever:'Falta a sua tarefa'};
 let sb,eu,D,PG,AU,M={},viu=false,VD=[];
+/* a entrada nova está ligada para os alunos: o vídeo volta de onde parou */
+const enOn=()=>{try{return localStorage.getItem('en-on')==='1'}catch(_){return false}};
 let tA;const aviso=t=>{const a=$('aviso');a.textContent=t;void a.offsetWidth;a.classList.add('on');clearTimeout(tA);tA=setTimeout(()=>a.classList.remove('on'),2600)};
 const dado=r=>{if(r.error)throw r.error;return r.data};
 
@@ -29,12 +31,12 @@ function monta(){
  for(let n=0;n<6;n++){const i=E('img');i.src=P+'/i/enc'+n+'.webp';i.alt='';$('encosta').append(i)}
  ET.forEach(([k,t])=>{const b=E('button','','<i></i>'+t);b.onclick=()=>vai(k);$('passos').append(b)});$('seguir').onclick=()=>{const f=falta();vai(f?f[0]:'escrever')};
  $('tela').innerHTML='<button aria-label="Tocar a aula"><span class="tt"><small>'+esc(D.curso)+' · Aula '+D.n+'</small><b>'+esc(D.titulo)+'</b><em>Vídeo do curso: '+esc(AU.titulo)+'</em></span><img src="/caduzinho/caneta.webp" alt="" class="cz"><span class="toc"><i>'+S(PLAY)+'</i>Tocar a aula</span></button>';
- $('tela').firstChild.onclick=()=>{const y=AU.youtube_id||'';$('tela').innerHTML='<iframe allow="autoplay; fullscreen" allowfullscreen title="'+esc(D.titulo)+'" src="'+(y.startsWith('drive:')?'https://drive.google.com/file/d/'+encodeURIComponent(y.slice(6))+'/preview':'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(y)+'?rel=0&autoplay=1')+'"></iframe>';if(eu.prof)import('/entrada/ponto.js').then(m=>m.aula(sb,$('tela'),AU)).catch(()=>{})};
+ $('tela').firstChild.onclick=()=>{const y=AU.youtube_id||'';$('tela').innerHTML='<iframe allow="autoplay; fullscreen" allowfullscreen title="'+esc(D.titulo)+'" src="'+(y.startsWith('drive:')?'https://drive.google.com/file/d/'+encodeURIComponent(y.slice(6))+'/preview':'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(y)+'?rel=0&autoplay=1')+'"></iframe>';if(eu.prof||enOn())import('/entrada/ponto.js').then(m=>m.aula(sb,$('tela'),AU)).catch(()=>{})};
  $('ver').innerHTML=D.ver.map(v=>'<li><span>'+esc(v)+'</span></li>').join('');
  $('btVi').onclick=async()=>{if(viu)return;const {error}=await sb.from('progresso').insert({aluno_id:eu.id,aula_id:AU.id});if(error&&error.code!=='23505')return aviso('Não gravou. Confira a internet e toque de novo.');viu=true;pulo();pinta();aviso('Aula assistida')};
  $('numeros').innerHTML=D.numeros.map((n,i)=>'<div class="num"><b class="g'+(i%3?'':' lj')+'">'+esc(n[0])+'</b><p>'+esc(n[1])+'</p><small>Fonte: '+esc(n[2])+'</small></div>').join('');
  VD=(D.videos||[]).map(i=>window.PP.VIDEOS.find(x=>x.id===i&&x.src)).filter(Boolean);$('sVid').hidden=!VD.length;
- VD.forEach(v=>{const b=E('button','vd','<span class="q"><img class="cheia" src="/por-partes/'+v.capa+'" alt=""><span class="pl">'+S(PLAY)+'</span></span><span class="no">'+v.t+'</span>');b.onclick=()=>{$('vid').src='/por-partes/'+v.src;if(eu.prof){const jv=new Set();$('vid').ontimeupdate=()=>jv.add(Math.floor($('vid').currentTime));import('/entrada/ponto.js').then(m=>m.video(sb,$('vid'),v.id,()=>jv)).catch(()=>{})}$('tocador').showModal();$('vid').play().catch(()=>{})};$('videos').append(b)});
+ VD.forEach(v=>{const b=E('button','vd','<span class="q"><img class="cheia" src="/por-partes/'+v.capa+'" alt=""><span class="pl">'+S(PLAY)+'</span></span><span class="no">'+v.t+'</span>');b.onclick=()=>{$('vid').src='/por-partes/'+v.src;if(eu.prof||enOn()){const jv=new Set();$('vid').ontimeupdate=()=>jv.add(Math.floor($('vid').currentTime));import('/entrada/ponto.js').then(m=>m.video(sb,$('vid'),v.id,()=>jv)).catch(()=>{})}$('tocador').showModal();$('vid').play().catch(()=>{})};$('videos').append(b)});
  const fecha=()=>{$('vid').pause();$('vid').removeAttribute('src')};$('fecha').onclick=()=>$('tocador').close();$('tocador').addEventListener('close',fecha);
  $('lenteF').innerHTML=D.temaFrase;$('lentes').innerHTML=D.lentes.map((l,i)=>'<div class="l'+(i+1)+'"><small>'+['Cognitivo','Social','Emocional'][i]+'</small><b>'+['O que a frase pede','Quem está nela','Que valor ela toca'][i]+'</b><p>'+esc(l)+'</p></div>').join('');
  $('lados').innerHTML=D.lados.map((l,i)=>'<div'+(i?' class="esc"':'')+'><span class="selo">Lado '+(i+1)+'</span><b>'+esc(l)+'</b></div>').join('');

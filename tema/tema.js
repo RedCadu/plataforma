@@ -128,7 +128,7 @@ function sugestao(){let k='Vídeos';folha('O que podia ser melhor?','<div class=
 
 /* ---------- vídeo, curtir e comentar ---------- */
 const V=$('vid');let v=null,barrado=null,resp=null,vistos=new Set();$('cor').innerHTML=S(COR);
-function toca(x){v=x;barrado=null;resp=null;const src='/por-partes/'+x.src;if(!V.src.endsWith(src)){vistos=new Set();V.poster='/por-partes/'+x.capa;V.src=src;if(prof)import('/entrada/ponto.js').then(m=>{if(v===x)m.video(Banco.cliente(),V,x.id,()=>vistos)}).catch(()=>{})}$('vplay').innerHTML=S(PLAY);$('vT').textContent=x.t;$('coms').hidden=true;acoes();abreD($('tocador'));V.play().catch(()=>{});Banco.carrega(x.id).then(()=>{if(v===x){acoes();if(!$('coms').hidden)coms()}})}
+function toca(x){v=x;barrado=null;resp=null;const src='/por-partes/'+x.src;if(!V.src.endsWith(src)){vistos=new Set();V.poster='/por-partes/'+x.capa;V.src=src;if(prof||(()=>{try{return localStorage.getItem('en-on')==='1'}catch(_){return false}})())import('/entrada/ponto.js').then(m=>{if(v===x)m.video(Banco.cliente(),V,x.id,()=>vistos)}).catch(()=>{})}$('vplay').innerHTML=S(PLAY);$('vT').textContent=x.t;$('coms').hidden=true;acoes();abreD($('tocador'));V.play().catch(()=>{});Banco.carrega(x.id).then(()=>{if(v===x){acoes();if(!$('coms').hidden)coms()}})}
 const alterna=()=>V.paused?V.play().catch(()=>{}):V.pause();
 V.onplay=()=>$('tocador').classList.add('tocando');V.onpause=()=>$('tocador').classList.remove('tocando');
 V.onratechange=()=>{if(V.playbackRate!==1)V.playbackRate=1};V.defaultPlaybackRate=1;

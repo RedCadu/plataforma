@@ -1,4 +1,4 @@
-/* Entrada nova (teste): tudo dentro de .en, para não encostar no resto da plataforma */
+/* Entrada nova: tudo dentro de .en, para não encostar no resto da plataforma */
 @font-face{font-family:IS;font-weight:500;font-display:swap;src:url(/entrada/f/instrument-sans-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:IS;font-weight:700;font-display:swap;src:url(/entrada/f/instrument-sans-latin-700-normal.woff2) format('woff2')}
 .en{--p:20px;--w:150px;--or:#FF4103;background:#0C0D0F;color:#fff;font:400 15px/1.45 Poppins,system-ui,sans-serif;min-height:100vh;position:relative;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -81,3 +81,10 @@
 @media(min-width:900px) and (max-width:1280px){.en .eT{gap:22px}.en .eT nav{gap:17px;font-size:13.5px}}
 @media(max-width:380px){.en .tg{font-size:12px!important;gap:7px!important}.en .tg b{font-size:12px!important;padding-left:7px!important;padding-right:7px!important}.en .bt .bB{padding:0 8px!important;font-size:14.5px!important;white-space:nowrap}}
 @media(max-width:899px){.en .he .v2{z-index:0}}
+/* recados do professor e os botões do fim */
+.en .rc{margin:34px var(--p) 0}.en .rc h2{margin:0 0 11px;font:600 20px/1.2 Poppins,sans-serif;letter-spacing:-.01em}.en .rc>div{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));max-width:1200px}.en .rc p{margin:0;background:#191B1F;border-radius:18px;padding:16px 18px;font-size:14px;line-height:1.45;color:#d5d7da}.en .rc small{display:block;color:#FF7A4B;font-weight:600;font-size:12.5px;margin-bottom:3px}.en .rc b{display:block;color:#fff;font-weight:600;font-size:16px}.en .rc a{display:inline-block;margin-top:8px;color:#FF7A4B;font-weight:600}
+.en .rs{margin-top:4px;display:flex;flex-wrap:wrap;gap:0 26px}
+@media(min-width:900px){.en .rc{margin-top:46px}.en .rc h2{font-size:25px;margin-bottom:14px}}
+@media(max-width:899px){.en .he:has(.ar.ob) .v1{top:336px}}
+@media(max-width:599px){.en .cz button{white-space:normal;text-align:right;max-width:104px}}
+@media(min-width:600px) and (max-width:899px){.en .v1,.en .he:has(.ar.ob) .v1{top:470px}}

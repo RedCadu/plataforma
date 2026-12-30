@@ -354,7 +354,8 @@ html.escuro .conqBox{background:linear-gradient(180deg,#2a1810 0,#1b1b1b 120px);
 .med.ok .hex{background:linear-gradient(160deg,#ff8a4c,#FF4103 55%,#b32c00);filter:none}.med.ok .hex span{opacity:1}
 .med.nova{border-color:#FF4103;box-shadow:0 0 0 3px #FF410333;animation:medPop .7s .3s both}
 @keyframes medPop{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
-.conqToast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:90;background:#1A1A1A;color:#fff;border-radius:18px;padding:14px 22px 14px 14px;display:flex;align-items:center;gap:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:tIn .5s cubic-bezier(.16,1,.3,1) both;cursor:pointer}
+.conqToast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:300;background:#1A1A1A;color:#fff;border-radius:18px;padding:14px 22px 14px 14px;display:flex;align-items:center;gap:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:tIn .5s cubic-bezier(.16,1,.3,1) both;cursor:pointer}
+body:has(#entradaNova) .conqToast{background:#fff;color:#0E0F11;width:max-content;max-width:calc(100vw - 32px)}@media(max-width:899px){body:has(#entradaNova) .conqToast{bottom:96px}}
 .conqToast small{display:block;color:#FF4103;font-weight:700;font-size:12px}.conqToast b{font-family:Anton,sans-serif;font-weight:400;font-size:22px}
 .conqToast .hex.big{width:52px;height:58px;background:linear-gradient(160deg,#ff8a4c,#FF4103 55%,#b32c00);filter:none}.conqToast .hex span{opacity:1;font-size:24px}
 .conqToast.sai{animation:tOut .6s both}@keyframes tIn{from{opacity:0;transform:translate(-50%,30px)}}@keyframes tOut{to{opacity:0;transform:translate(-50%,30px)}}
@@ -444,7 +445,7 @@ html.escuro .ppN{background:#1b1b1b;color:#eee;box-shadow:none}html.escuro .ppN 
 <section class="view" id="v-painel">
 
 <div class="topoA pfTopo" style="--bg:#fff3ec;--tx:#FF4103"><div class="capa leve tpCv"><svg class="capaIc" viewBox="0 0 100 100" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 74l6-18 34-34a6 6 0 0 1 9 0l3 3a6 6 0 0 1 0 9L48 68z"/><path d="M62 30l12 12M30 74l18-6M24 84h52"/></svg><span class="capaTroca">Professor Cadu</span></div><div class="tpPf"><span class="avatar tem" style="background-image:url(/cadu-rosto.jpg);cursor:default"></span><p class="tpOla" id="ola">Olá</p><p class="tpDd" id="olaDt"></p></div><div class="tpSq" id="kpis"></div></div><div class="tpCont" id="pnlCont" style="--bg:#fff3ec;--tx:#FF4103" hidden></div>
-<style>#enTeste:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:14px;background:#0C0D0F;color:#fff;border-radius:16px;padding:16px 18px;margin:0 0 14px}#enTeste b{font-size:18px}#enTeste p{margin:2px 0 0;font-size:14px;color:#c9cbcf}#enTeste .btn{flex:none}</style><div id="enTeste" hidden></div>
+<style>#enTeste:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:14px;background:#0C0D0F;color:#fff;border-radius:16px;padding:16px 18px;margin:0 0 14px}#enTeste b{font-size:18px}#enTeste p{margin:2px 0 0;font-size:14px;color:#c9cbcf}#enTeste .btn{flex:none}#enTeste .enBt{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px 18px}#enTeste .lnk{background:none;border:0;padding:8px 0;color:#fff;font:500 14px Poppins,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px}</style><div id="enTeste" hidden></div>
 <div class="card" id="semP" hidden></div>
 <div class="atalhos"><button type="button" data-go="alunos"><span>👥</span>Alunos</button><button type="button" data-go="agenda"><span>📅</span>Calendário</button><button type="button" data-go="fila"><span>✍️</span>Correções</button><button type="button" data-go="cursos"><span>🎓</span>Cursos</button><button type="button" data-go="equipe"><span>🧑‍🏫</span>Equipe</button><button type="button" data-go="fin"><span>💳</span>Financeiro</button><button type="button" data-go="mat"><span>📝</span>Matrículas</button><button type="button" data-go="ment"><span>🤝</span>Mentorias</button><button type="button" data-go="relatorios"><span>📊</span>Relatórios</button><button type="button" data-go="sim"><span>📄</span>Simulados</button><button type="button" data-go="temas"><span>📚</span>Temas</button></div>
 <div class="card" id="duvP" style="margin-top:14px" hidden></div>
@@ -637,6 +638,7 @@ html.escuro .ppN{background:#1b1b1b;color:#eee;box-shadow:none}html.escuro .ppN 
 <section class="view" id="v-inicio" hidden>
 <div id="instApp" class="card" hidden style="display:flex;gap:14px;align-items:center;margin-bottom:14px;border-color:var(--or)"><img src="/app-192.png" alt="" style="width:56px;height:56px;border-radius:14px;flex:none"><div style="flex:1"><b>Baixe o app RedCadu no seu celular</b><p class="hint" id="instTxt" style="margin:4px 0 0"></p></div><button class="btn" type="button" id="instBtn" hidden>Instalar</button><button type="button" id="instX" aria-label="Fechar" style="background:none;border:0;font-size:20px;cursor:pointer;color:#999">×</button></div>
 
+<button type="button" class="btn ghost sm" id="enVolta" data-go2="inicio" style="margin:0 0 14px" hidden>← Voltar para a entrada</button>
 <div class="tpCont" id="tpCont"></div>
 <div id="inPP"></div>
 <div class="topoA" id="topoA"><div id="inCapa"></div><div class="tpPf"><button type="button" class="avatar" id="avBt" title="Trocar foto" aria-label="Trocar foto de perfil"><span id="avIn">📷</span></button><input type="file" id="avFile" accept="image/*" hidden><p class="tpOla" id="inOla">Olá 👋</p><p class="tpDd" id="inDados"></p></div><div class="tpSq" id="tpSq"></div></div><div class="tpAt"><button type="button" data-go2="cursos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="M10 9.5l4 2.5-4 2.5z"/></svg><span>Cursos</span></button><button type="button" data-go2="ltemas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h9l3 3v13H6z"/><path d="M9 11h6M9 15h6"/></svg><span>Temas</span></button><button type="button" data-pp=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v4H5zM5 10h14v4H5zM5 16h14v4H5z"/></svg><span>Por Partes</span></button><button type="button" data-go2="enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5M7.5 9.5 12 5l4.5 4.5"/><path d="M5 19h14"/></svg><span>Enviar</span></button><button type="button" data-go2="minhas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h6l2 2h8v10H4z"/></svg><span>Redações</span></button><button type="button" data-go2="mentoria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M9 4v4M15 4v4"/></svg><span>Agenda</span></button></div>
@@ -690,7 +692,7 @@ $('lgEsqueci').onclick=async()=>{const em=$('lgEmail').value.trim(),m=$('lgMsg')
  const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});m.className='msg '+(error?'err':'ok');m.textContent=error?traduz(error.message):'Enviamos um link para '+em+'. Abra e crie a nova senha.'};
 function traduz(t){if(/Invalid login/i.test(t))return 'E-mail ou senha incorretos. Se acabou de criar a conta, confirme primeiro pelo link do e-mail (veja o spam).';if(/not confirmed/i.test(t))return 'Confirme o e-mail antes de entrar (veja a sua caixa de entrada).';if(/already registered/i.test(t))return 'Este e-mail já tem conta. Use "Entrar" ou "Esqueci a senha".';if(/rate limit/i.test(t))return 'Muitas tentativas. Espere alguns minutos.';return t}
 $('nsForm').onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.updateUser({password:$('nsSenha').value});$('nsMsg').className='msg '+(error?'err':'ok');$('nsMsg').textContent=error?traduz(error.message):'Senha salva!';if(!error)setTimeout(iniciar,900)};
-$('sair').onclick=async()=>{await sb.auth.signOut();me=null;telaLogin()};
+$('sair').onclick=async()=>{await sb.auth.signOut();if(EN_X){EN_X.fechar&&EN_X.fechar();EN_X=null}enDescobre();me=null;telaLogin()};
 
 sb.auth.onAuthStateChange((ev)=>{if(ev==='PASSWORD_RECOVERY'){$('login').hidden=true;$('app').hidden=true;$('nova').hidden=false}else if(ev==='SIGNED_IN')setTimeout(iniciar,0);});
 
@@ -701,7 +703,7 @@ async function iniciar2(){
  const {data:{session}}=await sb.auth.getSession();const user=session&&session.user;if(!user){telaLogin();return}
  const {data:p,error}=await sb.from('perfis').select('*').eq('id',user.id).single();
  if(error||!p){telaLogin();$('lgMsg').className='msg err';$('lgMsg').textContent='Não encontrei o seu cadastro. Fale com o professor.';return}
- me=p;$('login').hidden=true;$('nova').hidden=true;$('app').hidden=false;
+ me=p;$('login').hidden=true;$('nova').hidden=true;if(me.papel==='aluno'&&enUlt()&&/^#?(inicio)?$/.test(location.hash))enCobre();$('app').hidden=false;const enCh=me.papel==='aluno'?enChave():0;
  try{await sb.from('acessos').insert({aluno_id:me.id})}catch(_){}
  if(me.papel==='aluno'&&user.user_metadata&&user.user_metadata.codigo){const {count}=await sb.from('liberacoes').select('*',{count:'exact',head:true}).eq('aluno_id',me.id);if(!count){try{await sb.rpc('usar_codigo',{p_codigo:user.user_metadata.codigo})}catch(_){}}}
  await pacLe();
@@ -716,7 +718,7 @@ async function iniciar2(){
  {let vp=null;try{vp=sessionStorage.getItem('pp-volta');sessionStorage.removeItem('pp-volta')}catch(_){}if(vp!==null){location.href='/por-partes/'+(vp[0]==='#'?vp:'');return}}
  {let tv=null;try{tv=sessionStorage.getItem('tema-volta');sessionStorage.removeItem('tema-volta')}catch(_){}if(/^\?t=\d+/.test(tv||'')){location.href='/tema/'+tv;return}}
  {let te=0;try{te=+sessionStorage.getItem('tema-enviar')||0;sessionStorage.removeItem('tema-enviar')}catch(_){}if(view==='enviar'&&PAGINA.has(te))TEMA_ESCOLHIDO={curso:'enem',tema:te}}
- nav();
+ await enCh;nav();
 }
 
 /* ---------- navegação ---------- */
@@ -736,6 +738,7 @@ const PAGINA_AULA=new Set(['enem-1','enem-2','ufgd-1','ufgd-2','ufms-1','ufms-2'
 function nav(){
  if(view==='aula')czMarca('aula-'+(+AULA));
  if(view==='aula'&&PAGINA.has(+AULA)){view=AULA_VOLTA||(me.papel==='aluno'||SIM?'inicio':'temas');paginaTema(+AULA,view);return}
+ enSaiu();
  const prof=me.papel==='professor'&&!SIM;
  document.getElementById('simBar')&&document.getElementById('simBar').remove();
  if(SIM){document.body.insertAdjacentHTML('beforeend','<div id="simBar"><span>👁 Vendo como aluno</span><button type="button" id="simP" class="'+(SIM==='pres'?'on':'')+'">Presencial</button><button type="button" id="simO" class="'+(SIM==='online'?'on':'')+'">Online</button><button type="button" id="simSai" class="sai">Sair</button></div>');$('simSai').onclick=()=>{SIM=null;view='painel';nav()};$('simP').onclick=()=>{if(SIM!=='pres'){SIM='pres';view='inicio';nav()}};$('simO').onclick=()=>{if(SIM!=='online'){SIM='online';view='inicio';nav()}}}
@@ -748,6 +751,7 @@ function nav(){
  try{if(view!=='aula')history.replaceState(null,'','#'+(SIM?'aluno-'+SIM+'/':'')+view)}catch(_){}
  ({empresa,painel,alunos,temas,presets,cursos,fila,enviar,minhas,ltemas,relatorios,mat,fin,sim,ment,mentoria,agenda,equipe,inicio,aula})[view]();
  if(me.papel==='professor'&&!SIM){let v=null;try{v=sessionStorage.getItem('en-volta');sessionStorage.removeItem('en-volta')}catch(_){}if(v)enAbre()}
+ enEntrou();
  if(me.papel!=='aluno'){contaBadges();if(!window._bdgT)window._bdgT=setInterval(()=>{if(document.visibilityState==='visible')contaBadges()},60000)}
 }
 $('appsBt').onclick=e=>{e.stopPropagation();document.body.classList.toggle('menuAberto')};
@@ -767,10 +771,36 @@ async function contaBadges(){
 }
 function nav2(){const prof=me.papel==='professor';document.querySelectorAll('#nav [data-go],.atalhos [data-go]').forEach(bt=>{const k=bt.dataset.go;const c=k==='fila'?BADGE.fila:k==='mat'&&prof?BADGE.mat:0;let b=bt.querySelector('b.bdg');if(c){if(!b){b=document.createElement('b');b.className='bdg';bt.appendChild(b)}b.textContent=c}else if(b)b.remove()})}
 const DIAS_ALUNO=r=>r?Math.floor((Date.now()-new Date(r))/864e5):null;
-/* ---------- entrada nova, em teste: só na conta do professor; a página de hoje continua sendo a que abre ---------- */
+/* ---------- entrada nova. No professor abre pelo painel. No aluno abre por cima da Minha área quando a chave entrada_aluno (tabela chaves) está ligada; a página antiga segue inteira embaixo e aparece se a entrada falhar ---------- */
 let CUR_IR=null,CUR_AULA=0;const enIr=(x,o={})=>{if(x==='painel'){SIM=null;if(view==='painel')return}else SIM=o.como||'pres';if(o.tema)TEMA_ESCOLHIDO={curso:'p-2027',tema:o.tema};if(o.curso){CUR_IR=o.curso;CUR_AULA=o.aula||0}view=x;nav();scrollTo(0,0)};
-async function enAbre(){if(!me||me.papel!=='professor')return;try{if(!$('enCss'))await new Promise((s,n)=>{const l=document.createElement('link');l.id='enCss';l.rel='stylesheet';l.href='/entrada/entrada.css';l.onload=s;l.onerror=()=>{l.remove();n()};document.head.append(l)});await (await import('/entrada/painel.js')).abre(enIr,{sb,me,cursos:CURSOS,CASA_SEM,SALA_SEM,corrige:verCorrecao})}catch(_){const a=$('enAviso');if(a)a.textContent='Não abriu agora. Confira a internet e toque de novo.'}}
-function enTeste(){const c=$('enTeste');c.hidden=false;c.innerHTML='<div><b>Entrada nova</b><p id="enAviso">Com os dados de verdade. Só você vê.</p></div><button type="button" class="btn">Abrir a entrada</button>';c.querySelector('button').onclick=enAbre}
+const enCss=()=>$('enCss')?Promise.resolve():new Promise((s,n)=>{const l=document.createElement('link');l.id='enCss';l.rel='stylesheet';l.href='/entrada/entrada.css';l.onload=s;l.onerror=()=>{l.remove();n()};document.head.append(l)});
+async function enAbre(){if(!me||me.papel!=='professor')return;try{await enCss();await (await import('/entrada/painel.js')).abre(enIr,{sb,me,cursos:CURSOS,CASA_SEM,SALA_SEM,corrige:verCorrecao})}catch(_){const a=$('enAviso');if(a)a.textContent='Não abriu agora. Confira a internet e toque de novo.'}}
+/* faixa do painel: abre a entrada e mostra, com um toque e a confirmação, qual página os alunos veem */
+async function enTeste(){const c=$('enTeste');c.hidden=false;const pinta=(on,m)=>{c.innerHTML='<div><b>Entrada nova</b><p id="enAviso">'+(m||(on==null?'Com os dados de verdade.':on?'É a página que os alunos veem ao entrar.':'Os alunos estão na página antiga.'))+'</p></div><div class="enBt">'+(on==null?'':'<button type="button" class="lnk" id="enChv">'+(on?'Voltar os alunos à antiga':'Abrir para os alunos')+'</button>')+'<button type="button" class="btn">Abrir a entrada</button></div>';c.querySelector('.btn').onclick=enAbre;
+  const b=$('enChv');if(b)b.onclick=async()=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent=on?'Confirmar: alunos na antiga':'Confirmar: abrir para os alunos';setTimeout(()=>{if(b.isConnected&&!b.disabled)pinta(on)},6000);return}b.disabled=true;const {data,error}=await sb.from('chaves').update({ligada:!on,mudou_em:new Date().toISOString()}).eq('nome','entrada_aluno').select('ligada');error||!data||!data.length?pinta(on,'Não mudou agora. Confira a internet e toque de novo.'):pinta(data[0].ligada)}};
+ if(!c.innerHTML)pinta(null);const {data}=await sb.from('chaves').select('ligada').eq('nome','entrada_aluno').maybeSingle();pinta(data?data.ligada:null)}
+/* aluno */
+let EN_ON=false,EN_X=null,EN_PULA=0,EN_DENTRO=false,EN_CT=0;
+const enUlt=()=>{try{return localStorage.getItem('en-on')==='1'}catch(_){return false}},
+ enCobre=()=>{if($('enCapa'))return;const d=document.createElement('div');d.id='enCapa';d.style.cssText='position:fixed;inset:0;z-index:240;background:#0C0D0F';document.body.append(d);clearTimeout(EN_CT);EN_CT=setTimeout(enDescobre,12000)},
+ enDescobre=()=>{clearTimeout(EN_CT);const d=$('enCapa');if(d)d.remove()};
+/* lê a chave no banco; sem resposta em 4 segundos, vale a página antiga */
+async function enChave(){let on=false;try{const r=await Promise.race([sb.from('chaves').select('ligada').eq('nome','entrada_aluno').maybeSingle(),new Promise(s=>setTimeout(s,4000))]);on=!!(r&&r.data&&r.data.ligada);if(r&&!r.error)try{on?localStorage.setItem('en-on','1'):localStorage.removeItem('en-on')}catch(_){}}catch(_){}EN_ON=on;if(!on)enDescobre();else if(!EN_X)import('/entrada/painel.js').catch(()=>{});return on}
+function enSaiu(){if(!EN_X||(view==='inicio'&&!EN_PULA))return;EN_X.fechar&&EN_X.fechar();EN_X=null;enDescobre();history.pushState(null,'',location.href);EN_DENTRO=true}
+function enEntrou(){const v=$('enVolta');v.hidden=true;if(me.papel!=='aluno'||!EN_ON||view!=='inicio'){enDescobre();return}
+ if(EN_PULA){v.hidden=false;const b=EN_PULA===2;EN_PULA=0;if(b){let n=0;const h=setInterval(()=>{const e=$('bvV');if(e||++n>40)clearInterval(h);if(e)e.closest('.bvCard').scrollIntoView({block:'center'})},150)}return}
+ if(EN_X)return;if(EN_DENTRO){EN_DENTRO=false;history.back()}else try{history.replaceState({en:1},'','#inicio')}catch(_){}
+ enAluno()}
+async function enAluno(){enCobre();const X=EN_X={aluno:true,sb,me,cursos:CURSOS,CASA_SEM,SALA_SEM,corrige:verCorrecao,fechaCorr,sair:()=>$('sair').onclick(),instala:()=>!$('instApp').hidden,
+  pronta:enDescobre,falhou:()=>{if(EN_X===X)EN_X=null;EN_ON=false;enDescobre()},
+  confere:async()=>{if(await enChave())return true;if(X.fechar)X.fechar();if(EN_X===X)EN_X=null;return false},
+  rele:()=>{delete $('tpCont').dataset.aviso;if(view==='inicio')inicio()},
+  aviso:async()=>{const c=$('tpCont');for(let i=0;i<30&&!c.dataset.aviso;i++)await new Promise(s=>setTimeout(s,100));const q=s=>{const e=c.querySelector(s);return e?e.textContent.trim():''};return c.dataset.aviso&&q('.czBt button')?{tit:q('h3'),tx:q('.czFala>p'),bt:q('.czBt button')}:null},
+  temaAntigo:id=>{if(PAGINA.has(id))return false;AULA=id;AULA_VOLTA='inicio';view='aula';nav();scrollTo(0,0);return true}};
+ try{await enCss();const m=await import('/entrada/painel.js');if(EN_X!==X)return;await m.abre(enIrA,X)}catch(_){if(X.fechar)X.fechar();X.falhou()}}
+const enIrA=(x,o={})=>{if(o.tema)TEMA_ESCOLHIDO={curso:'enem',tema:o.tema};if(o.curso){CUR_IR=o.curso;CUR_AULA=o.aula||0}if(x==='inicio')EN_PULA=o.boas?2:1;view=x;nav();scrollTo(0,0)};
+/* o voltar do celular, dentro de uma tela aberta pela entrada, devolve à entrada */
+addEventListener('popstate',e=>{if(!me||me.papel!=='aluno'||!EN_ON||EN_X||!e.state||e.state.en!==1)return;if(!$('corr').hidden)fechaCorr();EN_DENTRO=false;view='inicio';nav()});
 async function painel(){
  const prof=me.papel==='professor',h=new Date().getHours();if(prof){enTeste();semPainel();duvPainel()}
  $('ola').textContent=(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+', '+(prof?'Cadu':(me.nome||'').split(' ')[0]);if($('olaDt'))$('olaDt').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
@@ -1458,7 +1488,7 @@ async function paginaCurso(id,sub){
   const lista=()=>{let bl='';return AU.map((a,i)=>{const h=a.bloco!==bl?'<div class="mod">'+esc(bl=a.bloco)+'</div>':'';if(a.trava)return h+'<button type="button" class="les" disabled style="opacity:.55;cursor:default"><span>'+esc(a.titulo)+' <span class="hint">· '+esc(a.duracao||'')+'</span></span><span class="hint" style="margin-left:auto;white-space:nowrap">🔒 '+parteQuando(PT,a.trava)+'</span></button>';return h+'<button type="button" class="les" data-i="'+i+'"><span>'+esc(a.titulo)+' <span class="hint">· '+esc(a.duracao||'')+'</span></span>'+(vis.has(a.id)?'<span class="ok">✓ assistida</span>':'')+'</button>'}).join('')};
   $('cuAluno').innerHTML=topo+'<a href="#" id="cuHub" class="hint" style="display:inline-block;margin:0 0 10px;font-weight:600;color:#1A1A1A;text-decoration:none">← Voltar ao curso</a><div class="cgrid"><div><div class="card" style="padding:0;overflow:hidden"><div id="cuPlay"></div><div style="padding:14px 18px"><small class="hint" id="cuMod"></small><h2 id="cuTit" style="font-size:22px;margin:2px 0 0"></h2></div></div><div style="display:flex;gap:10px;margin:12px 0"><button class="btn dark" type="button" id="cuDone">✓ Marcar como assistida</button><a class="btn" id="cuPag" hidden>Abrir a página da aula</a></div></div><div class="card" id="cuLista" style="padding:6px;max-height:640px;overflow:auto">'+lista()+'</div></div>';
   let cur=AU.indexOf(prox);
-  const tocar=i=>{cur=i;const a=AU[i];$('cuPlay').innerHTML=midiaAula(a);if(me.papel==='professor')import('/entrada/ponto.js').then(m=>m.aula(sb,$('cuPlay'),a)).catch(()=>{});$('cuMod').textContent=a.bloco||'';$('cuTit').textContent=a.titulo;const ap=AP[a.id];$('cuPag').hidden=!ap;if(ap){$('cuPag').href='/aula/?p='+ap.pagina+(SIM?'&como=aluno':'');$('cuPag').textContent=ap.liberada?'Abrir a página da aula':'Ver a página da aula (fechada para o aluno)'}$('cuDone').textContent=vis.has(a.id)?'✓ Assistida':'✓ Marcar como assistida';$('cuLista').querySelectorAll('.les').forEach((b,k)=>b.classList.toggle('on',k===i))};
+  const tocar=i=>{cur=i;const a=AU[i];$('cuPlay').innerHTML=midiaAula(a);if(me.papel==='professor'||EN_ON)import('/entrada/ponto.js').then(m=>m.aula(sb,$('cuPlay'),a)).catch(()=>{});$('cuMod').textContent=a.bloco||'';$('cuTit').textContent=a.titulo;const ap=AP[a.id];$('cuPag').hidden=!ap;if(ap){$('cuPag').href='/aula/?p='+ap.pagina+(SIM?'&como=aluno':'');$('cuPag').textContent=ap.liberada?'Abrir a página da aula':'Ver a página da aula (fechada para o aluno)'}$('cuDone').textContent=vis.has(a.id)?'✓ Assistida':'✓ Marcar como assistida';$('cuLista').querySelectorAll('.les').forEach((b,k)=>b.classList.toggle('on',k===i))};
   $('cuLista').onclick=e=>{const b=e.target.closest('[data-i]');if(b)tocar(+b.dataset.i)};
   $('cuDone').onclick=async()=>{const a=AU[cur];if(vis.has(a.id))return;const {error}=await sb.from('progresso').insert({aluno_id:me.id,aula_id:a.id});if(!error){vis.add(a.id);$('cuLista').innerHTML=lista();const nx=AU.findIndex(x=>!vis.has(x.id)&&!x.trava);tocar(nx>=0?nx:cur)}};
   if(CUR_AULA){const k=AU.findIndex(a=>a.id===CUR_AULA&&!a.trava);CUR_AULA=0;if(k>=0)cur=k}tocar(cur);

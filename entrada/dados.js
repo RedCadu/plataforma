@@ -1,5 +1,5 @@
 /* Entrada nova: lê o banco e devolve os dados prontos para o desenho (entrada.js). Só lê, não grava nada.
-   quem = {id,tipo:'presencial'|'online',turma,nome,meu,novo}. meu: é a conta de quem está logado (só nela o banco mostra vídeos e marcas de tema). novo: aluno recém-chegado, com os cursos de praxe. */
+   quem = {id,tipo:'presencial'|'online',turma,nome,meu,novo}. meu: é a conta de quem está logado (só nela o banco mostra vídeos e marcas de tema). novo: aluno recém-chegado, com os cursos de praxe. boas: ainda não viu o vídeo de boas-vindas. */
 import {CAPAS,CASA} from './capas.js';
 const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],SEMANA=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
 const dia=d=>(+d.slice(8,10)===1?'1º':+d.slice(8,10))+' de '+MES[+d.slice(5,7)-1],diaS=d=>SEMANA[new Date(d.slice(0,10)+'T12:00:00Z').getUTCDay()]+', '+dia(d),local=x=>{const d=new Date(x);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
@@ -20,7 +20,7 @@ const meio=s=>/^\p{Lu}(\p{Lu}|\p{Ll}*\p{Lu}| )/u.test(s)?s:s[0].toLowerCase()+s.
 /* nome do autor ou da obra em duas alturas; o que vem antes da última palavra pode quebrar em duas linhas */
 export function autor(a){const P=a.split(' ');if(P.length<2)return['',a];const g=P.pop();let p=P.join(' ');if(p.length>17){let k=0,m=1e9;for(let i=1;i<P.length;i++){const x=Math.max(P.slice(0,i).join(' ').length,P.slice(i).join(' ').length);if(x<m){m=x;k=i}}if(k)p=P.slice(0,k).join(' ')+'|'+P.slice(k).join(' ')}return[p,g]}
 function aulaCapa(c,a,i){const cur=(CUR[c]||[[],'enem-1',c])[2],pg=PG(c,a.id),m=/^((?:Aula|Parte|Questão) \d+)(?: · (.+))?$/.exec(a.titulo||''),b=String(a.bloco||'').split(' · ')[0],ge=!b||/^(Aulas|Questões|Fundamentos|Módulo|Teoria|Prática|Primeiro|Segundo|Comece)/.test(b);let t;
- if(m)t=[ge?cur:b,m[1],m[2]&&m[2].length<=26?m[2]:''];else{const y=(a.titulo||'').replace(/ · .*$/,'');if(!/ /.test(y))t=[ge?cur:b,y,''];else if(y.length<=26){const k=/^(.+) (\S+ \d+)$/.exec(y);t=k?[k[1],k[2],'']:[...autor(y),'']}else t=ge?[cur,y.split(' ')[0],'']:[...autor(b),'']}
+ if(m)t=[ge&&!/^Módulo/.test(b)?cur:b,m[1],m[2]&&m[2].length<=26?m[2]:''];else{const y=(a.titulo||'').replace(/ · .*$/,'');if(!/ /.test(y))t=[ge?cur:b,y,''];else if(y.length<=26){const k=/^(.+) (\S+ \d+)$/.exec(y);t=k?[k[1],k[2],'']:[...autor(y),'']}else t=ge?[cur,y.split(' ')[0],'']:[...autor(b),'']}
  return{t,f:i%2?'w':'g',img:'/aula/'+(pg||'enem-'+(a.id*7%47+1))+'/i/enc5.webp',nome:a.titulo,pg}}
 const cache=new Map(),texto=u=>{if(!cache.has(u))cache.set(u,fetch(u).then(r=>r.ok?r.text():'').catch(()=>''));return cache.get(u)};
 async function autores(id){const m=/const AUTORES=(\[[\s\S]*?\]);\n/.exec(await texto('/tema/'+id+'/dados.js'));if(!m)return[];try{return Function('return '+m[1])()}catch(_){return[]}}
@@ -28,7 +28,7 @@ const videosDo=async id=>{const m=/\bvideos:\[([^\]]*)\]/.exec(await texto('/tem
 
 export async function le(x,quem){
  const {sb,cursos,CASA_SEM,SALA_SEM}=x,pres=quem.tipo!=='online',hoje=x.hoje||local(Date.now()),id=quem.id,q=async(p,v)=>{const r=await p;if(r.error)throw r.error;return r.data??v},nada=Promise.resolve([]);
- const [R,L,PAC,T,TP,AP,AG,SL,PR,AA,VI,VP,TC,PT]=await Promise.all([
+ const [R,L,PAC,T,TP,AP,AG,SL,PR,AA,VI,VP,TC,PT,BN]=await Promise.all([
   quem.novo?nada:q(sb.from('redacoes').select('*,tema:temas(titulo,curto),correcao:correcoes(nota_total,corrigida_em)').eq('aluno_id',id).order('enviada_em',{ascending:false}),[]),
   quem.novo?nada:q(sb.from('liberacoes').select('curso_id,plano,liberado_em').eq('aluno_id',id),[]),
   quem.novo?nada:q(sb.from('pacotes').select('total,inicio').eq('aluno_id',id).order('id').limit(1),[]),
@@ -42,7 +42,8 @@ export async function le(x,quem){
   quem.meu?q(sb.from('pp_marcas').select('video').eq('aluno_id',id).eq('tipo','visto'),[]):nada,
   quem.meu?q(sb.from('video_ponto').select('video,seg,dur,mudou_em').eq('aluno_id',id),[]):nada,
   quem.meu?q(sb.rpc('temas_comecados'),[]):nada,
-  quem.meu&&!quem.novo?q(sb.rpc('minhas_partes'),{}).catch(()=>({})):Promise.resolve({})]);
+  quem.meu&&!quem.novo?q(sb.rpc('minhas_partes'),{}).catch(()=>({})):Promise.resolve({}),
+  q(sb.from('banners').select('*').eq('ativo',true).order('fixo',{ascending:false}).order('id',{ascending:false}),[]).catch(()=>[])]);
  const pac=quem.novo&&pres?{total:140,inicio:'2026-12-25'}:PAC[0]||null;
  /* cursos da pessoa, com a mesma regra da página de hoje */
  const lib=new Map(L.map(l=>[l.curso_id,l]));
@@ -105,13 +106,17 @@ export async function le(x,quem){
  if(cont.length){const n=novos[0];F.push({nome:'Continue de onde parou',itens:cont.slice(0,10).concat(n&&quem.meu?[vd(n,'Vídeo que você ainda não viu')]:[])})}
  else F.push({nome:'Comece por aqui',sub:'vídeos curtos do Por Partes',mais:'pp',itens:novos.slice(topo.v?1:0,topo.v?5:4).map(k=>vd(k,'Vídeo do Por Partes')).concat(prim&&!/^c:|^a:/.test(topo.ac)?[cAula(prim[0],prim[1].px,prim[1].A.indexOf(prim[1].px),'Primeira aula do curso '+CUR[prim[0]][2])]:[])});
  const us=pac?R.filter(r=>new Date(r.enviada_em)>=new Date(pac.inicio)).length:0,rest=pac?Math.max(0,pac.total-us):null;
+ /* quem ainda não viu o vídeo de boas-vindas começa por ele */
+ if(quem.boas)F[0].itens.unshift({tipo:'video',t:['Vídeo de','Boas-vindas','do Cadu'],f:'o',img:'/caduzinho/joinha.webp',rot:['Boas-vindas','Como tudo funciona'],ac:'bv'});
+ /* recados do professor, com a regra da página antiga: o que tem menos de uma semana sobe para o alto */
+ const rec=BN.filter(b=>(!b.inicio||b.inicio<=hoje)&&(!b.valido_ate||b.valido_ate>=hoje)&&(!b.turma_id||b.turma_id===quem.turma)).slice(0,4),nv=b=>b.inicio&&Date.parse(hoje)-Date.parse(b.inicio)<6048e5;
  F.push({nome:'Suas redações',sub:pac&&R.length?(rest===1?'resta 1':'restam '+rest)+' de '+pac.total+' no ano':'',todos:'Ver todas',mais:R.length?'v:minhas':'',itens:R.length?R.slice(0,14).map((r,i)=>redacao(r,i)):[{tipo:'redacao',t:['Envie a sua','Primeira','redação'],f:'g',img:'/entrada/i/folha-3.webp',nome:'Enviar a primeira redação',rot:['Nenhuma ainda',pac?'Você tem '+pac.total+' no ano':'Toque para enviar'],ac:'v:enviar'}]});
  if(pres){F.push({nome:'Temas',sub:'um por semana, na ordem das aulas',mais:'v:ltemas',itens:fSala,ini:fSala.ini},{nome:'Temas para casa',mais:'v:ltemas',itens:fCasa,ini:fCasa.ini})}
  else F.push(...fOn.map(f=>({...f,mais:'v:ltemas'})));
  if(rep){const A=await autores(rep.id);F.push({nome:'Repertório',sub:'para '+meio(nomeT(rep)),itens:A.map((a,i)=>{const [p,g]=autor(a.a);return{tipo:'autor',t:[p,g,a.b||''],f:i%2?'w':'g',img:'/tema/'+rep.id+'/i/'+a.o+'.webp',rot:[a.a,a.b||''],ac:'u:'+rep.id}})})}
  if(!pres)for(const c of MC){const p=pv[c.id];if(!p.A.length)continue;const i0=p.px?p.A.indexOf(p.px):0;F.push({nome:'Aulas do curso '+CUR[c.id][2],sub:p.n+' de '+p.A.length+' vistas',mais:'k:'+c.id,ini:i0,itens:p.A.map((a,i)=>p.tr.has(a.id)?{...cAula(c.id,a,i,'Abre em breve'),play:0,trava:1,ac:'x:Esta aula abre em breve.'}:{...cAula(c.id,a,i,viu.has(a.id)?'Assistida':dura(a.duracao)),pc:viu.has(a.id)?100:meioV(ponto.get('aula'+a.id))?pct(ponto.get('aula'+a.id)):null})})}
  F.push({nome:'Seus cursos',mais:MC.length?'v:cursos':'',itens:MC.map((c,i)=>{const k=CUR[c.id],p=pv[c.id];return{t:[k[0][0],k[0][1],k[0][2]||''],f:i%2?'w':'g',img:'/aula/'+k[1]+'/i/enc5.webp',nome:'Curso '+k[2],pc:p.A.length&&p.n?Math.round(100*p.n/p.A.length):null,rot:[k[2],p.A.length?(p.n?p.n+' de '+p.A.length+' aulas vistas':p.A.length+(p.A.length===1?' aula':' aulas')):'Temas para escrever'],ac:'k:'+c.id}})});
- return{nome:nomeB(quem.nome),redacoes:R,topo,cz,fileiras:F,
+ return{nome:nomeB(quem.nome),redacoes:R,topo,cz,recados:rec.filter(nv),recadosFim:rec.filter(b=>!nv(b)),fileiras:F,
   menu:[['topo','Minha área',1],['v:cursos','Cursos'],['v:ltemas','Temas'],['pp','Por Partes'],['v:enviar','Enviar'],['v:minhas','Redações'],['v:mentoria','Agenda']],
   baixo:[['topo','Minha área','inicio'],['v:ltemas','Temas','temas'],['v:enviar','Enviar','enviar'],['v:minhas','Redações','red'],['v:mentoria','Agenda','ag']],
   fim:'<p class="rd"><button type="button" data-ac="v:inicio">Meu desempenho, medalhas e dados</button></p>'}}
