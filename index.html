@@ -446,6 +446,7 @@ html.escuro .ppN{background:#1b1b1b;color:#eee;box-shadow:none}html.escuro .ppN 
 
 <div class="topoA pfTopo" style="--bg:#fff3ec;--tx:#FF4103"><div class="capa leve tpCv"><svg class="capaIc" viewBox="0 0 100 100" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 74l6-18 34-34a6 6 0 0 1 9 0l3 3a6 6 0 0 1 0 9L48 68z"/><path d="M62 30l12 12M30 74l18-6M24 84h52"/></svg><span class="capaTroca">Professor Cadu</span></div><div class="tpPf"><span class="avatar tem" style="background-image:url(/cadu-rosto.jpg);cursor:default"></span><p class="tpOla" id="ola">Olá</p><p class="tpDd" id="olaDt"></p></div><div class="tpSq" id="kpis"></div></div><div class="tpCont" id="pnlCont" style="--bg:#fff3ec;--tx:#FF4103" hidden></div>
 <style>#enTeste:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:14px;background:#0C0D0F;color:#fff;border-radius:16px;padding:16px 18px;margin:0 0 14px}#enTeste b{font-size:18px}#enTeste p{margin:2px 0 0;font-size:14px;color:#c9cbcf}#enTeste .btn{flex:none}#enTeste .enBt{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px 18px}#enTeste .lnk{background:none;border:0;padding:8px 0;color:#fff;font:500 14px Poppins,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px}</style><div id="enTeste" hidden></div>
+<style>body.pf-on{background:#0C0D0F}body.pf-on #app{display:none}#pfFaixa:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:14px;background:#FF4103;color:#fff;border-radius:16px;padding:16px 18px;margin:0 0 14px}#pfFaixa b{font-size:18px}#pfFaixa p{margin:2px 0 0;font-size:14px}#pfFaixa .btn{flex:none;background:#fff;color:#0E0F11}</style><div id="pfFaixa" hidden></div>
 <div class="card" id="semP" hidden></div>
 <div class="atalhos"><button type="button" data-go="alunos"><span>👥</span>Alunos</button><button type="button" data-go="agenda"><span>📅</span>Calendário</button><button type="button" data-go="fila"><span>✍️</span>Correções</button><button type="button" data-go="cursos"><span>🎓</span>Cursos</button><button type="button" data-go="equipe"><span>🧑‍🏫</span>Equipe</button><button type="button" data-go="fin"><span>💳</span>Financeiro</button><button type="button" data-go="mat"><span>📝</span>Matrículas</button><button type="button" data-go="ment"><span>🤝</span>Mentorias</button><button type="button" data-go="relatorios"><span>📊</span>Relatórios</button><button type="button" data-go="sim"><span>📄</span>Simulados</button><button type="button" data-go="temas"><span>📚</span>Temas</button></div>
 <div class="card" id="duvP" style="margin-top:14px" hidden></div>
@@ -677,7 +678,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 let me=null,view='painel',CURSOS=[],modo='entrar';
 
 /* ---------- login ---------- */
-function telaLogin(){$('login').hidden=false;$('app').hidden=true;$('nova').hidden=true}
+function telaLogin(){pfSai(1);$('login').hidden=false;$('app').hidden=true;$('nova').hidden=true}
 $('lgTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;modo=b.dataset.m;[...$('lgTabs').children].forEach(x=>x.classList.toggle('on',x===b));$('fNome').hidden=modo!=='criar';$('lgBtn').textContent=modo==='criar'?'Criar minha senha':'Entrar';$('lgSenha').autocomplete=modo==='criar'?'new-password':'current-password';$('lgMsg').textContent=''};
 $('lgForm').onsubmit=async e=>{e.preventDefault();const em=$('lgEmail').value.trim(),pw=$('lgSenha').value;const m=$('lgMsg');m.className='msg';m.textContent='Aguarde…';
  if(pw.length<8){m.className='msg err';m.textContent='A senha precisa ter pelo menos 8 caracteres.';return}
@@ -739,7 +740,7 @@ function nav(){
  if(view==='aula')czMarca('aula-'+(+AULA));
  if(view==='aula'&&PAGINA.has(+AULA)){view=AULA_VOLTA||(me.papel==='aluno'||SIM?'inicio':'temas');paginaTema(+AULA,view);return}
  enSaiu();
- const prof=me.papel==='professor'&&!SIM;
+ const prof=me.papel==='professor'&&!SIM;if(view!=='painel'||!prof)pfSai();
  document.getElementById('simBar')&&document.getElementById('simBar').remove();
  if(SIM){document.body.insertAdjacentHTML('beforeend','<div id="simBar"><span>👁 Vendo como aluno</span><button type="button" id="simP" class="'+(SIM==='pres'?'on':'')+'">Presencial</button><button type="button" id="simO" class="'+(SIM==='online'?'on':'')+'">Online</button><button type="button" id="simSai" class="sai">Sair</button></div>');$('simSai').onclick=()=>{SIM=null;view='painel';nav()};$('simP').onclick=()=>{if(SIM!=='pres'){SIM='pres';view='inicio';nav()}};$('simO').onclick=()=>{if(SIM!=='online'){SIM='online';view='inicio';nav()}}}
  const it=(me.papel==='aluno'||SIM)?(false?[['enviar','Enviar texto'],['minhas','Minhas redações']]:[['inicio','Minha área'],['cursos','Cursos'],['ltemas','Temas'],['__pp','Por Partes'],['enviar','Enviar'],['minhas','Redações'],['mentoria','Agenda']]):prof?[['painel','Painel'],['__sim','👁 Como o aluno vê'],['alunos','Alunos'],['agenda','Calendário'],['__cz','Conversas'],['fila','Correções',BADGE.fila],['cursos','Cursos'],['empresa','Empresa'],['equipe','Equipe'],['fin','Financeiro'],['mat','Matrículas',BADGE.mat],['ment','Mentorias'],['__pp','Por Partes'],['relatorios','Relatórios'],['sim','Simulados'],['temas','Temas']]:[['painel','Painel'],['fila','Minha fila',BADGE.fila],['cursos','Cursos']];
@@ -761,6 +762,19 @@ $('kpis').onclick=e=>{const b=e.target.closest('[data-go]');if(b){view=b.dataset
 
 /* ---------- painel ---------- */
 let BADGE={};
+/* ---------- página nova do professor: é a que abre na conta dele; a de antes continua inteira aqui e volta com um toque ---------- */
+let PFM=null,PF_V=0,PF_CAI=0;
+const pfAntes=v=>{try{if(v===undefined)return localStorage.getItem('pf-antes')==='1';v?localStorage.setItem('pf-antes','1'):localStorage.removeItem('pf-antes')}catch(_){}return false};
+function pfSai(apaga){PF_V++;document.body.classList.remove('pf-on');if(PFM)PFM.fecha(apaga)}
+async function pfAbre(){const v=++PF_V;document.body.classList.add('pf-on');
+ try{if(!PFM)PFM=await import('/professor/pagina.js');if(v!==PF_V)return;await PFM.abre({sb,me,cursos:CURSOS,semLe,semTit,semGrava:async(L,v)=>{SEM_MSG='';await semGrava(L,v);const m=SEM_MSG;SEM_MSG='';return m},corrigir,autoPre,verCorrecao,
+  go:v=>{view=v;nav();scrollTo(0,0)},gravar:id=>{MAT_T=id;ABRE_ROT=1;TM_SUB='apostila';view='temas';nav();scrollTo(0,0)},
+  aluno:async()=>{await enAbre();if(!document.getElementById('entradaNova'))throw 0},modo:()=>{$('modoBt').click();return document.documentElement.classList.contains('escuro')},
+  antes:()=>{pfAntes(1);pfSai();painel();scrollTo(0,0)},sair:()=>$('sair').click(),
+  /* a mesma chave da faixa do painel: qual página os alunos veem ao entrar */
+  chave:async v=>{const t=sb.from('chaves');const {data,error}=await(v===undefined?t.select('ligada').eq('nome','entrada_aluno').maybeSingle():t.update({ligada:v,mudou_em:new Date().toISOString()}).eq('nome','entrada_aluno').select('ligada').single());if(error||!data)throw 0;return data.ligada}})}
+ catch(_){if(v!==PF_V)return;PF_CAI=1;pfSai();painel()}}
+function pfFaixa(){const c=$('pfFaixa');c.hidden=false;c.innerHTML='<div><b>Sua página nova</b><p>Esta é a de antes. A nova volta com um toque.</p></div><button type="button" class="btn">Usar a página nova</button>';c.querySelector('button').onclick=()=>{pfAntes(0);nav();scrollTo(0,0)}}
 async function contaBadges(){
  const prof=me.papel==='professor';
  let q=sb.from('redacoes').select('id',{count:'exact',head:true}).eq('status','fila');if(!prof)q=q.neq('criterio','generos');
@@ -802,7 +816,7 @@ const enIrA=(x,o={})=>{if(o.tema)TEMA_ESCOLHIDO={curso:'enem',tema:o.tema};if(o.
 /* o voltar do celular, dentro de uma tela aberta pela entrada, devolve à entrada */
 addEventListener('popstate',e=>{if(!me||me.papel!=='aluno'||!EN_ON||EN_X||!e.state||e.state.en!==1)return;if(!$('corr').hidden)fechaCorr();EN_DENTRO=false;view='inicio';nav()});
 async function painel(){
- const prof=me.papel==='professor',h=new Date().getHours();if(prof){enTeste();semPainel();duvPainel()}
+ const prof=me.papel==='professor',h=new Date().getHours();if(prof&&!PF_CAI&&!pfAntes()){pfAbre();return}PF_CAI=0;if(prof){pfFaixa();enTeste();semPainel();duvPainel()}
  $('ola').textContent=(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+', '+(prof?'Cadu':(me.nome||'').split(' ')[0]);if($('olaDt'))$('olaDt').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
  const semana=new Date(Date.now()-7*864e5).toISOString();
  if(!prof){
