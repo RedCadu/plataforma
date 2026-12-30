@@ -6,7 +6,7 @@ const Banco=(()=>{
  /* muda na tela na hora e grava em seguida; se não gravar, volta como estava */
  const liga=tipo=>(id,on)=>{const s=m[tipo];on?s.add(id):s.delete(id);
   return manda(async()=>{const {error}=on?await sb.from('pp_marcas').insert({video:id,tipo}):await sb.from('pp_marcas').delete().eq('aluno_id',eu.id).eq('tipo',tipo).eq('video',id);if(error&&error.code!=='23505')throw error}).catch(()=>{on?s.delete(id):s.add(id);falha()})};
- return{eu,quandoFalhar:f=>falha=f,
+ return{eu,cliente:()=>sb,quandoFalhar:f=>falha=f,
   abre:async()=>{const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2');
    sb=createClient('https://bdccqqxdxtnlisranqpn.supabase.co','sb_publishable_b2xnEQAgIxQCyKGUThmE_w_EYLo8jpV');
    const {data:{session}}=await sb.auth.getSession();if(!session)return false;
