@@ -2,7 +2,7 @@
    Aqui só se lê do banco. O que grava (semana, correção, matrícula) continua nas funções de sempre, emprestadas em x. */
 import {titulo,esc} from '/entrada/entrada.js';import {CAPAS} from '/entrada/capas.js';import {AULAS} from './aulas.js';
 const s=(p,x='')=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" '+x+'>'+p+'</svg>';
-const OLHO=s('<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/>'),MIC=s('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>','style="color:#FF4103;stroke-width:2.2"'),LUA=s('<path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/>'),SAI=s('<path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/>'),VOLTA=s('<path d="M9 6 4 11l5 5"/><path d="M4 11h10a6 6 0 0 1 0 12h-2" transform="translate(0 -3)"/>'),SETA=d=>s('<path d="'+(d<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7')+'"/>');
+const OLHO=s('<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/>'),MIC=s('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>','style="color:#FF4103;stroke-width:2.2"'),LUA=s('<path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/>'),SAI=s('<path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/>'),SETA=d=>s('<path d="'+(d<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7')+'"/>');
 const TUDO=[['alunos','Alunos','alunos'],['agenda','Calendário','calendario'],['aluno','Como o aluno vê','olho'],['__cz','Conversas','conversas'],['fila','Correções','pilha-ic'],['cursos','Cursos','cursos'],['empresa','Empresa','empresa'],['equipe','Equipe','equipe'],['fin','Financeiro','financeiro'],['mat','Matrículas','matriculasb'],['ment','Mentorias','mentorias'],['__pp','Por Partes','porpartes'],['presets','Presets','presets'],['relatorios','Relatórios','relatorios'],['sim','Simulados','simulados'],['temas','Temas','temas']];
 const CUR=[['enem','ENEM'],['ufgd','UFGD'],['ufms','UFMS e PASSE'],['uems','UEMS'],['unirv','Uni-RV']],I='/professor/i/';
 /* ---------- datas, sempre no dia de quem olha ---------- */
@@ -19,7 +19,7 @@ const cauda=t=>{const P=String(t||'').replace(/[:,].*$/,'').split(' ');const g=P
 const ok=r=>{if(r.error)throw r.error;return r};
 async function le(x){
  const sb=x.sb,mudo=p=>Promise.resolve(p).then(ok).catch(()=>null);
- const [R,mat,sem,AL,EQ,CO,TM,DU,SM,CH]=await Promise.all([
+ const [R,mat,sem,AL,EQ,CO,TM,DU,SM]=await Promise.all([
   sb.from('redacoes').select('id,criterio,status,corretor_id,enviada_em,genero,proposta_tema,curso_id,tema_id,tema:temas(titulo,curto,ordem,curso_id),aluno:perfis!redacoes_aluno_id_fkey(nome,email,tipo,turma_id)').neq('status','corrigida').then(ok),
   mudo(sb.from('matriculas').select('id',{count:'exact',head:true}).eq('status','pendente')),
   mudo(sb.from('correcoes').select('redacao_id',{count:'exact',head:true}).gte('corrigida_em',new Date(Date.now()-7*864e5).toISOString())),
@@ -28,12 +28,12 @@ async function le(x){
   mudo(sb.from('correcoes').select('corretor_id').is('acerto_id',null)),
   mudo(sb.from('temas').select('id,titulo,ordem,publicado,curto,curso_id').order('ordem',{nullsFirst:false})),
   mudo(sb.from('duvidas').select('id,texto,criada_em,redacao_id,aluno_id').is('resposta_audio',null).order('id').limit(20)),
-  x.semLe().catch(()=>null),x.chave().catch(()=>null)]);
+  x.semLe().catch(()=>null)]);
  const T=TM&&TM.data||[],ap=T.filter(t=>t.curso_id==='p-2027'||t.curso_id==='p-casa').sort((a,b)=>(a.ordem||0)-(b.ordem||0)||(a.curso_id==='p-2027'?-1:1)),D=DU&&DU.data||[];
  const [MA,NO]=await Promise.all([ap.length?mudo(sb.from('materiais').select('tema_id,tipo').in('tema_id',ap.map(t=>t.id))):null,D.length?mudo(sb.from('perfis').select('id,nome').in('id',[...new Set(D.map(d=>d.aluno_id))])):null]);
  const fila=(R.data||[]).filter(r=>!r.corretor_id||r.corretor_id===x.me.id).sort((a,b)=>(b.criterio==='generos')-(a.criterio==='generos')||(a.enviada_em<b.enviada_em?-1:1));
  const tem=new Set((MA&&MA.data||[]).map(m=>m.tema_id+m.tipo)),has=(id,...k)=>k.some(y=>tem.has(id+y)),nm=Object.fromEntries((NO&&NO.data||[]).map(p=>[p.id,p.nome]));
- return{quem:x.me.id,fila,chave:CH,mat:mat&&mat.count||0,matOk:!!mat,sem:sem?sem.count||0:null,alunos:AL?AL.data.length:null,pres:AL?AL.data.filter(a=>a.tipo==='presencial').length:null,
+ return{quem:x.me.id,fila,mat:mat&&mat.count||0,matOk:!!mat,sem:sem?sem.count||0:null,alunos:AL?AL.data.length:null,pres:AL?AL.data.filter(a=>a.tipo==='presencial').length:null,
   eq:(EQ&&EQ.data||[]).map(q=>({nome:nome1(q),n:(CO&&CO.data||[]).filter(c=>c.corretor_id===q.id).length})),
   duv:D.map(d=>({...d,nome:nm[d.aluno_id]||'Aluno'})),duvOk:!!DU,prox:T.find(t=>!t.publicado&&t.curso_id!=='p-casa')||null,temT:!!TM,
   gravar:MA?ap.map(t=>({t,f:[!has(t.id,'bruto_intro','video_intro')&&'introdução',!has(t.id,'bruto_repertorio','video_repertorio')&&'repertórios',!has(t.id,'audio')&&'explicação'].filter(Boolean)})).filter(g=>g.f.length).slice(0,10):null,S:SM}}
@@ -90,7 +90,7 @@ function gravar(){const G=D.gravar;if(!G)return'';if(!G.length)return fi('gra','
 const tudo=()=>{const N={fila:D.fila.length,mat:D.mat};return '<div class="tudo">'+TUDO.map(t=>'<button type="button" class="tl'+(N[t[0]]?' p':'')+'" data-ac="'+t[0]+'"><b>'+t[1]+'</b><img loading="lazy" src="'+I+(t[0]==='mat'&&!N.mat?'matriculas':t[2])+'.webp" alt="">'+(N[t[0]]?'<u>'+N[t[0]]+'</u>':'')+'</button>').join('')+'<button type="button" class="tl n so" data-ac="modo"><b>Modo escuro</b>'+LUA+'</button><button type="button" class="tl n so" data-ac="sair"><b>Sair</b>'+SAI+'</button></div>'};
 const baixo=n=>'<div class="bx">'+bt('topo',s('<path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/>')+'Painel',menu?'':'on')+bt('fila',s('<path d="M4 20l1-4.500L16.500 4l3.500 3.500L8.500 19z"/><path d="M14 6.500l3.500 3.500"/>')+(n?'<sup>'+n+'</sup>':'')+'Correções','')+bt('rola:sm',s('<rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M9 4v4M15 4v4"/>')+'Semana','')+bt('alunos',s('<circle cx="9" cy="9" r="3.300"/><path d="M3.500 19c.4-3.300 2.600-5 5.500-5s5.100 1.700 5.500 5M15.500 6.200a3 3 0 0 1 0 5.700M17 14.300c2 .6 3.200 2.200 3.500 4.700"/>')+'Alunos','')+bt('menu',s('<path d="M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z"/>')+'Tudo',menu?'on':'')+'</div>';
 function pinta(){if(!cx||!D)return;const n=D.fila.length,q=(v,t)=>v==null?'':'<div><b>'+v+'</b><span>'+t+'</span></div>';larg=innerWidth;
- const h=topo(n)+prioridades()+'<div class="qt">'+q(D.sem,(D.sem===1?'correção':'correções')+'<br>em 7 dias')+q(D.alunos,(D.alunos===1?'aluno':'alunos')+'<br>ao todo')+q(D.pres,'no<br>presencial')+(D.chave==null?'':'<p class="chv"><span>'+(D.chave?'Os alunos veem a entrada nova.':'Os alunos veem a página antiga.')+'</span>'+bt('chave',D.chave?'Voltar os alunos à antiga':'Abrir para os alunos','')+'</p>')+'</div>'+semana()+temas()+espera()+naFila()+gravar()+temas(1)+fi('tudo','Tudo da plataforma','','',tudo())+'<div class="fim"></div>'+baixo(n);
+ const h=topo(n)+prioridades()+'<div class="qt">'+q(D.sem,(D.sem===1?'correção':'correções')+'<br>em 7 dias')+q(D.alunos,(D.alunos===1?'aluno':'alunos')+'<br>ao todo')+q(D.pres,'no<br>presencial')+'</div>'+semana()+temas()+espera()+naFila()+gravar()+temas(1)+fi('tudo','Tudo da plataforma','','',tudo())+'<div class="fim"></div>'+baixo(n);
  cx.classList.toggle('mn',menu);if(h===ult)return;ult=h;
  const rol=[...cx.querySelectorAll('.tr,.sch,.gr5,.smg')].map(e=>[e.closest('[id]').id+e.className.split(' ')[0],e.scrollLeft]),y=scrollY,fo=cx.getRootNode().activeElement,fa=fo&&fo.dataset&&fo.dataset.ac;
  cx.innerHTML=h;for(const e of cx.querySelectorAll('.tr,.sch,.gr5,.smg')){const r=rol.find(a=>a[0]===e.closest('[id]').id+e.className.split(' ')[0]);if(r)e.scrollLeft=r[1]}
@@ -111,10 +111,7 @@ async function corrige(id){if(abrindo)return;abrindo=true;diz('Abrindo a redaç�
  try{const {data:r}=ok(await x.sb.from('redacoes').select('*,aluno:perfis!redacoes_aluno_id_fkey(nome,email,tipo,turma_id),tema:temas(titulo),correcao:correcoes(nota_total)').eq('id',id).single());
   if(r.status==='corrigida'||(r.corretor_id&&r.corretor_id!==x.me.id)){diz(r.status==='corrigida'?'Essa redação já foi corrigida.':'A equipe já pegou essa redação.');abrindo=false;return atualiza()}
   x.autoPre([r]);await x.corrigir(r,nomeR(r));av.classList.remove('on')}catch(_){diz('Não abriu agora. Confira a internet e toque de novo.')}abrindo=false}
-function conta(){folha('<h3>Sua conta</h3><div class="mu2"><button type="button" data-k="modo">'+LUA+'Modo escuro nas outras telas</button>'+(D&&D.chave!=null?'<button type="button" data-k="chave">'+OLHO+(D.chave?'Voltar os alunos à antiga':'Abrir a entrada para os alunos')+'</button>':'')+'<button type="button" data-k="sair">'+SAI+'Sair</button></div>','Sua conta',k=>{fechaF();toca(k)})}
-/* a volta imediata de todos os alunos para a página antiga, e o contrário: um toque e a confirmação */
-function chave(){const on=D.chave,qt=D.alunos?'Vale para '+(D.alunos===1?'o único aluno':'os '+D.alunos+' alunos'):'Vale para todos os alunos';if(on==null)return;
- folha('<h3>'+(on?'Voltar os alunos à página antiga?':'Abrir a entrada nova para os alunos?')+'</h3><p>'+qt+', na próxima vez que entrarem. Nada do que eles já fizeram se perde.</p><div class="bt"><button type="button" class="bB" data-k="sim">'+(on?'Voltar à antiga':'Abrir a nova')+'</button><button type="button" class="bB s" data-k="x">Agora não</button></div>','O que os alunos veem ao entrar',async(k,b)=>{if(k!=='sim'||b.disabled)return;b.disabled=true;let t;try{D.chave=await x.chave(!on);t=D.chave?'Os alunos agora veem a entrada nova.':'Os alunos voltaram para a página antiga.'}catch(_){t='Não mudou agora. Confira a internet e toque de novo.'}fechaF();pinta();diz(t)})}
+function conta(){folha('<h3>Sua conta</h3><div class="mu2"><button type="button" data-k="modo">'+LUA+'Modo escuro nas outras telas</button><button type="button" data-k="sair">'+SAI+'Sair</button></div>','Sua conta',k=>{fechaF();toca(k)})}
 /* ---------- toques ---------- */
 function toca(a){const [k,v,o]=a.split(':');if(k!=='u'&&arma){arma='';clearTimeout(tArma);if(k!=='s')pinta()}
  if(k==='topo'){if(menu){menu=false;pinta()}return scrollTo({top:0,behavior:'smooth'})}
@@ -126,14 +123,14 @@ function toca(a){const [k,v,o]=a.split(':');if(k!=='u'&&arma){arma='';clearTimeo
  if(k==='r')return corrige(v);
  if(k==='g')return x.gravar(+v);
  if(k==='duv')return D.duv.length===1?abreDuv(D.duv[0].redacao_id):duvidas();
- if(k==='conta')return conta();if(k==='chave')return chave();
+ if(k==='conta')return conta();
  if(k==='modo')return diz(x.modo()?'Modo escuro ligado nas outras telas.':'Modo claro nas outras telas.');
- if(k==='antes')return x.antes();if(k==='sair')return x.sair();if(k==='novo')return atualiza();
+ if(k==='sair')return x.sair();if(k==='novo')return atualiza();
  if(k==='aluno')return x.aluno().catch(()=>diz('Não abriu agora. Confira a internet e toque de novo.'));
  if(k==='__cz'){location.href='/conversas/';return}if(k==='__pp'){location.href='/por-partes/';return}
  x.go(k)}
 /* ---------- entra, atualiza e sai ---------- */
-async function atualiza(){const eu=++vez;let d;try{d=await le(x)}catch(e){if(eu!==vez||!cx)return;if(!D){ult='';cx.innerHTML='<p class="esp" role="status">A sua página não carregou agora. Confira a internet.<br><button type="button" data-ac="novo">Tentar de novo</button><button type="button" class="b2" data-ac="antes">Abrir a página de antes</button></p>'}return}
+async function atualiza(){const eu=++vez;let d;try{d=await le(x)}catch(e){if(eu!==vez||!cx)return;if(!D){ult='';cx.innerHTML='<p class="esp" role="status">A sua página não carregou agora. Confira a internet.<br><button type="button" data-ac="novo">Tentar de novo</button></p>'}return}
  if(eu!==vez||!cx)return;quando=Date.now();if(dlg||ocupado||arma)return;D=d;pinta()}
 const volta=()=>{if(host&&document.visibilityState==='visible'&&Date.now()-quando>6e4&&!dlg&&!ocupado&&!arma&&document.getElementById('corr').hidden)atualiza()},gira=()=>{clearTimeout(tR);tR=setTimeout(()=>{if(cx&&D&&innerWidth!==larg)pinta()},200)};
 export async function abre(emp){

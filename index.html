@@ -766,7 +766,7 @@ $('kpis').onclick=e=>{const b=e.target.closest('[data-go]');if(b){view=b.dataset
 
 /* ---------- painel ---------- */
 let BADGE={};
-/* ---------- página nova do professor: é a que abre na conta dele; a de antes continua inteira aqui e volta com um toque ---------- */
+/* ---------- página do professor: é a que abre sempre na conta dele. O painel antigo fica guardado aqui e só aparece se o arquivo dela não carregar ---------- */
 let PFM=null,PF_V=0,PF_CAI=0;
 const pfAntes=v=>{try{if(v===undefined)return localStorage.getItem('pf-antes')==='1';v?localStorage.setItem('pf-antes','1'):localStorage.removeItem('pf-antes')}catch(_){}return false};
 function pfSai(apaga){PF_V++;document.body.classList.remove('pf-on');if(PFM)PFM.fecha(apaga)}
@@ -774,7 +774,7 @@ async function pfAbre(){const v=++PF_V;document.body.classList.add('pf-on');
  try{if(!PFM)PFM=await import('/professor/pagina.js');if(v!==PF_V)return;await PFM.abre({sb,me,cursos:CURSOS,semLe,semTit,semGrava:async(L,v)=>{SEM_MSG='';await semGrava(L,v);const m=SEM_MSG;SEM_MSG='';return m},corrigir,autoPre,verCorrecao,
   go:v=>{view=v;nav();scrollTo(0,0)},gravar:id=>{MAT_T=id;ABRE_ROT=1;TM_SUB='apostila';view='temas';nav();scrollTo(0,0)},
   aluno:async()=>{await enAbre();if(!document.getElementById('entradaNova'))throw 0},modo:()=>{$('modoBt').click();return document.documentElement.classList.contains('escuro')},
-  antes:()=>{PF_CAI=1;pfSai();painel();scrollTo(0,0)},sair:()=>$('sair').click(),
+  sair:()=>$('sair').click(),
   /* a mesma chave da faixa do painel: qual página os alunos veem ao entrar */
   chave:async v=>{const t=sb.from('chaves');const {data,error}=await(v===undefined?t.select('ligada').eq('nome','entrada_aluno').maybeSingle():t.update({ligada:v,mudou_em:new Date().toISOString()}).eq('nome','entrada_aluno').select('ligada').single());if(error||!data)throw 0;return data.ligada}})}
  catch(_){if(v!==PF_V)return;PF_CAI=1;pfSai();painel()}}
@@ -820,7 +820,7 @@ const enIrA=(x,o={})=>{if(o.tema)TEMA_ESCOLHIDO={curso:'enem',tema:o.tema};if(o.
 /* o voltar do celular, dentro de uma tela aberta pela entrada, devolve à entrada */
 addEventListener('popstate',e=>{if(!me||me.papel!=='aluno'||!EN_ON||EN_X||!e.state||e.state.en!==1)return;if(!$('corr').hidden)fechaCorr();EN_DENTRO=false;view='inicio';nav()});
 async function painel(){
- const prof=me.papel==='professor',h=new Date().getHours();if(prof&&!PF_CAI){pfAbre();return}PF_CAI=0;if(prof){pfFaixa();enTeste();semPainel();duvPainel()}
+ const prof=me.papel==='professor',h=new Date().getHours();if(prof){pfAntes(0);if(!PF_CAI){pfAbre();return}}PF_CAI=0;if(prof){semPainel();duvPainel()}
  $('ola').textContent=(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+', '+(prof?'Cadu':(me.nome||'').split(' ')[0]);if($('olaDt'))$('olaDt').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
  const semana=new Date(Date.now()-7*864e5).toISOString();
  if(!prof){
