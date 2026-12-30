@@ -67,6 +67,10 @@
 .en .cp .ar.v{width:auto;height:72cqw;bottom:7cqw;left:57%}
 /* redações: folha em 3D */
 .en .cp .ar.r{width:94cqw;bottom:-19cqw;left:50%;filter:drop-shadow(0 3cqw 5cqw rgba(0,0,0,.34))}
+/* tema ainda não liberado: sem cor até abrir */
+.en .cp.fe .ar{filter:grayscale(1)}
+.en .cp.fe.g{background:radial-gradient(92% 52% at 72% 80%,#4b4e54 0,#33363b 45%,transparent 80%),linear-gradient(#2a2d32,#222529);color:#d3d5d9}.en .cp.fe.g .tt .g{color:#a9adb4}.en .cp.fe.g .ar{opacity:.78}
+.en .cp.fe.w{background:radial-gradient(80% 40% at 50% 84%,#b4b6bb 0,transparent 80%),linear-gradient(#d2d4d7,#c4c6ca);color:#2c2f34}.en .cp.fe.w .tt .g{color:#5d6168}.en .cp.fe.w .ar{opacity:.86}
 /* só no teste do professor: botão de voltar e aviso curto */
 .en .vt{position:fixed;z-index:30;top:19px;right:76px;box-shadow:0 6px 24px rgba(0,0,0,.35);min-height:44px;padding:0 18px!important;border-radius:99px;background:#fff!important;color:#0E0F11!important;font:600 14px Poppins,sans-serif!important;white-space:nowrap}@media(min-width:900px){.en .vt{top:28px;right:116px}}
 .enAv{position:fixed;z-index:260;left:50%;bottom:104px;transform:translate(-50%,16px);width:max-content;max-width:calc(100vw - 40px);margin:0;padding:14px 20px;border-radius:16px;background:#fff;color:#0E0F11;font:500 15px/1.4 Poppins,sans-serif;box-shadow:0 14px 40px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}.enAv.on{opacity:1;transform:translate(-50%,0)}
