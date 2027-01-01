@@ -340,6 +340,9 @@ footer p{margin:3px 0}
 .falag.ml blockquote p+p{margin-top:0!important}
 .falag.ml blockquote{font-size:clamp(38px,4.3vw,58px);line-height:1.12}
 @media(max-width:860px){.falag.ml{margin-top:56px;padding:0}.falag.ml .falaf{margin:0 0 30px 14px;width:calc(100% - 14px);box-shadow:-14px 12px 0 #1a1a1a;aspect-ratio:720/914;max-width:420px}.falag.ml blockquote{font-size:clamp(33px,9.2vw,52px);line-height:1.14}.falag.ml .falat .btn{font:inherit;font-weight:600}}
+.falag.ml.ll{grid-template-columns:minmax(0,1fr) minmax(0,380px);padding:0 24px 0 0}
+.falag.ml.ll .falaf{box-shadow:22px 22px 0 #FF4103;aspect-ratio:9/16}
+@media(max-width:860px){.falag.ml.ll{padding:0}.falag.ml.ll .falaf{margin:0 14px 30px 0;box-shadow:14px 12px 0 #FF4103;aspect-ratio:9/16}}
 </style><style id="menuvitrine">
 /* 1. menu com ícones 3D: fileira no computador, painel no celular */
 html{scroll-padding-top:92px}
@@ -714,7 +717,7 @@ p.classList.add('js');pinta();vai(0)}
 <p class="falan"><b>Sofia Alvim</b>Aprovada em Direito</p>
 <a class="btn" href="https://www.instagram.com/reel/DhdnWgLRCKF/" target="_blank" rel="noopener"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0 12 7 0 14z" fill="#fff"/></svg>Veja o depoimento completo</a></div>
 <a class="falaf" href="https://www.instagram.com/reel/DhdnWgLRCKF/" target="_blank" rel="noopener" aria-label="Assistir ao depoimento da Sofia Alvim no Instagram"><img src="depo-sofia.jpg" width="584" height="750" loading="lazy" alt="Sofia Alvim, com a camiseta do curso, no vídeo do depoimento"><span><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0 12 7 0 14z" fill="#FF4103"/></svg></span></a>
-</div><div class="falag ml" id="ml"><div class="falaf" data-ml><video src="maria-luiza.mp4" poster="maria-luiza.webp" width="720" height="914" preload="none" playsinline aria-label="Maria Luiza conta, em 8 segundos, o que mudou nas notas dela"></video><span><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0 12 7 0 14z" fill="#FF4103"/></svg></span></div><div class="falat"><blockquote><p>“Ele fez com que as minhas notas alavancassem</p><p>de um jeito que eu jamais vi em outro curso.<i>”</i></p></blockquote><p class="falan"><b>Maria Luiza</b>Gabaritou a redação da UEM</p><button class="btn" type="button" data-ml><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0 12 7 0 14z" fill="#fff"/></svg>Ouça a Maria Luiza</button></div></div></div></section>
+</div><div class="falag ml" id="ml"><div class="falaf" data-ml><video src="maria-luiza.mp4" poster="maria-luiza.webp" width="720" height="914" preload="none" playsinline aria-label="Maria Luiza conta, em 8 segundos, o que mudou nas notas dela"></video><span><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0 12 7 0 14z" fill="#FF4103"/></svg></span></div><div class="falat"><blockquote><p>“Ele fez com que as minhas notas alavancassem</p><p>de um jeito que eu jamais vi em outro curso.<i>”</i></p></blockquote><p class="falan"><b>Maria Luiza</b>Gabaritou a redação da UEM</p><button class="btn" type="button" data-ml><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0 12 7 0 14z" fill="#fff"/></svg>Ouça a Maria Luiza</button></div></div><div class="falag ml ll" id="ll"><div class="falat"><blockquote><p>“Você não vai ser olhado</p><p>como o aluno 30.<i>”</i></p></blockquote><p class="falan"><b>Luiza Laranjeira</b>Aluna do curso, em Dourados</p><button class="btn" type="button" data-ml><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0 12 7 0 14z" fill="#fff"/></svg>Ouça a Luiza Laranjeira</button></div><div class="falaf" data-ml><video src="luiza-laranjeira.mp4" poster="luiza-laranjeira.webp" width="720" height="1280" preload="none" playsinline aria-label="Luiza Laranjeira conta, em 20 segundos, como é ser aluna do curso"></video><span><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0 12 7 0 14z" fill="#FF4103"/></svg></span></div></div></div></section>
 
 <!-- RESULTADOS -->
 <section class="band soft" id="resultados"><div class="wrap">
@@ -847,7 +850,7 @@ m.addEventListener('click',e=>{if(e.target.closest('a'))f(false)});
 document.addEventListener('click',e=>{if(!t.contains(e.target))f(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&t.classList.contains('aberto')){f(false);b.focus()}});})();
 </script>
-<script>(()=>{const r=document.getElementById('ml');if(!r)return;const c=r.querySelector('.falaf'),v=c.querySelector('video');const toca=()=>{c.classList.add('toca');v.controls=true;v.play().catch(()=>{})};
+<script>document.querySelectorAll('.falag.ml').forEach(r=>{const c=r.querySelector('.falaf'),v=c.querySelector('video');const toca=()=>{document.querySelectorAll('.falag.ml video').forEach(o=>o!==v&&o.pause());c.classList.add('toca');v.controls=true;v.play().catch(()=>{})};
 r.querySelectorAll('[data-ml]').forEach(e=>e.addEventListener('click',ev=>{if(c.classList.contains('toca')&&e===c)return;ev.preventDefault();if(innerWidth<861&&e!==c)c.scrollIntoView({block:'center',behavior:'smooth'});toca()}));
-v.addEventListener('ended',()=>{v.controls=false;c.classList.remove('toca');v.load()})})()</script></body>
+v.addEventListener('ended',()=>{v.controls=false;c.classList.remove('toca');v.load()})})</script></body>
 </html>
