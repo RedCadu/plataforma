@@ -314,6 +314,71 @@ footer p{margin:3px 0}
 @media(max-width:800px){.inv .pubL{margin-left:0;max-width:none}.inv .pubT{max-width:430px}.inv .pubA{left:auto;right:0}.inv .pubG{margin-left:auto;text-align:right}}
 @media(max-width:480px){.pubW{height:610px}.pubL{padding-top:42px}}
 </style>
+<style id="menuvitrine">
+/* 1. menu com ícones 3D: fileira no computador, painel no celular */
+html{scroll-padding-top:92px}
+.top .wrap{min-height:84px}
+.nav{gap:2px;overflow:visible;margin-left:auto}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 11px 7px;border-radius:12px;font-size:13px;line-height:1.2;color:#e6e6e6;transition:background-color .15s}
+.nav a i{display:grid;place-items:center;height:36px}
+.nav a i img{height:36px;width:auto;max-width:48px;object-fit:contain;transition:transform .18s cubic-bezier(.22,1,.36,1)}
+.nav a:hover{background:#2a2d31;color:#fff}.nav a:hover i img{transform:translateY(-2px)}
+.acoes{display:flex;align-items:center;gap:8px;flex:none}
+.acoes a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;font-size:14px;font-weight:600;text-decoration:none;color:#fff;white-space:nowrap}
+.acoes .cta{background:var(--or)}.acoes .al,.abre{display:none}
+.abre{width:44px;height:44px;border:0;border-radius:12px;background:#2f3338;color:#fff;padding:0;place-items:center;cursor:pointer}
+.abre svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.abre path+path,.aberto .abre path:first-child{display:none}.aberto .abre path+path{display:inline}
+.top a:focus-visible,.abre:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+@media(max-width:980px){
+html{scroll-padding-top:80px}.top .wrap{min-height:72px;gap:8px}
+.acoes{margin-left:auto}.acoes .al{display:inline-flex;padding:0 8px;font-weight:500;color:#e6e6e6}.acoes .cta{padding:0 14px}.abre{display:grid}
+.nav,.nav a:not(.cta):not(.al){display:none}
+.aberto .nav{position:absolute;left:0;right:0;top:100%;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:16px max(4vw,16px) 22px;background:#1A1A1A;border-top:1px solid rgba(255,255,255,.08);box-shadow:0 26px 40px -12px rgba(0,0,0,.55);max-height:calc(100dvh - 72px);overflow-y:auto}
+.aberto .nav a:not(.cta):not(.al){display:flex;justify-content:flex-start;gap:10px;min-height:0;padding:18px 6px 14px;border-radius:16px;background:linear-gradient(160deg,#3a4047,#25292e);font-size:14px;font-weight:600;color:#fff;text-align:center}
+.nav a i{height:72px}.nav a i img{height:auto;max-height:72px;width:auto;max-width:84px}
+}
+@media(max-width:389px){.acoes{gap:6px}.acoes .al{padding:0 4px;font-size:13px}.acoes .cta{padding:0 12px}}
+@media(max-width:339px){.acoes .al{display:none}}
+@media(min-width:600px) and (max-width:980px){.aberto .nav{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){@media(max-width:980px){.aberto .nav{animation:mn .22s cubic-bezier(.22,1,.36,1)}@keyframes mn{from{opacity:0;transform:translateY(-8px)}}}}
+
+/* 2. vitrine dos cursos: presencial em destaque e os mesmos ícones do topo */
+#cursos .row{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+#cursos .poster{aspect-ratio:auto;min-height:292px;padding:18px;border-radius:18px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(160deg,#3a4047 0%,#282c31 58%,#212429 100%);transition:border-color .18s,background-color .18s}
+#cursos .poster:hover,#cursos .poster:focus-visible{transform:none;border-color:var(--or)}
+#cursos .poster .art{position:static;flex:1;display:grid;place-items:center;padding:6px 0 18px}
+#cursos .poster .art img{width:auto;height:auto;max-width:86%;max-height:138px;object-fit:contain;transform:none;-webkit-mask:none;mask:none;filter:drop-shadow(0 14px 12px rgba(0,0,0,.32));transition:transform .18s cubic-bezier(.22,1,.36,1)}
+#cursos .poster:hover .art img{transform:translateY(-4px)}
+#cursos .poster small{font-size:14px;color:#ff9a73}
+#cursos .poster b{font-size:34px;margin:3px 0 6px}
+#cursos .poster span:not(.tag){font-size:14px;line-height:1.35;color:#d3d6da}
+#cursos .poster .tag{font-size:13px;padding:3px 11px}
+#cursos .breve{background:#212429}
+#cursos .breve .art img{opacity:.5;filter:saturate(.55)}
+#cursos .breve .tag{background:#3b4046;color:#fff!important}
+#cursos .breve small{color:#c0a79c}#cursos .breve b{color:#d5d8dc}
+#cursos .poster.first{grid-column:1/-1;min-height:248px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);grid-template-rows:1fr auto auto auto 1fr;column-gap:32px;padding:26px 7% 26px 40px;border:0;background:#FF4103}
+#cursos .first>*{grid-column:1}
+#cursos .first .tag{position:static;grid-row:1;align-self:end;justify-self:start;margin-bottom:12px;background:#1A1A1A}
+#cursos .first small{grid-row:2;font-size:20px;color:#fff}
+#cursos .first b{grid-row:3;font-size:clamp(56px,7vw,84px);margin:2px 0 8px}
+#cursos .first span:not(.tag){grid-row:4;font-size:20px;font-weight:600;color:#fff}
+#cursos .poster.first .art{grid-column:2;grid-row:1/-1;padding:0}
+#cursos .poster.first .art img{max-width:330px;max-height:226px;width:330px;filter:drop-shadow(0 18px 14px rgba(110,25,0,.4))}
+@media(max-width:1020px){#cursos .poster:not(.first) b{font-size:28px}#cursos .poster:not(.first){padding:14px;min-height:250px}#cursos .row{gap:10px}}
+@media(max-width:700px){
+#cursos .row{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#cursos .poster:not(.first){min-height:226px}#cursos .poster .art{padding:10px 0 14px}#cursos .poster .art img{max-height:104px}
+#cursos .poster:has(.tag):not(.first) .art{padding-top:30px}
+#cursos .poster small,#cursos .poster span:not(.tag){font-size:13px}
+#cursos .poster.first{min-height:0;grid-template-columns:minmax(0,1fr) 40%;column-gap:8px;padding:20px 14px 20px 18px}
+#cursos .first b{font-size:clamp(32px,10.6vw,64px)}#cursos .first small{font-size:17px}#cursos .first span:not(.tag){font-size:16px}
+#cursos .poster.first .art img{width:100%;max-width:100%}
+}
+
+@media(prefers-reduced-motion:reduce){.nav a i img,#cursos .poster .art img{transition:none}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -327,12 +392,16 @@ footer p{margin:3px 0}
 
 <header class="top"><div class="wrap">
 <a href="#inicio" aria-label="Professor Cadu, início"><img src="logo.png" alt="professor CADU"></a>
-<nav class="nav" aria-label="Menu">
-<a href="#resultados">Resultados</a><a href="#correcao">Correção</a><a href="#sobre">Quem sou eu</a><a href="#duvidas">Dúvidas</a>
-<a class="al" href="/aluno" target="_blank" rel="noopener">Área do aluno</a>
-<a class="mat" href="#cursos">Matrículas 2027</a>
-<a class="cta" href="/secretaria/">Secretaria</a>
+<nav class="nav" id="menu" aria-label="Menu">
+<a href="#resultados"><i><img src="p/i-trofeu.webp" width="343" height="400" alt="" decoding="async"></i><span>Resultados</span></a>
+<a href="#correcao"><i><img src="p/lupa.webp" width="460" height="362" alt="" decoding="async"></i><span>Correção</span></a>
+<a href="#sobre"><i><img src="p/i-mic.webp" width="342" height="400" alt="" decoding="async"></i><span>Quem sou eu</span></a>
+<a href="#duvidas"><i><img src="p/baloes.webp" width="450" height="460" alt="" decoding="async"></i><span>Dúvidas</span></a>
+<a href="/aluno" target="_blank" rel="noopener"><i><img src="p/tela.webp" width="480" height="367" alt="" decoding="async"></i><span>Área do aluno</span></a>
+<a href="#cursos"><i><img src="p/ficha.webp" width="350" height="460" alt="" decoding="async"></i><span>Matrículas 2027</span></a>
 </nav>
+<div class="acoes"><a class="al" href="/aluno" target="_blank" rel="noopener">Área do aluno</a><a class="cta" href="/secretaria/">Secretaria</a>
+<button class="abre" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 </div></header>
 
 <main id="inicio">
@@ -598,17 +667,17 @@ p.classList.add('js');pinta();vai(0)}
 <div class="hb"><div><h2>Escolha o seu curso</h2>
 <p class="lead mute" style="margin-top:0">Toque no curso para ver valores e fazer a matrícula. Em todos os cursos, a correção segue os critérios oficiais da banca de cada prova.</p></div></div>
 <div class="row-wrap"><div class="row" id="row">
-<a class="poster first" href="#" data-sec="presencial"><span class="tag">Matrícula aberta</span><div class="art"><img src="presencial.jpg" alt=""></div><small>Curso</small><b>PRESENCIAL</b><span>Campo Grande e Dourados · 2027</span></a>
-<a class="poster" href="#" data-sec="enem"><div class="art"><img src="enem.jpg" alt=""></div><small>Curso online</small><b>ENEM</b><span>Redação do ENEM</span></a>
-<a class="poster" href="#" data-sec="ufgd"><div class="art"><img src="ufgd.jpg" alt=""></div><small>Curso online</small><b>UFGD</b><span>Banca UFGD/VUNESP</span></a>
-<a class="poster" href="#" data-sec="fapec"><div class="art"><img src="fapec.jpg" alt=""></div><small>Curso online</small><b>UFMS</b><span>Vestibular e PASSE</span></a>
-<a class="poster" href="#" data-sec="uems"><div class="art"><img src="uems.jpg" alt=""></div><small>Curso online</small><b>UEMS</b><span>Banca FAPEC</span></a>
-<a class="poster" href="#" data-sec="unirv"><div class="art"><img src="unirv.jpg" alt=""></div><small>Curso online</small><b>UNI-RV</b><span>Vestibular Uni-RV</span></a>
-<a class="poster" href="#" data-sec="unesp"><span class="tag">Em breve</span><div class="art"><img src="unesp.jpg" alt=""></div><small>Curso online</small><b>UNESP</b><span>Redação UNESP</span></a>
-<a class="poster" href="#" data-sec="espcex"><span class="tag">Em breve</span><div class="art"><img src="espcex.jpg" alt=""></div><small>Curso online</small><b>ESPCEX</b><span>Redação EsPCEx</span></a>
-<a class="poster" href="#" data-sec="generos"><span class="tag">Em breve</span><div class="art"><img src="generos.jpg" alt=""></div><small>Curso online</small><b>GÊNEROS</b><span>9 gêneros textuais</span></a>
-<a class="poster" href="#" data-sec="correcoes"><div class="art"><img src="correcao.jpg" alt=""></div><small>Pacotes de</small><b>CORREÇÃO</b><span>Avulsa ou 15 correções</span></a>
-<a class="poster" href="#" data-sec="mentoria"><div class="art"><img src="mentoria.jpg" alt=""></div><small>Individual</small><b>MENTORIA</b><span>Online · 3 horas</span></a>
+<a class="poster first" href="#" data-sec="presencial"><span class="tag">Matrícula aberta</span><div class="art"><img src="p/i-lousa.webp" width="400" height="320" alt="" decoding="async" loading="lazy"></div><small>Curso</small><b>PRESENCIAL</b><span>Campo Grande e Dourados · 2027</span></a>
+<a class="poster" href="#" data-sec="enem"><div class="art"><img src="p/i-redige.webp" width="331" height="400" alt="" decoding="async" loading="lazy"></div><small>Curso online</small><b>ENEM</b><span>Redação do ENEM</span></a>
+<a class="poster" href="#" data-sec="ufgd"><div class="art"><img src="p/capelo.webp" width="460" height="294" alt="" decoding="async" loading="lazy"></div><small>Curso online</small><b>UFGD</b><span>Banca UFGD/VUNESP</span></a>
+<a class="poster" href="#" data-sec="fapec"><div class="art"><img src="p/i-predio.webp" width="400" height="382" alt="" decoding="async" loading="lazy"></div><small>Curso online</small><b>UFMS</b><span>Vestibular e PASSE</span></a>
+<a class="poster" href="#" data-sec="uems"><div class="art"><img src="p/i-livros.webp" width="400" height="310" alt="" decoding="async" loading="lazy"></div><small>Curso online</small><b>UEMS</b><span>Banca FAPEC</span></a>
+<a class="poster" href="#" data-sec="unirv"><div class="art"><img src="p/i-trofeu.webp" width="343" height="400" alt="" decoding="async" loading="lazy"></div><small>Curso online</small><b>UNI-RV</b><span>Vestibular Uni-RV</span></a>
+<a class="poster breve" href="#" data-sec="unesp"><span class="tag">Em breve</span><div class="art"><img src="p/i-torre.webp" width="262" height="400" alt="" decoding="async" loading="lazy"></div><small>Curso online</small><b>UNESP</b><span>Redação UNESP</span></a>
+<a class="poster breve" href="#" data-sec="espcex"><span class="tag">Em breve</span><div class="art"><img src="p/i-quepe.webp" width="400" height="290" alt="" decoding="async" loading="lazy"></div><small>Curso online</small><b>ESPCEX</b><span>Redação EsPCEx</span></a>
+<a class="poster breve" href="#" data-sec="generos"><span class="tag">Em breve</span><div class="art"><img src="p/i-carta.webp" width="389" height="400" alt="" decoding="async" loading="lazy"></div><small>Curso online</small><b>GÊNEROS</b><span>9 gêneros textuais</span></a>
+<a class="poster" href="#" data-sec="correcoes"><div class="art"><img src="p/lupa.webp" width="460" height="362" alt="" decoding="async" loading="lazy"></div><small>Pacotes de</small><b>CORREÇÃO</b><span>Avulsa ou 15 correções</span></a>
+<a class="poster" href="#" data-sec="mentoria"><div class="art"><img src="p/i-fones.webp" width="400" height="272" alt="" decoding="async" loading="lazy"></div><small>Individual</small><b>MENTORIA</b><span>Online · 3 horas</span></a>
 </div></div></div>
 </div></section>
 
@@ -742,6 +811,14 @@ document.querySelectorAll('.rab,.cnt,.gauges').forEach(el=>io.observe(el));})();
 (()=>{const sel='.band h2,.band .lead,.nums>div,.poster,.bn,.ph';const els=[...document.querySelectorAll(sel)].filter(e=>e.getBoundingClientRect().top>innerHeight);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target;const sib=[...el.parentNode.children].filter(x=>x.classList.contains('rv'));el.style.transitionDelay=Math.min(sib.indexOf(el),4)*60+'ms';el.classList.add('on');io.unobserve(el)}}),{threshold:.05,rootMargin:'0px 0px -4% 0px'});
 els.forEach(e=>{e.classList.add('rv');io.observe(e)})})();
+</script>
+<script>
+(()=>{const b=document.querySelector('.abre'),m=document.getElementById('menu'),t=b.closest('.top');
+const f=v=>{t.classList.toggle('aberto',v);b.setAttribute('aria-expanded',String(v))};
+b.addEventListener('click',()=>f(!t.classList.contains('aberto')));
+m.addEventListener('click',e=>{if(e.target.closest('a'))f(false)});
+document.addEventListener('click',e=>{if(!t.contains(e.target))f(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&t.classList.contains('aberto')){f(false);b.focus()}});})();
 </script>
 </body>
 </html>
